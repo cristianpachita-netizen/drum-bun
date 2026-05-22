@@ -1,0 +1,1396 @@
+// Meilamor — backend server v1.5.2
+// Europa, multilingv, bugetare detaliată, economii combustibil
+
+const express = require('express');
+const path = require('path');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
+
+if (!ANTHROPIC_API_KEY) {
+  console.error('\n⚠️  EROARE: variabila de mediu ANTHROPIC_API_KEY lipsește.');
+  console.error('   Windows (PWSH):    $env:ANTHROPIC_API_KEY="sk-ant-xxx"; npm start');
+  console.error('   Mac/Linux:         ANTHROPIC_API_KEY=sk-ant-xxx npm start\n');
+  process.exit(1);
+}
+
+app.use(express.json({ limit: '1mb' }));
+app.use(express.static(path.join(__dirname, 'public')));
+
+// === RATE LIMITING (protecție creditele API) ===
+// Salvăm în memorie: { ip: { count, resetAt } } și { date: globalCount }
+const ipLimits = new Map();
+const PER_IP_DAILY_LIMIT = parseInt(process.env.RATE_LIMIT_PER_IP) || 3;
+const GLOBAL_DAILY_LIMIT = parseInt(process.env.RATE_LIMIT_GLOBAL) || 500;
+let globalCount = 0;
+let globalResetAt = 0;
+
+// Helper: extragem IP-ul real (Railway, Cloudflare pun IP-ul în headers)
+function getClientIP(req) {
+  return req.headers['cf-connecting-ip']     // Cloudflare
+      || req.headers['x-real-ip']             // Reverse proxy
+      || (req.headers['x-forwarded-for'] || '').split(',')[0].trim()
+      || req.connection.remoteAddress
+      || req.socket.remoteAddress
+      || 'unknown';
+}
+
+function rateLimit(req, res, next) {
+  const now = Date.now();
+  const ONE_DAY = 24 * 60 * 60 * 1000;
+  const ip = getClientIP(req);
+
+  // Reset global counter zilnic
+  if (now > globalResetAt) {
+    globalCount = 0;
+    globalResetAt = now + ONE_DAY;
+  }
+  if (globalCount >= GLOBAL_DAILY_LIMIT) {
+    return res.status(429).json({
+      error: 'Limita zilnică globală atinsă. Încearcă mâine.',
+      details: `Global limit: ${GLOBAL_DAILY_LIMIT}/day`,
+      retry_after_seconds: Math.ceil((globalResetAt - now) / 1000)
+    });
+  }
+
+  // Per IP
+  const entry = ipLimits.get(ip);
+  if (!entry || now > entry.resetAt) {
+    ipLimits.set(ip, { count: 1, resetAt: now + ONE_DAY });
+  } else if (entry.count >= PER_IP_DAILY_LIMIT) {
+    const hoursLeft = Math.ceil((entry.resetAt - now) / (60 * 60 * 1000));
+    return res.status(429).json({
+      error: `Ai atins limita gratuită de ${PER_IP_DAILY_LIMIT} planuri pe zi. Resetare în ~${hoursLeft}h.`,
+      details: `Per-IP limit: ${PER_IP_DAILY_LIMIT}/day`,
+      retry_after_seconds: Math.ceil((entry.resetAt - now) / 1000),
+      limit_reached: true,
+      planned_limit: PER_IP_DAILY_LIMIT
+    });
+  } else {
+    entry.count++;
+  }
+
+  globalCount++;
+  console.log(`→ Request from ${ip} | IP usage: ${ipLimits.get(ip).count}/${PER_IP_DAILY_LIMIT} | Global: ${globalCount}/${GLOBAL_DAILY_LIMIT}`);
+  next();
+}
+
+// Curățare periodică memoriei (entries vechi)
+setInterval(() => {
+  const now = Date.now();
+  for (const [ip, entry] of ipLimits.entries()) {
+    if (now > entry.resetAt) ipLimits.delete(ip);
+  }
+}, 60 * 60 * 1000); // o dată pe oră
+
+// Trust proxy headers (necesar pentru Railway/Cloudflare)
+app.set('trust proxy', true);
+
+const COUNTRY_CURRENCY = {
+  AT: 'EUR', BE: 'EUR', BG: 'BGN', HR: 'EUR', CY: 'EUR', CZ: 'CZK',
+  DK: 'DKK', EE: 'EUR', FI: 'EUR', FR: 'EUR', DE: 'EUR', GR: 'EUR',
+  HU: 'HUF', IE: 'EUR', IT: 'EUR', LV: 'EUR', LT: 'EUR', LU: 'EUR',
+  MT: 'EUR', NL: 'EUR', PL: 'PLN', PT: 'EUR', RO: 'RON', SK: 'EUR',
+  SI: 'EUR', ES: 'EUR', SE: 'SEK',
+  GB: 'GBP', CH: 'CHF', NO: 'NOK', IS: 'ISK', UA: 'UAH', RS: 'RSD',
+  BA: 'BAM', AL: 'ALL', MK: 'MKD', ME: 'EUR', MD: 'MDL', TR: 'TRY',
+  BY: 'BYN', RU: 'RUB', LI: 'CHF', AD: 'EUR', MC: 'EUR', SM: 'EUR', VA: 'EUR'
+};
+
+const LANG_NAMES = {
+  bg: 'Bulgarian (български)', hr: 'Croatian (hrvatski)', cs: 'Czech (čeština)',
+  da: 'Danish (dansk)', nl: 'Dutch (Nederlands)', en: 'English',
+  et: 'Estonian (eesti)', fi: 'Finnish (suomi)', fr: 'French (français)',
+  de: 'German (Deutsch)', el: 'Greek (Ελληνικά)', hu: 'Hungarian (magyar)',
+  ga: 'Irish (Gaeilge)', it: 'Italian (italiano)', lv: 'Latvian (latviešu)',
+  lt: 'Lithuanian (lietuvių)', mt: 'Maltese (Malti)', pl: 'Polish (polski)',
+  pt: 'Portuguese (português)', ro: 'Romanian (română)', sk: 'Slovak (slovenčina)',
+  sl: 'Slovenian (slovenščina)', es: 'Spanish (español)', sv: 'Swedish (svenska)'
+};
+
+async function geocode(query) {
+  // Folosim 5 rezultate ca să putem alege pe cel mai important
+  const url = 'https://nominatim.openstreetmap.org/search?'
+    + new URLSearchParams({
+        q: query, format: 'json', limit: '5',
+        addressdetails: '1', 'accept-language': 'en',
+        extratags: '0'
+      }).toString();
+  const response = await fetch(url, {
+    headers: { 'User-Agent': 'Meilamor/1.0 (travel-planner)' }
+  });
+  if (!response.ok) throw new Error('Geocoding failed: ' + response.status);
+  const results = await response.json();
+  if (!results || results.length === 0) return null;
+
+  // Alegem cel mai bun: prioritate la (a) Europa, (b) importance mare, (c) tipul de rezultat
+  const EU_LIKE = new Set([
+    'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT',
+    'LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+    'GB','CH','NO','IS','UA','RS','BA','AL','MK','ME','MD','TR','LI','AD','MC','SM','VA'
+  ]);
+  const RANK_TYPES = { city: 5, town: 4, administrative: 3, village: 2, hamlet: 1 };
+
+  const scored = results.map(r => {
+    const cc = (r.address && r.address.country_code || '').toUpperCase();
+    const importance = parseFloat(r.importance || 0);
+    const typeBonus = RANK_TYPES[r.type] || 0;
+    // Pentru Europa, bonus mare. Pentru rezultate cu importance mică în alte continente, penalitate.
+    const euBonus = EU_LIKE.has(cc) ? 1.0 : 0;
+    // Score: importance e între 0 și 1 (typical 0.3-0.8 pentru orașe celebre);
+    // pentru un oraș cunoscut european, scoringul va depăși ușor 1.5
+    return { r, score: importance + typeBonus * 0.05 + euBonus * 0.8 };
+  });
+  scored.sort((a, b) => b.score - a.score);
+  const best = scored[0].r;
+
+  const countryCode = (best.address && best.address.country_code || '').toUpperCase();
+  return {
+    query, display_name: best.display_name,
+    lat: parseFloat(best.lat), lng: parseFloat(best.lon),
+    type: best.type, country_code: countryCode,
+    country: best.address && best.address.country,
+    currency: COUNTRY_CURRENCY[countryCode] || 'EUR',
+    city: extractCity(best),
+    importance: parseFloat(best.importance || 0)
+  };
+}
+
+function extractCity(r) {
+  if (!r || !r.address) return null;
+  const a = r.address;
+  return a.city || a.town || a.village || a.municipality || a.county || null;
+}
+
+app.post('/api/geocode', async (req, res) => {
+  try {
+    const { query } = req.body;
+    if (!query) return res.status(400).json({ error: 'query missing' });
+    const result = await geocode(query);
+    if (!result) return res.status(404).json({ error: 'Address not found' });
+    res.json(result);
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+app.post('/api/generate-plan', rateLimit, async (req, res) => {
+  try {
+    const {
+      from, to, hours, budget, vehicle, vehicle_type, interests, mode, language, adults, children, waypoints,
+      // Noua structură pe segmente:
+      trip_structure,
+      outbound,
+      stay,
+      inbound,
+      // Road trip nou: doar zile totale + waypoints opționale
+      road_trip_days
+    } = req.body;
+
+    if (!from || !interests || !Array.isArray(interests) || interests.length === 0) {
+      return res.status(400).json({ error: 'Missing params: from, interests required' });
+    }
+
+    const numAdults = Math.max(1, Math.min(10, parseInt(adults) || 1));
+    const numChildren = Math.max(0, Math.min(10, parseInt(children) || 0));
+    const totalPersons = numAdults + numChildren;
+    const personsContext = numChildren > 0
+      ? `${numAdults} adult${numAdults > 1 ? 's' : ''} and ${numChildren} child${numChildren > 1 ? 'ren' : ''} (total ${totalPersons} persons)`
+      : `${numAdults} adult${numAdults > 1 ? 's' : ''}`;
+
+    // Tipul de vehicul (turism / microbuz / rulotă) — diferențe importante în plan
+    const vType = vehicle_type || 'car';
+    const VEHICLE_PROFILES = {
+      car: {
+        label: 'standard passenger car (sedan/SUV, up to 5 passengers)',
+        fuel_factor: 1.0,           // consum normal
+        lodging_hint: 'standard hotels, pensions, apartments — normal availability',
+        special_rules: 'No special routing needs. Free parking in most city centers (with paid options).',
+        attractions: 'All attractions accessible.'
+      },
+      minibus: {
+        label: 'minibus (6-9 passengers, often family/friends group)',
+        fuel_factor: 1.4,
+        lodging_hint: 'larger rooms, apartments, or family rooms preferred; group-friendly accommodations',
+        special_rules: 'Parking can be tight in old town centers. Restaurants need to accommodate larger groups (book ahead). Some narrow streets may be a challenge.',
+        attractions: 'Most attractions OK. Group discounts often available at major sites.'
+      },
+      caravan: {
+        label: 'caravan/motorhome/RV (large vehicle with height/width restrictions)',
+        fuel_factor: 1.8,
+        lodging_hint: 'CAMPING SITES with caravan/motorhome plots (with electricity, water, waste hookups). Avoid hotels.',
+        special_rules: 'CRITICAL ROUTING: Avoid narrow old-town streets, low bridges, tight historic centers, height-restricted tunnels. Prefer routes via major highways and ring roads. Park in dedicated motorhome/RV parking spots (aire de camping-car, Stellplatz, etc.).',
+        attractions: 'Visit attractions accessible by larger vehicle. Walk/use local transport to historic centers from edge-of-town parking.'
+      }
+    };
+    const vehicleProfile = VEHICLE_PROFILES[vType] || VEHICLE_PROFILES.car;
+    const vehicleText = `${vehicleProfile.label} (fuel: ${vehicle})`;
+
+    // Determinăm dacă folosim noul model (segmente) sau cel vechi (un singur hours+waypoints)
+    const useSegments = mode === 'route' && trip_structure
+      && (outbound || stay || inbound);
+
+    // Normalizare waypoints (vechi sau noi)
+    const normalizeWP = (arr) => Array.isArray(arr)
+      ? arr.map(w => (typeof w === 'string' ? w.trim() : '')).filter(Boolean).slice(0, 8)
+      : [];
+
+    let cleanWaypoints, outboundWP, inboundWP;
+    if (useSegments) {
+      outboundWP = normalizeWP(outbound && outbound.waypoints);
+      inboundWP = normalizeWP(inbound && inbound.waypoints);
+      cleanWaypoints = outboundWP; // pentru geocoding combinat
+    } else {
+      cleanWaypoints = normalizeWP(waypoints);
+      outboundWP = cleanWaypoints;
+      inboundWP = [];
+    }
+
+    const lang = language || 'en';
+    const langName = LANG_NAMES[lang] || 'English';
+
+    let fromGeo = null, toGeo = null;
+    let outboundWPGeos = []; // for outbound segment
+    let inboundWPGeos = [];  // for inbound segment
+    try {
+      fromGeo = await geocode(from);
+      if (mode === 'route') {
+        for (const wp of outboundWP) {
+          await new Promise(r => setTimeout(r, 1100));
+          try {
+            const wpGeo = await geocode(wp);
+            if (wpGeo) outboundWPGeos.push(wpGeo);
+          } catch (e) {
+            console.warn('Outbound waypoint geocode failed:', wp, e.message);
+          }
+        }
+        if (to) {
+          await new Promise(r => setTimeout(r, 1100));
+          toGeo = await geocode(to);
+        }
+        // Inbound waypoints
+        for (const wp of inboundWP) {
+          await new Promise(r => setTimeout(r, 1100));
+          try {
+            const wpGeo = await geocode(wp);
+            if (wpGeo) inboundWPGeos.push(wpGeo);
+          } catch (e) {
+            console.warn('Inbound waypoint geocode failed:', wp, e.message);
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('Geocoding warning:', e.message);
+    }
+    // Alias pentru compatibilitate cu codul existent (folosit la OSRM)
+    const waypointGeos = outboundWPGeos;
+
+    // Helper OSRM: primește array de [lng, lat] și returnează { geometry, distanceKm, durationHours }
+    async function callOSRM(coords, label) {
+      if (coords.length < 2) return null;
+      const coordStr = coords.map(c => c.join(',')).join(';');
+      const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson&steps=false`;
+      console.log(`→ OSRM ${label}: ${coords.length} points (${coords.map(c => c[1].toFixed(2)+','+c[0].toFixed(2)).join(' → ')})`);
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 12000);
+        const osrmResp = await fetch(osrmUrl, {
+          signal: ctrl.signal,
+          headers: { 'User-Agent': 'Meilamor/0.9 (travel-planner)' }
+        });
+        clearTimeout(tid);
+        if (!osrmResp.ok) {
+          console.warn(`✗ OSRM ${label} HTTP ${osrmResp.status}`);
+          return null;
+        }
+        const osrmData = await osrmResp.json();
+        if (osrmData.code !== 'Ok' || !osrmData.routes || !osrmData.routes[0]) {
+          console.warn(`✗ OSRM ${label} code=${osrmData.code}`);
+          return null;
+        }
+        const route = osrmData.routes[0];
+        const result = {
+          geometry: route.geometry && route.geometry.coordinates,
+          distanceKm: Math.round(route.distance / 1000),
+          durationHours: +(route.duration / 3600).toFixed(1)
+        };
+        console.log(`✓ OSRM ${label}: ${result.distanceKm}km, ${result.durationHours}h (${result.geometry.length} pts)`);
+        return result;
+      } catch (e) {
+        console.warn(`✗ OSRM ${label} failed:`, e.name, '-', e.message);
+        return null;
+      }
+    }
+
+    // OSRM dus și (opțional) întors
+    let outboundOSRM = null, inboundOSRM = null;
+    let routeGeometry = null; // legacy: pentru compatibilitate, geometria principală (dus)
+    let osrmDistanceKm = null;
+    let osrmDurationHours = null;
+
+    if (mode === 'route' && fromGeo && toGeo) {
+      const outCoords = [
+        [fromGeo.lng, fromGeo.lat],
+        ...outboundWPGeos.map(g => [g.lng, g.lat]),
+        [toGeo.lng, toGeo.lat]
+      ];
+      outboundOSRM = await callOSRM(outCoords, 'OUTBOUND');
+      if (outboundOSRM) {
+        routeGeometry = outboundOSRM.geometry;
+        osrmDistanceKm = outboundOSRM.distanceKm;
+        osrmDurationHours = outboundOSRM.durationHours;
+      }
+
+      // Întors doar pentru roundtrip / roadtrip cu segmente
+      if (useSegments && (trip_structure === 'roundtrip' || trip_structure === 'roadtrip') && inbound) {
+        const inCoords = [
+          [toGeo.lng, toGeo.lat],
+          ...inboundWPGeos.map(g => [g.lng, g.lat]),
+          [fromGeo.lng, fromGeo.lat]
+        ];
+        inboundOSRM = await callOSRM(inCoords, 'INBOUND');
+      }
+    } else if (mode === 'route') {
+      console.warn(`✗ Skipping OSRM: fromGeo=${!!fromGeo}, toGeo=${!!toGeo}`);
+    }
+
+    // Extragem puncte de referință de pe rută (la 25%, 50%, 75%) pentru a da modelului
+    // "ancore geografice" care îl forțează să respecte coridorul real al drumului
+    let routeAnchors = [];
+    if (routeGeometry && routeGeometry.length > 8) {
+      const n = routeGeometry.length;
+      const indices = [Math.floor(n * 0.25), Math.floor(n * 0.5), Math.floor(n * 0.75)];
+      for (const idx of indices) {
+        const pt = routeGeometry[idx]; // [lng, lat]
+        try {
+          await new Promise(r => setTimeout(r, 1100));
+          // Reverse geocoding: găsim ce oraș/zonă e la acel punct
+          const revUrl = 'https://nominatim.openstreetmap.org/reverse?'
+            + new URLSearchParams({
+                lat: String(pt[1]), lon: String(pt[0]),
+                format: 'json', zoom: '10', 'accept-language': 'en'
+              }).toString();
+          const revResp = await fetch(revUrl, {
+            headers: { 'User-Agent': 'Meilamor/0.8 (travel-planner)' }
+          });
+          if (revResp.ok) {
+            const revData = await revResp.json();
+            const a = revData.address || {};
+            const place = a.city || a.town || a.village || a.county || a.state || revData.display_name;
+            if (place) {
+              routeAnchors.push({ place, lat: pt[1], lng: pt[0], country: a.country });
+            }
+          }
+        } catch (e) {
+          // ignorăm erori individuale
+        }
+      }
+      if (routeAnchors.length > 0) {
+        console.log(`→ Route anchors: ${routeAnchors.map(a => a.place).join(' → ')}`);
+      }
+    }
+
+    const fromLabel = fromGeo ? fromGeo.display_name : from;
+    const toLabel = toGeo ? toGeo.display_name : to;
+    const fromCity = (fromGeo && fromGeo.city) || from;
+    const toCity = (toGeo && toGeo.city) || to;
+    const fromCountry = fromGeo ? fromGeo.country : null;
+    const toCountry = toGeo ? toGeo.country : null;
+    const fromCurrency = fromGeo ? fromGeo.currency : 'EUR';
+    const toCurrency = toGeo ? toGeo.currency : 'EUR';
+    const sameCurrency = fromCurrency === toCurrency;
+    const budgetCurrency = sameCurrency ? fromCurrency : 'EUR';
+
+    const CATEGORY_DESC = {
+      lodging: 'lodging (hotels, hostels, guesthouses with good value)',
+      food: 'food (local restaurants, affordable eateries)',
+      fuel: 'fuel (gas stations with competitive prices, EV charging)',
+      sights: 'sights (historic landmarks, museums, natural attractions)',
+      wellness: 'wellness (spas, thermal baths, pools, massage)',
+      entertainment: 'entertainment (bars, clubs, cinemas, theaters)'
+    };
+    const interestsDescription = interests
+      .map(i => `- ${i}: ${CATEGORY_DESC[i] || i}`).join('\n');
+
+    const budgetText = budget === 'low' ? 'low' : budget === 'medium' ? 'medium' : 'high';
+
+    let prompt;
+    // Variabile partajate pentru post-procesare (segments mode)
+    let outboundDays = 0, inboundDays = 0, outboundDriveNights = 0, inboundDriveNights = 0;
+    let stayNights = 0, totalTripDays = 0, totalTripNights = 0, isDayTrip = false;
+
+    if (mode === 'around') {
+      const locationContext = fromGeo
+        ? `User is at "${fromLabel}" (city: ${fromCity}, country: ${fromCountry}, currency: ${fromCurrency}, coords: ${fromGeo.lat.toFixed(4)}, ${fromGeo.lng.toFixed(4)}).`
+        : `User is in ${from}.`;
+
+      prompt = `You are a local European travel guide with knowledge of all EU countries.
+
+${locationContext} They have ${hours} hours available to explore (up to ~50km). Group: ${personsContext}. Budget: ${budgetText}. Transport: ${vehicleText}.
+
+CRITICAL LANGUAGE INSTRUCTION: Respond entirely in ${langName}. ALL text content (narrative, descriptions, tips, reasons, etc.) MUST be in ${langName}. Only JSON keys stay in English.
+
+VEHICLE PROFILE — ${vType.toUpperCase()}:
+- Lodging type: ${vehicleProfile.lodging_hint}
+- Routing: ${vehicleProfile.special_rules}
+- Attractions: ${vehicleProfile.attractions}
+
+GROUP BUDGET RULES:
+- Fuel: per vehicle
+- Food/activities: per person × ${totalPersons}, children at ~60-70% / 50%
+- All budget numbers are TOTAL for the entire group
+
+DISTANCE RULES:
+- "distance_km" is the TOTAL road distance driven during the day (round trip from ${fromCity}, summing visits).
+- "distance_from_origin_km" at each city = road distance from ${fromCity} (NOT straight-line).
+- Use real road networks. Examples: Paris → Versailles ≈ 23km, Munich → Salzburg ≈ 145km, Bucharest → Brașov ≈ 175km.
+- Round distances to nearest 5km.
+
+Identify 3-4 nearby places plus highlights in ${fromCity}. For each provide REAL recommendations for:
+${interestsDescription}
+
+Respond ONLY with valid JSON:
+
+{
+  "trip_type": "day",
+  "trip_type_label": "Day exploration translated to ${langName}",
+  "distance_km": <number>, "drive_hours": <number>, "free_hours": <number>,
+  "fuel_cost": <number>, "currency": "${fromCurrency}",
+  "narrative": "Paragraph in ${langName}",
+  "budget": {
+    "currency": "${fromCurrency}",
+    "for_persons": ${totalPersons},
+    "adults": ${numAdults},
+    "children": ${numChildren},
+    "total_min": <total for entire group>,
+    "total_max": <total for entire group>,
+    "per_adult_min": <total_min / ${numAdults}>,
+    "per_adult_max": <total_max / ${numAdults}>,
+    "breakdown": {
+      "fuel": {"min": <num>, "max": <num>, "note": "in ${langName}"},
+      "food": {"min": <num>, "max": <num>, "note": "in ${langName}"},
+      "lodging": {"min": <num>, "max": <num>, "note": "in ${langName}"},
+      "activities": {"min": <num>, "max": <num>, "note": "in ${langName}"},
+      "other": {"min": <num>, "max": <num>, "note": "in ${langName}"}
+    },
+    "comparison": {
+      "low": {"total_min": <num>, "total_max": <num>, "label_translated": "Low in ${langName}"},
+      "medium": {"total_min": <num>, "total_max": <num>, "label_translated": "Medium in ${langName}"},
+      "high": {"total_min": <num>, "total_max": <num>, "label_translated": "Generous in ${langName}"}
+    }
+  },
+  "fuel_savings": [
+    {"name": "Real chain", "location": "Area", "tip": "In ${langName}", "type": "gas|electric|both"}
+  ],
+  "cities": [
+    {
+      "name": "City", "role": "stop|destination", "duration_min": <num>,
+      "distance_from_origin_km": <num>,
+      "lat": <num>, "lng": <num>,
+      "country": "Country name", "currency": "Currency code",
+      "reason": "In ${langName}",
+      "categories": {
+        "${interests[0]}": [
+          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With ${fromCurrency} symbol","rating":"4.5","lat":<num>,"lng":<num>}
+        ]
+      }
+    }
+  ]
+}
+
+STRICT: ALL user text in ${langName}. Categories: ${interests.join(', ')}. 2-3 real places per cat per city. Lat/lng required. fuel_savings: 2-4 stations. Valid JSON only.`;
+    } else if (useSegments) {
+      // ========== NEW: SEGMENT-BASED PROMPT (roundtrip / oneway / roadtrip) ==========
+      const fromContext = fromGeo
+        ? `"${fromLabel}" (city: ${fromCity}, country: ${fromCountry}, currency: ${fromCurrency}, coords: ${fromGeo.lat.toFixed(4)}, ${fromGeo.lng.toFixed(4)})`
+        : from;
+      const toContext = toGeo
+        ? `"${toLabel}" (city: ${toCity}, country: ${toCountry}, currency: ${toCurrency}, coords: ${toGeo.lat.toFixed(4)}, ${toGeo.lng.toFixed(4)})`
+        : to;
+
+      // Drumul (outbound/inbound) este ÎN ORE. Șederea rămâne în zile (sau ore pentru scurte).
+      const outboundHours = (outbound && (outbound.hours || outbound.days * 24)) || null;
+      const inboundHours = (inbound && (inbound.hours || inbound.days * 24)) || null;
+      // Ora de plecare la dus (HH:MM string, default 08:00)
+      const departureTime = (outbound && outbound.departure_time) || '08:00';
+      // ȘEDEREA: utilizatorul a ales fie "Nopți" fie "Zile" — sunt egale pentru aplicație
+      // (6 nopți = 6 zile complete petrecute la destinație: sosire seara zi-1, plecare dimineața zi-7)
+      // În aplicație folosim consecvent NOPȚI ca metrică principală.
+      stayNights = (stay && (stay.nights ?? stay.days)) || 0;
+      const stayDays = stayNights; // alias pentru cod existent
+      const stayMode = (stay && stay.mode) || 'nights';
+      const stayHours = (stay && stay.hours) || null;
+
+      // === CALCUL CORECT NOPȚI / ZILE PENTRU TOATĂ CĂLĂTORIA ===
+      //
+      // Reguli simple și clare:
+      // - Drum sub 14h = 1 zi de drum, 0 nopți pe drum (e prea scurt să dormi pe drum)
+      // - Drum 14-26h = 2 zile de drum, 1 noapte pe drum (pauză de 8h somn la jumătate)
+      // - Drum 26h+ = 3+ zile, etc.
+      //
+      // FORMULĂ TOTAL ZILE:
+      //   Caz A: ambele drumuri sub 14h → Total zile = stayNights + 1
+      //          (pleci ziua 1 dim, ajungi seara la dest, dormi N nopți la dest, pleci ziua N+1 dim)
+      //   Caz B: minim un drum > 14h → Total zile = outboundDays + stayNights + inboundDays - 1
+      //          (-1 pentru că ziua de sosire seara la dest = primă noapte de stay, nu zi extra)
+      //
+      // FORMULĂ TOTAL NOPȚI: outboundDriveNights + stayNights + inboundDriveNights
+      //
+      // EXEMPLE:
+      //   6 nopți + dus 8h + întors 8h → ambele < 14 → 6+1 = 7 zile, 0+6+0 = 6 nopți ✓
+      //   6 nopți + dus 12h + întors 12h → ambele < 14 → 6+1 = 7 zile, 0+6+0 = 6 nopți ✓
+      //   6 nopți + dus 18h + întors 18h → ambele > 14 → 2+6+2-1 = 9 zile, 1+6+1 = 8 nopți ✓
+      //   5 nopți + dus 5h + întors 5h → 5+1 = 6 zile, 0+5+0 = 5 nopți ✓
+      const calcDaysForDrive = (hrs) => {
+        if (!hrs || hrs <= 0) return 0;
+        if (hrs <= 14) return 1;       // 1 zi de drum, 0 nopți pe drum
+        if (hrs <= 26) return 2;       // 2 zile, 1 noapte la jumătate
+        return Math.ceil(hrs / 12);    // ~12h/zi de șofat pentru drumuri foarte lungi
+      };
+      const calcNightsForDrive = (hrs) => {
+        return Math.max(0, calcDaysForDrive(hrs) - 1);
+      };
+
+      outboundDays = calcDaysForDrive(outboundHours);
+      inboundDays = calcDaysForDrive(inboundHours);
+      outboundDriveNights = calcNightsForDrive(outboundHours);
+      inboundDriveNights = calcNightsForDrive(inboundHours);
+
+      // Total nopți de cazare în toată călătoria
+      totalTripNights = outboundDriveNights + stayNights + inboundDriveNights;
+
+      // Total zile calendaristice de călătorie
+      if (outboundDays <= 1 && inboundDays <= 1) {
+        // CAZ A: drum scurt în ambele direcții — ziua de sosire = primă noapte de stay
+        totalTripDays = Math.max(1, stayNights + 1);
+      } else {
+        // CAZ B: cel puțin un drum cere nopți pe drum
+        // ziua de sosire la destinație contează ca primă noapte de stay → -1
+        totalTripDays = outboundDays + stayNights + inboundDays - 1;
+      }
+
+      // === DETECTĂM "DAY TRIP MODE" ===
+      // Dacă dus + întors ≤ 14h și nu există ședere efectivă → e o excursie de o zi
+      const totalDriveHours = (outboundHours || 0) + (inboundHours || 0);
+      isDayTrip = trip_structure !== 'oneway'
+        && totalDriveHours > 0 && totalDriveHours <= 14
+        && stayDays === 0 && !stayHours;
+
+      // Estimare nopți pe drum: drumul cu >=10h cere min 1 noapte, >=22h cere 2 nopți, etc.
+      const nightsOnDrive = (h) => {
+        if (!h || h < 10) return 0;
+        return Math.floor((h - 4) / 12);
+      };
+      const outboundNights = isDayTrip ? 0 : nightsOnDrive(outboundHours);
+      const inboundNights = isDayTrip ? 0 : nightsOnDrive(inboundHours);
+
+      // Reguli segmente — text dinamic
+      let structureDesc;
+      const fmt = (h) => h >= 24 ? `${h} hours (~${Math.round(h/24*10)/10} days)` : `${h} hours`;
+
+      // Calculăm ETA approximativ pentru ora de întoarcere (informativ pentru model)
+      const parseTime = (t) => {
+        const m = /^(\d{1,2}):(\d{2})$/.exec(t || '');
+        return m ? parseInt(m[1]) + parseInt(m[2]) / 60 : 8;
+      };
+      const departureHour = parseTime(departureTime);
+      // În day trip, sosirea acasă = departure + outbound + visit_time + inbound
+      const visitTimeAtDest = isDayTrip ? Math.max(2, 14 - totalDriveHours) : 0; // restul timpului = vizită
+      const estimatedReturn = departureHour + (outboundHours || 0) + visitTimeAtDest + (inboundHours || 0);
+      const estimatedReturnStr = `${Math.floor(estimatedReturn) % 24}:${String(Math.round((estimatedReturn % 1) * 60)).padStart(2, '0')}`;
+
+      if (isDayTrip) {
+        structureDesc = `🌅 ONE-DAY EXCURSION — round trip in a single day, NO overnight stays anywhere.
+- DEPARTURE: ${departureTime} from ${fromCity || from}
+- DRIVE OUT: ${outboundHours}h to ${toCity || to} (arriving around ${(Math.floor((departureHour + outboundHours) % 24)).toString().padStart(2,'0')}:${String(Math.round(((departureHour + outboundHours) % 1) * 60)).padStart(2,'0')})
+- VISIT TIME AT ${toCity || to}: ~${visitTimeAtDest.toFixed(1)}h to enjoy the destination
+- DRIVE BACK: ${inboundHours}h returning to ${fromCity || from} (arriving around ${estimatedReturnStr})
+- TOTAL DAY: ~${(totalDriveHours + visitTimeAtDest).toFixed(1)}h from leaving home to returning
+- CRITICAL: ZERO accommodation. Total nights = 0. Schedule = 1 single day with all activities.`;
+      } else if (trip_structure === 'roundtrip') {
+        structureDesc = `ROUND TRIP: Travel from origin to destination, stay, return.
+- DEPARTURE: ${departureTime} from ${fromCity || from} on Day 1
+- OUTBOUND: ${fmt(outboundHours || 8)} of driving from ${fromCity || from} to ${toCity || to} (will take ${outboundDays} calendar day(s)${outboundDriveNights > 0 ? `, with ${outboundDriveNights} overnight on the road` : ', arriving the same day in the evening'})
+- STAY: ${stayNights} nights AT the destination ${toCity || to} (the arrival night counts as the first stay night)
+- INBOUND: ${fmt(inboundHours || 8)} returning (will take ${inboundDays} calendar day(s)${inboundDriveNights > 0 ? `, with ${inboundDriveNights} overnight on the road` : ', arriving home in the evening of departure day'})
+- TOTAL: ${totalTripDays} calendar days, ${totalTripNights} accommodation nights (= ${outboundDriveNights} on road outbound + ${stayNights} at destination + ${inboundDriveNights} on road inbound)`;
+      } else if (trip_structure === 'oneway') {
+        structureDesc = `ONE-WAY TRIP: Travel from origin to destination, NO stay, NO return.
+- DEPARTURE: ${departureTime} from ${fromCity || from}
+- OUTBOUND ONLY: ${fmt(outboundHours || 8)} from ${fromCity || from} to ${toCity || to}${outboundNights > 0 ? ` (needs ${outboundNights} overnight stop${outboundNights > 1 ? 's' : ''})` : ' (one go)'}`;
+      } else {
+        // ROAD TRIP NOU: circular A → ... → A, doar zile totale, fără To distinct
+        // Punctul "final" e același cu start; waypoints opționale; dacă lipsesc, ruta întors trebuie să fie alta
+        const rtDays = road_trip_days || 7;
+        const hasOutboundWPs = outboundWPGeos && outboundWPGeos.length > 0;
+        const hasInboundWPs = inboundWPGeos && inboundWPGeos.length > 0;
+        const hasAnyWPs = hasOutboundWPs || hasInboundWPs;
+
+        structureDesc = `🛣 ROAD TRIP: Circular journey starting and ending at ${fromCity || from}, ${rtDays} days total. The user wants to enjoy the drive itself — multiple stops, varied landscapes, NO long stay anywhere.
+- DEPARTURE: ${departureTime} from ${fromCity || from} on Day 1
+- RETURN: back to ${fromCity || from} by end of Day ${rtDays}
+- TOTAL DAYS: ${rtDays} days of road tripping
+- ESTIMATED NIGHTS: ${Math.max(0, rtDays - 1)} overnight stops at various cities along the way (typically 1-2 nights per stop, but model decides based on each city's interest)
+
+⚠️ CRITICAL — DO NOT RECOMMEND ATTRACTIONS AT ${fromCity || from}: This is the user's home city / departure point. They already know it. DO NOT include sightseeing, restaurants, or activities for ${fromCity || from}. The origin city appears ONLY as the starting/ending point in cities[], with role="start" and minimal info — NO categories filled in for it. Same for any city the user lives in (origin = home).
+
+${hasAnyWPs ? `- USER-SPECIFIED ROUTE: The user has chosen specific waypoints (mandatory stops). Build the route around them.` : `- NO WAYPOINTS GIVEN: You choose interesting cities to visit. CRITICAL — the OUTBOUND route and INBOUND route MUST follow DIFFERENT GEOGRAPHIC CORRIDORS so the traveler sees varied landscapes. Example: outbound through eastern corridor (via Cluj, Sibiu), inbound through southern corridor (via Timișoara, Reșița). Never visit the same city twice in this trip.`}
+
+ROAD TRIP STRUCTURE:
+- Split the ${rtDays} days roughly: ~${Math.ceil(rtDays/2)} days outbound (going as far as you want from origin), ~${Math.floor(rtDays/2)} days inbound (different route back).
+- The "destination" is the farthest point reached — could be a famous city, a natural wonder, a region. Pick something interesting that justifies the trip distance for ${rtDays} days.
+- Each "city" in cities[] is an overnight stop OR a major day-stop (place where 2+ hours are spent).
+- This is a JOURNEY, not a destination. Quality of route > destination prestige.`;
+      }
+
+      // Calculăm "buget de oprire" disponibil: cât drum vs cât timp
+      const outboundDistance = outboundOSRM ? outboundOSRM.distanceKm : null;
+      const outboundDrive = outboundOSRM ? outboundOSRM.durationHours : null;
+      const inboundDistance = inboundOSRM ? inboundOSRM.distanceKm : null;
+      const inboundDrive = inboundOSRM ? inboundOSRM.durationHours : null;
+
+      // Cât timp îi MAI rămâne după conducere
+      const outboundSlack = (outboundHours && outboundDrive) ? Math.max(0, outboundHours - outboundDrive) : null;
+      const inboundSlack = (inboundHours && inboundDrive) ? Math.max(0, inboundHours - inboundDrive) : null;
+
+      // Waypoints per segment + STOPS POLICY (logica nouă: respectăm preferințele user-ului)
+      // ----------------------------------
+      // Caz 1: user-ul NU a pus opriri și are timp îndeajuns — sugerăm noi
+      // Caz 2: user-ul a pus opriri — le respectăm strict, NU adăugăm altele
+      //         dacă utilizatorul mai are timp după ele, ABIA atunci sugerăm 1 stop extra
+      // Caz 3: user-ul a pus opriri ȘI nu mai e timp — doar opririle lui
+      const formatPolicy = (segmentName, hasUserWPs, slack, userWPsCount) => {
+        if (hasUserWPs) {
+          // User a pus opriri — strict respectate
+          if (slack !== null && slack >= 4) {
+            // Mai are timp, putem sugera UN extra
+            return `\n${segmentName} STOPS POLICY: The user has specified ${userWPsCount} mandatory stop(s). RESPECT them strictly — do not skip, replace or reorder. After visiting them, the user has ~${slack.toFixed(1)}h of free time left on this segment (beyond the required driving time of ${segmentName === 'OUTBOUND' ? outboundDrive : inboundDrive}h). You MAY add AT MOST 1 additional brief stop (60-90 min) if it adds clear value and stays on the corridor. Mark it as a SUGGESTED stop (in the city's "reason" mention this is your recommendation). If unsure, prefer to add NOTHING and let the user enjoy their chosen stops.`;
+          } else {
+            // Timpul e strâns — doar opririle utilizatorului
+            return `\n${segmentName} STOPS POLICY: The user has specified ${userWPsCount} mandatory stop(s). RESPECT them strictly. Do NOT add any additional intermediate cities — time is tight (just enough for driving + the user's stops). The cities[] array should contain ONLY: origin + user waypoints + destination.`;
+          }
+        } else {
+          // User n-a pus nimic
+          if (slack !== null && slack >= 4) {
+            return `\n${segmentName} STOPS POLICY: The user has NOT specified any stops. You have ~${slack.toFixed(1)}h of free time available (beyond ${segmentName === 'OUTBOUND' ? outboundDrive : inboundDrive}h of pure driving) to suggest 1-3 interesting stops along the corridor. Choose cities that genuinely break up the drive and add value (a notable old town, a beautiful natural spot, a famous local food). Each suggested stop should mention in its "reason" that it's a recommendation worth a short visit.`;
+          } else if (slack !== null && slack < 4) {
+            return `\n${segmentName} STOPS POLICY: The user has NOT specified any stops AND has minimal free time (~${slack.toFixed(1)}h). Suggest AT MOST 1 brief stop (45-60 min) for fuel/coffee/quick look — or none at all if the drive is short. Don't pad the schedule.`;
+          } else {
+            return `\n${segmentName} STOPS POLICY: The user has NOT specified stops. Suggest 1-2 interesting stops along the corridor if the drive is long enough to need a break. Otherwise keep it direct.`;
+          }
+        }
+      };
+
+      const outboundPolicy = formatPolicy('OUTBOUND', outboundWPGeos.length > 0, outboundSlack, outboundWPGeos.length);
+      const inboundPolicy = (trip_structure === 'roundtrip' || trip_structure === 'roadtrip')
+        ? formatPolicy('INBOUND', inboundWPGeos.length > 0, inboundSlack, inboundWPGeos.length)
+        : '';
+
+      const outboundWPHint = outboundWPGeos.length > 0
+        ? `\n\n⚠️ OUTBOUND MANDATORY WAYPOINTS — YOU MUST INCLUDE EACH AS A "city" IN THE OUTBOUND SEGMENT, IN EXACTLY THIS ORDER (these are user-requested stops, non-negotiable):\n`
+          + outboundWPGeos.map((g, i) => `  ${i + 1}. ${g.display_name} (coords: ${g.lat.toFixed(4)}, ${g.lng.toFixed(4)})`).join('\n')
+          + `\n\nThe outbound segment's cities[] MUST start with [${fromCity || from}], include ${outboundWPGeos.map(g => g.city || g.query).join(' then ')} (in this exact order), and end with [${toCity || to}]. DO NOT skip, substitute or reorder these. DO NOT add ${outboundWPGeos.map(g => g.city || g.query).join('/')} to the INBOUND segment — they belong ONLY to OUTBOUND.`
+        : '';
+      const inboundWPHint = inboundWPGeos.length > 0
+        ? `\n\n⚠️ INBOUND MANDATORY WAYPOINTS — YOU MUST INCLUDE EACH AS A "city" IN THE INBOUND SEGMENT, IN ORDER (user-requested return stops):\n`
+          + inboundWPGeos.map((g, i) => `  ${i + 1}. ${g.display_name} (coords: ${g.lat.toFixed(4)}, ${g.lng.toFixed(4)})`).join('\n')
+          + `\n\nThe inbound segment's cities[] MUST start with [${toCity || to}], include ${inboundWPGeos.map(g => g.city || g.query).join(' then ')}, and end with [${fromCity || from}]. DO NOT skip these or move them to outbound.`
+        : '';
+
+      const outboundAnchor = outboundOSRM
+        ? `\n\nOUTBOUND DISTANCE (real road routing): ${outboundOSRM.distanceKm} km, ${outboundOSRM.durationHours}h driving.`
+        : '';
+      const inboundAnchor = inboundOSRM
+        ? `\nINBOUND DISTANCE (real road routing): ${inboundOSRM.distanceKm} km, ${inboundOSRM.durationHours}h driving.`
+        : '';
+
+      const corridorHint = routeAnchors.length > 0
+        ? `\n\nOUTBOUND GEOGRAPHIC CORRIDOR (passes through):\n${routeAnchors.map(a => `  • ${a.place} (${a.country || ''})`).join('\n')}\nWhen suggesting outbound stops, STAY on this corridor (within 30km).`
+        : '';
+
+      const crossBorder = fromCountry && toCountry && fromCountry !== toCountry;
+      const crossBorderHint = crossBorder
+        ? `\n\nTRIP CROSSES BORDERS from ${fromCountry} to ${toCountry}. Use ${budgetCurrency} as primary currency for total budget.`
+        : '';
+
+      prompt = `You are a European travel planner. The user wants a structured trip plan organized in segments.
+
+ORIGIN: ${fromContext}
+DESTINATION: ${toContext}
+
+${structureDesc}${outboundWPHint}${inboundWPHint}${outboundAnchor}${inboundAnchor}${outboundPolicy}${inboundPolicy}${corridorHint}${crossBorderHint}
+
+CRITICAL LANGUAGE: Respond entirely in ${langName}. ALL user-facing text in ${langName}. Only JSON keys in English.
+
+USER CONTEXT:
+- Group: ${personsContext}
+- Budget level: ${budgetText}
+- Transport: ${vehicleText}
+- Interests: ${interests.join(', ')}
+
+VEHICLE PROFILE — ${vType.toUpperCase()}:
+- Lodging: ${vehicleProfile.lodging_hint}
+- Routing: ${vehicleProfile.special_rules}
+- Attractions: ${vehicleProfile.attractions}
+- Fuel consumption multiplier: ~${vehicleProfile.fuel_factor}x of normal car (factor in fuel_cost and budget.breakdown.fuel)
+
+GROUP BUDGET RULES:
+- Fuel: per VEHICLE (does NOT scale with persons)
+- Food: per person × ${totalPersons}; children ~60-70% of adult portion
+- Lodging: ${numAdults} adults + ${numChildren} children typically need ${Math.ceil(totalPersons / 2)} room(s) or 1 family room
+- Activities: per person; children often 50% off or free
+- Other (tolls, parking): per vehicle
+- ALL budget numbers are TOTAL for the ENTIRE group, NOT per person
+
+ACCOMMODATION & DAYS/NIGHTS — PRE-CALCULATED VALUES YOU MUST USE:
+${isDayTrip ? `- This is a DAY TRIP — total_nights = 0, total_days = 1. NO lodging. NO overnight stops. Schedule = 1 single day.
+- Lodging budget = 0. The breakdown.lodging should be {"min": 0, "max": 0, "note": "Excursie de o zi — fără cazare" (in ${langName})}.`
+: `These values are CALCULATED FOR YOU. Use them EXACTLY as given — do NOT add or subtract any number:
+
+  ✓ TOTAL TRIP DAYS (calendar days away from home) = ${totalTripDays}
+  ✓ TOTAL TRIP NIGHTS (accommodation nights) = ${totalTripNights}
+  ✓ NIGHTS slept AT destination (stay) = ${stayNights}
+  ✓ NIGHTS slept ON outbound drive = ${outboundDriveNights}
+  ✓ NIGHTS slept ON inbound drive = ${inboundDriveNights}
+  ✓ DAYS of outbound driving = ${outboundDays}
+  ✓ DAYS of inbound driving = ${inboundDays}
+
+WRITE THESE VALUES IN JSON AS:
+  "total_days": ${totalTripDays}
+  "total_nights": ${totalTripNights}
+
+In segments[]:
+  - outbound segment: "days": ${outboundDays}, "nights": ${outboundDriveNights}
+  - stay segment: "days": ${stayNights}, "nights": ${stayNights}  (note: same number, because at destination each night = each day there)
+  - inbound segment: "days": ${inboundDays}, "nights": ${inboundDriveNights}
+
+Lodging budget reflects TOTAL_TRIP_NIGHTS = ${totalTripNights}, in destination currency mostly.
+
+⚠️ DO NOT recalculate. DO NOT add an extra day "to be safe". DO NOT round up. Use EXACTLY ${totalTripDays} days and ${totalTripNights} nights.
+
+⚠️ SCHEDULE LENGTH RULE — extremely important:
+Across ALL segments combined, the schedule array MUST have EXACTLY ${totalTripDays} day entries — NO MORE, NO LESS.
+
+Distribution example for this trip (${totalTripDays} days total, ${stayNights} nights at destination):
+${outboundDays === 1 && inboundDays === 1 ? `  - Outbound segment schedule: 1 day (Day 1 of the trip — combine drive + arrival activities)
+  - Stay segment schedule: EXACTLY ${Math.max(0, stayNights - 1)} day(s) (Days 2 through ${stayNights} of the trip — pure days at destination)
+  - Inbound segment schedule: 1 day (Day ${totalTripDays} of the trip — combine departure activities + drive)
+  - Total: 1 + ${Math.max(0, stayNights - 1)} + 1 = ${totalTripDays} days ✓
+
+  🚨 CRITICAL — DO NOT do this:
+  - DO NOT put a separate "morning departure / last morning" day at the end of the STAY segment. The departure morning belongs to the INBOUND segment day.
+  - DO NOT put a separate "arrival evening" day at the start of the STAY segment. The arrival belongs to the OUTBOUND segment day.
+  - STAY segment must have EXACTLY ${Math.max(0, stayNights - 1)} days, NOT ${stayNights} and NOT ${stayNights + 1}.
+  - For ${stayNights} stay nights this means: arrival on outbound day → ${Math.max(0, stayNights - 1)} pure stay days → departure on inbound day. Total stay-related days in trip = ${stayNights} but only ${Math.max(0, stayNights - 1)} are in the STAY segment schedule (the first overlaps with outbound, the departure is in inbound).` :
+`  - Outbound segment schedule: ${outboundDays} day(s) of driving (the last one ends arriving at destination in the evening)
+  - Stay segment schedule: EXACTLY ${Math.max(0, stayNights - 1)} day(s) at destination (excluding arrival day already in outbound)
+  - Inbound segment schedule: ${inboundDays} day(s) of driving (the first one starts with departure from destination)
+  - Total: ${outboundDays} + ${Math.max(0, stayNights - 1)} + ${inboundDays} = ${totalTripDays} days ✓
+
+  🚨 CRITICAL: STAY segment must have EXACTLY ${Math.max(0, stayNights - 1)} days (NOT ${stayNights}). Departure morning is in INBOUND, not in STAY.`}
+
+Do NOT add buffer days, transition days, "arrival" days, "departure" days, or "last morning" days as separate entries. Count exactly ${totalTripDays} entries in the combined schedule across all segments.`}
+
+For the STAY portion (if any), propose a daily mix WITH STRICT DISTANCE LIMITS:
+
+DISTANCE LIMITS FROM BASE CITY (${toCity || to}) — RESPECT THESE STRICTLY:
+- 🏛 CULTURAL / HISTORIC / NATURAL attractions (waterfalls, caves, castles, citadels, churches, archaeological sites, monasteries, scenic towns, lakes, national parks, viewpoints): maximum 2 HOURS of driving in one direction (≈150-180 km on highway, ≈100-120 km on regular roads)
+- 🎢 ENTERTAINMENT / RELAXATION (parks, beaches, malls, spas, restaurants, bars, theatres, cinemas, family fun): maximum 30 MINUTES of driving in one direction (≈30-40 km)
+- 🚶 IN-CITY activities (museums, neighborhoods, food, parks): no driving needed
+
+For each excursion entry, include "drive_minutes_from_base" field with realistic driving time from ${toCity || to}. If it exceeds the limit, REPLACE it with a closer alternative.
+
+Daily mix:
+- ~40% should be DAY EXCURSIONS (within the 2h limit above)
+- ~60% should be activities IN the destination city itself OR very short trips (≤30 min)
+- Vary day to day — don't repeat the same kind of activity
+- Examples for a 6-night stay at Paris: Day 1 in-city, Day 2 Versailles (45min), Day 3 Giverny (1h20), Day 4 in-city + dinner, Day 5 Fontainebleau (1h), Day 6 leisure + departure prep
+
+Respond ONLY with valid JSON:
+
+{
+  "trip_structure": "${trip_structure}",
+  "trip_type_label": "Short label in ${langName} (e.g. 'Round trip with city break')",
+  "total_distance_km": <num>, "total_drive_hours": <num>, "total_days": <num>, "total_nights": <num>,
+  "fuel_cost": <num>, "currency": "${budgetCurrency}",
+  "narrative": "Short paragraph (<70 words) in ${langName} about the whole trip.",
+  "budget": {
+    "currency": "${budgetCurrency}",
+    "for_persons": ${totalPersons},
+    "adults": ${numAdults},
+    "children": ${numChildren},
+    "total_min": <total for group>, "total_max": <total for group>,
+    "per_adult_min": <total_min / ${numAdults}>, "per_adult_max": <total_max / ${numAdults}>,
+    "breakdown": {
+      "fuel": {"min": <num>, "max": <num>, "note": "in ${langName}"},
+      "food": {"min": <num>, "max": <num>, "note": "in ${langName}"},
+      "lodging": {"min": <num>, "max": <num>, "note": "X nights total — in ${langName}"},
+      "activities": {"min": <num>, "max": <num>, "note": "in ${langName}"},
+      "other": {"min": <num>, "max": <num>, "note": "in ${langName}"}
+    },
+    "comparison": {
+      "low": {"total_min": <num>, "total_max": <num>, "label_translated": "Low in ${langName}"},
+      "medium": {"total_min": <num>, "total_max": <num>, "label_translated": "Medium in ${langName}"},
+      "high": {"total_min": <num>, "total_max": <num>, "label_translated": "Generous in ${langName}"}
+    }
+  },
+  "fuel_savings": [
+    {"name": "OMV / Shell / Mol / Aral / Tesla Supercharger / Ionity / etc.", "location": "country/area", "tip": "tip in ${langName}", "type": "gas|electric|both"}
+  ],
+  "segments": [
+    {
+      "kind": "outbound",
+      "label": "Label in ${langName} (e.g. 'Drumul dus')",
+      "days": <num>, "nights": <num>, "distance_km": <num>, "drive_hours": <num>,
+      "cities": [
+        {
+          "name": "City", "role": "start|stop|overnight|destination",
+          "lat": <num>, "lng": <num>, "country": "...",
+          "duration_min": <num>, "distance_from_previous_km": <num>, "drive_hours_from_previous": <num>,
+          "reason": "Short reason in ${langName}",
+          "categories": {
+            "${interests[0]}": [
+              {"name":"Real place","description":"In ${langName} (<25 words)","tip":"In ${langName} (<20 words)","price_range":"With currency","rating":"4.5","lat":<num>,"lng":<num>}
+            ]
+          }
+        }
+      ],
+      "schedule": [
+        {"day": 1, "label": "Topic of the day (just description, NO day number, e.g. \"Plimbare prin Marais\" or \"Versailles excursion\"), in ${langName}", "slots": [{"time":"09:00 - 11:00","activity":"In ${langName}","city_ref":"City","type":"drive|visit|meal|rest|sleep"}]}
+      ]
+    }${trip_structure === 'roundtrip' || (trip_structure === 'roadtrip' && stayDays > 0) ? `,
+    {
+      "kind": "stay",
+      "label": "Label in ${langName} (e.g. 'Sejur la ${toCity || to}')",
+      "days": <num>, "nights": <num>,
+      "base_city": "${toCity || to}",
+      "schedule": [
+        {"day": 1, "label": "Topic of the day in ${langName} (NO day number prefix)", "is_excursion": false_or_true, "excursion_destination": "City name if excursion else null",
+         "slots": [{"time":"09:00 - 12:00","activity":"In ${langName}","type":"visit|meal|rest","city_ref":"City"}]}
+      ],
+      "day_activities": [
+        {"name":"Real place IN ${toCity || to}","category":"${interests[0]}","description":"In ${langName}","tip":"In ${langName}","price_range":"with currency","rating":"4.5","lat":<num>,"lng":<num>}
+      ],
+      "excursions": [
+        {"name":"Nearby place or attraction","category_type":"cultural|natural|historic|entertainment|relaxation","distance_km":<num>,"drive_minutes_from_base":<num>,"description":"Why visit, in ${langName}","tip":"In ${langName}","lat":<num>,"lng":<num>,"price_range":"with currency"}
+      ]
+    }` : ''}${(trip_structure === 'roundtrip' || trip_structure === 'roadtrip') ? `,
+    {
+      "kind": "inbound",
+      "label": "Label in ${langName} (e.g. 'Drumul \u00eentors')",
+      "days": <num>, "nights": <num>, "distance_km": <num>, "drive_hours": <num>,
+      "cities": [
+        {
+          "name":"City","role":"start|stop|overnight|destination",
+          "lat":<num>,"lng":<num>,"country":"...",
+          "duration_min":<num>,"distance_from_previous_km":<num>,"drive_hours_from_previous":<num>,
+          "reason":"Short reason in ${langName}",
+          "categories":{"${interests[0]}":[{"name":"...","description":"...","tip":"...","price_range":"...","rating":"4.5","lat":<num>,"lng":<num>}]}
+        }
+      ],
+      "schedule":[{"day":1,"label":"Day 1 in ${langName}","slots":[{"time":"09:00-11:00","activity":"In ${langName}","type":"drive|visit|meal"}]}]
+    }` : ''}
+  ]
+}
+
+STRICT RULES:
+- All user-facing text in ${langName}
+- Each segment's cities[] in geographic order
+- Outbound: first city = origin (${fromCity || from}), last city = destination (${toCity || to})
+- Inbound: first city = destination (${toCity || to}), last city = origin (${fromCity || from})
+- Use 'overnight' role for cities where you sleep (NOT origin/destination usually)
+- Real recognizable places. Lat/lng required.
+- Strict valid JSON.
+- DAY LABELS in schedule: each "label" field should contain ONLY the topic/theme of the day (e.g. "Sightseeing in Marais", "Excursion to Versailles", "Travel day with stop in Strasbourg"). DO NOT include "Day 1", "Day 6", "Ziua 6", "Tag 1" etc. in the label — the day number is added automatically. JUST the topic.
+
+STOPS POLICY REMINDER (very important):
+- If user provided waypoints for a segment → those are MANDATORY and the ONLY required stops. Only add 1 extra if there is significant slack time AND you have a good reason.
+- If user provided NO waypoints AND has slack time → suggest 1-3 stops yourself, on the corridor.
+- For each stop you suggest yourself (not user-requested), prefix its "reason" with "💡 Sugestie:" (or equivalent in ${langName}, like "💡 Suggestion:" / "💡 Vorschlag:" / "💡 Suggestion:" / "💡 Suggerimento:" / "💡 Sugerencia:") so the user can tell which stops are yours vs theirs.
+
+DEVIATION RULES — how far each type of recommendation can be from the driving route:
+- FUEL STATIONS (gas/electric): maximum 2 km off the route. Convenient access from the main road, with easy on/off. Mention if they're "ON the route" or "1km off".
+- RESTAURANTS / FOOD STOPS on transit days: maximum 5 km off the route. Must have parking. Avoid downtown city centers that require navigation through narrow streets if visiting briefly.
+- OVERNIGHT LODGING on transit days: maximum 10 km off the route. Should be near highway exits or major access roads for easy departure next morning.
+- For the STAY segment (at the actual destination city): NO deviation limit — recommend the best places regardless of distance from main routes.
+- For MONUMENTS / ATTRACTIONS / SIGHTSEEING / RELAXATION (parks, viewpoints, churches, museums, beaches): NO deviation limit — these are the purpose of the visit, may require dedicated detour. Mention in the tip how far they are from the main route if relevant (e.g., "20km detour, worth it for the view").
+- In each place's "tip" or "description", if it's a transit-day recommendation, mention proximity to route ("just off the A1 highway" / "5km from the route, easy access" / "requires 15km detour").
+
+⭐ SPECIFICITY REQUIREMENTS — CRITICAL FOR ALL RECOMMENDATIONS:
+
+For RESTAURANTS / FOOD anywhere in the response (city categories, schedule slots, day activities, excursions):
+- ALWAYS name 2-3 SPECIFIC, REAL restaurants by name, not generic descriptions.
+- BAD: "Cină la un restaurant cu specific balcanic în zona Floreasca"
+- GOOD: "Cină la Caru' cu Bere, Hanu' lui Manuc sau Lacrimi și Sânge — bucătărie românească autentică în Centrul Vechi"
+- In schedule slots, the activity text should mention 1-2 concrete restaurant names with cuisine type.
+- For each food place in categories, give: name, address/area, signature dish or price range, why notable.
+
+For LODGING (hotels, pensions, campsites):
+- Suggest 3-4 real, named accommodations per overnight city (not just 1-2).
+- BAD: "Cazare la un hotel cu 3-4 stele în centru"
+- GOOD: "Hotel Christina (3★, lângă Cișmigiu, ~280 RON/noapte), Mercure București Unirii (4★, ~420 RON), Pensiunea Casa Veche (boutique, în Lipscani, ~250 RON)"
+- Include star rating, neighborhood, approximate price per night, brief reason (location/style).
+
+For FUEL STATIONS:
+- Name SPECIFIC chain + EXACT location/highway exit.
+- BAD: "Benzinărie pe A1"
+- GOOD: "OMV Câmpia Turzii (A3, ieșirea Câmpia Turzii Vest), Petrom Sebeș (DN1, în oraș, după km 350)"
+- For each, mention: chain, road/exit, approximate km marker if known, price tier (cheap/medium/premium chain).
+- Include 2-3 stations that are SLIGHTLY OFF the route (up to 2km detour) if they're notably cheaper (rural Petrom, Mol, Lukoil are often 5-10% cheaper than highway stations).
+
+For ATTRACTIONS / MONUMENTS:
+- Always name the specific landmark, museum, park, church by its real name.
+- Include the most famous detail (e.g., "Castelul Bran — castelul lui Vlad Țepeș" or "Catedrala Sf. Iosif — singura catedrală catolică din București").
+
+For ANYTHING worth >€20 or worth a detour:
+- Include opening hours hint if relevant ("închis lunea", "open until 22:00 in summer")
+- Include price hint
+- Mention reservations needed if applicable
+
+OUTPUT LENGTH LIMITS (revised — more generous to allow specificity):
+- Maximum 5 cities per segment (outbound or inbound).
+- Maximum 3 places per category per city (so for 3 interests, max 9 places per city).
+- Maximum 8 day_activities at stay; maximum 5 excursions.
+- For lodging specifically: ALWAYS give 3-4 named options per overnight city.
+- description < 35 words (so you can name 2-3 specific places in it), tip < 25 words, reason < 30 words, narrative < 70 words.
+- For schedule slots that involve food/eating, activity text should be 15-25 words and name 1-2 restaurants.
+- DO NOT pad with fluff. Specificity > brevity.`;
+    } else {
+      // ========== LEGACY: classic A→B with single hours budget ==========
+      const fromContext = fromGeo
+        ? `"${fromLabel}" (city: ${fromCity}, country: ${fromCountry}, currency: ${fromCurrency}, coords: ${fromGeo.lat.toFixed(4)}, ${fromGeo.lng.toFixed(4)})`
+        : from;
+      const toContext = toGeo
+        ? `"${toLabel}" (city: ${toCity}, country: ${toCountry}, currency: ${toCurrency}, coords: ${toGeo.lat.toFixed(4)}, ${toGeo.lng.toFixed(4)})`
+        : to;
+
+      // Waypoints context: list of MANDATORY stops in order
+      const waypointsContext = waypointGeos.length > 0
+        ? '\n\nMANDATORY WAYPOINTS (user explicitly requested these stops, IN THIS ORDER, between start and destination):\n'
+          + waypointGeos.map((g, i) => `  ${i + 1}. "${g.display_name}" (${g.city || g.query}, ${g.country}, coords: ${g.lat.toFixed(4)}, ${g.lng.toFixed(4)})`).join('\n')
+          + '\n\nYou MUST include each of these waypoints as a "cities" entry, IN THE SAME ORDER. You may add 1-2 additional stops between them only if it adds clear value, but the user-requested waypoints are non-negotiable.'
+        : '';
+
+      // GEOGRAPHIC CORRIDOR: punctele reale pe care ruta trece, ca să nu inventeze orașe în deviere
+      const corridorHint = routeAnchors.length > 0
+        ? `\n\nCRITICAL — GEOGRAPHIC CORRIDOR: The real road route passes through these geographic areas (in order, sampled at 25%, 50%, 75% of the way):
+${routeAnchors.map((a, i) => `  • ${a.place} (${a.country || ''}) at ${a.lat.toFixed(3)},${a.lng.toFixed(3)}`).join('\n')}
+
+When picking intermediate stops/cities, you MUST choose ones that are ON OR VERY CLOSE TO this corridor (within ~30km). Do NOT suggest cities that would require a major detour from this path, even if they are well-known. For example, if the corridor goes north-west through Oradea, do NOT suggest Cluj (which is east). Stay on the road.`
+        : '';
+
+      const crossBorder = fromCountry && toCountry && fromCountry !== toCountry;
+      const crossBorderHint = crossBorder
+        ? `\n\nIMPORTANT: This trip CROSSES BORDERS from ${fromCountry} to ${toCountry}. Mention border crossing in narrative. Use ${budgetCurrency} as primary currency for total budget; for individual places use local currency of country they're in.`
+        : '';
+
+      const exactPointHint = (fromGeo && fromGeo.type !== 'city' && fromGeo.type !== 'administrative')
+        || (toGeo && toGeo.type !== 'city' && toGeo.type !== 'administrative')
+        ? '\n\nNOTE: User entered specific address/landmark. Make sure recommendations for that city are NEAR that exact point, not just anywhere in the city.'
+        : '';
+
+      prompt = `You are a local European travel guide with deep knowledge of all EU countries and major European destinations.
+
+Plan trip from ${fromContext} to ${toContext}.${waypointsContext}${osrmAnchor}${corridorHint}${crossBorderHint}${exactPointHint}
+
+CRITICAL LANGUAGE INSTRUCTION: Respond entirely in ${langName}. ALL text content (narrative, descriptions, tips, reasons, trip type label, schedule activities, etc.) MUST be in ${langName}. Only JSON keys stay in English.
+
+USER CONTEXT:
+- Total time: ${hours} hours
+- Group: ${personsContext}
+- Budget level: ${budgetText}
+- Transport: ${vehicleText}
+- Interests: ${interests.join(', ')}
+
+VEHICLE PROFILE — ${vType.toUpperCase()}:
+- Lodging: ${vehicleProfile.lodging_hint}
+- Routing: ${vehicleProfile.special_rules}
+- Attractions: ${vehicleProfile.attractions}
+- Fuel consumption: ~${vehicleProfile.fuel_factor}x of normal car
+
+GROUP BUDGET CALCULATION RULES:
+- Fuel cost: per VEHICLE (does NOT scale with persons)
+- Food: per person × ${totalPersons}; children cost ~60-70% of adult portion
+- Lodging: optimize for ${totalPersons} persons. ${numAdults} adults + ${numChildren} children typically need ${Math.ceil(totalPersons / 2)} room(s) or 1 family room. Children often free or discounted.
+- Activities/sights: per person; children often 50% off or free under certain age
+- Other (tolls, parking): per vehicle
+- ALL budget numbers are TOTAL for the entire group, NOT per person
+- Mention in budget.notes if relevant (e.g. "Includes 2 rooms for the family", "Children discounts applied")
+
+TRIP TYPE DECISION (you choose based on hours minus driving time):
+1. **quick** (free <2h): direct + 1-2 short stops. ZERO lodging.
+2. **day** (free 2-10h): day trip, 2-3 stops 60-120min, no lodging.
+3. **overnight** (free 10-24h): 1 night, 2-3 day stops + lodging + morning.
+4. **multiday** (free >24h): 2+ days, 1-2 nights, per-day schedule.
+
+CRITICAL: "lodging" category included ONLY if trip_type is "overnight"/"multiday" — otherwise SKIP lodging even if requested.
+
+DISTANCE & DRIVING RULES (very important):
+- "distance_km" MUST be the ROAD distance (the actual length of highways/roads driven), NEVER the straight-line/as-the-crow-flies distance.
+- For each city in the route, "distance_from_previous_km" MUST also be the road distance from the previous stop.
+- Use realistic European road network knowledge: motorways (A-roads, autostrăzi, autoroutes), national roads, geographic detours (mountains, rivers, borders).
+- Examples of correct road distances: Bucharest → Sibiu ≈ 270km (via A1), Berlin → Munich ≈ 590km (via A9), Madrid → Barcelona ≈ 620km (via A-2), Paris → Lyon ≈ 465km (via A6).
+- "drive_hours" must match: distance / realistic_avg_speed where realistic_avg_speed accounts for motorway (~110 km/h), national roads (~70-80 km/h), urban (~40 km/h), border crossings, fuel/rest stops (~15min per 2h driving).
+- Cross-border trips often need slightly more time for customs (EU internal: minimal; non-Schengen: 15-45min).
+- Mountain routes (Carpathians, Alps, Pyrenees) reduce average speed significantly.
+- Round distances to nearest 5km, drive hours to nearest 0.5h.
+
+Respond ONLY with valid JSON:
+
+{
+  "trip_type": "quick|day|overnight|multiday",
+  "trip_type_label": "Label in ${langName}",
+  "distance_km": <num>, "drive_hours": <num>, "free_hours": <num>,
+  "overnight_stays": <0,1,2>, "fuel_cost": <num>, "currency": "${budgetCurrency}",
+  "narrative": "Paragraph in ${langName} explaining plan + key tip.",
+  "budget": {
+    "currency": "${budgetCurrency}",
+    "for_persons": ${totalPersons},
+    "adults": ${numAdults},
+    "children": ${numChildren},
+    "total_min": <total minimum for ENTIRE GROUP>,
+    "total_max": <total maximum for ENTIRE GROUP>,
+    "per_adult_min": <total_min divided by ${numAdults} adults>,
+    "per_adult_max": <total_max divided by ${numAdults} adults>,
+    "breakdown": {
+      "fuel": {"min": <num>, "max": <num>, "note": "in ${langName}, mention if per-vehicle"},
+      "food": {"min": <num>, "max": <num>, "note": "for the group, in ${langName}"},
+      "lodging": {"min": <num>, "max": <num>, "note": "in ${langName}, e.g. nr of rooms"},
+      "activities": {"min": <num>, "max": <num>, "note": "in ${langName}, mention child discounts"},
+      "other": {"min": <num>, "max": <num>, "note": "tolls, parking - in ${langName}"}
+    },
+    "comparison": {
+      "low": {"total_min": <num>, "total_max": <num>, "label_translated": "Low in ${langName}"},
+      "medium": {"total_min": <num>, "total_max": <num>, "label_translated": "Medium in ${langName}"},
+      "high": {"total_min": <num>, "total_max": <num>, "label_translated": "Generous in ${langName}"}
+    }
+  },
+  "fuel_savings": [
+    {
+      "name": "Real chain (OMV, Shell, Mol, Aral, Tesla Supercharger, Ionity, etc.)",
+      "location": "Country/area on route",
+      "tip": "Specific saving tip in ${langName} (loyalty card, app, time of day, etc.)",
+      "type": "gas|electric|both"
+    }
+  ],
+  "schedule": [
+    {
+      "day": 1, "label": "Topic of the day in ${langName} (NO day number prefix)",
+      "slots": [
+        {"time": "09:00 - 11:00", "period": "morning", "activity": "In ${langName}", "city_ref": "City", "type": "drive|visit|meal|rest|sleep"}
+      ]
+    }
+  ],
+  "cities": [
+    {
+      "name": "City", "role": "stop|destination|overnight",
+      "duration_min": <num>, "distance_from_origin_km": <num>, "distance_from_previous_km": <num>,
+      "drive_hours_from_previous": <num>,
+      "lat": <num>, "lng": <num>,
+      "country": "Country name", "currency": "Currency code",
+      "reason": "Why included (in ${langName})",
+      "categories": {
+        "${interests[0]}": [
+          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With currency symbol","rating":"4.5","lat":<num>,"lng":<num>}
+        ]
+      }
+    }
+  ]
+}
+
+STRICT RULES:
+- ALL user-facing text in ${langName}
+- Cities[] geographic order, last = destination
+- For overnight/multiday: mark stay city with role="overnight"
+- For quick/day: NO lodging category at all
+- Lat/lng all cities AND places
+- Prices in local currency of each place
+- Budget totals in ${budgetCurrency}
+- fuel_savings: 3-5 stations relevant to route (specific chains per country)
+- Real recognizable places
+- Strict valid JSON
+
+OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
+- Maximum 6 cities total in the cities[] array, even for very long multi-day trips. Group nearby attractions under one city.
+- Maximum 2 places per category per city (so if user picked 3 interests, that's max 6 places per city).
+- Keep "description" under 25 words, "tip" under 20 words, "reason" under 30 words.
+- Keep "narrative" under 80 words.
+- These limits are absolute — DO NOT exceed them. Quality of selection over quantity.`;
+    }
+
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': ANTHROPIC_API_KEY,
+        'anthropic-version': '2023-06-01'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 20000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Claude API error:', response.status, errorText);
+      return res.status(response.status).json({
+        error: `Claude API: ${response.status}`, details: errorText
+      });
+    }
+
+    const data = await response.json();
+    const text = data.content.filter(c => c.type === 'text').map(c => c.text).join('\n');
+    const stopReason = data.stop_reason;
+    if (stopReason === 'max_tokens') {
+      console.warn('⚠ Response truncated by max_tokens — JSON may be incomplete');
+    }
+    const cleaned = text.replace(/```json|```/g, '').trim();
+    const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+
+    if (!jsonMatch) {
+      console.error('No JSON in response:', text.slice(0, 500));
+      return res.status(500).json({ error: 'Response did not contain valid JSON' });
+    }
+
+    // Helper: încercăm să reparăm JSON tăiat. Strategie: tăiem progresiv de la coadă
+    // până ajungem la o paranteză închisă curat, apoi închidem manual restul.
+    function tryRepairJson(broken) {
+      // 1. Încercare directă
+      try { return JSON.parse(broken); } catch (e) {}
+
+      // 2. Eliminăm orice text/whitespace după ultima `}` validă
+      const lastBrace = broken.lastIndexOf('}');
+      if (lastBrace > 0) {
+        try { return JSON.parse(broken.slice(0, lastBrace + 1)); } catch (e) {}
+      }
+
+      // 3. Tăiem de la sfârșit câte un caracter și încercăm să închidem
+      //    array-urile și obiectele deschise.
+      for (let cutFromEnd = 0; cutFromEnd < 2000; cutFromEnd += 10) {
+        let candidate = broken.slice(0, broken.length - cutFromEnd);
+        // Eliminăm virgule trailing
+        candidate = candidate.replace(/,(\s*[}\]])/g, '$1');
+        // Numărăm parantezele deschise/închise pentru a le balansa
+        let openObj = 0, openArr = 0, inStr = false, esc = false;
+        for (let i = 0; i < candidate.length; i++) {
+          const c = candidate[i];
+          if (esc) { esc = false; continue; }
+          if (c === '\\') { esc = true; continue; }
+          if (c === '"') { inStr = !inStr; continue; }
+          if (inStr) continue;
+          if (c === '{') openObj++;
+          else if (c === '}') openObj--;
+          else if (c === '[') openArr++;
+          else if (c === ']') openArr--;
+        }
+        if (inStr) continue; // suntem în mijlocul unui string, tăiem mai mult
+        // Eliminăm o virgulă trailing înainte de adăugare
+        candidate = candidate.replace(/,\s*$/, '');
+        // Închidem array-uri și obiecte
+        let closed = candidate + ']'.repeat(Math.max(0, openArr)) + '}'.repeat(Math.max(0, openObj));
+        try {
+          const result = JSON.parse(closed);
+          console.warn(`⚠ JSON repaired after cutting ${cutFromEnd} chars from end`);
+          return result;
+        } catch (e) { /* continue */ }
+      }
+      return null;
+    }
+
+    let plan;
+    try {
+      plan = JSON.parse(jsonMatch[0]);
+    } catch (e) {
+      console.warn('JSON parse failed, attempting repair:', e.message);
+      plan = tryRepairJson(jsonMatch[0]);
+      if (!plan) {
+        console.error('JSON repair also failed');
+        return res.status(500).json({
+          error: stopReason === 'max_tokens'
+            ? 'Răspunsul de la model a fost tăiat (rută prea complexă). Încearcă cu mai puține opriri sau o rută mai scurtă.'
+            : 'Răspuns invalid de la model: ' + e.message
+        });
+      }
+    }
+
+    // === Post-procesare pentru ambele formate (legacy cities[] și nou segments[]) ===
+
+    // CRITICAL: pentru segments mode, FORȚĂM valorile calculate corect în backend
+    // Modelul nu trebuie să mai calculeze — îi suprascriem rezultatul cu adevărul.
+    if (useSegments && trip_structure !== 'roadtrip') {
+      // Pentru roundtrip/oneway folosim formula noastră (deja calculată mai sus)
+      const correctTotalDays = isDayTrip ? 1 : totalTripDays;
+      const correctTotalNights = isDayTrip ? 0 : totalTripNights;
+      console.log(`✓ Override total_days from model (${plan.total_days}) → ${correctTotalDays}`);
+      console.log(`✓ Override total_nights from model (${plan.total_nights}) → ${correctTotalNights}`);
+      plan.total_days = correctTotalDays;
+      plan.total_nights = correctTotalNights;
+      // Și pe segmentele individuale
+      if (plan.segments && Array.isArray(plan.segments)) {
+        for (const seg of plan.segments) {
+          if (seg.kind === 'outbound') {
+            seg.days = outboundDays;
+            seg.nights = outboundDriveNights;
+          } else if (seg.kind === 'inbound') {
+            seg.days = inboundDays;
+            seg.nights = inboundDriveNights;
+          } else if (seg.kind === 'stay') {
+            seg.days = stayNights;
+            seg.nights = stayNights;
+          }
+        }
+
+        // === SCHEDULE TRUNCATION & PER-SEGMENT NORMALIZATION ===
+        // Pentru fiecare segment cunoaștem numărul de zile așteptate:
+        const expectedDaysPerSegment = {
+          outbound: outboundDays,
+          stay: Math.max(0, stayNights - 1),  // -1 pentru că arrival e în outbound
+          inbound: inboundDays
+        };
+
+        // Pas 1: dacă STAY are prea multe zile (model a pus "ultima dimineață" separat),
+        //         fuzionăm ultima zi stay cu prima zi inbound
+        const staySeg = plan.segments.find(s => s.kind === 'stay');
+        const inboundSeg = plan.segments.find(s => s.kind === 'inbound');
+        if (staySeg && staySeg.schedule && inboundSeg && inboundSeg.schedule) {
+          while (staySeg.schedule.length > expectedDaysPerSegment.stay && inboundSeg.schedule.length > 0) {
+            // Mutăm ultima zi din stay → prepend prima zi inbound (e zi de plecare)
+            const lastStayDay = staySeg.schedule.pop();
+            const firstInbound = inboundSeg.schedule[0];
+            // Combinăm sloturile: stay morning (checkout etc.) + inbound drive
+            firstInbound.slots = [...(lastStayDay.slots || []), ...(firstInbound.slots || [])];
+            console.warn(`✓ Merged extra stay-segment "morning departure" day into inbound first day`);
+          }
+        }
+
+        // Pas 2: dacă STAY are prea puține zile (model a tăiat prea agresiv), nu mai facem nimic — preferăm să arate mai puțin decât prea mult
+        // (situație rară; logica curentă nu va trunca dacă nu are exces)
+
+        // Pas 3: recalculăm totalul. Dacă tot e exces, aplicăm fuziunea generală
+        let totalScheduledDays = 0;
+        for (const seg of plan.segments) {
+          if (seg.schedule && Array.isArray(seg.schedule)) {
+            totalScheduledDays += seg.schedule.length;
+          }
+        }
+        if (totalScheduledDays > correctTotalDays) {
+          const excess = totalScheduledDays - correctTotalDays;
+          console.warn(`⚠ Schedule still has ${totalScheduledDays} days but should be ${correctTotalDays}. Merging ${excess} excess day(s)...`);
+          let toMerge = excess;
+          if (toMerge > 0 && plan.segments.length >= 2) {
+            for (let i = 0; i < plan.segments.length - 1 && toMerge > 0; i++) {
+              const segA = plan.segments[i];
+              const segB = plan.segments[i + 1];
+              if (segA.schedule && segB.schedule && segA.schedule.length > 0 && segB.schedule.length > 0) {
+                const lastDayA = segA.schedule[segA.schedule.length - 1];
+                const firstDayB = segB.schedule[0];
+                lastDayA.slots = [...(lastDayA.slots || []), ...(firstDayB.slots || [])];
+                segB.schedule.shift();
+                toMerge--;
+              }
+            }
+          }
+          // Fallback brutal
+          if (toMerge > 0) {
+            for (let i = plan.segments.length - 1; i >= 0 && toMerge > 0; i--) {
+              const seg = plan.segments[i];
+              while (seg.schedule && seg.schedule.length > 0 && toMerge > 0) {
+                seg.schedule.pop();
+                toMerge--;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (fromGeo && plan.cities && plan.cities.length > 0) {
+      plan.cities[0].lat = fromGeo.lat;
+      plan.cities[0].lng = fromGeo.lng;
+      plan.cities[0].exact_address = fromGeo.display_name;
+      plan.cities[0].country = fromGeo.country || plan.cities[0].country;
+      plan.cities[0].currency = fromGeo.currency || plan.cities[0].currency;
+    }
+    if (toGeo && plan.cities && plan.cities.length > 1 && mode === 'route') {
+      const last = plan.cities.length - 1;
+      plan.cities[last].lat = toGeo.lat;
+      plan.cities[last].lng = toGeo.lng;
+      plan.cities[last].exact_address = toGeo.display_name;
+      plan.cities[last].country = toGeo.country || plan.cities[last].country;
+      plan.cities[last].currency = toGeo.currency || plan.cities[last].currency;
+    }
+
+    // Post-procesare segments[]: corectăm lat/lng pentru primul/ultimul oraș din fiecare segment
+    if (plan.segments && Array.isArray(plan.segments)) {
+      for (const seg of plan.segments) {
+        if (!seg.cities || !Array.isArray(seg.cities) || seg.cities.length === 0) continue;
+        if (seg.kind === 'outbound') {
+          if (fromGeo) Object.assign(seg.cities[0], { lat: fromGeo.lat, lng: fromGeo.lng, exact_address: fromGeo.display_name, country: fromGeo.country || seg.cities[0].country });
+          if (toGeo && seg.cities.length > 1) {
+            const lastIdx = seg.cities.length - 1;
+            Object.assign(seg.cities[lastIdx], { lat: toGeo.lat, lng: toGeo.lng, exact_address: toGeo.display_name, country: toGeo.country || seg.cities[lastIdx].country });
+          }
+        } else if (seg.kind === 'inbound') {
+          if (toGeo) Object.assign(seg.cities[0], { lat: toGeo.lat, lng: toGeo.lng, exact_address: toGeo.display_name, country: toGeo.country || seg.cities[0].country });
+          if (fromGeo && seg.cities.length > 1) {
+            const lastIdx = seg.cities.length - 1;
+            Object.assign(seg.cities[lastIdx], { lat: fromGeo.lat, lng: fromGeo.lng, exact_address: fromGeo.display_name, country: fromGeo.country || seg.cities[lastIdx].country });
+          }
+        }
+      }
+    }
+
+    res.json({
+      plan,
+      geocoding: { from: fromGeo, to: toGeo, waypoints: outboundWPGeos, waypoints_inbound: inboundWPGeos },
+      route_geometry: routeGeometry, // legacy: principal (dus)
+      route_geometry_outbound: outboundOSRM ? outboundOSRM.geometry : null,
+      route_geometry_inbound: inboundOSRM ? inboundOSRM.geometry : null,
+      route_osrm: osrmDistanceKm ? { distance_km: osrmDistanceKm, duration_hours: osrmDurationHours } : null,
+      route_osrm_outbound: outboundOSRM ? { distance_km: outboundOSRM.distanceKm, duration_hours: outboundOSRM.durationHours } : null,
+      route_osrm_inbound: inboundOSRM ? { distance_km: inboundOSRM.distanceKm, duration_hours: inboundOSRM.durationHours } : null,
+      meta: {
+        budget_currency: budgetCurrency,
+        cross_border: fromCountry && toCountry && fromCountry !== toCountry,
+        language: lang,
+        trip_structure: trip_structure || null,
+        useSegments,
+        is_day_trip: useSegments ? (() => {
+          const oh = (outbound && (outbound.hours || outbound.days * 24)) || 0;
+          const ih = (inbound && (inbound.hours || inbound.days * 24)) || 0;
+          const sd = (stay && stay.days) || 0;
+          const sh = (stay && stay.hours) || 0;
+          return trip_structure !== 'oneway' && (oh + ih) > 0 && (oh + ih) <= 14 && sd === 0 && !sh;
+        })() : false,
+        departure_time: (outbound && outbound.departure_time) || null
+      }
+    });
+  } catch (e) {
+    console.error('Server error:', e);
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Endpoint pentru a verifica quota curentă (folosit de frontend să afișeze "ai mai N planuri")
+app.get('/api/quota', (req, res) => {
+  const ip = getClientIP(req);
+  const entry = ipLimits.get(ip);
+  const used = (entry && Date.now() < entry.resetAt) ? entry.count : 0;
+  const remaining = Math.max(0, PER_IP_DAILY_LIMIT - used);
+  const resetAt = entry ? entry.resetAt : null;
+  res.json({
+    used, remaining, limit: PER_IP_DAILY_LIMIT,
+    reset_at: resetAt,
+    reset_in_hours: resetAt ? Math.ceil((resetAt - Date.now()) / (60 * 60 * 1000)) : null
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`\n✓ Meilamor v1.5.2 rulează pe http://localhost:${PORT}`);
+  console.log(`  Rate limiting + fix zi plecare extra + fix eroare PDF setEnd`);
+  console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi`);
+  console.log(`  Apasă Ctrl+C pentru a opri serverul.\n`);
+});

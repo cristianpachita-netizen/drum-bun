@@ -1,0 +1,15 @@
+{
+  "name": "drumul-bun",
+  "version": "0.2.0",
+  "description": "Planificator inteligent de călătorii în România",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
