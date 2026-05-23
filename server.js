@@ -1,4 +1,4 @@
-// Meilamor — backend server v1.5.2
+// Meilamor — backend server v1.5.3
 // Europa, multilingv, bugetare detaliată, economii combustibil
 
 const express = require('express');
@@ -1389,8 +1389,8 @@ app.get('/api/quota', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`\n✓ Meilamor v1.5.2 rulează pe http://localhost:${PORT}`);
-  console.log(`  Rate limiting + fix zi plecare extra + fix eroare PDF setEnd`);
+  console.log(`\n✓ Meilamor v1.5.3 rulează pe http://localhost:${PORT}`);
+  console.log(`  Fix text UI vechi (v0.5 → v1.5.3) + Rate limiting`);
   console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi`);
   console.log(`  Apasă Ctrl+C pentru a opri serverul.\n`);
 });
