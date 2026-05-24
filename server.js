@@ -1,4 +1,4 @@
-// Meilamor — backend server v1.7.2
+// Meilamor — backend server v1.7.3
 // Europa, multilingv, bugetare detaliată, economii combustibil
 
 const express = require('express');
@@ -720,6 +720,7 @@ STRICT: ALL user text in ${langName}. Categories: ${interests.join(', ')}. 2-3 r
 3. The schedule across ALL segments combined MUST have EXACTLY ${rtDays} day entries — not fewer.
 4. Every city named in plan.description, plan.trip_type_label, or schedule MUST also appear in plan.cities[] with proper lat/lng. NEVER mention a city in the title that isn't in the cities[] array. If you only have time for 4 cities, only mention those 4 in the title.
 5. If you cannot fit all the cities suggested by waypoints in ${rtDays} days, REDUCE the cities you visit (drop some) but KEEP the day count at ${rtDays}. Don't compress 10 days into 5 nights.
+6. 🚫 NEVER list the same city multiple times consecutively in plan.cities[]. If user spends 3 nights in Budapest, put Budapest ONLY ONCE in cities[] with nights=3, NOT three separate Budapest entries. Same for any other city.
 
 ⚠️ DO NOT RECOMMEND ATTRACTIONS AT ${fromCity || from}: This is the user's home city / departure point. They already know it. DO NOT include sightseeing, restaurants, or activities for ${fromCity || from}. The origin city appears ONLY as the starting/ending point in cities[], with role="start" and minimal info — NO categories filled in for it.
 
@@ -1552,6 +1553,43 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
       }
     }
 
+    // === DEDUPLICARE ORAȘE consecutive cu același nume (model bug fix) ===
+    // Uneori modelul AI generează același oraș de mai multe ori la rând în plan.cities[]
+    // (ex: Budapest, Budapest, Budapest pentru o ședere de 3 nopți).
+    // Le combinăm într-un singur entry pentru a evita confuzia în UI.
+    if (plan.cities && Array.isArray(plan.cities) && plan.cities.length > 1) {
+      const normalize = (s) => (s || '').toString().toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[ș]/g, 's').replace(/[ț]/g, 't')
+        .replace(/[^a-z0-9]/g, '');
+      const dedupedCities = [];
+      let merged = 0;
+      for (const c of plan.cities) {
+        const last = dedupedCities[dedupedCities.length - 1];
+        if (last && normalize(last.name) === normalize(c.name) &&
+            (!last.segment_kind || !c.segment_kind || last.segment_kind === c.segment_kind)) {
+          // Combinăm: categories, nights, days
+          if (c.categories) {
+            last.categories = last.categories || {};
+            for (const cat in c.categories) {
+              if (Array.isArray(c.categories[cat])) {
+                last.categories[cat] = [...(last.categories[cat] || []), ...c.categories[cat]];
+              }
+            }
+          }
+          if (c.nights) last.nights = (last.nights || 0) + c.nights;
+          if (c.days) last.days = (last.days || 0) + c.days;
+          merged++;
+        } else {
+          dedupedCities.push({...c}); // shallow copy
+        }
+      }
+      if (merged > 0) {
+        console.log(`✓ Deduplicated ${merged} consecutive duplicate city entries in plan.cities[]`);
+        plan.cities = dedupedCities;
+      }
+    }
+
     res.json({
       plan,
       geocoding: { from: fromGeo, to: toGeo, waypoints: outboundWPGeos, waypoints_inbound: inboundWPGeos },
@@ -1609,8 +1647,8 @@ app.get('/api/quota', (req, res) => {
 });
 
 const server = app.listen(PORT, () => {
-  console.log(`\n✓ Meilamor v1.7.2 rulează pe http://localhost:${PORT}`);
-  console.log(`  Fix CRITIC zile road trip: limit dinamic + validare strictă + retry agresiv (3 încercări)`);
+  console.log(`\n✓ Meilamor v1.7.3 rulează pe http://localhost:${PORT}`);
+  console.log(`  Dedup orașe la backend + banner road trip curat + regulă în prompt`);
   console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi`);
   console.log(`  Apasă Ctrl+C pentru a opri serverul.\n`);
 });

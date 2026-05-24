@@ -1075,7 +1075,7 @@ function App() {
               <option key={l.code} value={l.code}>{l.flag} {l.name}</option>
             ))}
           </select>
-          <div className="header-meta">{tr("tagline")} · v1.7.2</div>
+          <div className="header-meta">{tr("tagline")} · v1.7.3</div>
         </div>
       </header>
 
@@ -2123,12 +2123,22 @@ function Results({ data, onReset, tr }) {
             // Pentru ROAD TRIP: afișăm "Origin → Oraș1 → Oraș2 → ... → Origin"
             // Folosim orașele efective din plan (nu state UI care poate fi vechi)
             if (params.trip_structure === 'roadtrip' && plan.cities && plan.cities.length > 1) {
-              // Sărim peste primul oraș (origine) și ultimul dacă e identic cu primul
-              const intermediateCities = plan.cities.slice(1).filter(c => {
+              // Sărim peste primul oraș (origine) și deduplicăm consecutive
+              const origin = (params.from || '').toLowerCase().trim();
+              const allIntermediate = plan.cities.slice(1).filter(c => {
                 const name = (c.name || '').toLowerCase().trim();
-                const origin = (params.from || '').toLowerCase().trim();
                 return name && name !== origin;
               });
+              // Deduplicare consecutivă: dacă același oraș apare la rând, păstrăm doar primul
+              const intermediateCities = [];
+              for (const c of allIntermediate) {
+                const last = intermediateCities[intermediateCities.length - 1];
+                const cNorm = normalizeCity(c.name);
+                const lastNorm = last ? normalizeCity(last.name) : null;
+                if (lastNorm !== cNorm) {
+                  intermediateCities.push(c);
+                }
+              }
               return (
                 <>
                   {intermediateCities.map((c, idx) => (
