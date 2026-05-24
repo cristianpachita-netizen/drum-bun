@@ -864,16 +864,16 @@ function LoadingProgress({ tr }) {
     const id = setInterval(() => setElapsed(e => e + 1), 1000);
     return () => clearInterval(id);
   }, []);
-  // Progressive step messages based on elapsed time
+  // Progressive step messages based on elapsed time (realist pentru rute simple→complexe)
   const steps = [
     { until: 5, key: 'loading_step_geocoding' },
     { until: 15, key: 'loading_step_routing' },
-    { until: 40, key: 'loading_step_thinking' },
-    { until: 80, key: 'loading_step_compiling' },
+    { until: 60, key: 'loading_step_thinking' },
+    { until: 150, key: 'loading_step_compiling' },
     { until: 999, key: 'loading_step_almost' }
   ];
   const current = steps.find(s => elapsed <= s.until) || steps[steps.length - 1];
-  const showLongHint = elapsed > 50;
+  const showLongHint = elapsed > 90;
 
   return (
     <div style={{ marginTop: 18, textAlign: 'center' }}>
@@ -1023,7 +1023,7 @@ function App() {
               <option key={l.code} value={l.code}>{l.flag} {l.name}</option>
             ))}
           </select>
-          <div className="header-meta">{tr("tagline")} · v1.6</div>
+          <div className="header-meta">{tr("tagline")} · v1.6.2</div>
         </div>
       </header>
 
@@ -1425,7 +1425,24 @@ function App() {
         <div className="loading-state">
           <div className="spinner"></div>
           <h3 className="serif">{tr("loading_title")}</h3>
-          <p>{tr(mode === "route" ? "loading_subtitle_route" : "loading_subtitle_around", { from, to })}</p>
+          <p>{(() => {
+            // Pentru road trip arătăm itinerariul efectiv, nu state UI care poate fi vechi
+            if (mode === "route" && tripStructure === 'roadtrip') {
+              const stops = [from, ...outboundWaypoints.filter(w => w && w.trim()),
+                            ...inboundWaypoints.filter(w => w && w.trim()), from];
+              const uniqueStops = [...new Set(stops)];
+              if (uniqueStops.length >= 3) {
+                return tr("loading_subtitle_roadtrip", { stops: uniqueStops.join(" → ") })
+                       || (uniqueStops.join(" → ") + "...");
+              }
+            }
+            // Pentru roundtrip arătăm Arad → Praga → Arad
+            if (mode === "route" && tripStructure === 'roundtrip') {
+              return tr("loading_subtitle_route", { from, to: to + " → " + from });
+            }
+            // Default: route normal sau around-me
+            return tr(mode === "route" ? "loading_subtitle_route" : "loading_subtitle_around", { from, to });
+          })()}</p>
           <LoadingProgress tr={tr} />
         </div>
       )}
@@ -2040,6 +2057,17 @@ function Results({ data, onReset, tr }) {
                 <span className="route-name serif">{params.to}</span>
                 {toCountry && <span className="route-country">{toCountry}</span>}
               </div>
+              {/* Pentru roundtrip / roadtrip arătăm și întoarcerea la origine */}
+              {(params.trip_structure === 'roundtrip' || params.trip_structure === 'roadtrip') && (
+                <>
+                  <span className="route-arrow">→</span>
+                  <div className="route-point">
+                    <span className="route-label">{tr("stat_return") || tr("stat_origin")}</span>
+                    <span className="route-name serif">{params.from}</span>
+                    {fromCountry && <span className="route-country">{fromCountry}</span>}
+                  </div>
+                </>
+              )}
             </>
           )}
         </div>

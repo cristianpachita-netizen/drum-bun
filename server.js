@@ -1,4 +1,4 @@
-// Meilamor — backend server v1.6
+// Meilamor — backend server v1.6.2
 // Europa, multilingv, bugetare detaliată, economii combustibil
 
 const express = require('express');
@@ -23,6 +23,15 @@ app.use(express.static(path.join(__dirname, 'public')));
 const ipLimits = new Map();
 const PER_IP_DAILY_LIMIT = parseInt(process.env.RATE_LIMIT_PER_IP) || 3;
 const GLOBAL_DAILY_LIMIT = parseInt(process.env.RATE_LIMIT_GLOBAL) || 500;
+// IP-uri whitelisted (skip total rate limiting) — comma-separated în env var
+// Ex: WHITELIST_IPS=86.123.45.67,82.78.90.12
+const WHITELIST_IPS = (process.env.WHITELIST_IPS || '')
+  .split(',')
+  .map(s => s.trim())
+  .filter(Boolean);
+if (WHITELIST_IPS.length > 0) {
+  console.log(`🔓 Rate limit whitelist: ${WHITELIST_IPS.length} IP(s) bypass all limits`);
+}
 let globalCount = 0;
 let globalResetAt = 0;
 
@@ -40,6 +49,12 @@ function rateLimit(req, res, next) {
   const now = Date.now();
   const ONE_DAY = 24 * 60 * 60 * 1000;
   const ip = getClientIP(req);
+
+  // BYPASS pentru IP-uri whitelisted (admin, testing)
+  if (WHITELIST_IPS.includes(ip)) {
+    console.log(`✓ Whitelisted IP ${ip} — skipping rate limit`);
+    return next();
+  }
 
   // Reset global counter zilnic
   if (now > globalResetAt) {
@@ -1119,33 +1134,94 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
 - These limits are absolute — DO NOT exceed them. Quality of selection over quantity.`;
     }
 
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01'
-      },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 20000,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
+    // Estimăm complexitatea pentru a decide max_tokens optim
+    // Pentru road trip cu multe orașe trebuie mai mult spațiu
+    const numCities = (outboundWPGeos?.length || 0) + (inboundWPGeos?.length || 0) + 2;
+    const estimatedMaxTokens = useSegments
+      ? Math.min(28000, 14000 + numCities * 2000)  // mai multe orașe = mai mult conținut
+      : 20000;
+    console.log(`📊 Estimated complexity: ${numCities} cities, max_tokens=${estimatedMaxTokens}`);
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error('Claude API error:', response.status, errorText);
-      return res.status(response.status).json({
-        error: `Claude API: ${response.status}`, details: errorText
-      });
+    // Apel cu retry: dacă răspunsul e truncat, încearcă din nou cu max_tokens mai mare
+    let data, text, stopReason;
+    let attemptCount = 0;
+    const MAX_ATTEMPTS = 2;
+    let currentMaxTokens = estimatedMaxTokens;
+
+    while (attemptCount < MAX_ATTEMPTS) {
+      attemptCount++;
+      const apiStart = Date.now();
+
+      // Timeout generos pentru rute complexe — 8 minute (model poate gândi mult)
+      const apiCtrl = new AbortController();
+      const apiTid = setTimeout(() => apiCtrl.abort(), 8 * 60 * 1000);
+
+      try {
+        const response = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': ANTHROPIC_API_KEY,
+            'anthropic-version': '2023-06-01'
+          },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-6',
+            max_tokens: currentMaxTokens,
+            messages: [{ role: 'user', content: prompt }]
+          }),
+          signal: apiCtrl.signal
+        });
+        clearTimeout(apiTid);
+
+        const elapsed = ((Date.now() - apiStart) / 1000).toFixed(1);
+        console.log(`⏱ API call attempt ${attemptCount}: ${elapsed}s, status=${response.status}, max_tokens=${currentMaxTokens}`);
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.error('Claude API error:', response.status, errorText);
+          return res.status(response.status).json({
+            error: `Claude API: ${response.status}`, details: errorText
+          });
+        }
+
+        data = await response.json();
+        text = data.content.filter(c => c.type === 'text').map(c => c.text).join('\n');
+        stopReason = data.stop_reason;
+        const usage = data.usage || {};
+        console.log(`📝 Response: ${text.length} chars, input=${usage.input_tokens||'?'}t, output=${usage.output_tokens||'?'}t, stop=${stopReason}`);
+
+        // Dacă răspunsul a fost truncat și mai avem încercări, mărim max_tokens și reîncercăm
+        if (stopReason === 'max_tokens' && attemptCount < MAX_ATTEMPTS) {
+          console.warn(`⚠ Response truncated (output=${usage.output_tokens}t). Retrying with higher limit...`);
+          currentMaxTokens = Math.min(32000, currentMaxTokens + 8000);
+          continue;
+        }
+        break; // ieșim din loop dacă răspunsul e ok sau am consumat încercările
+      } catch (apiErr) {
+        clearTimeout(apiTid);
+        const elapsed = ((Date.now() - apiStart) / 1000).toFixed(1);
+        if (apiErr.name === 'AbortError') {
+          console.error(`⏱ API call attempt ${attemptCount} TIMEOUT after ${elapsed}s`);
+          if (attemptCount >= MAX_ATTEMPTS) {
+            return res.status(504).json({
+              error: 'Generarea planului a durat prea mult (>8 min). Încearcă cu mai puține orașe sau o rută mai simplă.',
+              details: `Timeout după ${elapsed}s pe încercarea ${attemptCount}/${MAX_ATTEMPTS}`
+            });
+          }
+          continue; // încearcă din nou
+        }
+        console.error(`❌ API call attempt ${attemptCount} error after ${elapsed}s:`, apiErr.message);
+        if (attemptCount >= MAX_ATTEMPTS) {
+          return res.status(500).json({
+            error: 'Eroare la apelul către Claude API',
+            details: apiErr.message
+          });
+        }
+      }
     }
 
-    const data = await response.json();
-    const text = data.content.filter(c => c.type === 'text').map(c => c.text).join('\n');
-    const stopReason = data.stop_reason;
     if (stopReason === 'max_tokens') {
-      console.warn('⚠ Response truncated by max_tokens — JSON may be incomplete');
+      console.warn('⚠ Response still truncated after retries — JSON may be incomplete');
     }
     const cleaned = text.replace(/```json|```/g, '').trim();
     const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
@@ -1377,6 +1453,17 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
 // Endpoint pentru a verifica quota curentă (folosit de frontend să afișeze "ai mai N planuri")
 app.get('/api/quota', (req, res) => {
   const ip = getClientIP(req);
+  // Pentru IP-uri whitelisted, returnăm "unlimited" (999)
+  if (WHITELIST_IPS.includes(ip)) {
+    return res.json({
+      used: 0,
+      remaining: 999,
+      limit: 999,
+      reset_at: null,
+      reset_in_hours: null,
+      whitelisted: true
+    });
+  }
   const entry = ipLimits.get(ip);
   const used = (entry && Date.now() < entry.resetAt) ? entry.count : 0;
   const remaining = Math.max(0, PER_IP_DAILY_LIMIT - used);
@@ -1388,9 +1475,14 @@ app.get('/api/quota', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`\n✓ Meilamor v1.6 rulează pe http://localhost:${PORT}`);
-  console.log(`  Picturi acuarelă: 22 atracții în 18 orașe, cover + carduri pătrate`);
+const server = app.listen(PORT, () => {
+  console.log(`\n✓ Meilamor v1.6.2 rulează pe http://localhost:${PORT}`);
+  console.log(`  IP whitelist support + fix loading text road trip + retry rute complexe`);
   console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi`);
   console.log(`  Apasă Ctrl+C pentru a opri serverul.\n`);
 });
+
+// Extindem timeout-urile pentru a permite rute complexe (default 2min e prea puțin)
+server.timeout = 10 * 60 * 1000;          // 10 min total
+server.keepAliveTimeout = 10 * 60 * 1000; // 10 min keepalive
+server.headersTimeout = 10 * 60 * 1000 + 1000; // ușor mai mare decât keepalive
