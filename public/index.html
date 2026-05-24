@@ -15,6 +15,7 @@
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <script src="translations.js"></script>
+<script src="image-map.js"></script>
 <style>
 :root {
   /* Paletă "Cozy Mediteranean" — fundal crem cu accente coral și măsliniu */
@@ -342,6 +343,70 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
   letter-spacing: 0.06em;
   font-weight: 600;
   text-transform: none;
+}
+
+/* === COVER IMAGE BAND (sus pe pagina de plan) === */
+.cover-image-band {
+  position: relative;
+  margin: 22px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-warm);
+  box-shadow: 0 2px 12px rgba(61, 47, 36, 0.08);
+}
+.cover-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: cover;
+  object-position: center;
+}
+.cover-image-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 20px;
+  background: linear-gradient(to top, rgba(61, 47, 36, 0.75), transparent);
+  color: #ffffff;
+}
+.cover-image-label {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+@media (max-width: 600px) {
+  .cover-image { max-height: 220px; }
+  .cover-image-label { font-size: 14px; }
+}
+
+/* === CITY THUMBNAIL (pictură pătrată în header-ul orașului) === */
+.city-thumbnail {
+  width: 88px;
+  height: 88px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  margin-left: 16px;
+  margin-right: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(61, 47, 36, 0.08);
+  transition: transform 0.15s ease;
+}
+.city-thumbnail:hover {
+  transform: scale(1.05);
+  box-shadow: 0 3px 10px rgba(61, 47, 36, 0.15);
+}
+@media (max-width: 600px) {
+  .city-thumbnail {
+    width: 64px;
+    height: 64px;
+    margin-left: 8px;
+    margin-right: 8px;
+  }
 }
 
 .stay-mode-toggle {
@@ -958,7 +1023,7 @@ function App() {
               <option key={l.code} value={l.code}>{l.flag} {l.name}</option>
             ))}
           </select>
-          <div className="header-meta">{tr("tagline")} · v1.5.3</div>
+          <div className="header-meta">{tr("tagline")} · v1.6</div>
         </div>
       </header>
 
@@ -1923,6 +1988,21 @@ function Results({ data, onReset, tr }) {
         </div>
       )}
 
+      {/* === COVER IMAGE — pictură reprezentativă pentru destinație === */}
+      {(() => {
+        if (!window.MEILAMOR_IMAGES) return null;
+        const cover = window.MEILAMOR_IMAGES.findCoverImageForPlan(plan);
+        if (!cover) return null;
+        return (
+          <div className="cover-image-band">
+            <img src={cover.horizontal} alt={cover.label} className="cover-image" loading="eager" />
+            <div className="cover-image-caption">
+              <span className="cover-image-label">{cover.label}</span>
+            </div>
+          </div>
+        );
+      })()}
+
       {params.mode === "route" && plan.cities && plan.cities.length > 1 && (() => {
         // Construim URL pentru Google Maps (Waze și Apple Maps eliminate — nu funcționau cross-platform)
         const validCities = plan.cities.filter(c => c.lat && c.lng);
@@ -2154,6 +2234,9 @@ function CitySection({ city, index, interests, tr }) {
     : isOvernight ? "🌙 " + tr("overnight_stop") + " · " + (city.duration_min || 480) + " " + tr("duration_min")
     : "↓ · " + (city.duration_min || 60) + " " + tr("duration_min");
 
+  // Caută o imagine potrivită pentru acest oraș
+  const cityImage = window.MEILAMOR_IMAGES ? window.MEILAMOR_IMAGES.findImageForCity(city) : null;
+
   return (
     <div className="section">
       <div className="section-header">
@@ -2163,6 +2246,15 @@ function CitySection({ city, index, interests, tr }) {
           {city.exact_address && <div className="exact-address-line">📍 {shortenAddress(city.exact_address)}</div>}
           {city.country && <div className="country-badge">{city.country}</div>}
         </div>
+        {cityImage && (
+          <img
+            src={cityImage.square}
+            alt={cityImage.label}
+            className="city-thumbnail"
+            title={cityImage.label}
+            loading="lazy"
+          />
+        )}
         <span className="section-meta">
           {roleLabel}
           {city.distance_from_previous_km > 0 && (
