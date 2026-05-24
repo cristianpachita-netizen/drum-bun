@@ -882,6 +882,16 @@ function getSlotIcon(type) {
   }[type] || "·";
 }
 
+// Normalizare nume oraș pentru comparație (deduplicare)
+function normalizeCity(name) {
+  if (!name) return '';
+  return name.toString().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[ș]/g, 's').replace(/[ț]/g, 't')
+    .replace(/[^a-z0-9]/g, '')
+    .trim();
+}
+
 function shortenAddress(addr) {
   if (!addr) return "";
   const parts = addr.split(",").map(p => p.trim());
@@ -1065,7 +1075,7 @@ function App() {
               <option key={l.code} value={l.code}>{l.flag} {l.name}</option>
             ))}
           </select>
-          <div className="header-meta">{tr("tagline")} · v1.7</div>
+          <div className="header-meta">{tr("tagline")} · v1.7.1</div>
         </div>
       </header>
 
@@ -1448,7 +1458,17 @@ function App() {
             <button
               className="submit-btn"
               onClick={generatePlan}
-              disabled={!from || (mode === "route" && !to) || interests.length === 0 || (quota && quota.remaining === 0)}
+              disabled={
+                !from ||
+                interests.length === 0 ||
+                (quota && quota.remaining === 0) ||
+                // Pentru route normal sau roundtrip: trebuie destinație
+                (mode === "route" && tripStructure !== 'roadtrip' && !to) ||
+                // Pentru road trip: trebuie cel puțin 1 waypoint (dus sau întors)
+                (mode === "route" && tripStructure === 'roadtrip' &&
+                  outboundWaypoints.filter(w => w && w.trim()).length === 0 &&
+                  inboundWaypoints.filter(w => w && w.trim()).length === 0)
+              }
             >
               {tr("generate_btn")} →
             </button>
@@ -2216,7 +2236,35 @@ function Results({ data, onReset, tr }) {
       {(() => {
         const items = [];
         let lastSegment = null;
-        plan.cities.forEach((city, idx) => {
+
+        // DEDUPLICARE: dacă AI-ul a inclus același oraș de mai multe ori consecutiv
+        // (ex: Budapesta apare ca 3 entry-uri pentru 3 nopți), le combinăm într-unul singur.
+        const dedupedCities = [];
+        for (const c of (plan.cities || [])) {
+          const last = dedupedCities[dedupedCities.length - 1];
+          const sameAsLast = last &&
+            normalizeCity(last.name) === normalizeCity(c.name) &&
+            (!last.segment_kind || !c.segment_kind || last.segment_kind === c.segment_kind);
+          if (sameAsLast) {
+            // Merge: păstrăm primul, dar combinăm categoriile dacă există
+            if (c.categories) {
+              last.categories = last.categories || {};
+              for (const cat in c.categories) {
+                const arr = c.categories[cat];
+                if (Array.isArray(arr)) {
+                  last.categories[cat] = [...(last.categories[cat] || []), ...arr];
+                }
+              }
+            }
+            // Combinăm noctile/zilele
+            if (c.nights) last.nights = (last.nights || 0) + c.nights;
+            if (c.days) last.days = (last.days || 0) + c.days;
+          } else {
+            dedupedCities.push({...c}); // shallow copy ca să nu mutăm original
+          }
+        }
+
+        dedupedCities.forEach((city, idx) => {
           if (city.segment_kind && city.segment_kind !== lastSegment) {
             lastSegment = city.segment_kind;
             const segLabel = city.segment_label || tr('segment_' + city.segment_kind);

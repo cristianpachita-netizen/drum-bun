@@ -46,10 +46,10 @@ const IMAGE_MAP = {
   'castelul neuschwanstein': { base: '/images/germania/bavaria/neuschwanstein', label: 'Castelul Neuschwanstein' },
   'fussen': { base: '/images/germania/bavaria/neuschwanstein', label: 'Füssen (Neuschwanstein)' },
   'füssen': { base: '/images/germania/bavaria/neuschwanstein', label: 'Füssen (Neuschwanstein)' },
-  'berlin': { base: '/images/germania/berlin/brandenburg_gate', label: 'Poarta Brandenburg, Berlin' },
-  'brandenburg': { base: '/images/germania/berlin/brandenburg_gate', label: 'Poarta Brandenburg' },
-  'poarta brandenburg': { base: '/images/germania/berlin/brandenburg_gate', label: 'Poarta Brandenburg' },
-  'brandenburger tor': { base: '/images/germania/berlin/brandenburg_gate', label: 'Brandenburger Tor' },
+  'berlin': { base: '/images/germania/berlin/brandenburg_gate', label: 'Poarta Brandenburg, Berlin', disabled: true },
+  'brandenburg': { base: '/images/germania/berlin/brandenburg_gate', label: 'Poarta Brandenburg', disabled: true },
+  'poarta brandenburg': { base: '/images/germania/berlin/brandenburg_gate', label: 'Poarta Brandenburg', disabled: true },
+  'brandenburger tor': { base: '/images/germania/berlin/brandenburg_gate', label: 'Brandenburger Tor', disabled: true },
 
   // === DANEMARCA ===
   'copenhaga': { base: '/images/danemarca/copenhaga/nyhavn', label: 'Nyhavn, Copenhaga' },
@@ -132,14 +132,19 @@ function normalizeForMatch(s) {
 
 // Caută o imagine potrivită pentru un text dat (nume oraș sau atracție)
 // Returnează { square: '/path.webp', horizontal: '/path.webp', vertical: '/path.webp', label: '...' } sau null
-function findImageFor(text) {
+// Modul "strict" (default true) face match doar exact pe cuvinte întregi din normalizat,
+// evitând false positive ca "Budapest" → "paris" pentru că "par" e prefix.
+function findImageFor(text, options) {
   if (!text) return null;
+  const opts = options || {};
+  const strict = opts.strict !== false; // default strict
   const normalized = normalizeForMatch(text);
   if (!normalized) return null;
 
-  // 1) Match direct (cuvântul exact)
+  // 1) Match direct (cuvântul exact normalizat — egalitate stricta)
   if (IMAGE_MAP[normalized]) {
     const m = IMAGE_MAP[normalized];
+    if (m.disabled) return null; // imagini marcate cu defecte (text greșit etc.)
     return {
       square: m.base + '_square.webp',
       horizontal: m.base + '_horizontal.webp',
@@ -148,10 +153,13 @@ function findImageFor(text) {
     };
   }
 
-  // 2) Match parțial — căutăm o cheie din mapping inclusă în text sau invers
-  for (const key in IMAGE_MAP) {
-    if (normalized.includes(key) || key.includes(normalized)) {
-      const m = IMAGE_MAP[key];
+  // 2) Match pe cuvinte întregi — split text în cuvinte, vedem dacă vreunul e cheie
+  // Asta e mai sigur decât includes() — "budapest" NU se va potrivi cu "paris"
+  const words = normalized.split(/\s+/);
+  for (const w of words) {
+    if (w.length >= 4 && IMAGE_MAP[w]) {
+      const m = IMAGE_MAP[w];
+      if (m.disabled) continue;
       return {
         square: m.base + '_square.webp',
         horizontal: m.base + '_horizontal.webp',
@@ -161,44 +169,43 @@ function findImageFor(text) {
     }
   }
 
+  // 3) Match parțial doar dacă strict=false (folosit doar în atracții)
+  // Și doar dacă potrivirea e suficient de specifică (cheia să fie >= 5 caractere)
+  if (!strict) {
+    for (const key in IMAGE_MAP) {
+      if (key.length < 5) continue; // evităm "roma", "paris" prea scurte
+      if (normalized.includes(key)) {
+        const m = IMAGE_MAP[key];
+        if (m.disabled) continue;
+        return {
+          square: m.base + '_square.webp',
+          horizontal: m.base + '_horizontal.webp',
+          vertical: m.base + '_vertical.webp',
+          label: m.label
+        };
+      }
+    }
+  }
+
   return null;
 }
 
 // Caută imagini pentru un plan: primește lista de orașe + atracții și returnează prima imagine găsită
 function findCoverImageForPlan(plan) {
   if (!plan) return null;
-  // Încercăm întâi în ordine: destinația principală, apoi orașele intermediare, apoi atracțiile
-  const candidates = [];
+  // Strategie: căutăm DOAR pe numele orașelor (NU pe atracții/hoteluri — confuzii ca "Párisi Hotel")
+  // Și DOAR pentru orașe cu coordonate confirmate (au fost geocodate efectiv).
 
-  // Cities (orașe vizitate) — DOAR cele cu coordonate confirmate (au fost geocodate efectiv)
-  // Asta evită să folosim un oraș menționat doar în descriere dar nu și pe hartă
   if (plan.cities && Array.isArray(plan.cities)) {
     // Sărim peste origine (primul) pentru roundtrip
     const startIdx = plan.cities.length > 1 ? 1 : 0;
     for (let i = startIdx; i < plan.cities.length; i++) {
       const c = plan.cities[i];
-      // Numai orașe care au efectiv coordonate
       if (c.name && c.lat != null && c.lng != null) {
-        candidates.push(c.name);
-        // Adaugă și nume de atracții din categorii
-        if (c.categories) {
-          for (const cat in c.categories) {
-            const arr = c.categories[cat];
-            if (Array.isArray(arr)) {
-              for (const p of arr) {
-                if (p && p.name) candidates.push(p.name);
-              }
-            }
-          }
-        }
+        const found = findImageFor(c.name, { strict: true });
+        if (found) return found;
       }
     }
-  }
-
-  // Caută prima potrivire
-  for (const candidate of candidates) {
-    const found = findImageFor(candidate);
-    if (found) return found;
   }
   return null;
 }
@@ -206,24 +213,11 @@ function findCoverImageForPlan(plan) {
 // Pentru un oraș specific, caută cea mai potrivită imagine
 function findImageForCity(city) {
   if (!city) return null;
-  // Încearcă prima dată numele orașului
+  // STRICT: căutăm DOAR pe numele orașului (nu pe atracții — ar putea fi hotel cu nume confuz)
+  // Asta evită false-positive ca "Párisi Udvar Hotel Budapest" → match cu Paris
   if (city.name) {
-    const found = findImageFor(city.name);
+    const found = findImageFor(city.name, { strict: true });
     if (found) return found;
-  }
-  // Apoi caută în atracțiile orașului
-  if (city.categories) {
-    for (const cat in city.categories) {
-      const arr = city.categories[cat];
-      if (Array.isArray(arr)) {
-        for (const p of arr) {
-          if (p && p.name) {
-            const found = findImageFor(p.name);
-            if (found) return found;
-          }
-        }
-      }
-    }
   }
   return null;
 }

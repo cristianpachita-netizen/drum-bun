@@ -1,4 +1,4 @@
-// Meilamor — backend server v1.7
+// Meilamor — backend server v1.7.1
 // Europa, multilingv, bugetare detaliată, economii combustibil
 
 const express = require('express');
@@ -1571,8 +1571,8 @@ app.get('/api/quota', (req, res) => {
 });
 
 const server = app.listen(PORT, () => {
-  console.log(`\n✓ Meilamor v1.7 rulează pe http://localhost:${PORT}`);
-  console.log(`  Shopping inteligent + fix banner roadtrip + cover strict + zile respectate`);
+  console.log(`\n✓ Meilamor v1.7.1 rulează pe http://localhost:${PORT}`);
+  console.log(`  Match strict imagini + dedup orașe + road trip direct + Brandenburg disabled`);
   console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi`);
   console.log(`  Apasă Ctrl+C pentru a opri serverul.\n`);
 });
