@@ -170,20 +170,24 @@ function findCoverImageForPlan(plan) {
   // Încercăm întâi în ordine: destinația principală, apoi orașele intermediare, apoi atracțiile
   const candidates = [];
 
-  // Cities (orașe vizitate)
+  // Cities (orașe vizitate) — DOAR cele cu coordonate confirmate (au fost geocodate efectiv)
+  // Asta evită să folosim un oraș menționat doar în descriere dar nu și pe hartă
   if (plan.cities && Array.isArray(plan.cities)) {
     // Sărim peste origine (primul) pentru roundtrip
     const startIdx = plan.cities.length > 1 ? 1 : 0;
     for (let i = startIdx; i < plan.cities.length; i++) {
       const c = plan.cities[i];
-      if (c.name) candidates.push(c.name);
-      // Adaugă și nume de atracții din categorii
-      if (c.categories) {
-        for (const cat in c.categories) {
-          const arr = c.categories[cat];
-          if (Array.isArray(arr)) {
-            for (const p of arr) {
-              if (p && p.name) candidates.push(p.name);
+      // Numai orașe care au efectiv coordonate
+      if (c.name && c.lat != null && c.lng != null) {
+        candidates.push(c.name);
+        // Adaugă și nume de atracții din categorii
+        if (c.categories) {
+          for (const cat in c.categories) {
+            const arr = c.categories[cat];
+            if (Array.isArray(arr)) {
+              for (const p of arr) {
+                if (p && p.name) candidates.push(p.name);
+              }
             }
           }
         }

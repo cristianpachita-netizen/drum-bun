@@ -345,6 +345,45 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
   text-transform: none;
 }
 
+/* === BANNER DE AVERTIZARE pentru planuri incomplete === */
+.plan-warning {
+  margin: 16px 0;
+  padding: 14px 18px;
+  background: rgba(212, 165, 72, 0.15);
+  border-left: 4px solid var(--accent-warm);
+  border-radius: 6px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.plan-warning-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.plan-warning-text {
+  flex: 1;
+}
+
+/* === BADGE pentru atracțiile cu cost variabil (outlet etc.) === */
+.cost-warning-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  background: rgba(212, 165, 72, 0.18);
+  color: var(--accent-warm);
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
 /* === COVER IMAGE BAND (sus pe pagina de plan) === */
 .cover-image-band {
   position: relative;
@@ -837,7 +876,10 @@ function getTripIcon(type) {
   return { quick: "⚡", day: "☀", overnight: "🌙", multiday: "🗓" }[type] || "🧭";
 }
 function getSlotIcon(type) {
-  return { drive: "→", visit: "★", meal: "🍽", rest: "·", sleep: "z" }[type] || "·";
+  return {
+    drive: "→", visit: "★", meal: "🍽", rest: "·", sleep: "z",
+    shopping: "🛍", market: "🥖", outlet: "🏷"
+  }[type] || "·";
 }
 
 function shortenAddress(addr) {
@@ -1023,7 +1065,7 @@ function App() {
               <option key={l.code} value={l.code}>{l.flag} {l.name}</option>
             ))}
           </select>
-          <div className="header-meta">{tr("tagline")} · v1.6.2</div>
+          <div className="header-meta">{tr("tagline")} · v1.7</div>
         </div>
       </header>
 
@@ -2005,6 +2047,14 @@ function Results({ data, onReset, tr }) {
         </div>
       )}
 
+      {/* === BANNER DE AVERTIZARE dacă planul are zile lipsă === */}
+      {plan.warning && (
+        <div className="plan-warning">
+          <span className="plan-warning-icon">⚠️</span>
+          <span className="plan-warning-text">{plan.warning}</span>
+        </div>
+      )}
+
       {/* === COVER IMAGE — pictură reprezentativă pentru destinație === */}
       {(() => {
         if (!window.MEILAMOR_IMAGES) return null;
@@ -2049,17 +2099,28 @@ function Results({ data, onReset, tr }) {
             <span className="route-name serif">{params.from}</span>
             {fromCountry && <span className="route-country">{fromCountry}</span>}
           </div>
-          {params.mode === "route" && (
-            <>
-              <span className="route-arrow">→</span>
-              <div className="route-point">
-                <span className="route-label">{tr("stat_destination")}</span>
-                <span className="route-name serif">{params.to}</span>
-                {toCountry && <span className="route-country">{toCountry}</span>}
-              </div>
-              {/* Pentru roundtrip / roadtrip arătăm și întoarcerea la origine */}
-              {(params.trip_structure === 'roundtrip' || params.trip_structure === 'roadtrip') && (
+          {params.mode === "route" && (() => {
+            // Pentru ROAD TRIP: afișăm "Origin → Oraș1 → Oraș2 → ... → Origin"
+            // Folosim orașele efective din plan (nu state UI care poate fi vechi)
+            if (params.trip_structure === 'roadtrip' && plan.cities && plan.cities.length > 1) {
+              // Sărim peste primul oraș (origine) și ultimul dacă e identic cu primul
+              const intermediateCities = plan.cities.slice(1).filter(c => {
+                const name = (c.name || '').toLowerCase().trim();
+                const origin = (params.from || '').toLowerCase().trim();
+                return name && name !== origin;
+              });
+              return (
                 <>
+                  {intermediateCities.map((c, idx) => (
+                    <React.Fragment key={c.name + idx}>
+                      <span className="route-arrow">→</span>
+                      <div className="route-point">
+                        <span className="route-label">{idx === intermediateCities.length - 1 ? tr("stat_destination") : ""}</span>
+                        <span className="route-name serif" style={{fontSize: intermediateCities.length > 3 ? '18px' : null}}>{c.name}</span>
+                        {c.country && <span className="route-country">{c.country}</span>}
+                      </div>
+                    </React.Fragment>
+                  ))}
                   <span className="route-arrow">→</span>
                   <div className="route-point">
                     <span className="route-label">{tr("stat_return") || tr("stat_origin")}</span>
@@ -2067,9 +2128,31 @@ function Results({ data, onReset, tr }) {
                     {fromCountry && <span className="route-country">{fromCountry}</span>}
                   </div>
                 </>
-              )}
-            </>
-          )}
+              );
+            }
+            // Pentru roundtrip simplu: Origin → Destination → Origin
+            // Pentru route normal: Origin → Destination
+            return (
+              <>
+                <span className="route-arrow">→</span>
+                <div className="route-point">
+                  <span className="route-label">{tr("stat_destination")}</span>
+                  <span className="route-name serif">{params.to}</span>
+                  {toCountry && <span className="route-country">{toCountry}</span>}
+                </div>
+                {params.trip_structure === 'roundtrip' && (
+                  <>
+                    <span className="route-arrow">→</span>
+                    <div className="route-point">
+                      <span className="route-label">{tr("stat_return") || tr("stat_origin")}</span>
+                      <span className="route-name serif">{params.from}</span>
+                      {fromCountry && <span className="route-country">{fromCountry}</span>}
+                    </div>
+                  </>
+                )}
+              </>
+            );
+          })()}
         </div>
         <div className="summary-stat">
           <span className="stat-label">{tr("stat_distance")}</span>
@@ -2112,7 +2195,14 @@ function Results({ data, onReset, tr }) {
                     <div className="slot-time">{slot.time}</div>
                     <div className={"slot-icon " + (slot.type || "")}>{getSlotIcon(slot.type)}</div>
                     <div>
-                      <div className="slot-activity">{slot.activity}</div>
+                      <div className="slot-activity">
+                        {slot.activity}
+                        {slot.cost_warning && (
+                          <span className="cost-warning-badge" title={tr("cost_warning_title") || "Atracție cu cost variabil"}>
+                            💰 {tr("cost_warning_label") || "cost suplimentar"}
+                          </span>
+                        )}
+                      </div>
                       {slot.city_ref && <div className="slot-city-ref">@ {slot.city_ref}</div>}
                     </div>
                   </div>

@@ -1,4 +1,4 @@
-// Meilamor — backend server v1.6.2
+// Meilamor — backend server v1.7
 // Europa, multilingv, bugetare detaliată, economii combustibil
 
 const express = require('express');
@@ -430,6 +430,66 @@ app.post('/api/generate-plan', rateLimit, async (req, res) => {
 
     const budgetText = budget === 'low' ? 'low' : budget === 'medium' ? 'medium' : 'high';
 
+    // === SHOPPING & SOUVENIRS — auto-injectate inteligent ===
+    // Aceste reguli îi spun model-ului când să includă cumpărături autentice
+    // în plan, fără ca utilizatorul să bifeze ceva explicit.
+    const shoppingRules = `
+
+🛍️ SHOPPING & SOUVENIRS (auto-included intelligently, not as a separate category):
+
+The user did NOT explicitly select shopping, but real travelers like to bring back authentic memories. Follow these rules to enrich the experience:
+
+1. **SOUVENIRS** (souvenirs/local crafts):
+   - For EVERY city where the user spends MORE THAN 1 NIGHT, include 1 short slot (30-60 min) for authentic local souvenirs:
+     * NOT generic tourist shops with mass-produced kitsch
+     * YES: artisan workshops (ceramic, leather, lace), local design boutiques, specialized bookstores
+     * Example name: "Cumpărături autentice" / "Authentic souvenirs" / "Authentische Andenken"
+     * Mark in slots as: "type": "shopping", "subtype": "souvenirs"
+   - Schedule in a relaxed slot (mid-afternoon, between attractions)
+   - DO NOT include for the origin city or for cities visited only on transit (≤1 night)
+
+2. **LOCAL MARKETS** (food/cultural markets):
+   - For famous cities, include 1-2 hours at the iconic local market when applicable:
+     * Paris → Marché des Enfants Rouges OR Marché Bastille
+     * Rome → Campo de' Fiori OR Testaccio Market
+     * Barcelona → La Boqueria
+     * Vienna → Naschmarkt
+     * Berlin → Markthalle Neun
+     * Copenhagen → Torvehallerne
+     * Prague → Havelské tržiště
+     * Amsterdam → Albert Cuyp
+     * London → Borough Market
+     * Athens → Varvakios Agora
+   - These count as a CULTURAL+FOOD experience, not pure shopping
+   - Include even for shorter stays (1 night ok if morning available)
+   - Mark as: "type": "market", "subtype": "local_market"
+
+3. **OUTLETS** (only premium/medium-premium budget):
+   - When there is a notable outlet within 30-60 minutes of a destination city AND budget is "medium" or "high":
+     * Vienna → Designer Outlet Parndorf (45 min east)
+     * Paris → La Vallée Village (~40 min east)
+     * Munich → Ingolstadt Village
+     * Milan → Serravalle Designer Outlet
+     * Barcelona → La Roca Village
+     * London → Bicester Village
+     * Brussels → Maasmechelen Village
+   - Suggest as a HALF-DAY ALTERNATIVE for one of the days when user has flexibility
+   - CRITICAL: mark it with a discreet warning: "Atenție: atracție cu cost variabil suplimentar" / "Note: attraction with variable additional cost" (NEVER give exact figures — just signal that costs add up)
+   - Add to slots with: "type": "outlet", "subtype": "premium_shopping", "cost_warning": true
+   - DO NOT suggest outlets if budget is "low" — would mismatch user's profile
+   - DO NOT suggest outlets for day trips or trips with <2 nights total
+
+4. **NEVER suggest**:
+   - Generic mall visits (Westfield, AFI, Mall of Europe, etc.) unless user has children AND >3 days in same city
+   - Brand-specific shopping (Gucci, Louis Vuitton stores) unless explicitly relevant
+   - Multiple shopping slots per day (max 1 per day, ideally in afternoon)
+
+5. **CULTURAL FIT** is paramount:
+   - Family with kids → include 1 toy/game shop with cultural significance (Hamleys London, Käthe Wohlfahrt for Christmas markets)
+   - Couple → focus on design boutiques, vintage, artisanal
+   - Older travelers → antique shops, classical bookstores
+   - Adapt automatically based on group: ${personsContext}`;
+
     let prompt;
     // Variabile partajate pentru post-procesare (segments mode)
     let outboundDays = 0, inboundDays = 0, outboundDriveNights = 0, inboundDriveNights = 0;
@@ -464,6 +524,7 @@ DISTANCE RULES:
 
 Identify 3-4 nearby places plus highlights in ${fromCity}. For each provide REAL recommendations for:
 ${interestsDescription}
+${shoppingRules}
 
 Respond ONLY with valid JSON:
 
@@ -642,21 +703,28 @@ STRICT: ALL user text in ${langName}. Categories: ${interests.join(', ')}. 2-3 r
         const hasInboundWPs = inboundWPGeos && inboundWPGeos.length > 0;
         const hasAnyWPs = hasOutboundWPs || hasInboundWPs;
 
-        structureDesc = `🛣 ROAD TRIP: Circular journey starting and ending at ${fromCity || from}, ${rtDays} days total. The user wants to enjoy the drive itself — multiple stops, varied landscapes, NO long stay anywhere.
+        structureDesc = `🛣 ROAD TRIP: Circular journey starting and ending at ${fromCity || from}, EXACTLY ${rtDays} days total. The user wants to enjoy the drive itself — multiple stops, varied landscapes, NO long stay anywhere.
 - DEPARTURE: ${departureTime} from ${fromCity || from} on Day 1
 - RETURN: back to ${fromCity || from} by end of Day ${rtDays}
-- TOTAL DAYS: ${rtDays} days of road tripping
-- ESTIMATED NIGHTS: ${Math.max(0, rtDays - 1)} overnight stops at various cities along the way (typically 1-2 nights per stop, but model decides based on each city's interest)
+- TOTAL DAYS: EXACTLY ${rtDays} days. NOT ${rtDays - 1}, NOT ${rtDays - 2}, NOT ${rtDays + 1}. EXACTLY ${rtDays}.
+- ESTIMATED NIGHTS: EXACTLY ${Math.max(0, rtDays - 1)} overnight stops (one less than total days)
 
-⚠️ CRITICAL — DO NOT RECOMMEND ATTRACTIONS AT ${fromCity || from}: This is the user's home city / departure point. They already know it. DO NOT include sightseeing, restaurants, or activities for ${fromCity || from}. The origin city appears ONLY as the starting/ending point in cities[], with role="start" and minimal info — NO categories filled in for it. Same for any city the user lives in (origin = home).
+🚨 CRITICAL OUTPUT REQUIREMENTS — VIOLATIONS WILL FAIL VALIDATION:
+1. plan.cities[] MUST contain at least one entry per overnight city. For ${rtDays} days, expect ${Math.max(2, Math.ceil(rtDays/2))}-${rtDays} cities (including origin which appears twice: start and end).
+2. plan.overnight_stays MUST equal ${Math.max(0, rtDays - 1)} (not less).
+3. The schedule across ALL segments combined MUST have EXACTLY ${rtDays} day entries — not fewer.
+4. Every city named in plan.description, plan.trip_type_label, or schedule MUST also appear in plan.cities[] with proper lat/lng. NEVER mention a city in the title that isn't in the cities[] array. If you only have time for 4 cities, only mention those 4 in the title.
+5. If you cannot fit all the cities suggested by waypoints in ${rtDays} days, REDUCE the cities you visit (drop some) but KEEP the day count at ${rtDays}. Don't compress 10 days into 5 nights.
 
-${hasAnyWPs ? `- USER-SPECIFIED ROUTE: The user has chosen specific waypoints (mandatory stops). Build the route around them.` : `- NO WAYPOINTS GIVEN: You choose interesting cities to visit. CRITICAL — the OUTBOUND route and INBOUND route MUST follow DIFFERENT GEOGRAPHIC CORRIDORS so the traveler sees varied landscapes. Example: outbound through eastern corridor (via Cluj, Sibiu), inbound through southern corridor (via Timișoara, Reșița). Never visit the same city twice in this trip.`}
+⚠️ DO NOT RECOMMEND ATTRACTIONS AT ${fromCity || from}: This is the user's home city / departure point. They already know it. DO NOT include sightseeing, restaurants, or activities for ${fromCity || from}. The origin city appears ONLY as the starting/ending point in cities[], with role="start" and minimal info — NO categories filled in for it.
+
+${hasAnyWPs ? `- USER-SPECIFIED ROUTE: The user has chosen specific waypoints (mandatory stops). Build the route around them. If you can't fit them all in ${rtDays} days at a relaxed pace (max 5h driving per day), it's better to DROP some waypoints than compress the trip.` : `- NO WAYPOINTS GIVEN: You choose interesting cities to visit. CRITICAL — the OUTBOUND route and INBOUND route MUST follow DIFFERENT GEOGRAPHIC CORRIDORS so the traveler sees varied landscapes. Never visit the same city twice in this trip.`}
 
 ROAD TRIP STRUCTURE:
 - Split the ${rtDays} days roughly: ~${Math.ceil(rtDays/2)} days outbound (going as far as you want from origin), ~${Math.floor(rtDays/2)} days inbound (different route back).
-- The "destination" is the farthest point reached — could be a famous city, a natural wonder, a region. Pick something interesting that justifies the trip distance for ${rtDays} days.
 - Each "city" in cities[] is an overnight stop OR a major day-stop (place where 2+ hours are spent).
-- This is a JOURNEY, not a destination. Quality of route > destination prestige.`;
+- This is a JOURNEY, not a destination. Quality of route > destination prestige.
+- PACING: max 5-6 hours driving per day. If user's waypoints require more, REDUCE waypoints to maintain relaxed pace.`;
       }
 
       // Calculăm "buget de oprire" disponibil: cât drum vs cât timp
@@ -821,6 +889,7 @@ Daily mix:
 - ~60% should be activities IN the destination city itself OR very short trips (≤30 min)
 - Vary day to day — don't repeat the same kind of activity
 - Examples for a 6-night stay at Paris: Day 1 in-city, Day 2 Versailles (45min), Day 3 Giverny (1h20), Day 4 in-city + dinner, Day 5 Fontainebleau (1h), Day 6 leisure + departure prep
+${shoppingRules}
 
 Respond ONLY with valid JSON:
 
@@ -1050,6 +1119,7 @@ DISTANCE & DRIVING RULES (very important):
 - Cross-border trips often need slightly more time for customs (EU internal: minimal; non-Schengen: 15-45min).
 - Mountain routes (Carpathians, Alps, Pyrenees) reduce average speed significantly.
 - Round distances to nearest 5km, drive hours to nearest 0.5h.
+${shoppingRules}
 
 Respond ONLY with valid JSON:
 
@@ -1380,6 +1450,31 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
             }
           }
         }
+
+        // Pas 4: VALIDARE SUPLIMENTARĂ PENTRU ROAD TRIP
+        // Pentru road trip, dacă model-ul a generat MAI PUȚINE zile/nopți decât a cerut user-ul,
+        // ajustăm overnight_stays să reflecte realitatea generată (NU promitem ce n-am livrat),
+        // și logăm un warning ca să știm că model-ul a "tăiat" călătoria.
+        if (trip_structure === 'roadtrip' && road_trip_days) {
+          const expectedDays = road_trip_days;
+          const expectedNights = Math.max(0, road_trip_days - 1);
+          let actualScheduledDays = 0;
+          for (const seg of plan.segments) {
+            if (seg.schedule && Array.isArray(seg.schedule)) {
+              actualScheduledDays += seg.schedule.length;
+            }
+          }
+          if (actualScheduledDays < expectedDays) {
+            console.error(`🚨 ROAD TRIP UNDERFILLED: user asked ${expectedDays} days, model generated ${actualScheduledDays}`);
+            console.error(`   Will log this; user-visible overnight_stays adjusted to match actual schedule.`);
+            // Setăm overnight_stays să reflecte ZILELE EFECTIVE generate (nu cele cerute)
+            plan.overnight_stays = Math.max(0, actualScheduledDays - 1);
+            // Adaugăm un flag de avertizare pentru frontend (pentru un viitor banner)
+            plan.warning = `Modelul a generat doar ${actualScheduledDays} zile din ${expectedDays} cerute. Pentru un road trip complet, încearcă cu mai puține orașe sau o rută mai scurtă.`;
+          } else {
+            plan.overnight_stays = expectedNights;
+          }
+        }
       }
     }
 
@@ -1476,8 +1571,8 @@ app.get('/api/quota', (req, res) => {
 });
 
 const server = app.listen(PORT, () => {
-  console.log(`\n✓ Meilamor v1.6.2 rulează pe http://localhost:${PORT}`);
-  console.log(`  IP whitelist support + fix loading text road trip + retry rute complexe`);
+  console.log(`\n✓ Meilamor v1.7 rulează pe http://localhost:${PORT}`);
+  console.log(`  Shopping inteligent + fix banner roadtrip + cover strict + zile respectate`);
   console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi`);
   console.log(`  Apasă Ctrl+C pentru a opri serverul.\n`);
 });
