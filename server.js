@@ -1,4 +1,4 @@
-// Meilamor — backend server v1.7.1
+// Meilamor — backend server v1.7.2
 // Europa, multilingv, bugetare detaliată, economii combustibil
 
 const express = require('express');
@@ -584,6 +584,11 @@ STRICT: ALL user text in ${langName}. Categories: ${interests.join(', ')}. 2-3 r
       const toContext = toGeo
         ? `"${toLabel}" (city: ${toCity}, country: ${toCountry}, currency: ${toCurrency}, coords: ${toGeo.lat.toFixed(4)}, ${toGeo.lng.toFixed(4)})`
         : to;
+
+      // Calculăm limita de orașe în funcție de complexitate
+      // numCitiesEstimate folosit aici e estimarea bazată pe waypoints user
+      const numCitiesEstimate = (outboundWP?.length || 0) + (inboundWP?.length || 0) + 2;
+      const maxCitiesLimit = Math.min(15, Math.max(6, numCitiesEstimate + 4));
 
       // Drumul (outbound/inbound) este ÎN ORE. Șederea rămâne în zile (sau ore pentru scurte).
       const outboundHours = (outbound && (outbound.hours || outbound.days * 24)) || null;
@@ -1197,11 +1202,11 @@ STRICT RULES:
 - Strict valid JSON
 
 OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
-- Maximum 6 cities total in the cities[] array, even for very long multi-day trips. Group nearby attractions under one city.
+- Maximum ${maxCitiesLimit} cities total in the cities[] array. Group nearby attractions under one city.
 - Maximum 2 places per category per city (so if user picked 3 interests, that's max 6 places per city).
 - Keep "description" under 25 words, "tip" under 20 words, "reason" under 30 words.
 - Keep "narrative" under 80 words.
-- These limits are absolute — DO NOT exceed them. Quality of selection over quantity.`;
+- These limits exist to fit in token budget, but you MUST deliver the requested number of trip days regardless.`;
     }
 
     // Estimăm complexitatea pentru a decide max_tokens optim
@@ -1212,10 +1217,10 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
       : 20000;
     console.log(`📊 Estimated complexity: ${numCities} cities, max_tokens=${estimatedMaxTokens}`);
 
-    // Apel cu retry: dacă răspunsul e truncat, încearcă din nou cu max_tokens mai mare
+    // Apel cu retry: dacă răspunsul e truncat sau zile insuficiente, încearcă din nou
     let data, text, stopReason;
     let attemptCount = 0;
-    const MAX_ATTEMPTS = 2;
+    const MAX_ATTEMPTS = 3;
     let currentMaxTokens = estimatedMaxTokens;
 
     while (attemptCount < MAX_ATTEMPTS) {
@@ -1266,6 +1271,39 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
           currentMaxTokens = Math.min(32000, currentMaxTokens + 8000);
           continue;
         }
+
+        // === VALIDARE STRICTĂ ROAD TRIP: verificăm că AI-ul a respectat zilele cerute ===
+        // Pentru road trip cu zile cerute, dacă răspunsul are <70% din zile, retry
+        if (useSegments && trip_structure === 'roadtrip' && road_trip_days && attemptCount < MAX_ATTEMPTS) {
+          try {
+            const cleaned = text.replace(/```json|```/g, '').trim();
+            const jmatch = cleaned.match(/\{[\s\S]*\}/);
+            if (jmatch) {
+              let testPlan;
+              try { testPlan = JSON.parse(jmatch[0]); } catch (e) { testPlan = null; }
+              if (testPlan && testPlan.segments) {
+                let actualDays = 0;
+                for (const seg of testPlan.segments) {
+                  if (seg.schedule && Array.isArray(seg.schedule)) {
+                    actualDays += seg.schedule.length;
+                  }
+                }
+                const minAcceptable = Math.ceil(road_trip_days * 0.7);
+                if (actualDays < minAcceptable) {
+                  console.warn(`⚠ Road trip days underfilled: got ${actualDays}/${road_trip_days} (min ${minAcceptable}). Retrying with stricter prompt...`);
+                  // Adăugăm o adnotare puternică la prompt pentru retry
+                  prompt = prompt + `\n\n🚨 RETRY REASON: Previous response had only ${actualDays} schedule days but user explicitly requested ${road_trip_days} days. This is UNACCEPTABLE. You MUST output a schedule with EXACTLY ${road_trip_days} day entries across all segments. Drop attraction details if needed to keep length manageable, but NEVER compress the day count. The user is paying for a ${road_trip_days}-day trip, and we MUST deliver ${road_trip_days} days of activities.`;
+                  currentMaxTokens = Math.min(32000, currentMaxTokens + 6000);
+                  continue;
+                }
+              }
+            }
+          } catch (validationErr) {
+            // Dacă eșuează validarea, continuăm normal (nu blocăm utilizatorul)
+            console.warn('Day validation skipped:', validationErr.message);
+          }
+        }
+
         break; // ieșim din loop dacă răspunsul e ok sau am consumat încercările
       } catch (apiErr) {
         clearTimeout(apiTid);
@@ -1571,8 +1609,8 @@ app.get('/api/quota', (req, res) => {
 });
 
 const server = app.listen(PORT, () => {
-  console.log(`\n✓ Meilamor v1.7.1 rulează pe http://localhost:${PORT}`);
-  console.log(`  Match strict imagini + dedup orașe + road trip direct + Brandenburg disabled`);
+  console.log(`\n✓ Meilamor v1.7.2 rulează pe http://localhost:${PORT}`);
+  console.log(`  Fix CRITIC zile road trip: limit dinamic + validare strictă + retry agresiv (3 încercări)`);
   console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi`);
   console.log(`  Apasă Ctrl+C pentru a opri serverul.\n`);
 });
