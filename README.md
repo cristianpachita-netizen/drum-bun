@@ -1,4 +1,4 @@
-# Meilamor · v0.6
+# Drum bun · v0.6
 
 Planificator inteligent de călătorii pentru întreaga Europă, disponibil în **toate cele 24 de limbi oficiale UE**, cu bugetare detaliată pentru grupuri și PDF elegant.
 

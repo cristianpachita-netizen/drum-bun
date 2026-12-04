@@ -1,4 +1,4 @@
-// Meilamor — traduceri pentru toate cele 24 de limbi oficiale ale UE
+// Drum bun — traduceri pentru toate cele 24 de limbi oficiale ale UE
 // Cheile UI sunt în engleză (limba neutră de fallback)
 
 const LANGUAGES = [
@@ -45,7 +45,7 @@ const COUNTRY_CURRENCY = {
 // Traduceri UI - doar cheile importante; conținutul generat de Claude e în limba selectată automat
 const I18N = {
   ro: {
-    brand: 'Meilamor', tagline: 'Orientare inteligentă',
+    brand: 'Drum bun', tagline: 'Orientare inteligentă',
     hero_route_eyebrow: 'Planificator A → B',
     hero_route_title: 'De unde pleci, **unde ajungi**, și ce găsești **pe drum**.',
     hero_around_eyebrow: 'Explorare în jurul tău',
@@ -148,7 +148,7 @@ const I18N = {
     seg_no_overnight: 'fără cazare'
   },
   en: {
-    brand: 'Meilamor', tagline: 'Smart orientation',
+    brand: 'Drum bun', tagline: 'Smart orientation',
     hero_route_eyebrow: 'A → B planner',
     hero_route_title: 'Where you start, **where you arrive**, and what you find **on the way**.',
     hero_around_eyebrow: 'Explore around you',
@@ -251,7 +251,7 @@ const I18N = {
     seg_no_overnight: 'no overnight'
   },
   de: {
-    brand: 'Meilamor', tagline: 'Intelligente Orientierung',
+    brand: 'Drum bun', tagline: 'Intelligente Orientierung',
     hero_route_eyebrow: 'A → B Planer',
     hero_route_title: 'Woher du startest, **wo du ankommst**, und was du **unterwegs** findest.',
     hero_around_eyebrow: 'Erkunden in deiner Nähe',
@@ -354,7 +354,7 @@ const I18N = {
     seg_no_overnight: 'keine Übernachtung'
   },
   fr: {
-    brand: 'Meilamor', tagline: 'Orientation intelligente',
+    brand: 'Drum bun', tagline: 'Orientation intelligente',
     hero_route_eyebrow: 'Planificateur A → B',
     hero_route_title: 'D\'où tu pars, **où tu arrives**, et ce que tu trouves **en chemin**.',
     hero_around_eyebrow: 'Explorer autour de toi',
@@ -457,7 +457,7 @@ const I18N = {
     seg_no_overnight: 'sans nuitée'
   },
   it: {
-    brand: 'Meilamor', tagline: 'Orientamento intelligente',
+    brand: 'Drum bun', tagline: 'Orientamento intelligente',
     hero_route_eyebrow: 'Pianificatore A → B',
     hero_route_title: 'Da dove parti, **dove arrivi**, e cosa trovi **lungo la strada**.',
     hero_around_eyebrow: 'Esplorare intorno a te',
@@ -560,7 +560,7 @@ const I18N = {
     seg_no_overnight: 'senza pernottamento'
   },
   es: {
-    brand: 'Meilamor', tagline: 'Orientación inteligente',
+    brand: 'Drum bun', tagline: 'Orientación inteligente',
     hero_route_eyebrow: 'Planificador A → B',
     hero_route_title: 'De dónde sales, **a dónde llegas**, y qué encuentras **por el camino**.',
     hero_around_eyebrow: 'Explorar a tu alrededor',
@@ -664,7 +664,7 @@ const I18N = {
   },
 
   pt: {
-    brand: 'Meilamor', tagline: 'Orientação inteligente',
+    brand: 'Drum bun', tagline: 'Orientação inteligente',
     hero_route_eyebrow: 'Planeador A → B',
     hero_route_title: 'De onde sais, **onde chegas**, e o que encontras **pelo caminho**.',
     hero_around_eyebrow: 'Explorar à tua volta',
@@ -767,7 +767,7 @@ const I18N = {
     seg_no_overnight: 'sem pernoita'
   },
   nl: {
-    brand: 'Meilamor', tagline: 'Slimme oriëntatie',
+    brand: 'Drum bun', tagline: 'Slimme oriëntatie',
     hero_route_eyebrow: 'A → B planner',
     hero_route_title: 'Waar je vertrekt, **waar je aankomt**, en wat je **onderweg** vindt.',
     hero_around_eyebrow: 'Verken om je heen',
@@ -870,7 +870,7 @@ const I18N = {
     seg_no_overnight: 'geen overnachting'
   },
   pl: {
-    brand: 'Meilamor', tagline: 'Inteligentna orientacja',
+    brand: 'Drum bun', tagline: 'Inteligentna orientacja',
     hero_route_eyebrow: 'Planer A → B',
     hero_route_title: 'Skąd jedziesz, **dokąd dotrzesz**, i co znajdziesz **po drodze**.',
     hero_around_eyebrow: 'Odkrywaj wokół siebie',
@@ -973,7 +973,7 @@ const I18N = {
     seg_no_overnight: 'bez noclegu'
   },
   cs: {
-    brand: 'Meilamor', tagline: 'Inteligentní orientace',
+    brand: 'Drum bun', tagline: 'Inteligentní orientace',
     hero_route_eyebrow: 'Plánovač A → B',
     hero_route_title: 'Odkud vyjíždíš, **kam dorazíš**, a co najdeš **cestou**.',
     hero_around_eyebrow: 'Objevuj kolem sebe',
@@ -1076,7 +1076,7 @@ const I18N = {
     seg_no_overnight: 'bez nocování'
   },
   sk: {
-    brand: 'Meilamor', tagline: 'Inteligentná orientácia',
+    brand: 'Drum bun', tagline: 'Inteligentná orientácia',
     hero_route_eyebrow: 'Plánovač A → B',
     hero_route_title: 'Odkiaľ vychádzaš, **kam prídeš**, a čo nájdeš **po ceste**.',
     hero_around_eyebrow: 'Objavuj okolo seba',
@@ -1179,7 +1179,7 @@ const I18N = {
     seg_no_overnight: 'bez nocovania'
   },
   hu: {
-    brand: 'Meilamor', tagline: 'Intelligens tájékozódás',
+    brand: 'Drum bun', tagline: 'Intelligens tájékozódás',
     hero_route_eyebrow: 'A → B tervező',
     hero_route_title: 'Honnan indulsz, **hová érkezel**, és mit találsz **útközben**.',
     hero_around_eyebrow: 'Felfedezés körülötted',
@@ -1282,7 +1282,7 @@ const I18N = {
     seg_no_overnight: 'szállás nélkül'
   },
   sv: {
-    brand: 'Meilamor', tagline: 'Smart orientering',
+    brand: 'Drum bun', tagline: 'Smart orientering',
     hero_route_eyebrow: 'A → B-planerare',
     hero_route_title: 'Varifrån du startar, **vart du kommer**, och vad du hittar **på vägen**.',
     hero_around_eyebrow: 'Utforska runt dig',
@@ -1385,7 +1385,7 @@ const I18N = {
     seg_no_overnight: 'utan övernattning'
   },
   da: {
-    brand: 'Meilamor', tagline: 'Smart orientering',
+    brand: 'Drum bun', tagline: 'Smart orientering',
     hero_route_eyebrow: 'A → B-planlægger',
     hero_route_title: 'Hvorfra du tager afsted, **hvor du kommer hen**, og hvad du finder **undervejs**.',
     hero_around_eyebrow: 'Udforsk omkring dig',
@@ -1488,7 +1488,7 @@ const I18N = {
     seg_no_overnight: 'uden overnatning'
   },
   fi: {
-    brand: 'Meilamor', tagline: 'Älykäs suunnistus',
+    brand: 'Drum bun', tagline: 'Älykäs suunnistus',
     hero_route_eyebrow: 'A → B-suunnittelija',
     hero_route_title: 'Mistä lähdet, **mihin saavut**, ja mitä löydät **matkan varrelta**.',
     hero_around_eyebrow: 'Tutki ympärilläsi',
@@ -1591,7 +1591,7 @@ const I18N = {
     seg_no_overnight: 'ilman yöpymistä'
   },
   el: {
-    brand: 'Meilamor', tagline: 'Έξυπνος προσανατολισμός',
+    brand: 'Drum bun', tagline: 'Έξυπνος προσανατολισμός',
     hero_route_eyebrow: 'Σχεδιαστής A → B',
     hero_route_title: 'Από πού ξεκινάς, **πού φτάνεις**, και τι βρίσκεις **στο δρόμο**.',
     hero_around_eyebrow: 'Εξερεύνηση γύρω σου',
@@ -1694,7 +1694,7 @@ const I18N = {
     seg_no_overnight: 'χωρίς διανυκτέρευση'
   },
   bg: {
-    brand: 'Meilamor', tagline: 'Интелигентно ориентиране',
+    brand: 'Drum bun', tagline: 'Интелигентно ориентиране',
     hero_route_eyebrow: 'Планер A → B',
     hero_route_title: 'Откъде тръгваш, **къде стигаш**, и какво намираш **по пътя**.',
     hero_around_eyebrow: 'Изследване около теб',
@@ -1797,7 +1797,7 @@ const I18N = {
     seg_no_overnight: 'без нощувка'
   },
   hr: {
-    brand: 'Meilamor', tagline: 'Pametna orijentacija',
+    brand: 'Drum bun', tagline: 'Pametna orijentacija',
     hero_route_eyebrow: 'A → B planer',
     hero_route_title: 'Odakle krećeš, **gdje stižeš**, i što nalaziš **putem**.',
     hero_around_eyebrow: 'Istraži oko sebe',
@@ -1900,7 +1900,7 @@ const I18N = {
     seg_no_overnight: 'bez noćenja'
   },
   sl: {
-    brand: 'Meilamor', tagline: 'Pametna orientacija',
+    brand: 'Drum bun', tagline: 'Pametna orientacija',
     hero_route_eyebrow: 'A → B načrtovalec',
     hero_route_title: 'Od kod greš, **kam prispeš**, in kaj najdeš **na poti**.',
     hero_around_eyebrow: 'Raziskuj okoli sebe',
@@ -2003,7 +2003,7 @@ const I18N = {
     seg_no_overnight: 'brez prenočitve'
   },
   et: {
-    brand: 'Meilamor', tagline: 'Nutikas orienteerumine',
+    brand: 'Drum bun', tagline: 'Nutikas orienteerumine',
     hero_route_eyebrow: 'A → B planeerija',
     hero_route_title: 'Kust lähed, **kuhu jõuad**, ja mida leiad **teel**.',
     hero_around_eyebrow: 'Uuri enda ümber',
@@ -2106,7 +2106,7 @@ const I18N = {
     seg_no_overnight: 'ilma ööbimiseta'
   },
   lv: {
-    brand: 'Meilamor', tagline: 'Inteliģenta orientēšanās',
+    brand: 'Drum bun', tagline: 'Inteliģenta orientēšanās',
     hero_route_eyebrow: 'A → B plānotājs',
     hero_route_title: 'No kurienes brauc, **kur nokļūsi**, un ko atrodi **ceļā**.',
     hero_around_eyebrow: 'Izpēti ap sevi',
@@ -2209,7 +2209,7 @@ const I18N = {
     seg_no_overnight: 'bez nakšņošanas'
   },
   lt: {
-    brand: 'Meilamor', tagline: 'Išmani orientacija',
+    brand: 'Drum bun', tagline: 'Išmani orientacija',
     hero_route_eyebrow: 'A → B planuoklis',
     hero_route_title: 'Iš kur važiuoji, **kur atvyksti**, ir ką randi **kelyje**.',
     hero_around_eyebrow: 'Tyrinėk aplink save',
@@ -2312,7 +2312,7 @@ const I18N = {
     seg_no_overnight: 'be nakvynės'
   },
   ga: {
-    brand: 'Meilamor', tagline: 'Treoshuíomh cliste',
+    brand: 'Drum bun', tagline: 'Treoshuíomh cliste',
     hero_route_eyebrow: 'Pleanálaí A → B',
     hero_route_title: 'Cá fhágann tú, **cá sroicheann tú**, agus céard a aimsíonn tú **ar an mbealach**.',
     hero_around_eyebrow: 'Iniúchadh timpeall ort',
@@ -2415,7 +2415,7 @@ const I18N = {
     seg_no_overnight: 'gan oíche'
   },
   mt: {
-    brand: 'Meilamor', tagline: 'Orjentazzjoni intelliġenti',
+    brand: 'Drum bun', tagline: 'Orjentazzjoni intelliġenti',
     hero_route_eyebrow: 'Planner A → B',
     hero_route_title: 'Minn fejn titlaq, **fejn tasal**, u x\'issib **fit-triq**.',
     hero_around_eyebrow: 'Esplora madwarek',

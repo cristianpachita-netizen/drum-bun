@@ -1,4 +1,4 @@
-// === MEILAMOR IMAGE MAPPING ===
+// === DRUM BUN IMAGE MAPPING ===
 // Hartă: numele orașului sau atracției → căi de imagini
 // Format: { square, horizontal, vertical } pentru fiecare locație
 // Folosim normalizare (lowercase, fără diacritice) la matching

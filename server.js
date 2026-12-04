@@ -1,4 +1,4 @@
-// Meilamor — backend server v1.7.3
+// Drum bun — backend server v1.8.2
 // Europa, multilingv, bugetare detaliată, economii combustibil
 
 const express = require('express');
@@ -7,10 +7,11 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
+const UNSPLASH_ACCESS_KEY = process.env.UNSPLASH_ACCESS_KEY || '';
 
 if (!ANTHROPIC_API_KEY) {
   console.error('\n⚠️  EROARE: variabila de mediu ANTHROPIC_API_KEY lipsește.');
-  console.error('   Windows (PWSH):    $env:ANTHROPIC_API_KEY="sk-ant-xxx"; npm start');
+  console.error('   Pune cheia în fișierul .env:  ANTHROPIC_API_KEY=sk-ant-...  apoi rulează: npm start');
   console.error('   Mac/Linux:         ANTHROPIC_API_KEY=sk-ant-xxx npm start\n');
   process.exit(1);
 }
@@ -124,19 +125,49 @@ const LANG_NAMES = {
   sl: 'Slovenian (slovenščina)', es: 'Spanish (español)', sv: 'Swedish (svenska)'
 };
 
-async function geocode(query) {
+async function geocode(query, biasNear) {
   // Folosim 5 rezultate ca să putem alege pe cel mai important
-  const url = 'https://nominatim.openstreetmap.org/search?'
-    + new URLSearchParams({
-        q: query, format: 'json', limit: '5',
-        addressdetails: '1', 'accept-language': 'en',
-        extratags: '0'
-      }).toString();
+  // biasNear: { lat, lng, radiusKm } — opțional, restrânge căutarea în zonă
+  const params = {
+    q: query, format: 'json', limit: '5',
+    addressdetails: '1', 'accept-language': 'en',
+    extratags: '0'
+  };
+
+  // BIAS GEOGRAFIC: dacă avem un punct de referință (ex: punctul anterior din rută),
+  // construim un viewbox pentru a prioritiza rezultate din zonă.
+  // Asta evită Nis Serbia → Nice France (~2500 km distanță).
+  if (biasNear && typeof biasNear.lat === 'number' && typeof biasNear.lng === 'number') {
+    const radius = biasNear.radiusKm || 500;
+    // 1° lat ≈ 111 km, 1° lng ≈ 111 * cos(lat) km
+    const latDelta = radius / 111;
+    const lngDelta = radius / (111 * Math.cos(biasNear.lat * Math.PI / 180));
+    const left   = biasNear.lng - lngDelta;
+    const right  = biasNear.lng + lngDelta;
+    const top    = biasNear.lat + latDelta;
+    const bottom = biasNear.lat - latDelta;
+    // Nominatim format: viewbox=left,top,right,bottom (lng/lat)
+    params.viewbox = `${left},${top},${right},${bottom}`;
+    params.bounded = '1'; // strict: doar în viewbox
+  }
+
+  const url = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams(params).toString();
   const response = await fetch(url, {
-    headers: { 'User-Agent': 'Meilamor/1.0 (travel-planner)' }
+    headers: { 'User-Agent': 'DrumBun/1.0 (travel-planner)' }
   });
   if (!response.ok) throw new Error('Geocoding failed: ' + response.status);
-  const results = await response.json();
+  let results = await response.json();
+
+  // Dacă bounded='1' n-a găsit nimic, încercăm fără limitare (fallback)
+  if ((!results || results.length === 0) && biasNear && biasNear.radiusKm) {
+    console.log(`  ↪ geocode "${query}" empty in bias zone, retrying globally...`);
+    delete params.viewbox;
+    delete params.bounded;
+    const url2 = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams(params).toString();
+    const resp2 = await fetch(url2, { headers: { 'User-Agent': 'DrumBun/1.0 (travel-planner)' } });
+    if (resp2.ok) results = await resp2.json();
+  }
+
   if (!results || results.length === 0) return null;
 
   // Alegem cel mai bun: prioritate la (a) Europa, (b) importance mare, (c) tipul de rezultat
@@ -151,11 +182,20 @@ async function geocode(query) {
     const cc = (r.address && r.address.country_code || '').toUpperCase();
     const importance = parseFloat(r.importance || 0);
     const typeBonus = RANK_TYPES[r.type] || 0;
-    // Pentru Europa, bonus mare. Pentru rezultate cu importance mică în alte continente, penalitate.
     const euBonus = EU_LIKE.has(cc) ? 1.0 : 0;
-    // Score: importance e între 0 și 1 (typical 0.3-0.8 pentru orașe celebre);
-    // pentru un oraș cunoscut european, scoringul va depăși ușor 1.5
-    return { r, score: importance + typeBonus * 0.05 + euBonus * 0.8 };
+    // BONUS suplimentar dacă rezultatul e aproape de biasNear (proximitate geografică)
+    let proximityBonus = 0;
+    if (biasNear && typeof biasNear.lat === 'number') {
+      const dLat = parseFloat(r.lat) - biasNear.lat;
+      const dLng = parseFloat(r.lon) - biasNear.lng;
+      const approxKm = Math.sqrt(dLat*dLat + dLng*dLng) * 111;
+      // Pentru distanță < 100km, bonus mare; pentru distanță > 800km, penalitate
+      if (approxKm < 100) proximityBonus = 1.5;
+      else if (approxKm < 300) proximityBonus = 1.0;
+      else if (approxKm < 600) proximityBonus = 0.3;
+      else if (approxKm > 1000) proximityBonus = -0.5;
+    }
+    return { r, score: importance + typeBonus * 0.05 + euBonus * 0.8 + proximityBonus };
   });
   scored.sort((a, b) => b.score - a.score);
   const best = scored[0].r;
@@ -189,6 +229,14 @@ app.post('/api/geocode', async (req, res) => {
     res.status(500).json({ error: e.message });
   }
 });
+
+// Extrage și parsează obiectul JSON din textul modelului; null dacă nu e JSON valid.
+function parsePlanText(text) {
+  const cleaned = (text || '').replace(/```json|```/g, '').trim();
+  const match = cleaned.match(/\{[\s\S]*\}/);
+  if (!match) return null;
+  try { return JSON.parse(match[0]); } catch (e) { return null; }
+}
 
 app.post('/api/generate-plan', rateLimit, async (req, res) => {
   try {
@@ -271,25 +319,38 @@ app.post('/api/generate-plan', rateLimit, async (req, res) => {
     try {
       fromGeo = await geocode(from);
       if (mode === 'route') {
+        // OUTBOUND: pentru fiecare waypoint, biasăm spre punctul anterior din rută
+        // ca să evităm Nis (Serbia) → Nice (France).
+        let prevGeo = fromGeo;
         for (const wp of outboundWP) {
           await new Promise(r => setTimeout(r, 1100));
           try {
-            const wpGeo = await geocode(wp);
-            if (wpGeo) outboundWPGeos.push(wpGeo);
+            const bias = prevGeo ? { lat: prevGeo.lat, lng: prevGeo.lng, radiusKm: 800 } : null;
+            const wpGeo = await geocode(wp, bias);
+            if (wpGeo) {
+              outboundWPGeos.push(wpGeo);
+              prevGeo = wpGeo; // următorul waypoint biasat spre acesta
+            }
           } catch (e) {
             console.warn('Outbound waypoint geocode failed:', wp, e.message);
           }
         }
         if (to) {
           await new Promise(r => setTimeout(r, 1100));
-          toGeo = await geocode(to);
+          const bias = prevGeo ? { lat: prevGeo.lat, lng: prevGeo.lng, radiusKm: 800 } : null;
+          toGeo = await geocode(to, bias);
+          if (toGeo) prevGeo = toGeo;
         }
-        // Inbound waypoints
+        // INBOUND: la fel, biasat după punctul anterior (destinația sau ultimul waypoint outbound)
         for (const wp of inboundWP) {
           await new Promise(r => setTimeout(r, 1100));
           try {
-            const wpGeo = await geocode(wp);
-            if (wpGeo) inboundWPGeos.push(wpGeo);
+            const bias = prevGeo ? { lat: prevGeo.lat, lng: prevGeo.lng, radiusKm: 800 } : null;
+            const wpGeo = await geocode(wp, bias);
+            if (wpGeo) {
+              inboundWPGeos.push(wpGeo);
+              prevGeo = wpGeo;
+            }
           } catch (e) {
             console.warn('Inbound waypoint geocode failed:', wp, e.message);
           }
@@ -312,7 +373,7 @@ app.post('/api/generate-plan', rateLimit, async (req, res) => {
         const tid = setTimeout(() => ctrl.abort(), 12000);
         const osrmResp = await fetch(osrmUrl, {
           signal: ctrl.signal,
-          headers: { 'User-Agent': 'Meilamor/0.9 (travel-planner)' }
+          headers: { 'User-Agent': 'DrumBun/0.9 (travel-planner)' }
         });
         clearTimeout(tid);
         if (!osrmResp.ok) {
@@ -387,7 +448,7 @@ app.post('/api/generate-plan', rateLimit, async (req, res) => {
                 format: 'json', zoom: '10', 'accept-language': 'en'
               }).toString();
           const revResp = await fetch(revUrl, {
-            headers: { 'User-Agent': 'Meilamor/0.8 (travel-planner)' }
+            headers: { 'User-Agent': 'DrumBun/0.8 (travel-planner)' }
           });
           if (revResp.ok) {
             const revData = await revResp.json();
@@ -724,7 +785,15 @@ STRICT: ALL user text in ${langName}. Categories: ${interests.join(', ')}. 2-3 r
 
 ⚠️ DO NOT RECOMMEND ATTRACTIONS AT ${fromCity || from}: This is the user's home city / departure point. They already know it. DO NOT include sightseeing, restaurants, or activities for ${fromCity || from}. The origin city appears ONLY as the starting/ending point in cities[], with role="start" and minimal info — NO categories filled in for it.
 
-${hasAnyWPs ? `- USER-SPECIFIED ROUTE: The user has chosen specific waypoints (mandatory stops). Build the route around them. If you can't fit them all in ${rtDays} days at a relaxed pace (max 5h driving per day), it's better to DROP some waypoints than compress the trip.` : `- NO WAYPOINTS GIVEN: You choose interesting cities to visit. CRITICAL — the OUTBOUND route and INBOUND route MUST follow DIFFERENT GEOGRAPHIC CORRIDORS so the traveler sees varied landscapes. Never visit the same city twice in this trip.`}
+${hasAnyWPs ? `- USER-SPECIFIED ROUTE: The user has chosen specific waypoints (mandatory stops). Build the route around them. If you can't fit them all in ${rtDays} days at a relaxed pace (max 5h driving per day), it's better to DROP some waypoints than compress the trip.
+
+🛏️ OVERNIGHT RULE — VERY IMPORTANT:
+The user has specifically listed these cities: ${[fromCity || from, ...outboundWP, toCity || to, ...inboundWP].filter(Boolean).join(', ')}.
+- ALL overnight stays (cazare/hotel) MUST be in cities from the user's specified list above.
+- DO NOT add new overnight cities the user didn't request (e.g., don't insert Debrecen if user only asked for Budapest, Vienna, Bratislava).
+- Day-trip excursions ARE ALLOWED to other places (e.g., Kutná Hora as a day trip from Prague), but the traveler returns to a user-specified city to sleep.
+- For each user-specified city, AI decides how many nights (1-3 typically) based on what's worth seeing there.
+- If a user-specified city needs 0 nights (just a quick stop), include it in schedule but no hotel section.` : `- NO WAYPOINTS GIVEN: You choose interesting cities to visit. CRITICAL — the OUTBOUND route and INBOUND route MUST follow DIFFERENT GEOGRAPHIC CORRIDORS so the traveler sees varied landscapes. Never visit the same city twice in this trip.`}
 
 ROAD TRIP STRUCTURE:
 - Split the ${rtDays} days roughly: ~${Math.ceil(rtDays/2)} days outbound (going as far as you want from origin), ~${Math.floor(rtDays/2)} days inbound (different route back).
@@ -1213,13 +1282,24 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
     // Estimăm complexitatea pentru a decide max_tokens optim
     // Pentru road trip cu multe orașe trebuie mai mult spațiu
     const numCities = (outboundWPGeos?.length || 0) + (inboundWPGeos?.length || 0) + 2;
+    // Limitele sunt cu ~50% peste cele de pe modelele 4.x: Sonnet/Haiku 5.5 numără
+    // același text cu ~30% mai mulți tokeni, iar gândirea (thinking) intră tot în max_tokens.
+    const MAX_TOKENS_CAP = 48000;
     const estimatedMaxTokens = useSegments
-      ? Math.min(28000, 14000 + numCities * 2000)  // mai multe orașe = mai mult conținut
-      : 20000;
+      ? Math.min(42000, 21000 + numCities * 3000)  // mai multe orașe = mai mult conținut
+      : 30000;
     console.log(`📊 Estimated complexity: ${numCities} cities, max_tokens=${estimatedMaxTokens}`);
 
-    // Apel cu retry: dacă răspunsul e truncat sau zile insuficiente, încearcă din nou
+    // Notă: structured outputs (output_config.format cu JSON schema) NU se poate folosi aici —
+    // API-ul respinge schema planului cu "compiled grammar is too large" (prea multe câmpuri).
+    // De aceea: dacă JSON-ul nu se parsează, reîncercăm automat o singură dată.
+    // Fallback server-side la refuzuri (beta); dacă API-ul îl respinge cu 400, continuăm fără el
+    let useFallbacks = true;
+    let parseRetried = false;
+
+    // Apel cu retry: dacă răspunsul e truncat, invalid sau cu zile insuficiente, încearcă din nou
     let data, text, stopReason;
+    let parsedPlan = null;
     let attemptCount = 0;
     const MAX_ATTEMPTS = 3;
     let currentMaxTokens = estimatedMaxTokens;
@@ -1232,19 +1312,39 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
       const apiCtrl = new AbortController();
       const apiTid = setTimeout(() => apiCtrl.abort(), 8 * 60 * 1000);
 
+      // === ALEGERE MODEL HIBRID ===
+      // Pentru rute foarte lungi (road trip ≥10 zile), folosim Haiku 5.5 (mai rapid și mai ieftin).
+      // Pentru restul (planuri normale, road trips scurte), folosim Sonnet 5.5 pentru calitate.
+      const isLongRoadTrip = useSegments && trip_structure === 'roadtrip' && road_trip_days && road_trip_days > 9;
+      const modelToUse = isLongRoadTrip ? 'claude-haiku-5-5' : 'claude-sonnet-5-5';
+      if (attemptCount === 1) {
+        console.log(`🤖 Model: ${modelToUse} ${isLongRoadTrip ? '(Haiku for long road trip)' : '(Sonnet for quality)'}`);
+      }
+
+      // Pe modelele 5.5 thinking-ul e adaptiv și pornit implicit; îl dozăm prin effort.
+      const requestBody = {
+        model: modelToUse,
+        max_tokens: currentMaxTokens,
+        output_config: { effort: 'medium' },
+        messages: [{ role: 'user', content: prompt }]
+      };
+      const requestHeaders = {
+        'Content-Type': 'application/json',
+        'x-api-key': ANTHROPIC_API_KEY,
+        'anthropic-version': '2023-06-01'
+      };
+      // Doar Sonnet 5.5 suportă fallback server-side (Haiku 5.5 nu)
+      const sendFallbacks = useFallbacks && !isLongRoadTrip;
+      if (sendFallbacks) {
+        requestBody.fallbacks = 'default';
+        requestHeaders['anthropic-beta'] = 'server-side-fallback-2026-07-01';
+      }
+
       try {
         const response = await fetch('https://api.anthropic.com/v1/messages', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-api-key': ANTHROPIC_API_KEY,
-            'anthropic-version': '2023-06-01'
-          },
-          body: JSON.stringify({
-            model: 'claude-sonnet-4-6',
-            max_tokens: currentMaxTokens,
-            messages: [{ role: 'user', content: prompt }]
-          }),
+          headers: requestHeaders,
+          body: JSON.stringify(requestBody),
           signal: apiCtrl.signal
         });
         clearTimeout(apiTid);
@@ -1255,46 +1355,67 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
         if (!response.ok) {
           const errorText = await response.text();
           console.error('Claude API error:', response.status, errorText);
+          if (response.status === 400 && sendFallbacks) {
+            // Parametrul beta de fallback a fost respins: reîncercăm cererea simplă,
+            // fără să consumăm o încercare
+            console.warn('⚠ Request rejected with fallbacks — retrying without them');
+            useFallbacks = false;
+            attemptCount--;
+            continue;
+          }
           return res.status(response.status).json({
             error: `Claude API: ${response.status}`, details: errorText
           });
         }
 
         data = await response.json();
-        text = data.content.filter(c => c.type === 'text').map(c => c.text).join('\n');
         stopReason = data.stop_reason;
+        // Citim blocurile după tip: răspunsul poate începe cu blocuri "thinking"
+        text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
         const usage = data.usage || {};
         console.log(`📝 Response: ${text.length} chars, input=${usage.input_tokens||'?'}t, output=${usage.output_tokens||'?'}t, stop=${stopReason}`);
+
+        if (stopReason === 'refusal') {
+          console.error('Claude refused the request:', JSON.stringify(data.stop_details || {}));
+          return res.status(502).json({
+            error: 'Modelul a refuzat să genereze acest plan. Încearcă să reformulezi cererea.'
+          });
+        }
 
         // Dacă răspunsul a fost truncat și mai avem încercări, mărim max_tokens și reîncercăm
         if (stopReason === 'max_tokens' && attemptCount < MAX_ATTEMPTS) {
           console.warn(`⚠ Response truncated (output=${usage.output_tokens}t). Retrying with higher limit...`);
-          currentMaxTokens = Math.min(32000, currentMaxTokens + 8000);
+          currentMaxTokens = Math.min(MAX_TOKENS_CAP, currentMaxTokens + 12000);
+          continue;
+        }
+
+        // JSON invalid (fără să fie trunchiat): reîncercăm automat o singură dată
+        parsedPlan = parsePlanText(text);
+        if (!parsedPlan && stopReason !== 'max_tokens' && !parseRetried && attemptCount < MAX_ATTEMPTS) {
+          parseRetried = true;
+          console.warn('⚠ Response is not valid JSON. Retrying once...');
           continue;
         }
 
         // === VALIDARE STRICTĂ ROAD TRIP: verificăm că AI-ul a respectat zilele cerute ===
-        // Pentru road trip cu zile cerute, dacă răspunsul are <70% din zile, retry
+        // Pentru road trip cu zile cerute, dacă răspunsul are <85% din zile, retry
         if (useSegments && trip_structure === 'roadtrip' && road_trip_days && attemptCount < MAX_ATTEMPTS) {
           try {
-            const cleaned = text.replace(/```json|```/g, '').trim();
-            const jmatch = cleaned.match(/\{[\s\S]*\}/);
-            if (jmatch) {
-              let testPlan;
-              try { testPlan = JSON.parse(jmatch[0]); } catch (e) { testPlan = null; }
-              if (testPlan && testPlan.segments) {
+            {
+              const testPlan = parsedPlan;
+              if (testPlan && Array.isArray(testPlan.segments)) {
                 let actualDays = 0;
                 for (const seg of testPlan.segments) {
                   if (seg.schedule && Array.isArray(seg.schedule)) {
                     actualDays += seg.schedule.length;
                   }
                 }
-                const minAcceptable = Math.ceil(road_trip_days * 0.7);
+                const minAcceptable = Math.ceil(road_trip_days * 0.85);
                 if (actualDays < minAcceptable) {
                   console.warn(`⚠ Road trip days underfilled: got ${actualDays}/${road_trip_days} (min ${minAcceptable}). Retrying with stricter prompt...`);
                   // Adăugăm o adnotare puternică la prompt pentru retry
                   prompt = prompt + `\n\n🚨 RETRY REASON: Previous response had only ${actualDays} schedule days but user explicitly requested ${road_trip_days} days. This is UNACCEPTABLE. You MUST output a schedule with EXACTLY ${road_trip_days} day entries across all segments. Drop attraction details if needed to keep length manageable, but NEVER compress the day count. The user is paying for a ${road_trip_days}-day trip, and we MUST deliver ${road_trip_days} days of activities.`;
-                  currentMaxTokens = Math.min(32000, currentMaxTokens + 6000);
+                  currentMaxTokens = Math.min(MAX_TOKENS_CAP, currentMaxTokens + 9000);
                   continue;
                 }
               }
@@ -1387,7 +1508,7 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
 
     let plan;
     try {
-      plan = JSON.parse(jsonMatch[0]);
+      plan = parsedPlan || JSON.parse(jsonMatch[0]);
     } catch (e) {
       console.warn('JSON parse failed, attempting repair:', e.message);
       plan = tryRepairJson(jsonMatch[0]);
@@ -1622,6 +1743,95 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
 });
 
 // Endpoint pentru a verifica quota curentă (folosit de frontend să afișeze "ai mai N planuri")
+// === UNSPLASH PHOTO PROXY ===
+// Cache: { "query_normalized": { url, thumb, author, authorUrl, photoUrl, fetchedAt } }
+// Folosit pentru a evita apeluri repetate la Unsplash (rate limit 50/oră în demo tier)
+const photoCache = new Map();
+const PHOTO_CACHE_TTL = 7 * 24 * 60 * 60 * 1000; // 7 zile
+
+function normalizePhotoKey(q) {
+  return (q || '').toString().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9 ]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+app.get('/api/photo', async (req, res) => {
+  const { city, country } = req.query;
+  if (!city) return res.status(400).json({ error: 'city required' });
+  if (!UNSPLASH_ACCESS_KEY) {
+    return res.status(503).json({ error: 'Unsplash not configured', photo: null });
+  }
+
+  // Cheie cache: oraș + țară pentru disambiguare
+  const cacheKey = normalizePhotoKey(`${city} ${country || ''}`);
+  const cached = photoCache.get(cacheKey);
+  if (cached && (Date.now() - cached.fetchedAt) < PHOTO_CACHE_TTL) {
+    return res.json({ photo: cached, fromCache: true });
+  }
+
+  // Query specific: includem și "landmark" sau "skyline" ca să primim poze de tip turism
+  // Prima încercare: nume + țară + "skyline" pentru poză arhitecturală frumoasă
+  const queries = [
+    `${city} ${country || ''} skyline`,
+    `${city} ${country || ''} landmark`,
+    `${city} ${country || ''}`,
+    `${city}`
+  ];
+
+  for (const q of queries) {
+    try {
+      const url = 'https://api.unsplash.com/search/photos?'
+        + new URLSearchParams({
+            query: q,
+            per_page: '5',
+            orientation: 'landscape',
+            content_filter: 'high'
+          }).toString();
+      const resp = await fetch(url, {
+        headers: {
+          'Authorization': `Client-ID ${UNSPLASH_ACCESS_KEY}`,
+          'Accept-Version': 'v1'
+        }
+      });
+      if (!resp.ok) {
+        console.warn(`Unsplash ${q}: HTTP ${resp.status}`);
+        continue;
+      }
+      const data = await resp.json();
+      if (data.results && data.results.length > 0) {
+        // Alegem prima poză (cea mai relevantă pentru query)
+        const p = data.results[0];
+        const photo = {
+          url: p.urls.regular,        // ~1080px, bun pentru cover
+          thumb: p.urls.small,        // ~400px, bun pentru thumbnail
+          author: p.user.name,
+          authorUrl: `${p.user.links.html}?utm_source=drumbun&utm_medium=referral`,
+          photoUrl: `${p.links.html}?utm_source=drumbun&utm_medium=referral`,
+          alt: p.alt_description || `${city}, ${country || ''}`,
+          fetchedAt: Date.now()
+        };
+        photoCache.set(cacheKey, photo);
+        console.log(`📸 Unsplash: "${q}" → photo by ${photo.author}`);
+        // Trigger download tracking (cerut de Unsplash Terms)
+        try {
+          await fetch(p.links.download_location, {
+            headers: { 'Authorization': `Client-ID ${UNSPLASH_ACCESS_KEY}` }
+          });
+        } catch (_) {}
+        return res.json({ photo, fromCache: false });
+      }
+    } catch (e) {
+      console.warn(`Unsplash query "${q}" error:`, e.message);
+    }
+  }
+
+  // Nicio poză găsită
+  return res.json({ photo: null });
+});
+
+
 app.get('/api/quota', (req, res) => {
   const ip = getClientIP(req);
   // Pentru IP-uri whitelisted, returnăm "unlimited" (999)
@@ -1647,9 +1857,9 @@ app.get('/api/quota', (req, res) => {
 });
 
 const server = app.listen(PORT, () => {
-  console.log(`\n✓ Meilamor v1.7.3 rulează pe http://localhost:${PORT}`);
-  console.log(`  Dedup orașe la backend + banner road trip curat + regulă în prompt`);
-  console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi`);
+  console.log(`\n✓ Drum bun v1.8.2 rulează pe http://localhost:${PORT}`);
+  console.log(`  Hibrid Sonnet/Haiku (>9 zile) + PDF cu Unsplash + toate fix-urile v1.8.1`);
+  console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi, Unsplash: ${UNSPLASH_ACCESS_KEY ? '✓' : '✗'}`);
   console.log(`  Apasă Ctrl+C pentru a opri serverul.\n`);
 });
 

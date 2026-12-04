@@ -4,7 +4,7 @@
   "description": "Planificator inteligent de călătorii în România",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node --env-file-if-exists=.env server.js"
   },
   "dependencies": {
     "express": "^4.21.1"

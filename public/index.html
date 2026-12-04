@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meilamor · European trip planner</title>
+<title>Drum bun · European trip planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
 <script src="translations.js"></script>
 <script src="image-map.js"></script>
 <style>
@@ -384,7 +384,64 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
   white-space: nowrap;
 }
 
-/* === COVER IMAGE BAND (sus pe pagina de plan) === */
+/* === COVER PHOTO BAND (Unsplash) — fotografie reală a destinației === */
+.cover-photo-band {
+  position: relative;
+  margin: 22px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-warm);
+  box-shadow: 0 2px 12px rgba(61, 47, 36, 0.08);
+}
+.cover-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: cover;
+  object-position: center;
+}
+.cover-photo-credit {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.55);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+.cover-photo-credit a {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cover-photo-credit a:hover { color: #fff; }
+
+/* Loading skeleton */
+.cover-photo-loading {
+  margin: 22px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 280px;
+  background: linear-gradient(90deg, var(--bg-warm) 0%, rgba(212, 165, 72, 0.08) 50%, var(--bg-warm) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (max-width: 600px) {
+  .cover-photo { max-height: 220px; }
+  .cover-photo-loading { height: 180px; }
+  .cover-photo-credit { font-size: 10px; padding: 3px 8px; }
+}
+
+/* === LEGACY COVER IMAGE BAND (acuarele eliminate, păstrăm CSS pentru compat) === */
 .cover-image-band {
   position: relative;
   margin: 22px 0;
@@ -910,6 +967,66 @@ function renderHero(text) {
   });
 }
 
+// === UNSPLASH COVER COMPONENT ===
+// Fetch automat o fotografie reală pentru destinația principală
+function UnsplashCover({ plan, params }) {
+  const [photo, setPhoto] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!plan || !plan.cities || plan.cities.length === 0) return;
+    // Alegem prima destinație notabilă din plan (sărim originea)
+    let target = null;
+    const startIdx = plan.cities.length > 1 ? 1 : 0;
+    for (let i = startIdx; i < plan.cities.length; i++) {
+      const c = plan.cities[i];
+      if (c.name && c.lat != null && c.lng != null) {
+        target = c;
+        break;
+      }
+    }
+    if (!target) return;
+
+    setLoading(true);
+    const qp = new URLSearchParams({
+      city: target.name,
+      country: target.country || ''
+    });
+    fetch(`/api/photo?${qp.toString()}`)
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.photo) setPhoto(data.photo);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, [plan]);
+
+  if (loading) {
+    return (
+      <div className="cover-photo-loading">
+        <div className="cover-photo-skeleton"></div>
+      </div>
+    );
+  }
+  if (!photo) return null;
+
+  return (
+    <div className="cover-photo-band">
+      <img
+        src={photo.url}
+        alt={photo.alt || 'destination'}
+        className="cover-photo"
+        loading="eager"
+      />
+      <div className="cover-photo-credit">
+        Photo by <a href={photo.authorUrl} target="_blank" rel="noopener noreferrer">{photo.author}</a>
+        {' '}on{' '}
+        <a href="https://unsplash.com/?utm_source=drumbun&utm_medium=referral" target="_blank" rel="noopener noreferrer">Unsplash</a>
+      </div>
+    </div>
+  );
+}
+
 function LoadingProgress({ tr }) {
   const [elapsed, setElapsed] = useState(0);
   useEffect(() => {
@@ -1075,7 +1192,7 @@ function App() {
               <option key={l.code} value={l.code}>{l.flag} {l.name}</option>
             ))}
           </select>
-          <div className="header-meta">{tr("tagline")} · v1.7.3</div>
+          <div className="header-meta">{tr("tagline")} · v1.8.2</div>
         </div>
       </header>
 
@@ -1682,6 +1799,45 @@ function Results({ data, onReset, tr }) {
       const dateStr = new Date().toLocaleDateString(params.lang || 'en', { year: 'numeric', month: 'long', day: 'numeric' });
       const personsText = params.adults + ' ' + tr("adults_short") + (params.children > 0 ? ' + ' + params.children + ' ' + tr("children_short") : '');
 
+      // === FETCH UNSPLASH COVER PHOTO pentru PDF ===
+      // Folosim aceeași destinație ca în UI: primul oraș notabil cu coordonate
+      let coverPhoto = null;
+      try {
+        let target = null;
+        const startIdx = plan.cities && plan.cities.length > 1 ? 1 : 0;
+        for (let i = startIdx; i < (plan.cities || []).length; i++) {
+          const c = plan.cities[i];
+          if (c.name && c.lat != null && c.lng != null) {
+            target = c;
+            break;
+          }
+        }
+        if (target) {
+          const qp = new URLSearchParams({ city: target.name, country: target.country || '' });
+          const photoResp = await fetch(`/api/photo?${qp.toString()}`);
+          const photoData = await photoResp.json();
+          if (photoData && photoData.photo) {
+            // Convertim imaginea la data URL pentru a evita CORS și a fi sigur că se include în PDF
+            try {
+              const imgResp = await fetch(photoData.photo.url);
+              const blob = await imgResp.blob();
+              const dataUrl = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+              });
+              coverPhoto = { ...photoData.photo, dataUrl };
+            } catch (imgErr) {
+              console.warn('Could not convert cover photo to data URL:', imgErr);
+              coverPhoto = photoData.photo; // fallback: URL direct (poate eșua CORS)
+            }
+          }
+        }
+      } catch (photoErr) {
+        console.warn('Cover photo fetch failed for PDF:', photoErr);
+      }
+
       // Construim conținutul PDF ca HTML — utilizatorul nu îl vede, este off-screen
       const pdfRoot = document.createElement('div');
       pdfRoot.style.cssText = 'position:fixed;left:-99999px;top:0;width:794px;background:#ffffff;font-family:"Inter","Helvetica",sans-serif;color:#1e2328;padding:48px 56px;box-sizing:border-box;';
@@ -1705,6 +1861,19 @@ function Results({ data, onReset, tr }) {
         </div>
         <div style="height:2px;background:linear-gradient(to right,#e85a4f 0%, #e85a4f 80px, transparent 80px);margin:24px 0 36px 0;"></div>
       `;
+
+      // === COVER PHOTO Unsplash (dacă există) ===
+      if (coverPhoto && (coverPhoto.dataUrl || coverPhoto.url)) {
+        const imgSrc = coverPhoto.dataUrl || coverPhoto.url;
+        html += `
+          <div style="margin-bottom:28px;border-radius:10px;overflow:hidden;background:#f8f9f7;position:relative;">
+            <img src="${esc(imgSrc)}" alt="${esc(coverPhoto.alt || 'destination')}" style="display:block;width:100%;max-height:280px;object-fit:cover;object-position:center;" crossorigin="anonymous" />
+            <div style="font-family:'Inter',sans-serif;font-size:9px;color:#9aa1a3;text-align:right;padding:8px 14px;background:#fff;">
+              Photo by ${esc(coverPhoto.author)} on Unsplash
+            </div>
+          </div>
+        `;
+      }
 
       // === TITLU RUTĂ ===
       html += `
@@ -2021,7 +2190,7 @@ function Results({ data, onReset, tr }) {
         pdfDoc.text(`${i} / ${pageCount}`, pdfW - 14, pdfH - 6, { align: 'right' });
       }
 
-      const filename = 'meilamor-' + (params.mode === "route" ? params.from + '-' + params.to : params.from) + '.pdf';
+      const filename = 'drum-bun-' + (params.mode === "route" ? params.from + '-' + params.to : params.from) + '.pdf';
       pdfDoc.save(filename.toLowerCase().replace(/[^\w.-]+/g, '-'));
 
     } catch (err) {
@@ -2075,20 +2244,8 @@ function Results({ data, onReset, tr }) {
         </div>
       )}
 
-      {/* === COVER IMAGE — pictură reprezentativă pentru destinație === */}
-      {(() => {
-        if (!window.MEILAMOR_IMAGES) return null;
-        const cover = window.MEILAMOR_IMAGES.findCoverImageForPlan(plan);
-        if (!cover) return null;
-        return (
-          <div className="cover-image-band">
-            <img src={cover.horizontal} alt={cover.label} className="cover-image" loading="eager" />
-            <div className="cover-image-caption">
-              <span className="cover-image-label">{cover.label}</span>
-            </div>
-          </div>
-        );
-      })()}
+      {/* === COVER PHOTO (Unsplash) — fotografie reală a destinației === */}
+      <UnsplashCover plan={plan} params={params} />
 
       {params.mode === "route" && plan.cities && plan.cities.length > 1 && (() => {
         // Construim URL pentru Google Maps (Waze și Apple Maps eliminate — nu funcționau cross-platform)
@@ -2410,8 +2567,8 @@ function CitySection({ city, index, interests, tr }) {
     : isOvernight ? "🌙 " + tr("overnight_stop") + " · " + (city.duration_min || 480) + " " + tr("duration_min")
     : "↓ · " + (city.duration_min || 60) + " " + tr("duration_min");
 
-  // Caută o imagine potrivită pentru acest oraș
-  const cityImage = window.MEILAMOR_IMAGES ? window.MEILAMOR_IMAGES.findImageForCity(city) : null;
+  // Caută o imagine potrivită pentru acest oraș (Unsplash în viitor — momentan eliminat)
+  // const cityImage = ...
 
   return (
     <div className="section">
@@ -2422,15 +2579,6 @@ function CitySection({ city, index, interests, tr }) {
           {city.exact_address && <div className="exact-address-line">📍 {shortenAddress(city.exact_address)}</div>}
           {city.country && <div className="country-badge">{city.country}</div>}
         </div>
-        {cityImage && (
-          <img
-            src={cityImage.square}
-            alt={cityImage.label}
-            className="city-thumbnail"
-            title={cityImage.label}
-            loading="lazy"
-          />
-        )}
         <span className="section-meta">
           {roleLabel}
           {city.distance_from_previous_km > 0 && (
