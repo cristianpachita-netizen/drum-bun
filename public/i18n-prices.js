@@ -622,6 +622,14 @@ const ROUTE_HOURS_HINT = {
   sv: 'Vi räknar ut körtiden från den verkliga rutten, stopp inräknade.'
 };
 for (const [l, txt] of Object.entries(ROUTE_HOURS_HINT)) if (I18N_PRICES[l]) I18N_PRICES[l].hours_from_route_hint = txt;
+// „Noaptea 10” — rândul de cazare de la finalul fiecărei zile din program
+const NIGHT_N = {
+  ro: 'Noaptea {n}', en: 'Night {n}', bg: 'Нощ {n}', hr: '{n}. noć', cs: '{n}. noc', da: 'Nat {n}',
+  nl: 'Nacht {n}', et: '{n}. öö', fi: 'Yö {n}', fr: 'Nuit {n}', de: 'Nacht {n}', el: 'Νύχτα {n}',
+  hu: '{n}. éjszaka', ga: 'Oíche {n}', it: 'Notte {n}', lv: '{n}. nakts', lt: '{n} naktis', mt: 'Lejl {n}',
+  pl: 'Noc {n}', pt: 'Noite {n}', sk: '{n}. noc', sl: '{n}. noč', es: 'Noche {n}', sv: 'Natt {n}'
+};
+for (const [l, txt] of Object.entries(NIGHT_N)) if (I18N_PRICES[l]) I18N_PRICES[l].night_n = txt;
 for (const [l, [act, other]] of Object.entries(BUDGET_ROWS)) {
   if (I18N_PRICES[l]) Object.assign(I18N_PRICES[l], { cat_activities: act, cat_other: other });
 }
