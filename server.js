@@ -25,6 +25,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // === CONTURI, SOLD DE PLANURI, FOTOGRAFII ===
 const { authRouter, loadUser, requirePlanCredit, publicUser, FREE_PLANS, ACCOUNTS_REQUIRED } = require('./lib/auth');
 const { photosRouter, adminRouter, libraryRouter, resumePendingChecks, PHOTO_BATCH, PHOTO_REWARD } = require('./lib/photos');
+const { wikiPhotosRouter } = require('./lib/wiki-photos');
 const { mailEnabled } = require('./lib/mailer');
 const { getEurostatPrices, costOfLivingPromptBlock, buildCostInfo } = require('./lib/eurostat-prices');
 const { getHotelRates, hotelRatesPromptBlock, hotelRatesEnabled, hotelRatesSandbox, REF_DAYS_AHEAD } = require('./lib/hotel-rates');
@@ -54,6 +55,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/photos', photosRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/library', libraryRouter);
+app.use('/api/wiki-photos', wikiPhotosRouter); // poze libere Wikimedia unde biblioteca n-are
 app.get('/api/me', (req, res) => {
   res.json({
     user: publicUser(req.user),
@@ -905,8 +907,28 @@ STRICT: ALL user text in ${langName}. Categories: ${interests.join(', ')}. 2-3 r
       const maxCitiesLimit = Math.min(15, Math.max(6, numCitiesEstimate + 4));
 
       // Drumul (outbound/inbound) este ÎN ORE. Șederea rămâne în zile (sau ore pentru scurte).
-      const outboundHours = (outbound && (outbound.hours || outbound.days * 24)) || null;
-      const inboundHours = (inbound && (inbound.hours || inbound.days * 24)) || null;
+      // Formularul nu mai cere orele: le calculează traseul real (OSRM). Timpul unei zile de drum =
+      // condus pur × 1,1 (trafic, pauze scurte) + timp pentru opriri, ca ziua să încapă în ~13 ore
+      // (între 2 și 5 ore de opriri). Drumurile mai lungi de o zi: ~3 h de opriri pe fiecare zi.
+      // Excursie dus-întors fără ședere: doar 1 h de opriri pe sens, ca să rămână timp la destinație.
+      const noStayRoundtrip = trip_structure === 'roundtrip' && !((stay && (stay.nights ?? stay.days)) || 0) && !(stay && stay.hours);
+      const legHoursFromRoute = (osrm) => {
+        if (!osrm || !osrm.durationHours) return null;
+        const drive = osrm.durationHours * 1.1;
+        const stops = noStayRoundtrip ? 1
+          : drive <= 11 ? Math.min(5, Math.max(2, 13 - drive))
+          : 3 * Math.ceil(drive / 9);
+        return Math.round((drive + stops) * 2) / 2;
+      };
+      const outboundHours = (outbound && outbound.hours) || legHoursFromRoute(outboundOSRM)
+        || (outbound && outbound.days * 24) || null;
+      const inboundHours = (inbound && inbound.hours) || legHoursFromRoute(inboundOSRM || outboundOSRM)
+        || (inbound && inbound.days * 24) || null;
+      const hoursFromRoute = !(outbound && outbound.hours);
+      if (hoursFromRoute && outboundHours) {
+        console.log(`🕒 Ore din traseu: dus ${outboundHours}h (condus ${outboundOSRM && outboundOSRM.durationHours.toFixed(1)}h)` +
+          (inboundHours ? `, întors ${inboundHours}h` : ''));
+      }
       // Ora de plecare la dus (HH:MM string, default 08:00)
       const departureTime = (outbound && outbound.departure_time) || '08:00';
       // ȘEDEREA: utilizatorul a ales fie "Nopți" fie "Zile" — sunt egale pentru aplicație
@@ -1006,14 +1028,14 @@ STRICT: ALL user text in ${langName}. Categories: ${interests.join(', ')}. 2-3 r
       } else if (trip_structure === 'roundtrip') {
         structureDesc = `ROUND TRIP: Travel from origin to destination, stay, return.
 - DEPARTURE: ${departureTime} from ${fromCity || from} on Day 1
-- OUTBOUND: ${fmt(outboundHours || 8)} of driving from ${fromCity || from} to ${toCity || to} (will take ${outboundDays} calendar day(s)${outboundDriveNights > 0 ? `, with ${outboundDriveNights} overnight on the road` : ', arriving the same day in the evening'})
+- OUTBOUND: ${fmt(outboundHours || 8)} of travel (driving + stops; pure driving ${outboundOSRM ? outboundOSRM.durationHours.toFixed(1) + "h on the real route" : "estimated"}) from ${fromCity || from} to ${toCity || to} (will take ${outboundDays} calendar day(s)${outboundDriveNights > 0 ? `, with ${outboundDriveNights} overnight on the road` : ', arriving the same day in the evening'})
 - STAY: ${stayNights} nights AT the destination ${toCity || to} (the arrival night counts as the first stay night)
-- INBOUND: ${fmt(inboundHours || 8)} returning (will take ${inboundDays} calendar day(s)${inboundDriveNights > 0 ? `, with ${inboundDriveNights} overnight on the road` : ', arriving home in the evening of departure day'})
+- INBOUND: ${fmt(inboundHours || 8)} of travel returning (driving + stops) (will take ${inboundDays} calendar day(s)${inboundDriveNights > 0 ? `, with ${inboundDriveNights} overnight on the road` : ', arriving home in the evening of departure day'})
 - TOTAL: ${totalTripDays} calendar days, ${totalTripNights} accommodation nights (= ${outboundDriveNights} on road outbound + ${stayNights} at destination + ${inboundDriveNights} on road inbound)`;
       } else if (trip_structure === 'oneway') {
         structureDesc = `ONE-WAY TRIP: Travel from origin to destination, NO stay, NO return.
 - DEPARTURE: ${departureTime} from ${fromCity || from}
-- OUTBOUND ONLY: ${fmt(outboundHours || 8)} from ${fromCity || from} to ${toCity || to}${outboundNights > 0 ? ` (needs ${outboundNights} overnight stop${outboundNights > 1 ? 's' : ''})` : ' (one go)'}`;
+- OUTBOUND ONLY: ${fmt(outboundHours || 8)} of travel (driving + stops) from ${fromCity || from} to ${toCity || to}${outboundNights > 0 ? ` (needs ${outboundNights} overnight stop${outboundNights > 1 ? 's' : ''})` : ' (one go)'}`;
       } else {
         // ROAD TRIP NOU: circular A → ... → A, doar zile totale, fără To distinct
         // Punctul "final" e același cu start; waypoints opționale; dacă lipsesc, ruta întors trebuie să fie alta
@@ -1322,8 +1344,8 @@ STOPS POLICY REMINDER (very important):
 - For each stop you suggest yourself (not user-requested), prefix its "reason" with "💡 Sugestie:" (or equivalent in ${langName}, like "💡 Suggestion:" / "💡 Vorschlag:" / "💡 Suggestion:" / "💡 Suggerimento:" / "💡 Sugerencia:") so the user can tell which stops are yours vs theirs.
 
 DEVIATION RULES — how far each type of recommendation can be from the driving route:
-- FUEL STATIONS (gas/electric): maximum 2 km off the route. Convenient access from the main road, with easy on/off. Mention if they're "ON the route" or "1km off".
-- RESTAURANTS / FOOD STOPS on transit days: maximum 5 km off the route. Must have parking. Avoid downtown city centers that require navigation through narrow streets if visiting briefly.
+- FUEL STATIONS (gas/electric): maximum 3 km off the route, and only if CHEAPER than the stations right on the motorway (e.g. a supermarket or town station vs. a motorway service area). Mention the distance ("ON the route" / "2 km off, exit X") and why it is cheaper.
+- RESTAURANTS / FOOD STOPS on transit days: maximum 10 km off the route — a short detour for a genuinely good local restaurant is worth it. Must have parking. Mention the detour ("8 km from exit X").
 - OVERNIGHT LODGING on transit days: maximum 10 km off the route. Should be near highway exits or major access roads for easy departure next morning.
 - For the STAY segment (at the actual destination city): NO deviation limit — recommend the best places regardless of distance from main routes.
 - For MONUMENTS / ATTRACTIONS / SIGHTSEEING / RELAXATION (parks, viewpoints, churches, museums, beaches): NO deviation limit — these are the purpose of the visit, may require dedicated detour. Mention in the tip how far they are from the main route if relevant (e.g., "20km detour, worth it for the view").
@@ -1577,6 +1599,19 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
       prompt += `\n\nTRAVEL DATES: the trip starts on ${departureDate}. Take the season, weather, daylight, opening periods and typical prices of that time of year into account.`;
     }
     if (vehicle !== 'public') prompt += vignettePromptBlock(tripDaysForCharges, tripStartDate);
+
+    // Reguli de descoperire (toate modurile): excursii din punctul de ședere, abateri de la traseu,
+    // și categorii care nu trebuie omise (UNESCO, agrement, produse locale)
+    prompt += `
+
+DISCOVERY RULES — apply to every plan:
+1. DAY TRIPS FROM A BASE: wherever the traveler sleeps 2+ nights in the same place, use some of those days for excursions to places up to 2 HOURS OF DRIVING ONE WAY from the base (e.g. a UNESCO town, a lake, a gorge, a wine village). Say the driving time in the activity ("1 h 20 by car"). Add each excursion destination to cities[] (role "stop", with real lat/lng) so it shows on the map, and keep the traveler sleeping at the base.
+2. ALONG THE ROUTE: restaurants may be up to 10 km off the route; recommend fuel stations only if cheaper, max 3 km off the route.
+3. NEVER OMIT, within reach (on the corridor or within 2 h of a base):
+   - UNESCO World Heritage sites and towns: name them and say "UNESCO" explicitly;
+   - leisure / outdoor fun (agrement): lakes and beaches, thermal baths, boat trips, adventure parks, cable cars, scenic drives;
+   - local shops and producers: markets, wineries, cheese / ham / honey producers, craft workshops — where to buy local products.
+   ALWAYS put them in the schedule (named, with what to do there). Also list them in the city's categories when a fitting category was requested (UNESCO → sights, leisure → entertainment or wellness, local producers → food).`;
 
     // Estimăm complexitatea pentru a decide max_tokens optim
     // Pentru road trip cu multe orașe trebuie mai mult spațiu

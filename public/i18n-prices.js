@@ -594,6 +594,34 @@ const BUDGET_ROWS = {
   sk: ['Aktivity', 'Ostatné (známky, mýto, parkovanie)'], sl: ['Dejavnosti', 'Drugo (vinjete, cestnine, parkiranje)'],
   es: ['Actividades', 'Otros (viñetas, peajes, aparcamiento)'], sv: ['Aktiviteter', 'Övrigt (vinjetter, avgifter, parkering)']
 };
+// Durata drumului nu se mai introduce: o calculează traseul real (condus + opriri)
+const ROUTE_HOURS_HINT = {
+  ro: 'Durata drumului o calculăm noi din traseul real, cu tot cu opriri.',
+  en: 'We calculate the driving time from the real route, stops included.',
+  bg: 'Времето за път изчисляваме по реалния маршрут, с включени спирки.',
+  hr: 'Trajanje vožnje računamo prema stvarnoj ruti, uključujući stanke.',
+  cs: 'Dobu jízdy spočítáme podle skutečné trasy, včetně zastávek.',
+  da: 'Vi beregner køretiden ud fra den faktiske rute, inklusive stop.',
+  nl: 'We berekenen de reistijd op basis van de echte route, inclusief stops.',
+  et: 'Sõiduaja arvutame tegeliku marsruudi järgi, peatused kaasa arvatud.',
+  fi: 'Laskemme ajoajan todellisen reitin mukaan pysähdykset mukaan lukien.',
+  fr: 'Nous calculons la durée du trajet d’après l’itinéraire réel, arrêts compris.',
+  de: 'Die Fahrzeit berechnen wir anhand der echten Route, inklusive Pausen.',
+  el: 'Τον χρόνο οδήγησης τον υπολογίζουμε από την πραγματική διαδρομή, μαζί με τις στάσεις.',
+  hu: 'A menetidőt a valós útvonal alapján számoljuk, a megállókkal együtt.',
+  ga: 'Ríomhaimid an t-am tiomána ón mbealach fíor, stadanna san áireamh.',
+  it: 'Calcoliamo la durata del viaggio dal percorso reale, soste incluse.',
+  lv: 'Brauciena laiku aprēķinām pēc reālā maršruta, ieskaitot pieturas.',
+  lt: 'Kelionės trukmę apskaičiuojame pagal tikrą maršrutą, įskaitant sustojimus.',
+  mt: 'Il-ħin tas-sewqan nikkalkulawh mir-rotta vera, inklużi l-waqfiet.',
+  pl: 'Czas jazdy obliczamy na podstawie rzeczywistej trasy, z postojami.',
+  pt: 'Calculamos o tempo de viagem a partir do percurso real, com paragens incluídas.',
+  sk: 'Čas jazdy vypočítame podľa skutočnej trasy, vrátane zastávok.',
+  sl: 'Čas vožnje izračunamo po dejanski poti, vključno s postanki.',
+  es: 'Calculamos la duración del viaje a partir de la ruta real, paradas incluidas.',
+  sv: 'Vi räknar ut körtiden från den verkliga rutten, stopp inräknade.'
+};
+for (const [l, txt] of Object.entries(ROUTE_HOURS_HINT)) if (I18N_PRICES[l]) I18N_PRICES[l].hours_from_route_hint = txt;
 for (const [l, [act, other]] of Object.entries(BUDGET_ROWS)) {
   if (I18N_PRICES[l]) Object.assign(I18N_PRICES[l], { cat_activities: act, cat_other: other });
 }

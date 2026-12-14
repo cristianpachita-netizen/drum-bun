@@ -440,7 +440,9 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
 .city-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 18px 0 8px; }
 .city-photos figure { margin: 0; position: relative; border-radius: 8px; overflow: hidden; background: var(--bg-warm); }
 .city-photos img { display: block; width: 100%; height: 190px; object-fit: cover; cursor: zoom-in; }
-.city-photos figcaption { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,0.5); color: #fff; font: 11px 'Inter', sans-serif; }
+.city-photos figcaption { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,0.5); color: #fff; font: 11px 'Inter', sans-serif; max-width: calc(100% - 16px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .city-photos figcaption .photo-credit { font-size: 9px; opacity: 0.85; }
+    .city-photos figcaption .photo-credit a { color: #fff; text-decoration: underline; }
 .city-photos.one img { height: 300px; }
 .route-photos { margin: 28px 0; }
 .route-photos-title { font-size: 22px; font-weight: 400; margin: 0 0 4px; }
@@ -1011,6 +1013,36 @@ function fetchLibraryPhotos(lat, lng, limit, radius) {
   }
   return libraryCache.get(key);
 }
+// Fotografii libere Wikimedia (cu autor și licență), doar ca rezervă când biblioteca n-are destule
+const wikiCache = new Map();
+function fetchWikiPhotos(lat, lng, limit) {
+  const key = [lat.toFixed(2), lng.toFixed(2), limit].join('|');
+  if (!wikiCache.has(key)) {
+    wikiCache.set(key, fetch(`/api/wiki-photos/near?lat=${lat}&lng=${lng}&limit=${limit}`)
+      .then(r => r.ok ? r.json() : { photos: [] })
+      .then(d => d.photos || [])
+      .catch(() => { wikiCache.delete(key); return []; }));
+  }
+  return wikiCache.get(key);
+}
+// Pozele unui loc: întâi ale noastre (biblioteca), apoi completăm până la `limit` din Wikimedia
+async function fetchPlacePhotos(lat, lng, limit, radius) {
+  const own = await fetchLibraryPhotos(lat, lng, limit, radius);
+  if (own.length >= limit) return own;
+  const wiki = await fetchWikiPhotos(lat, lng, limit);
+  return own.concat(wiki.slice(0, limit - own.length));
+}
+// Text sub poză: locul + distanța, iar la Wikimedia și autorul + licența (obligatoriu)
+function PhotoCaption({ p }) {
+  const dist = p.distance_km >= 2 ? ' · ' + p.distance_km + ' km' : '';
+  if (p.source !== 'wikimedia') return <figcaption>📷 {p.city}{dist}</figcaption>;
+  return (
+    <figcaption title={p.author + ' · ' + p.license}>
+      📷 {p.city}{dist}
+      <span className="photo-credit"> · <a href={p.page} target="_blank" rel="noopener noreferrer">{p.author}, {p.license}</a></span>
+    </figcaption>
+  );
+}
 // Orașele planului, cu coordonate, în ordine (origine sărită dacă mai sunt și altele)
 function planPhotoTargets(plan) {
   const all = (plan && plan.cities && plan.cities.length ? plan.cities
@@ -1066,6 +1098,9 @@ async function findCoverPhoto(plan) {
   }
   const target = targets[0];
   if (!target) return null;
+  // nicio poză proprie: poza liberă Wikimedia a destinației principale
+  const [w] = await fetchWikiPhotos(target.lat, target.lng, 1);
+  if (w) return { url: w.url, alt: w.city, source: 'wikimedia', city: w.city, author: w.author, license: w.license, page: w.page };
   try {
     const qp = new URLSearchParams({ city: target.name, country: target.country || '' });
     const data = await fetch(`/api/photo?${qp.toString()}`).then(r => r.json());
@@ -1109,6 +1144,10 @@ function UnsplashCover({ plan, params }) {
       />
       {photo.source === 'library' ? (
         <div className="cover-photo-credit">📷 {photo.city}</div>
+      ) : photo.source === 'wikimedia' ? (
+        <div className="cover-photo-credit">
+          📷 {photo.city} · <a href={photo.page} target="_blank" rel="noopener noreferrer">{photo.author}, {photo.license}</a> · Wikimedia Commons
+        </div>
       ) : (
         <div className="cover-photo-credit">
           Photo by <a href={photo.authorUrl} target="_blank" rel="noopener noreferrer">{photo.author}</a>
@@ -1151,7 +1190,7 @@ function CityPhotos({ city }) {
   useEffect(() => {
     if (!hasCoords) return;
     let alive = true;
-    fetchLibraryPhotos(city.lat, city.lng, 3, 15).then(p => { if (alive) setPhotos(p); });
+    fetchPlacePhotos(city.lat, city.lng, 3, 15).then(p => { if (alive) setPhotos(p); });
     return () => { alive = false; };
   }, [city.lat, city.lng]);
   if (!photos.length) return null;
@@ -1159,8 +1198,8 @@ function CityPhotos({ city }) {
     <div className={"city-photos" + (photos.length === 1 ? " one" : "")}>
       {photos.map(p => (
         <figure key={p.url}>
-          <img src={p.url} alt={p.city || city.name} loading="lazy" onClick={() => window.open(p.url, '_blank')} />
-          <figcaption>📷 {p.city}{p.distance_km >= 2 ? ' · ' + p.distance_km + ' km' : ''}</figcaption>
+          <img src={p.url} alt={p.city || city.name} loading="lazy" onClick={() => window.open(p.source === 'wikimedia' ? p.page : p.url, '_blank')} />
+          <PhotoCaption p={p} />
         </figure>
       ))}
     </div>
@@ -1288,7 +1327,7 @@ function App() {
           // New segment-based payload (only for route mode)
           trip_structure: mode === "route" ? tripStructure : null,
           outbound: mode === "route" ? {
-            hours: outboundHours,
+            hours: null, // calculate din traseul real pe server
             departure_time: departureTime,
             waypoints: outboundWaypoints.filter(w => w && w.trim())
           } : null,
@@ -1298,7 +1337,7 @@ function App() {
             mode: stayMode
           } : null,
           inbound: (mode === "route" && (tripStructure === 'roundtrip' || tripStructure === 'roadtrip')) ? {
-            hours: inboundHours,
+            hours: null,
             waypoints: inboundWaypoints.filter(w => w && w.trim())
           } : null,
           // Pentru road trip: zilele totale
@@ -1537,16 +1576,8 @@ function App() {
                         style={{ width: '90px' }}
                       />
                     </div>
-                    <div className="segment-days-control">
-                      <label className="days-label">{tr("hours_label")}</label>
-                      <input
-                        type="number" min="1" max="240"
-                        value={outboundHours}
-                        onChange={(e) => setOutboundHours(Math.max(1, Number(e.target.value) || 1))}
-                        className="days-input"
-                      />
-                    </div>
                   </div>
+                  <div className="segment-hint">🧭 {tr("hours_from_route_hint")}</div>
                   <div className="segment-waypoints">
                     {outboundWaypoints.map((wp, idx) => (
                       <div key={idx} className="waypoint-row">
@@ -1581,11 +1612,6 @@ function App() {
                 </div>
                 )}
 
-                {(tripStructure === 'roundtrip') && stayDays === 0 && stayNights === 0 && (outboundHours + inboundHours) <= 14 && (
-                  <div className="day-trip-hint">
-                    🌅 {tr("day_trip_detected", { hours: (outboundHours + inboundHours) })}
-                  </div>
-                )}
                 {tripStructure === 'roundtrip' && (
                   <div className="segment-card">
                     <div className="segment-header">
@@ -1654,15 +1680,6 @@ function App() {
                     <div className="segment-header">
                       <div className="segment-icon segment-icon-inbound">←</div>
                       <div className="segment-title">{tr("segment_inbound")}</div>
-                      <div className="segment-days-control">
-                        <label className="days-label">{tr("hours_label")}</label>
-                        <input
-                          type="number" min="1" max="240"
-                          value={inboundHours}
-                          onChange={(e) => setInboundHours(Math.max(1, Number(e.target.value) || 1))}
-                          className="days-input"
-                        />
-                      </div>
                     </div>
                     <div className="segment-waypoints">
                       {inboundWaypoints.map((wp, idx) => (
@@ -2014,10 +2031,10 @@ function Results({ data, onReset, tr }) {
       const pdfCityPhotos = new Map();
       let pdfRoutePhotos = [];
       try {
-        const coverUrl = coverPhoto && coverPhoto.source === 'library' ? coverPhoto.url : null;
+        const coverUrl = coverPhoto ? coverPhoto.url : null;
         await Promise.all((plan.cities || []).map(async (c) => {
           if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
-          const list = await fetchLibraryPhotos(c.lat, c.lng, 3, 15);
+          const list = await fetchPlacePhotos(c.lat, c.lng, 3, 15);
           const p = list.find(x => x.url !== coverUrl);
           if (p) pdfCityPhotos.set(c, { ...p, dataUrl: await imageToJpegDataUrl(p.url, 1000) });
         }));
@@ -2057,7 +2074,7 @@ function Results({ data, onReset, tr }) {
           <div style="margin-bottom:28px;border-radius:10px;overflow:hidden;background:#f8f9f7;position:relative;">
             <img src="${esc(imgSrc)}" alt="${esc(coverPhoto.alt || 'destination')}" style="display:block;width:100%;max-height:280px;object-fit:cover;object-position:center;" crossorigin="anonymous" />
             <div style="font-family:'Inter',sans-serif;font-size:9px;color:#9aa1a3;text-align:right;padding:8px 14px;background:#fff;">
-              ${coverPhoto.source === 'library' ? '📷 ' + esc(coverPhoto.city) : 'Photo by ' + esc(coverPhoto.author) + ' on Unsplash'}
+              ${coverPhoto.source === 'library' ? '📷 ' + esc(coverPhoto.city) : coverPhoto.source === 'wikimedia' ? '📷 ' + esc(coverPhoto.city) + ' · ' + esc(coverPhoto.author) + ', ' + esc(coverPhoto.license) + ' · Wikimedia Commons' : 'Photo by ' + esc(coverPhoto.author) + ' on Unsplash'}
             </div>
           </div>
         `;
@@ -2371,7 +2388,7 @@ function Results({ data, onReset, tr }) {
               </div>
             </div>
             ${city.country ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#9aa1a3;font-style:italic;margin-left:44px;margin-bottom:8px;">${esc(city.country)}</div>` : ''}
-            ${cityPhoto ? `<div style="margin:6px 0 14px 44px;page-break-inside:avoid;"><img src="${cityPhoto.dataUrl}" style="display:block;width:100%;max-height:240px;object-fit:cover;border-radius:8px;" /><div style="font-family:'Inter',sans-serif;font-size:9px;color:#9aa1a3;margin-top:3px;">📷 ${esc(cityPhoto.city || '')}${cityPhoto.distance_km >= 2 ? ' · ' + cityPhoto.distance_km + ' km' : ''}</div></div>` : ''}
+            ${cityPhoto ? `<div style="margin:6px 0 14px 44px;page-break-inside:avoid;"><img src="${cityPhoto.dataUrl}" style="display:block;width:100%;max-height:240px;object-fit:cover;border-radius:8px;" /><div style="font-family:'Inter',sans-serif;font-size:9px;color:#9aa1a3;margin-top:3px;">📷 ${esc(cityPhoto.city || '')}${cityPhoto.distance_km >= 2 ? ' · ' + cityPhoto.distance_km + ' km' : ''}${cityPhoto.source === 'wikimedia' ? ' · ' + esc(cityPhoto.author) + ', ' + esc(cityPhoto.license) + ' · Wikimedia Commons' : ''}</div></div>` : ''}
             ${city.reason ? `<div style="font-family:'Fraunces',Georgia,serif;font-size:14px;color:#5a6260;font-style:italic;line-height:1.55;margin-left:44px;margin-bottom:16px;">${esc(city.reason)}</div>` : ''}
             ${params.interests.map(interestId => {
               const places = (city.categories && city.categories[interestId]) || [];
