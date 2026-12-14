@@ -1238,7 +1238,7 @@ Daily mix:
 - ~40% should be DAY EXCURSIONS (within the 2h limit above)
 - ~60% should be activities IN the destination city itself OR very short trips (≤30 min)
 - Vary day to day — don't repeat the same kind of activity
-- Examples for a 6-night stay at Paris: Day 1 in-city, Day 2 Versailles (45min), Day 3 Giverny (1h20), Day 4 in-city + dinner, Day 5 Fontainebleau (1h), Day 6 leisure + departure prep
+- Examples for a 6-night stay at Paris: Day 1 in-city, Day 2 Versailles (45min), Day 3 Giverny (1h20), Day 4 in-city (Marais, Musée d'Orsay, Seine cruise at sunset, dinner), Day 5 Fontainebleau (1h), Day 6 Montmartre + Sacré-Cœur, Canal Saint-Martin, dinner and Eiffel Tower lights
 ${shoppingRules}
 
 Respond ONLY with valid JSON:
@@ -1611,7 +1611,13 @@ DISCOVERY RULES — apply to every plan:
    - UNESCO World Heritage sites and towns: name them and say "UNESCO" explicitly;
    - leisure / outdoor fun (agrement): lakes and beaches, thermal baths, boat trips, adventure parks, cable cars, scenic drives;
    - local shops and producers: markets, wineries, cheese / ham / honey producers, craft workshops — where to buy local products.
-   ALWAYS put them in the schedule (named, with what to do there). Also list them in the city's categories when a fitting category was requested (UNESCO → sights, leisure → entertainment or wellness, local producers → food).`;
+   ALWAYS put them in the schedule (named, with what to do there). Also list them in the city's categories when a fitting category was requested (UNESCO → sights, leisure → entertainment or wellness, local producers → food).
+4. FULL, ACTIVE DAYS — the traveler did not come to sit in the hotel:
+   - Sightseeing days run from ~08:30–09:00 until ~22:00, with 6–9 slots: morning visit, second visit, lunch, 2–3 afternoon activities (museum, viewpoint, walk, market, leisure), dinner, and an evening activity (illuminated old town, viewpoint at sunset, concert, wine bar, thermal bath).
+   - NO slots like "rest at the hotel", "free time", "relax", "pack the bags" or "return to accommodation". Short breaks are fine only as part of an activity (a coffee in a famous café, a stroll in a park).
+   - The day before departure is a full day too — no "departure prep" days.
+   - DINNER: every evening (sightseeing and driving days alike) has a dinner slot naming 1–2 specific real restaurants in the place where the traveler is at that time, with the local dish to try.
+   - Driving days: fill the stops with real things to see and eat, and end with dinner at the overnight place. On the final day home, put dinner at a good restaurant ON THE WAY before reaching home (never a restaurant in the home city).`;
 
     // Estimăm complexitatea pentru a decide max_tokens optim
     // Pentru road trip cu multe orașe trebuie mai mult spațiu
@@ -1620,7 +1626,8 @@ DISCOVERY RULES — apply to every plan:
     // același text cu ~30% mai mulți tokeni, iar gândirea (thinking) intră tot în max_tokens.
     const MAX_TOKENS_CAP = 48000;
     const estimatedMaxTokens = useSegments
-      ? Math.min(42000, 21000 + numCities * 3000)  // mai multe orașe = mai mult conținut
+      // mai multe orașe și zile = mai mult conținut (programul are acum 6–9 activități pe zi)
+      ? Math.min(MAX_TOKENS_CAP, 21000 + numCities * 3000 + Math.max(0, (totalTripDays || road_trip_days || 3) - 5) * 1500)
       : 30000;
     console.log(`📊 Estimated complexity: ${numCities} cities, max_tokens=${estimatedMaxTokens}`);
 
