@@ -17,6 +17,7 @@
 <script src="translations.js"></script>
 <script src="i18n-account.js"></script>
 <script src="i18n-prices.js"></script>
+  <script src="i18n-tolls.js"></script>
 <style>
 :root {
   /* Paletă "Cozy Mediteranean" — fundal crem cu accente coral și măsliniu */
@@ -2269,7 +2270,7 @@ function Results({ data, onReset, tr }) {
             ${vigNotes.map(c => {
               const rc = c.road_charge;
               const site = rc.url ? rc.url.replace(/^https?:\/\//, '') : '';
-              return `<div style="${pdfSmall}line-height:1.45;margin-bottom:4px;"><b style="color:#1e2328;">${esc(regionName(c.cc, params.lang))}${rc.name ? ' · ' + esc(rc.name) : ''}:</b> ${rc.note ? esc(rc.note) : ''}${site ? ` 🎫 ${esc(tr("vignette_buy"))}: <b style="color:#1e2328;">${esc(site)}</b>` : ''}</div>`;
+              return `<div style="${pdfSmall}line-height:1.45;margin-bottom:4px;"><b style="color:#1e2328;">${esc(regionName(c.cc, params.lang))}${tollText(rc, 'name', params.lang) ? ' · ' + esc(tollText(rc, 'name', params.lang)) : ''}:</b> ${tollText(rc, 'note', params.lang) ? esc(tollText(rc, 'note', params.lang)) : ''}${site ? ` 🎫 ${esc(tr("vignette_buy"))}: <b style="color:#1e2328;">${esc(site)}</b>` : ''}</div>`;
             }).join('')}
             ${info.trip_start ? `<div style="${pdfSmall}font-style:italic;margin-top:6px;">${esc(tr("vignette_source", { days: info.trip_days || 1, date: info.trip_start }))}</div>` : ''}
           </div>
@@ -2973,6 +2974,14 @@ function HotelRatesBlock({ rates, tr }) {
   );
 }
 
+// Numele și notele vinietelor/taxelor vin de la server în engleză; le traducem din i18n-tolls.js
+function tollText(rc, field, lang) {
+  if (!rc || !rc[field]) return null;
+  const key = field === 'name' ? 'n_' + rc.cc : (rc.type === 'vignette' ? 'v_' : rc.type === 'distance' ? 'd_' : 'f_') + rc.cc;
+  const t = window.TOLLS_I18N && window.TOLLS_I18N[lang] && window.TOLLS_I18N[lang][key];
+  return t || rc[field];
+}
+
 function PriceInfoBlock({ info, vehicle, lang, tr }) {
   if (!info || !Array.isArray(info.countries) || info.countries.length === 0) return null;
   const hl = vehicle === 'diesel' ? 'diesel' : vehicle === 'electric' ? 'kwh' : vehicle === 'petrol' ? 'petrol' : null;
@@ -3016,7 +3025,7 @@ function PriceInfoBlock({ info, vehicle, lang, tr }) {
                   <td className={"num " + (hl === 'petrol' ? 'highlight' : '')}>{eur(c.petrol_eur)}{local(c, c.petrol_local)}</td>
                   <td className={"num " + (hl === 'diesel' ? 'highlight' : '')}>{eur(c.diesel_eur)}{local(c, c.diesel_local)}</td>
                   <td className={"num " + (hl === 'kwh' ? 'highlight' : '')}>{eur(c.kwh_home_eur)}</td>
-                  <td className="num" title={rc && rc.note ? rc.note : undefined}>
+                  <td className="num" title={rc && rc.note ? tollText(rc, 'note', lang) : undefined}>
                     {!rc ? '—'
                       : rc.type === 'vignette' ? (
                         <>
