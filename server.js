@@ -1867,18 +1867,34 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
           inbound: inboundDays
         };
 
-        // Pas 1: dacă STAY are prea multe zile (model a pus "ultima dimineață" separat),
-        //         fuzionăm ultima zi stay cu prima zi inbound
+        // Orele unei zile din program („09:30 - 10:45”): început (minute) și sfârșit.
+        // Un slot peste noapte („21:00 - 08:00”) contează doar cu ora de început.
+        const slotTimes = (s) => [...String((s && s.time) || '').matchAll(/(\d{1,2}):(\d{2})/g)].map(m => +m[1] * 60 + +m[2]);
+        const dayStart = (d) => { const v = (d.slots || []).map(s => slotTimes(s)[0]).filter(x => x != null); return v.length ? Math.min(...v) : null; };
+        const dayEnd = (d) => {
+          const v = (d.slots || []).map(s => { const t = slotTimes(s); if (!t.length) return null; const end = t[t.length - 1]; return end >= t[0] ? end : t[0]; }).filter(x => x != null);
+          return v.length ? Math.max(...v) : null;
+        };
+        // Două zile se pot uni într-una singură doar dacă prima se termină înainte să înceapă a doua
+        // (ex. „mic dejun + check-out 07:30-08:30” urmat de „drum 09:00-17:00”).
+        const fitsBefore = (a, b) => { const e = dayEnd(a), s = dayStart(b); return e != null && s != null && e <= s; };
+
+        // Pas 1: dacă STAY are prea multe zile, ultima zi în plus:
+        //  - dacă e doar „dimineața plecării” (se termină înainte de drum) → o lipim înaintea primei zile inbound;
+        //  - dacă e o zi plină (ex. excursie 09:30-21:30) → o scoatem: modelul a numărat greșit zilele,
+        //    iar lipirea ar da o zi cu orele de la capăt (excursie + seara, apoi 07:30 check-out și drum).
         const staySeg = plan.segments.find(s => s.kind === 'stay');
         const inboundSeg = plan.segments.find(s => s.kind === 'inbound');
         if (staySeg && staySeg.schedule && inboundSeg && inboundSeg.schedule) {
           while (staySeg.schedule.length > expectedDaysPerSegment.stay && inboundSeg.schedule.length > 0) {
-            // Mutăm ultima zi din stay → prepend prima zi inbound (e zi de plecare)
             const lastStayDay = staySeg.schedule.pop();
             const firstInbound = inboundSeg.schedule[0];
-            // Combinăm sloturile: stay morning (checkout etc.) + inbound drive
-            firstInbound.slots = [...(lastStayDay.slots || []), ...(firstInbound.slots || [])];
-            console.warn(`✓ Merged extra stay-segment "morning departure" day into inbound first day`);
+            if (fitsBefore(lastStayDay, firstInbound)) {
+              firstInbound.slots = [...(lastStayDay.slots || []), ...(firstInbound.slots || [])];
+              console.warn(`✓ Merged extra stay-segment "morning departure" day into inbound first day`);
+            } else {
+              console.warn(`✓ Dropped extra full stay day "${lastStayDay.label || ''}" (model scheduled one day too many; merging would break the timeline)`);
+            }
           }
         }
 
@@ -1903,10 +1919,22 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
               if (segA.schedule && segB.schedule && segA.schedule.length > 0 && segB.schedule.length > 0) {
                 const lastDayA = segA.schedule[segA.schedule.length - 1];
                 const firstDayB = segB.schedule[0];
+                // Unim doar dacă orele se succed; altfel ziua ar începe din nou de dimineață la jumătate
+                if (!fitsBefore(lastDayA, firstDayB)) continue;
                 lastDayA.slots = [...(lastDayA.slots || []), ...(firstDayB.slots || [])];
                 segB.schedule.shift();
                 toMerge--;
               }
+            }
+          }
+          // Apoi scoatem zilele în plus din segmentele care au mai multe decât trebuie
+          // (întâi din ședere, de la coadă), ca să nu tăiem drumul spre casă.
+          for (const kind of ['stay', 'outbound', 'inbound']) {
+            const seg = plan.segments.find(s => s.kind === kind);
+            while (toMerge > 0 && seg && seg.schedule && seg.schedule.length > expectedDaysPerSegment[kind]) {
+              const dropped = seg.schedule.pop();
+              console.warn(`✓ Dropped extra ${kind} day "${(dropped && dropped.label) || ''}"`);
+              toMerge--;
             }
           }
           // Fallback brutal
