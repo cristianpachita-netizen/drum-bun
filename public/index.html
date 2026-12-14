@@ -2221,43 +2221,57 @@ function Results({ data, onReset, tr }) {
         html += `</div>`;
       }
 
-      // === VINIETE ȘI TAXE DE DRUM (din plan.price_info.countries[].road_charge) ===
+      // === Helperi secțiuni PDF ===
       const pdfSectionTitle = (title) => `
         <h2 style="font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:500;color:#1e2328;margin:0 0 6px 0;letter-spacing:-0.01em;">${esc(title)}</h2>
         <div style="height:2px;background:linear-gradient(to right,#e85a4f 0%, #e85a4f 60px, transparent 60px);margin-bottom:14px;"></div>`;
       const pdfSmall = "font-family:'Inter',sans-serif;font-size:10px;color:#7a8285;";
-      const roadRows = (params.vehicle !== 'public' && plan.price_info && Array.isArray(plan.price_info.countries))
-        ? plan.price_info.countries.filter(c => c.road_charge) : [];
-      if (roadRows.length > 0) {
+      const countryRows = (params.vehicle !== 'public' && plan.price_info && Array.isArray(plan.price_info.countries))
+        ? plan.price_info.countries : [];
+      if (countryRows.length > 0) {
+        // === PREȚURI PE ȚARĂ: carburant / electricitate + vinietă, ca în pagină ===
         const info = plan.price_info;
+        const hl = params.vehicle === 'diesel' ? 'diesel' : params.vehicle === 'electric' ? 'kwh' : params.vehicle === 'petrol' ? 'petrol' : null;
+        const cell = "font-family:'Inter',sans-serif;font-size:11px;color:#1e2328;padding:7px 10px;border-bottom:1px solid #f0f2ef;vertical-align:top;";
+        const head = "font-family:'Inter',sans-serif;font-size:9px;font-weight:700;color:#7a8285;letter-spacing:0.08em;text-transform:uppercase;padding:8px 10px;text-align:left;border-bottom:1px solid #e1e6e1;";
+        const hlBg = (k) => hl === k ? 'background:#fdf6e7;' : '';
+        const eurP = (v) => v == null ? '—' : '€' + v.toFixed(3);
+        const locP = (c, v) => (v != null && c.currency && c.currency !== 'EUR') ? `<div style="${pdfSmall}">${v.toFixed(2)} ${esc(c.currency)}</div>` : '';
+        const roadTxt = (rc) => !rc ? '—'
+          : rc.type === 'vignette'
+            ? (rc.currency === 'EUR' ? '€' + rc.total.toFixed(2) : rc.total.toLocaleString() + ' ' + rc.currency)
+              + `<div style="${pdfSmall}">${esc((rc.count > 1 ? rc.count + '× ' : '') + (rc.days >= 365 ? tr("vignette_year") : tr("vignette_days", { n: rc.days })))}</div>`
+            : `<span style="color:#7a8285;">${esc(rc.type === 'distance' ? tr("vignette_distance") : tr("vignette_free"))}</span>`;
+        const vigNotes = countryRows.filter(c => c.road_charge && (c.road_charge.note || c.road_charge.url));
         html += `
           <div style="margin-bottom:36px;page-break-inside:avoid;">
-            ${pdfSectionTitle(tr("vignette_col"))}
-            <div style="border:1px solid #e1e6e1;border-radius:6px;overflow:hidden;margin-bottom:8px;">
-              ${roadRows.map((c, i) => {
-                const rc = c.road_charge;
-                const price = rc.type === 'vignette'
-                  ? (rc.currency === 'EUR' ? '€' + rc.total.toFixed(2) : rc.total.toLocaleString() + ' ' + rc.currency)
-                  : (rc.type === 'distance' ? tr("vignette_distance") : tr("vignette_free"));
-                const dur = rc.type === 'vignette'
-                  ? (rc.count > 1 ? rc.count + '× ' : '') + (rc.days >= 365 ? tr("vignette_year") : tr("vignette_days", { n: rc.days }))
-                  : '';
-                const site = rc.url ? rc.url.replace(/^https?:\/\//, '') : '';
-                return `
-                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:10px 18px;background:${i % 2 === 0 ? '#fafbf9' : '#ffffff'};border-bottom:${i < roadRows.length - 1 ? '1px solid #f0f2ef' : 'none'};">
-                    <div style="flex:1;">
-                      <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:#1e2328;">${esc(regionName(c.cc, params.lang))}${rc.name ? `<span style="font-weight:400;color:#7a8285;"> · ${esc(rc.name)}</span>` : ''}</div>
-                      ${rc.note ? `<div style="${pdfSmall}font-style:italic;margin-top:3px;line-height:1.4;">${esc(rc.note)}</div>` : ''}
-                      ${site ? `<div style="${pdfSmall}margin-top:3px;">🎫 ${esc(tr("vignette_buy"))}: <b style="color:#1e2328;">${esc(site)}</b></div>` : ''}
-                    </div>
-                    <div style="text-align:right;white-space:nowrap;">
-                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1e2328;">${esc(price)}</div>
-                      ${dur ? `<div style="${pdfSmall}">${esc(dur)}</div>` : ''}
-                    </div>
-                  </div>`;
-              }).join('')}
-            </div>
-            ${info.trip_start ? `<div style="${pdfSmall}font-style:italic;">${esc(tr("vignette_source", { days: info.trip_days || 1, date: info.trip_start }))}</div>` : ''}
+            ${pdfSectionTitle(tr("prices_title"))}
+            <div style="${pdfSmall}margin-bottom:10px;">${esc(tr("prices_intro", { week: info.week || '—' }))}</div>
+            <table style="width:100%;border-collapse:collapse;border:1px solid #e1e6e1;margin-bottom:10px;">
+              <thead><tr>
+                <th style="${head}">${esc(tr("prices_country"))}</th>
+                <th style="${head}${hlBg('petrol')}text-align:right;">${esc(tr("prices_petrol"))} €/L</th>
+                <th style="${head}${hlBg('diesel')}text-align:right;">${esc(tr("prices_diesel"))} €/L</th>
+                <th style="${head}${hlBg('kwh')}text-align:right;">${esc(tr("prices_electricity"))} €/kWh</th>
+                <th style="${head}text-align:right;">${esc(tr("vignette_col"))}</th>
+              </tr></thead>
+              <tbody>
+                ${countryRows.map((c, i) => `
+                  <tr style="background:${i % 2 === 0 ? '#fafbf9' : '#ffffff'};">
+                    <td style="${cell}font-weight:600;">${esc(regionName(c.cc, params.lang))}${c.missing ? `<div style="${pdfSmall}">${esc(tr("prices_na"))}</div>` : ''}</td>
+                    <td style="${cell}${hlBg('petrol')}text-align:right;">${eurP(c.petrol_eur)}${locP(c, c.petrol_local)}</td>
+                    <td style="${cell}${hlBg('diesel')}text-align:right;">${eurP(c.diesel_eur)}${locP(c, c.diesel_local)}</td>
+                    <td style="${cell}${hlBg('kwh')}text-align:right;">${eurP(c.kwh_home_eur)}</td>
+                    <td style="${cell}text-align:right;">${roadTxt(c.road_charge)}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+            ${vigNotes.map(c => {
+              const rc = c.road_charge;
+              const site = rc.url ? rc.url.replace(/^https?:\/\//, '') : '';
+              return `<div style="${pdfSmall}line-height:1.45;margin-bottom:4px;"><b style="color:#1e2328;">${esc(regionName(c.cc, params.lang))}${rc.name ? ' · ' + esc(rc.name) : ''}:</b> ${rc.note ? esc(rc.note) : ''}${site ? ` 🎫 ${esc(tr("vignette_buy"))}: <b style="color:#1e2328;">${esc(site)}</b>` : ''}</div>`;
+            }).join('')}
+            ${info.trip_start ? `<div style="${pdfSmall}font-style:italic;margin-top:6px;">${esc(tr("vignette_source", { days: info.trip_days || 1, date: info.trip_start }))}</div>` : ''}
           </div>
         `;
       }
