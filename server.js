@@ -1616,8 +1616,8 @@ DISCOVERY RULES — apply to every plan:
    - Sightseeing days run from ~08:30–09:00 until ~22:00, with 6–9 slots: morning visit, second visit, lunch, 2–3 afternoon activities (museum, viewpoint, walk, market, leisure), dinner, and an evening activity (illuminated old town, viewpoint at sunset, concert, wine bar, thermal bath).
    - NO slots like "rest at the hotel", "free time", "relax", "pack the bags" or "return to accommodation". Short breaks are fine only as part of an activity (a coffee in a famous café, a stroll in a park).
    - The day before departure is a full day too — no "departure prep" days.
-   - DINNER: every evening (sightseeing and driving days alike) has a dinner slot naming 1–2 specific real restaurants in the place where the traveler is at that time, with the local dish to try.
-   - Driving days: fill the stops with real things to see and eat, and end with dinner at the overnight place. FINAL DAY HOME: if the traveler is still on the road at dinner time (arriving home after ~19:30), put dinner at a good restaurant ON THE WAY; if they arrive home earlier, add NO dinner slot — the day simply ends with the arrival home. Never a restaurant in the home city.`;
+   - DINNER: never starts before 18:30. Every evening (sightseeing and driving days alike) has a dinner slot naming 1–2 specific real restaurants in the place where the traveler is at that time, with the local dish to try.
+   - Driving days: fill the stops with real things to see and eat, and end with dinner at the overnight place. FINAL DAY HOME: if the traveler is still on the road at dinner time (arriving home after ~19:30), put dinner at a good restaurant ON THE WAY, starting NOT EARLIER than 18:30 (plan the afternoon driving/stops so the traveler reaches it around 18:30–20:00); if they arrive home earlier, add NO dinner slot — the day simply ends with the arrival home. Never a restaurant in the home city.`;
 
     // Estimăm complexitatea pentru a decide max_tokens optim
     // Pentru road trip cu multe orașe trebuie mai mult spațiu
