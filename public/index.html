@@ -1020,19 +1020,20 @@ const wikiCache = new Map();
 function fetchWikiPhotos(lat, lng, limit) {
   const key = [lat.toFixed(2), lng.toFixed(2), limit].join('|');
   if (!wikiCache.has(key)) {
-    wikiCache.set(key, fetch(`/api/wiki-photos/near?lat=${lat}&lng=${lng}&limit=${limit}`)
-      .then(r => r.ok ? r.json() : { photos: [] })
-      .then(d => d.photos || [])
-      .catch(() => { wikiCache.delete(key); return []; }));
+    // Wikimedia poate refuza temporar (prea multe cereri): reîncercăm de 2 ori, cu pauză
+    const attempt = (n) => fetch(`/api/wiki-photos/near?lat=${lat}&lng=${lng}&limit=${limit}`)
+      .then(r => {
+        if (r.ok) return r.json().then(d => d.photos || []);
+        if (n < 2) return new Promise(res => setTimeout(res, 3000 * (n + 1))).then(() => attempt(n + 1));
+        throw new Error('HTTP ' + r.status);
+      });
+    wikiCache.set(key, attempt(0).catch(() => { wikiCache.delete(key); return []; }));
   }
   return wikiCache.get(key);
 }
-// Pozele unui loc: întâi ale noastre (biblioteca), apoi completăm până la `limit` din Wikimedia
-async function fetchPlacePhotos(lat, lng, limit, radius) {
-  const own = await fetchLibraryPhotos(lat, lng, limit, radius);
-  if (own.length >= limit) return own;
-  const wiki = await fetchWikiPhotos(lat, lng, limit);
-  return own.concat(wiki.slice(0, limit - own.length));
+// Pozele unui loc: doar fotografii libere Wikimedia (biblioteca proprie nu mai e folosită în planuri)
+async function fetchPlacePhotos(lat, lng, limit) {
+  return (await fetchWikiPhotos(lat, lng, limit)).slice(0, limit);
 }
 // Text sub poză: locul + distanța, iar la Wikimedia și autorul + licența (obligatoriu)
 function PhotoCaption({ p }) {
@@ -1049,7 +1050,10 @@ function PhotoCaption({ p }) {
 function planPhotoTargets(plan) {
   const all = (plan && plan.cities && plan.cities.length ? plan.cities
     : ((plan && plan.segments) || []).flatMap(s => s.cities || [])).filter(c => c && c.name && typeof c.lat === 'number' && typeof c.lng === 'number');
-  return all.length > 1 ? all.slice(1).concat(all[0]) : all;
+  // destinația principală întâi (pentru copertă), apoi restul, originea la final
+  const rank = (c) => c.role === 'destination' && c.segment_kind !== 'inbound' ? 0 : c.role === 'stay' ? 1 : 2;
+  const rest = all.length > 1 ? all.slice(1).concat(all[0]) : all;
+  return rest.slice().sort((a, b) => rank(a) - rank(b));
 }
 // Puncte din traseul real (OSRM), cam la 1 km unul de altul, pentru căutarea fotografiilor de pe drum
 function routeSamplePoints(plan) {
@@ -1094,15 +1098,13 @@ async function imageToJpegDataUrl(url, maxW) {
 // Coperta: prima destinație care are o fotografie Drum bun; altfel Unsplash (dacă e configurat)
 async function findCoverPhoto(plan) {
   const targets = planPhotoTargets(plan);
-  for (const c of targets.slice(0, 8)) {
-    const [p] = await fetchLibraryPhotos(c.lat, c.lng, 1, 25);
-    if (p) return { url: p.url, alt: p.city, source: 'library', city: p.city };
+  // prima destinație din plan care are o poză liberă Wikimedia
+  for (const c of targets.slice(0, 5)) {
+    const [w] = await fetchWikiPhotos(c.lat, c.lng, 1);
+    if (w) return { url: w.url, alt: w.city, source: 'wikimedia', city: w.city, author: w.author, license: w.license, page: w.page };
   }
   const target = targets[0];
   if (!target) return null;
-  // nicio poză proprie: poza liberă Wikimedia a destinației principale
-  const [w] = await fetchWikiPhotos(target.lat, target.lng, 1);
-  if (w) return { url: w.url, alt: w.city, source: 'wikimedia', city: w.city, author: w.author, license: w.license, page: w.page };
   try {
     const qp = new URLSearchParams({ city: target.name, country: target.country || '' });
     const data = await fetch(`/api/photo?${qp.toString()}`).then(r => r.json());
@@ -2081,8 +2083,6 @@ function Results({ data, onReset, tr }) {
           const p = list.find(x => x.url !== coverUrl);
           if (p) pdfCityPhotos.set(c, { ...p, dataUrl: await imageToJpegDataUrl(p.url, 1000) });
         }));
-        const along = (await fetchRoutePhotos(plan)).slice(0, 6);
-        pdfRoutePhotos = await Promise.all(along.map(async p => ({ ...p, dataUrl: await imageToJpegDataUrl(p.url, 600) })));
       } catch (e) {
         console.warn('Library photos for PDF failed:', e);
       }
@@ -2701,7 +2701,6 @@ function Results({ data, onReset, tr }) {
         <div id="map" ref={mapRef}></div>
       </div>
 
-      <RoutePhotos plan={plan} tr={tr} />
 
       <div className="narrative">
         <div className="narrative-label">{tr("summary")}</div>
@@ -3203,7 +3202,7 @@ function CitySection({ city, index, interests, tr, prevCity, params }) {
         </span>
       </div>
 
-      <CityPhotos city={city} />
+      {city.role !== 'start' && !(params && params.from && normalizeCity(city.name) === normalizeCity(params.from)) && <CityPhotos city={city} />}
 
       {city.reason && <p className="city-reason">{city.reason}</p>}
 
