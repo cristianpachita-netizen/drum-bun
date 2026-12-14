@@ -579,6 +579,24 @@ const I18N_PRICES = {
     hotels_sandbox: 'testdata'
   }
 };
+// Etichetele rândurilor „activities” și „other” din defalcarea bugetului (lipseau: apărea „cat_other”)
+const BUDGET_ROWS = {
+  ro: ['Activități', 'Altele (viniete, taxe, parcare)'], en: ['Activities', 'Other (vignettes, tolls, parking)'],
+  bg: ['Дейности', 'Други (винетки, такси, паркиране)'], hr: ['Aktivnosti', 'Ostalo (vinjete, cestarine, parking)'],
+  cs: ['Aktivity', 'Ostatní (známky, mýto, parkování)'], da: ['Aktiviteter', 'Andet (vignetter, afgifter, parkering)'],
+  nl: ['Activiteiten', 'Overig (vignetten, tol, parkeren)'], et: ['Tegevused', 'Muu (vinjetid, teemaksud, parkimine)'],
+  fi: ['Aktiviteetit', 'Muut (vinjetit, tietullit, pysäköinti)'], fr: ['Activités', 'Autres (vignettes, péages, parking)'],
+  de: ['Aktivitäten', 'Sonstiges (Vignetten, Maut, Parken)'], el: ['Δραστηριότητες', 'Λοιπά (βινιέτες, διόδια, στάθμευση)'],
+  hu: ['Programok', 'Egyéb (matricák, útdíjak, parkolás)'], ga: ['Gníomhaíochtaí', 'Eile (vinéid, dolaí, páirceáil)'],
+  it: ['Attività', 'Altro (vignette, pedaggi, parcheggio)'], lv: ['Aktivitātes', 'Citi (vinjetes, nodevas, stāvvieta)'],
+  lt: ['Veikla', 'Kita (vinjetės, mokesčiai, stovėjimas)'], mt: ['Attivitajiet', 'Oħrajn (vinjetti, pedaġġi, parkeġġ)'],
+  pl: ['Atrakcje', 'Inne (winiety, opłaty, parking)'], pt: ['Atividades', 'Outros (vinhetas, portagens, estacionamento)'],
+  sk: ['Aktivity', 'Ostatné (známky, mýto, parkovanie)'], sl: ['Dejavnosti', 'Drugo (vinjete, cestnine, parkiranje)'],
+  es: ['Actividades', 'Otros (viñetas, peajes, aparcamiento)'], sv: ['Aktiviteter', 'Övrigt (vinjetter, avgifter, parkering)']
+};
+for (const [l, [act, other]] of Object.entries(BUDGET_ROWS)) {
+  if (I18N_PRICES[l]) Object.assign(I18N_PRICES[l], { cat_activities: act, cat_other: other });
+}
 // translations.js definește I18N ca `const` global, deci îl accesăm direct
 if (typeof I18N !== 'undefined') {
   for (const l of Object.keys(I18N_PRICES)) I18N[l] = Object.assign(I18N[l] || {}, I18N_PRICES[l]);
