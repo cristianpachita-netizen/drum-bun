@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum bun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cont.css">
+<script src="/translations.js"></script>
+<script src="/i18n-account.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="/">Drum bun</a>
+    <div class="row">
+      <select id="langSelect" aria-label="Language" style="width:auto"></select>
+      <a class="btn secondary small" href="/" data-i18n="nav_planner"></a>
+      <a class="btn secondary small hidden" id="adminLink" href="/admin.html" data-i18n="nav_moderation"></a>
+      <button class="btn secondary small hidden" id="logoutBtn" data-i18n="logout"></button>
+    </div>
+  </div>
+
+  <div id="globalMsg"></div>
+
+  <!-- ===== Neautentificat ===== -->
+  <div id="authView" class="hidden">
+    <div class="card" style="max-width:520px">
+      <div class="tabs">
+        <button class="tab active" data-tab="login" data-i18n="tab_login"></button>
+        <button class="tab" data-tab="register" data-i18n="tab_register"></button>
+        <button class="tab" data-tab="forgot" data-i18n="tab_forgot"></button>
+      </div>
+
+      <form id="loginForm" data-pane="login">
+        <label for="li-email" data-i18n="field_email"></label>
+        <input id="li-email" type="email" autocomplete="email" required>
+        <label for="li-pass" data-i18n="field_password"></label>
+        <input id="li-pass" type="password" autocomplete="current-password" required>
+        <p><button class="btn" type="submit" data-i18n="btn_login"></button></p>
+      </form>
+
+      <form id="registerForm" data-pane="register" class="hidden">
+        <p class="muted small" id="freeInfo"></p>
+        <label for="re-email" data-i18n="field_email"></label>
+        <input id="re-email" type="email" autocomplete="email" required>
+        <label for="re-pass" data-i18n="field_password_new"></label>
+        <input id="re-pass" type="password" autocomplete="new-password" minlength="8" required>
+        <label class="inline"><input id="re-terms" type="checkbox" required>
+          <span data-i18n-link="terms_accept" data-link-text="terms_link" data-href="/termeni.html"></span></label>
+        <p><button class="btn" type="submit" data-i18n="btn_register"></button></p>
+      </form>
+
+      <form id="forgotForm" data-pane="forgot" class="hidden">
+        <p class="muted small" data-i18n="forgot_info"></p>
+        <label for="fo-email" data-i18n="field_email"></label>
+        <input id="fo-email" type="email" autocomplete="email" required>
+        <p><button class="btn" type="submit" data-i18n="btn_send_link"></button></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Resetare parolă (din linkul primit pe email) ===== -->
+  <div id="resetView" class="hidden">
+    <div class="card" style="max-width:520px">
+      <h2 data-i18n="reset_title"></h2>
+      <form id="resetForm">
+        <label for="rs-pass" data-i18n="field_password_new"></label>
+        <input id="rs-pass" type="password" autocomplete="new-password" minlength="8" required>
+        <p><button class="btn" type="submit" data-i18n="btn_save_password"></button></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Autentificat ===== -->
+  <div id="accountView" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <div class="muted small" id="accEmail"></div>
+          <div class="credits-big"><span id="accCredits">0</span> <span style="font-size:20px" data-i18n="credits_label"></span></div>
+          <div class="muted small" id="accAdminNote"></div>
+        </div>
+        <a class="btn" href="/" data-i18n="btn_generate"></a>
+      </div>
+      <div id="verifyBox" class="msg info hidden">
+        <span data-i18n="verify_notice"></span>
+        <button class="btn secondary small" id="resendBtn" style="margin-left:8px" data-i18n="btn_resend"></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="earn_title"></h2>
+      <p id="earnIntro"></p>
+      <div class="progress"><div id="progressBar" style="width:0%"></div></div>
+      <p class="muted small" id="progressText"></p>
+
+      <ul class="rules small">
+        <li data-i18n="rule_own"></li>
+        <li id="ruleSharp"></li>
+        <li data-i18n="rule_people"></li>
+        <li><strong data-i18n="rule_no_ai"></strong></li>
+        <li data-i18n="rule_watermark"></li>
+        <li data-i18n="rule_original"></li>
+        <li data-i18n="rule_format"></li>
+        <li data-i18n="rule_review"></li>
+      </ul>
+
+      <form id="uploadForm">
+        <div class="grid2">
+          <div>
+            <label for="up-city" data-i18n="field_city"></label>
+            <input id="up-city" type="text" maxlength="120" data-i18n-placeholder="city_placeholder" required>
+          </div>
+          <div>
+            <label for="up-country" data-i18n="field_country"></label>
+            <input id="up-country" type="text" maxlength="80" data-i18n-placeholder="country_placeholder">
+          </div>
+        </div>
+        <label for="up-desc" data-i18n="field_desc"></label>
+        <input id="up-desc" type="text" maxlength="300" data-i18n-placeholder="desc_placeholder">
+        <label for="up-files" data-i18n="field_files"></label>
+        <input id="up-files" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+        <p></p>
+        <label class="inline"><input id="up-license" type="checkbox" required>
+          <span data-i18n-link="license_confirm" data-link-text="license_link" data-href="/licenta-fotografii.html"></span></label>
+        <p><button class="btn" type="submit" id="uploadBtn" data-i18n="btn_upload"></button></p>
+        <div id="uploadLog" class="small"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0" data-i18n="my_photos_title"></h2>
+        <button class="btn secondary small" id="refreshPhotos" data-i18n="btn_reload"></button>
+      </div>
+      <p class="muted small" data-i18n="status_help"></p>
+      <div class="photo-grid" id="photoGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- Limbă: aceeași ca în planificator (localStorage db_lang), altfel limba browserului ---
+const SUPPORTED = (typeof LANGUAGES !== 'undefined' ? LANGUAGES : [{ code: 'en', name: 'English' }]).map(l => l.code);
+function pickLang() {
+  const saved = localStorage.getItem('db_lang');
+  if (saved && SUPPORTED.includes(saved)) return saved;
+  const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  return SUPPORTED.includes(nav) ? nav : 'en';
+}
+let lang = pickLang();
+const tr = (key, vars) => t(lang, key, vars);
+
+let me = null;
+let account = null;
+let licenseVersion = null;
+let photoInfo = null;
+let pollTimer = null;
+const $ = (id) => document.getElementById(id);
+function show(el, on) { el.classList.toggle('hidden', !on); }
+
+// Text cu link: „... {link} ...” → text + <a> + text (fără HTML în traduceri)
+function renderLinkText(el) {
+  const parts = tr(el.dataset.i18nLink).split('{link}');
+  el.textContent = '';
+  el.append(parts[0] || '');
+  const a = document.createElement('a');
+  a.href = el.dataset.href;
+  a.target = '_blank';
+  a.textContent = tr(el.dataset.linkText);
+  el.append(a, parts.slice(1).join('') || '');
+}
+
+function applyI18n() {
+  document.documentElement.lang = lang;
+  document.title = tr('page_title_account') + ' — Drum bun';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = tr(el.dataset.i18nPlaceholder); });
+  document.querySelectorAll('[data-i18n-link]').forEach(renderLinkText);
+  if (account) {
+    const n = account.free_plans;
+    $('freeInfo').textContent = n > 1 ? tr('free_info_many', { n }) : n === 1 ? tr('free_info_one') : tr('free_info_none');
+    $('earnIntro').textContent = tr('earn_intro', { batch: account.photo_batch, reward: account.photo_reward });
+  }
+  $('ruleSharp').textContent = tr('rule_sharp', { min: photoInfo ? photoInfo.min_long : 1600 });
+  if (me) {
+    $('accAdminNote').textContent = me.is_admin ? tr('admin_note') : '';
+  }
+  if (photoInfo) renderPhotos();
+}
+
+// Mesaj de eroare tradus după codul primit de la server
+function errorText(data, status) {
+  if (data && data.code) {
+    const key = 'err_' + data.code;
+    const s = tr(key, data.vars);
+    if (s !== key) return s;
+  }
+  return (data && data.error) || tr('err_generic', { status });
+}
+
+function msg(text, kind) {
+  const box = $('globalMsg');
+  box.innerHTML = '';
+  if (!text) return;
+  const d = document.createElement('div');
+  d.className = 'msg ' + (kind || 'info');
+  d.textContent = text;
+  box.appendChild(d);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+async function api(path, opts = {}) {
+  const r = await fetch(path, {
+    method: opts.method || (opts.body ? 'POST' : 'GET'),
+    headers: opts.body ? { 'Content-Type': 'application/json' } : {},
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(errorText(data, r.status));
+  return data;
+}
+
+// --- Selector de limbă ---
+(() => {
+  const sel = $('langSelect');
+  for (const l of (typeof LANGUAGES !== 'undefined' ? LANGUAGES : [])) {
+    const o = document.createElement('option');
+    o.value = l.code;
+    o.textContent = (l.flag ? l.flag + ' ' : '') + l.name;
+    sel.appendChild(o);
+  }
+  sel.value = lang;
+  sel.onchange = () => {
+    lang = sel.value;
+    localStorage.setItem('db_lang', lang);
+    if (me) api('/api/auth/lang', { body: { lang } }).catch(() => {});
+    msg('');
+    applyI18n();
+  };
+})();
+
+async function loadMe() {
+  account = await api('/api/me');
+  me = account.user;
+  const params = new URLSearchParams(location.search);
+  const resetToken = params.get('reset');
+  show($('resetView'), !!resetToken && !me);
+  show($('authView'), !me && !resetToken);
+  show($('accountView'), !!me);
+  show($('logoutBtn'), !!me);
+  show($('adminLink'), !!(me && me.is_admin));
+  if (me) {
+    $('accEmail').textContent = me.email;
+    $('accCredits').textContent = me.is_admin ? '∞' : me.credits;
+    show($('verifyBox'), !me.email_verified);
+    if (me.lang !== lang) api('/api/auth/lang', { body: { lang } }).catch(() => {});
+    await loadPhotos();
+  }
+  applyI18n();
+}
+
+async function loadPhotos() {
+  photoInfo = await api('/api/photos/mine');
+  licenseVersion = photoInfo.license_version;
+  renderPhotos();
+  // Cât timp există poze în verificare automată, reîmprospătăm lista
+  clearTimeout(pollTimer);
+  if (photoInfo.photos.some(p => p.status === 'checking')) pollTimer = setTimeout(() => loadPhotos().catch(() => {}), 4000);
+}
+
+function renderPhotos() {
+  const data = photoInfo;
+  const done = data.approved % data.batch;
+  $('progressBar').style.width = (done / data.batch * 100) + '%';
+  $('progressText').textContent = tr('progress_text', { approved: data.approved, left: data.to_next_reward, reward: data.reward });
+  $('ruleSharp').textContent = tr('rule_sharp', { min: data.min_long });
+  const grid = $('photoGrid');
+  grid.innerHTML = '';
+  if (data.photos.length === 0) {
+    const p = document.createElement('p');
+    p.className = 'muted small';
+    p.textContent = tr('no_photos');
+    grid.appendChild(p);
+  }
+  for (const p of data.photos) {
+    const item = document.createElement('div');
+    item.className = 'photo-item';
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.src = p.image_url;
+    img.alt = p.city || '';
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + p.status;
+    badge.textContent = tr('status_' + p.status);
+    const place = document.createElement('div');
+    place.textContent = [p.city, p.country].filter(Boolean).join(', ');
+    meta.append(badge, place);
+    const reasons = (p.reject_codes || []).map(c => tr('reject_' + c));
+    if (p.reject_note) reasons.push(p.reject_note);
+    if (p.status === 'rejected' && reasons.length === 0) reasons.push(tr('reject_manual'));
+    if (reasons.length) {
+      const why = document.createElement('div');
+      why.className = 'muted';
+      why.textContent = reasons.join(' ');
+      meta.appendChild(why);
+    }
+    if (p.status !== 'approved') {
+      const del = document.createElement('button');
+      del.className = 'btn secondary small';
+      del.style.marginTop = '6px';
+      del.textContent = tr('btn_withdraw');
+      del.onclick = async () => {
+        if (!confirm(tr('confirm_withdraw'))) return;
+        try { await api('/api/photos/' + p.id, { method: 'DELETE' }); loadPhotos(); }
+        catch (e) { msg(e.message, 'error'); }
+      };
+      meta.appendChild(del);
+    }
+    item.append(img, meta);
+    grid.appendChild(item);
+  }
+}
+
+// --- Tabs ---
+document.querySelectorAll('.tab[data-tab]').forEach(tb => tb.onclick = () => {
+  document.querySelectorAll('.tab[data-tab]').forEach(x => x.classList.toggle('active', x === tb));
+  document.querySelectorAll('[data-pane]').forEach(p => show(p, p.dataset.pane === tb.dataset.tab));
+  msg('');
+});
+
+$('loginForm').onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await api('/api/auth/login', { body: { email: $('li-email').value, password: $('li-pass').value } });
+    msg('');
+    await loadMe();
+  } catch (err) { msg(err.message, 'error'); }
+};
+
+$('registerForm').onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await api('/api/auth/register', { body: { email: $('re-email').value, password: $('re-pass').value, accept_terms: $('re-terms').checked, lang } });
+    await loadMe();
+    msg(tr('msg_registered'), 'ok');
+  } catch (err) { msg(err.message, 'error'); }
+};
+
+$('forgotForm').onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await api('/api/auth/forgot', { body: { email: $('fo-email').value } });
+    msg(tr('msg_reset_sent'), 'ok');
+  } catch (err) { msg(err.message, 'error'); }
+};
+
+$('resetForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const token = new URLSearchParams(location.search).get('reset');
+  try {
+    await api('/api/auth/reset', { body: { token, password: $('rs-pass').value } });
+    history.replaceState(null, '', '/cont.html');
+    await loadMe();
+    msg(tr('msg_password_changed'), 'ok');
+  } catch (err) { msg(err.message, 'error'); }
+};
+
+$('logoutBtn').onclick = async () => {
+  await api('/api/auth/logout', { body: {} }).catch(() => {});
+  location.href = '/cont.html';
+};
+
+$('resendBtn').onclick = async () => {
+  try { await api('/api/auth/resend-verification', { body: {} }); msg(tr('msg_resent'), 'ok'); }
+  catch (err) { msg(err.message, 'error'); }
+};
+
+$('refreshPhotos').onclick = () => loadPhotos().catch(e => msg(e.message, 'error'));
+
+$('uploadForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const files = [...$('up-files').files];
+  if (!files.length) return;
+  const log = $('uploadLog');
+  log.innerHTML = '';
+  $('uploadBtn').disabled = true;
+  const enc = (s) => encodeURIComponent(s || '');
+  for (const f of files) {
+    const line = document.createElement('div');
+    line.textContent = '⏳ ' + tr('upload_progress', { name: f.name });
+    log.appendChild(line);
+    try {
+      const r = await fetch('/api/photos', {
+        method: 'POST',
+        headers: {
+          'Content-Type': f.type || 'image/jpeg',
+          'X-Photo-City': enc($('up-city').value),
+          'X-Photo-Country': enc($('up-country').value),
+          'X-Photo-Description': enc($('up-desc').value),
+          'X-License-Accept': enc(licenseVersion)
+        },
+        body: f
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(errorText(data, r.status));
+      line.textContent = '✓ ' + tr('upload_ok', { name: f.name });
+    } catch (err) {
+      line.textContent = '✗ ' + tr('upload_fail', { name: f.name, error: err.message });
+    }
+  }
+  $('uploadBtn').disabled = false;
+  $('up-files').value = '';
+  loadPhotos().catch(() => {});
+};
+
+applyI18n();
+// Mesaje după linkul de confirmare
+(() => {
+  const v = new URLSearchParams(location.search).get('verified');
+  if (v === '1') msg(tr('msg_verified'), 'ok');
+  if (v === 'invalid') msg(tr('msg_verify_invalid'), 'error');
+  if (v) history.replaceState(null, '', '/cont.html');
+})();
+
+loadMe().catch(e => msg(e.message, 'error'));
+</script>
+</body>
+</html>

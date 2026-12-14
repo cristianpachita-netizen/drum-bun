@@ -8,6 +8,9 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
 const UNSPLASH_ACCESS_KEY = process.env.UNSPLASH_ACCESS_KEY || '';
+// Opțional: cheie gratuită de la https://openchargemap.org (date mai bogate despre stațiile EV).
+// Fără ea, stațiile de încărcare vin din OpenStreetMap.
+const OPENCHARGEMAP_API_KEY = process.env.OPENCHARGEMAP_API_KEY || '';
 
 if (!ANTHROPIC_API_KEY) {
   console.error('\n⚠️  EROARE: variabila de mediu ANTHROPIC_API_KEY lipsește.');
@@ -19,10 +22,54 @@ if (!ANTHROPIC_API_KEY) {
 app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// === CONTURI, SOLD DE PLANURI, FOTOGRAFII ===
+const { authRouter, loadUser, requirePlanCredit, publicUser, FREE_PLANS, ACCOUNTS_REQUIRED } = require('./lib/auth');
+const { photosRouter, adminRouter, libraryRouter, resumePendingChecks, PHOTO_BATCH, PHOTO_REWARD } = require('./lib/photos');
+const { mailEnabled } = require('./lib/mailer');
+const { getEurostatPrices, costOfLivingPromptBlock, buildCostInfo } = require('./lib/eurostat-prices');
+const { getHotelRates, hotelRatesPromptBlock, hotelRatesEnabled, hotelRatesSandbox, REF_DAYS_AHEAD } = require('./lib/hotel-rates');
+const { roadChargeInfo, vignettePromptBlock } = require('./lib/vignettes');
+
+// Data plecării din formular (YYYY-MM-DD): acceptată doar între azi și peste un an.
+function parseDepartureDate(s) {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const d = new Date(s + 'T00:00:00Z');
+  if (isNaN(d)) return null;
+  const today = new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
+  const max = new Date(today); max.setUTCDate(max.getUTCDate() + 366);
+  return d >= today && d <= max ? s : null;
+}
+
+app.use((req, res, next) => { req.clientIp = getClientIP(req); next(); });
+// Protecție CSRF: POST-urile către /api acceptă doar JSON sau imagini. Un formular de pe alt site
+// nu poate trimite aceste tipuri fără acordul CORS al serverului (pe care nu-l dăm).
+app.use('/api', (req, res, next) => {
+  if (req.method === 'POST' && !req.is(['application/json', 'image/*'])) {
+    return res.status(415).json({ error: 'Content-Type must be application/json' });
+  }
+  next();
+});
+app.use(loadUser);
+app.use('/api/auth', authRouter);
+app.use('/api/photos', photosRouter);
+app.use('/api/admin', adminRouter);
+app.use('/api/library', libraryRouter);
+app.get('/api/me', (req, res) => {
+  res.json({
+    user: publicUser(req.user),
+    accounts_required: ACCOUNTS_REQUIRED,
+    free_plans: FREE_PLANS,
+    photo_batch: PHOTO_BATCH,
+    photo_reward: PHOTO_REWARD,
+    email_enabled: mailEnabled
+  });
+});
+
 // === RATE LIMITING (protecție creditele API) ===
 // Salvăm în memorie: { ip: { count, resetAt } } și { date: globalCount }
 const ipLimits = new Map();
-const PER_IP_DAILY_LIMIT = parseInt(process.env.RATE_LIMIT_PER_IP) || 3;
+// Planurile se plătesc acum din soldul contului; limita pe IP e doar o plasă anti-abuz.
+const PER_IP_DAILY_LIMIT = parseInt(process.env.RATE_LIMIT_PER_IP) || 50;
 const GLOBAL_DAILY_LIMIT = parseInt(process.env.RATE_LIMIT_GLOBAL) || 500;
 // IP-uri whitelisted (skip total rate limiting) — comma-separated în env var
 // Ex: WHITELIST_IPS=86.123.45.67,82.78.90.12
@@ -65,6 +112,7 @@ function rateLimit(req, res, next) {
   if (globalCount >= GLOBAL_DAILY_LIMIT) {
     return res.status(429).json({
       error: 'Limita zilnică globală atinsă. Încearcă mâine.',
+      code: 'global_limit',
       details: `Global limit: ${GLOBAL_DAILY_LIMIT}/day`,
       retry_after_seconds: Math.ceil((globalResetAt - now) / 1000)
     });
@@ -77,7 +125,9 @@ function rateLimit(req, res, next) {
   } else if (entry.count >= PER_IP_DAILY_LIMIT) {
     const hoursLeft = Math.ceil((entry.resetAt - now) / (60 * 60 * 1000));
     return res.status(429).json({
-      error: `Ai atins limita gratuită de ${PER_IP_DAILY_LIMIT} planuri pe zi. Resetare în ~${hoursLeft}h.`,
+      error: `Prea multe planuri generate de pe această rețea azi (${PER_IP_DAILY_LIMIT}). Resetare în ~${hoursLeft}h.`,
+      code: 'ip_limit',
+      vars: { n: PER_IP_DAILY_LIMIT, hours: hoursLeft },
       details: `Per-IP limit: ${PER_IP_DAILY_LIMIT}/day`,
       retry_after_seconds: Math.ceil((entry.resetAt - now) / 1000),
       limit_reached: true,
@@ -177,6 +227,10 @@ async function geocode(query, biasNear) {
     'GB','CH','NO','IS','UA','RS','BA','AL','MK','ME','MD','TR','LI','AD','MC','SM','VA'
   ]);
   const RANK_TYPES = { city: 5, town: 4, administrative: 3, village: 2, hamlet: 1 };
+  // Numele cerut trebuie să fie chiar numele locului, nu un nume alternativ:
+  // „Salzburg” e și numele german al Ocnei Sibiului; fără asta, apropierea de Arad o alegea pe ea.
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const wanted = norm(String(query).split(',')[0]);
 
   const scored = results.map(r => {
     const cc = (r.address && r.address.country_code || '').toUpperCase();
@@ -195,7 +249,11 @@ async function geocode(query, biasNear) {
       else if (approxKm < 600) proximityBonus = 0.3;
       else if (approxKm > 1000) proximityBonus = -0.5;
     }
-    return { r, score: importance + typeBonus * 0.05 + euBonus * 0.8 + proximityBonus };
+    const ownName = norm(r.name || String(r.display_name || '').split(',')[0]);
+    // „Cluj” → „Cluj-Napoca” contează ca potrivire (toate cuvintele cerute apar în nume)
+    const ownWords = new Set(ownName.split(' '));
+    const nameBonus = wanted && (ownName === wanted || wanted.split(' ').every(w => ownWords.has(w))) ? 1.5 : 0;
+    return { r, score: importance + typeBonus * 0.05 + euBonus * 0.8 + proximityBonus + nameBonus };
   });
   scored.sort((a, b) => b.score - a.score);
   const best = scored[0].r;
@@ -218,6 +276,198 @@ function extractCity(r) {
   return a.city || a.town || a.village || a.municipality || a.county || null;
 }
 
+// === PREȚURI REALE LA COMBUSTIBIL ȘI ELECTRICITATE ===
+// Sursa: fuel-prices.eu (CC BY 4.0), care preia:
+//  - EU Weekly Oil Bulletin (Comisia Europeană): medii naționale săptămânale benzină/motorină, UE-27;
+//  - Eurostat nrg_pc_204: prețul electricității casnice (semestrial).
+// Prețurile intră în prompt (ca modelul să calculeze costul combustibilului din date reale)
+// și în răspuns (plan.price_info), ca frontend-ul să le afișeze cu sursa.
+const FUEL_SNAPSHOT_URL = 'https://www.fuel-prices.eu/ai/snapshot.json';
+const FUEL_EV_URL = 'https://www.fuel-prices.eu/ev/?format=json';
+const FUEL_CACHE_TTL = 6 * 60 * 60 * 1000;      // datele se schimbă săptămânal
+const FUEL_RETRY_AFTER_FAIL = 10 * 60 * 1000;   // nu reîncercăm la fiecare plan dacă sursa e căzută
+const EV_BENCH_KWH_PER_100KM = 17;              // consumul folosit de sursă în tabelul „EV / 100 km”
+const fuelPriceCache = { data: null, fetchedAt: 0, failedAt: 0, pending: null };
+
+async function fetchJsonWithTimeout(url, ms = 10000, init = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(url, {
+      ...init,
+      signal: ctrl.signal,
+      headers: { 'User-Agent': 'DrumBun/1.8 (travel planner)', 'Accept': 'application/json', ...(init.headers || {}) }
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Până la 3 încercări: o conexiune întreruptă o dată („terminated”) nu mai lasă planurile fără prețuri.
+async function fetchJsonRetry(url, tries = 3) {
+  let lastErr;
+  for (let i = 0; i < tries; i++) {
+    // fuel-prices.eu trimite uneori gzip stricat (Node: „terminated”, Z_DATA_ERROR) → cerem necomprimat
+    try { return await fetchJsonWithTimeout(url, 10000, { headers: { 'Accept-Encoding': 'identity' } }); }
+    catch (e) { lastErr = e; if (i < tries - 1) await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
+  }
+  throw lastErr;
+}
+
+// Ultimele prețuri bune, salvate pe disc: rezervă când sursa nu răspunde (și după repornire).
+const FUEL_DISK_CACHE = path.join(__dirname, 'data', 'fuel-prices.json');
+function readFuelDiskCache() {
+  try { const d = JSON.parse(require('fs').readFileSync(FUEL_DISK_CACHE, 'utf8')); return d && d.countries ? d : null; }
+  catch (_) { return null; }
+}
+function writeFuelDiskCache(d) {
+  try { require('fs').writeFileSync(FUEL_DISK_CACHE, JSON.stringify(d)); }
+  catch (e) { console.warn('⚠ Fuel cache write failed:', e.message); }
+}
+
+async function loadFuelPrices() {
+  const [snapRes, evRes] = await Promise.allSettled([
+    fetchJsonRetry(FUEL_SNAPSHOT_URL),
+    fetchJsonRetry(FUEL_EV_URL)
+  ]);
+  const countries = {};
+  const blank = (cc, name) => ({
+    cc, name, week: null, petrol_eur: null, diesel_eur: null, kwh_home_eur: null,
+    currency: null, petrol_local: null, diesel_local: null, source_url: null
+  });
+  let week = null, euAvg = null;
+
+  if (snapRes.status === 'fulfilled' && snapRes.value && snapRes.value.weekly_bulletin) {
+    const wb = snapRes.value.weekly_bulletin;
+    week = wb.week || null;
+    euAvg = { petrol_eur: wb.eu_mean_petrol_E5_eur ?? null, diesel_eur: wb.eu_mean_diesel_B7_eur ?? null };
+    for (const c of wb.countries || []) {
+      if (!c.cc) continue;
+      countries[c.cc] = {
+        ...blank(c.cc, c.country),
+        week: c.week || week,
+        petrol_eur: c.petrol_E5_eur ?? null,
+        diesel_eur: c.diesel_B7_eur ?? null,
+        currency: c.currency || 'EUR',
+        petrol_local: c.petrol_E5_local ?? null,
+        diesel_local: c.diesel_B7_local ?? null,
+        source_url: c.url ? 'https://www.fuel-prices.eu' + c.url : null
+      };
+    }
+  } else {
+    console.warn('⚠ Fuel price snapshot unavailable:', snapRes.reason ? snapRes.reason.message : 'bad format');
+    // Folosim ultimele prețuri bune la benzină/motorină de pe disc (curentul vine proaspăt mai jos)
+    const disk = readFuelDiskCache();
+    if (disk && disk.week) {
+      week = disk.week;
+      euAvg = disk.eu_avg || null;
+      for (const [cc, c] of Object.entries(disk.countries)) {
+        if (c.petrol_eur != null || c.diesel_eur != null) countries[cc] = { ...c, kwh_home_eur: null };
+      }
+      console.warn(`  → folosesc prețurile salvate din săptămâna ${disk.week}`);
+    }
+  }
+
+  if (evRes.status === 'fulfilled' && evRes.value && evRes.value.fp && evRes.value.fp.table) {
+    // Rânduri: [Country, ISO, Petrol/100km, Diesel/100km, EV/100km, ...]; EV/100km = 17 kWh × preț casnic
+    for (const row of evRes.value.fp.table.rows || []) {
+      const [name, cc, , , ev100] = row;
+      const m = String(ev100 || '').match(/(\d+(?:\.\d+)?)/);
+      if (!cc || !m) continue;
+      if (!countries[cc]) countries[cc] = blank(cc, name);
+      countries[cc].kwh_home_eur = Math.round(parseFloat(m[1]) / EV_BENCH_KWH_PER_100KM * 1000) / 1000;
+    }
+  } else {
+    console.warn('⚠ EV electricity prices unavailable:', evRes.reason ? evRes.reason.message : 'bad format');
+  }
+
+  if (Object.keys(countries).length === 0) return null;
+  return {
+    // false = lipsește sursa principală (benzină/motorină proaspete): reîncercăm curând, nu peste 6h
+    complete: snapRes.status === 'fulfilled' && evRes.status === 'fulfilled' && !!week,
+    week,
+    eu_avg: euAvg,
+    countries,
+    source: {
+      name: 'EU Weekly Oil Bulletin (European Commission) + Eurostat, via fuel-prices.eu',
+      url: 'https://www.fuel-prices.eu/',
+      license: 'CC BY 4.0'
+    },
+    fetched_at: new Date().toISOString()
+  };
+}
+
+// Returnează prețurile din cache (reîmprospătate la 6h) sau null dacă sursa nu e disponibilă.
+// Nu aruncă niciodată: planul se generează și fără prețuri.
+async function getFuelPrices() {
+  const now = Date.now();
+  if (fuelPriceCache.data && now - fuelPriceCache.fetchedAt < FUEL_CACHE_TTL) return fuelPriceCache.data;
+  if (now - fuelPriceCache.failedAt < FUEL_RETRY_AFTER_FAIL) return fuelPriceCache.data || readFuelDiskCache();
+  if (!fuelPriceCache.pending) {
+    fuelPriceCache.pending = loadFuelPrices()
+      .then(d => {
+        if (d) {
+          fuelPriceCache.data = d;
+          if (d.complete) { fuelPriceCache.fetchedAt = Date.now(); writeFuelDiskCache(d); }
+          else fuelPriceCache.failedAt = Date.now(); // date incomplete: le folosim, dar reîncercăm peste 10 min
+        } else {
+          fuelPriceCache.failedAt = Date.now();
+          fuelPriceCache.data = fuelPriceCache.data || readFuelDiskCache();
+        }
+        return fuelPriceCache.data;
+      })
+      .catch(e => {
+        console.warn('⚠ Fuel prices load failed:', e.message);
+        fuelPriceCache.failedAt = Date.now();
+        return fuelPriceCache.data;
+      })
+      .finally(() => { fuelPriceCache.pending = null; });
+  }
+  return fuelPriceCache.pending;
+}
+
+// Text pentru prompt: prețurile tuturor țărilor (UE-27 + câteva cu electricitate), ~1 rând compact.
+function fuelPricesPromptBlock(prices, vehicle, currency, fuelFactor) {
+  if (!prices || vehicle === 'public') return '';
+  const rows = Object.values(prices.countries)
+    .sort((a, b) => a.cc.localeCompare(b.cc))
+    .map(c => {
+      const parts = [];
+      if (c.petrol_eur != null) parts.push(`petrol ${c.petrol_eur.toFixed(3)}`);
+      if (c.diesel_eur != null) parts.push(`diesel ${c.diesel_eur.toFixed(3)}`);
+      if (c.kwh_home_eur != null) parts.push(`electricity ${c.kwh_home_eur.toFixed(3)}/kWh`);
+      return parts.length ? `${c.cc}: ${parts.join(', ')}` : null;
+    })
+    .filter(Boolean);
+  if (rows.length === 0) return '';
+  const consumption = vehicle === 'electric'
+    ? '~18 kWh/100 km; on the road most energy comes from public DC fast chargers, which typically cost 2-3x the household price listed'
+    : vehicle === 'diesel' ? '~6 L/100 km diesel' : '~7 L/100 km petrol';
+  return `
+
+REAL CURRENT FUEL PRICES — official national averages in EUR per litre (electricity: household EUR/kWh incl. taxes)${prices.week ? `, week of ${prices.week}` : ''}. Source: EU Weekly Oil Bulletin + Eurostat.
+${rows.join(' | ')}
+Use THESE prices for "fuel_cost" and budget.breakdown.fuel: km driven in each country × consumption (${consumption}) × vehicle multiplier ${fuelFactor} × that country's price, converted to ${currency}. For countries not listed (e.g. CH, NO, GB, RS, TR, BA, MD) use your best current estimate. In budget.breakdown.fuel.note say briefly that it uses current official average prices.`;
+}
+
+// Țările de pe traseu (în ordine), cu prețurile lor; țările fără date apar cu missing: true.
+function buildPriceInfo(prices, codes) {
+  if (!prices) return null;
+  const alias = { UK: 'GB', EL: 'GR' };
+  const seen = new Set();
+  const countries = [];
+  for (const raw of codes) {
+    let cc = String(raw || '').trim().toUpperCase();
+    cc = alias[cc] || cc;
+    if (!/^[A-Z]{2}$/.test(cc) || seen.has(cc)) continue;
+    seen.add(cc);
+    countries.push(prices.countries[cc] ? { ...prices.countries[cc] } : { cc, missing: true });
+  }
+  return { week: prices.week, eu_avg: prices.eu_avg, source: prices.source, fetched_at: prices.fetched_at, countries };
+}
+
 app.post('/api/geocode', async (req, res) => {
   try {
     const { query } = req.body;
@@ -238,7 +488,7 @@ function parsePlanText(text) {
   try { return JSON.parse(match[0]); } catch (e) { return null; }
 }
 
-app.post('/api/generate-plan', rateLimit, async (req, res) => {
+app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) => {
   try {
     const {
       from, to, hours, budget, vehicle, vehicle_type, interests, mode, language, adults, children, waypoints,
@@ -248,8 +498,11 @@ app.post('/api/generate-plan', rateLimit, async (req, res) => {
       stay,
       inbound,
       // Road trip nou: doar zile totale + waypoints opționale
-      road_trip_days
+      road_trip_days,
+      // Data plecării (opțională, YYYY-MM-DD): prețuri exacte la hoteluri, vinietele valabile atunci
+      departure_date
     } = req.body;
+    const departureDate = parseDepartureDate(departure_date);
 
     if (!from || !interests || !Array.isArray(interests) || interests.length === 0) {
       return res.status(400).json({ error: 'Missing params: from, interests required' });
@@ -625,7 +878,7 @@ Respond ONLY with valid JSON:
       "name": "City", "role": "stop|destination", "duration_min": <num>,
       "distance_from_origin_km": <num>,
       "lat": <num>, "lng": <num>,
-      "country": "Country name", "currency": "Currency code",
+      "country": "Country name", "country_code": "ISO 3166-1 alpha-2, e.g. RO", "name_en": "City name in English", "currency": "Currency code",
       "reason": "In ${langName}",
       "categories": {
         "${interests[0]}": [
@@ -1005,7 +1258,7 @@ Respond ONLY with valid JSON:
       "cities": [
         {
           "name": "City", "role": "start|stop|overnight|destination",
-          "lat": <num>, "lng": <num>, "country": "...",
+          "lat": <num>, "lng": <num>, "country": "...", "country_code": "ISO 3166-1 alpha-2", "name_en": "City name in English",
           "duration_min": <num>, "distance_from_previous_km": <num>, "drive_hours_from_previous": <num>,
           "reason": "Short reason in ${langName}",
           "categories": {
@@ -1131,6 +1384,9 @@ OUTPUT LENGTH LIMITS (revised — more generous to allow specificity):
           + '\n\nYou MUST include each of these waypoints as a "cities" entry, IN THE SAME ORDER. You may add 1-2 additional stops between them only if it adds clear value, but the user-requested waypoints are non-negotiable.'
         : '';
 
+      // Limita de orașe (ca în ramura cu segmente): opririle cerute + start/destinație + câteva sugestii
+      const maxCitiesLimit = Math.min(15, Math.max(6, waypointGeos.length + 2 + 4));
+
       // GEOGRAPHIC CORRIDOR: punctele reale pe care ruta trece, ca să nu inventeze orașe în deviere
       const corridorHint = routeAnchors.length > 0
         ? `\n\nCRITICAL — GEOGRAPHIC CORRIDOR: The real road route passes through these geographic areas (in order, sampled at 25%, 50%, 75% of the way):
@@ -1151,7 +1407,7 @@ When picking intermediate stops/cities, you MUST choose ones that are ON OR VERY
 
       prompt = `You are a local European travel guide with deep knowledge of all EU countries and major European destinations.
 
-Plan trip from ${fromContext} to ${toContext}.${waypointsContext}${osrmAnchor}${corridorHint}${crossBorderHint}${exactPointHint}
+Plan trip from ${fromContext} to ${toContext}.${waypointsContext}${osrmDistanceKm ? `\n\nREAL ROAD DISTANCE (OSRM): ${Math.round(osrmDistanceKm)} km, about ${osrmDurationHours ? osrmDurationHours.toFixed(1) : '?'} h of pure driving. Use this, not an estimate.` : ''}${corridorHint}${crossBorderHint}${exactPointHint}
 
 CRITICAL LANGUAGE INSTRUCTION: Respond entirely in ${langName}. ALL text content (narrative, descriptions, tips, reasons, trip type label, schedule activities, etc.) MUST be in ${langName}. Only JSON keys stay in English.
 
@@ -1248,7 +1504,7 @@ Respond ONLY with valid JSON:
       "duration_min": <num>, "distance_from_origin_km": <num>, "distance_from_previous_km": <num>,
       "drive_hours_from_previous": <num>,
       "lat": <num>, "lng": <num>,
-      "country": "Country name", "currency": "Currency code",
+      "country": "Country name", "country_code": "ISO 3166-1 alpha-2, e.g. RO", "name_en": "City name in English", "currency": "Currency code",
       "reason": "Why included (in ${langName})",
       "categories": {
         "${interests[0]}": [
@@ -1279,6 +1535,49 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
 - These limits exist to fit in token budget, but you MUST deliver the requested number of trip days regardless.`;
     }
 
+    // Prețuri reale la combustibil/electricitate (cache 6h; null dacă sursa nu răspunde)
+    const fuelPrices = await getFuelPrices();
+    prompt += fuelPricesPromptBlock(
+      fuelPrices, vehicle,
+      mode === 'around' ? fromCurrency : budgetCurrency,
+      vehicleProfile.fuel_factor
+    );
+    // Niveluri oficiale de preț pe țări (Eurostat) pentru mâncare, cazare, transport (cache 24h + disc)
+    const costLevels = await getEurostatPrices();
+    prompt += costOfLivingPromptBlock(costLevels);
+
+    // Prețuri reale la hoteluri (LiteAPI) pentru orașele de noapte cunoscute dinainte.
+    // Nu pentru rulotă (acolo se doarme la camping) și nu pentru excursii fără noapte.
+    let hotelRates = [];
+    if (hotelRatesEnabled && useSegments && vType !== 'caravan' && !isDayTrip) {
+      const targets = [];
+      const place = (g, extra) => g && typeof g.lat === 'number'
+        ? { name: g.city || g.query || g.display_name, lat: g.lat, lng: g.lng, country_code: g.country_code, ...extra } : null;
+      if (trip_structure === 'roadtrip') {
+        [...(outboundWPGeos || []), ...(inboundWPGeos || [])].forEach((g, i) => targets.push(place(g, { nights: 1, day_offset: i })));
+      } else if (stayNights > 0) {
+        targets.push(place(toGeo, { nights: stayNights, day_offset: Math.max(0, outboundDays - 1) }));
+      }
+      if (targets.filter(Boolean).length) {
+        const t0 = Date.now();
+        hotelRates = await getHotelRates(targets.filter(Boolean), { adults: numAdults, children: numChildren, startDate: departureDate });
+        console.log(`🏨 LiteAPI: ${hotelRates.map(r => `${r.place} ${r.hotels_found} hoteluri ~${r.per_night_eur.median}€/noapte`).join(', ') || 'nimic'} (${Date.now() - t0} ms)`);
+        prompt += hotelRatesPromptBlock(hotelRates, budgetCurrency);
+      }
+    }
+
+    // Data călătoriei și vinietele valabile atunci (prețurile oficiale; nu pentru transport public)
+    const tripStartDate = departureDate || (() => {
+      const d = new Date(); d.setUTCDate(d.getUTCDate() + REF_DAYS_AHEAD); return d.toISOString().slice(0, 10);
+    })();
+    const tripDaysForCharges = useSegments
+      ? (trip_structure === 'roadtrip' ? (road_trip_days || 7) : Math.max(1, totalTripDays || 1))
+      : Math.max(1, Math.ceil((Number(hours) || 24) / 24));
+    if (departureDate) {
+      prompt += `\n\nTRAVEL DATES: the trip starts on ${departureDate}. Take the season, weather, daylight, opening periods and typical prices of that time of year into account.`;
+    }
+    if (vehicle !== 'public') prompt += vignettePromptBlock(tripDaysForCharges, tripStartDate);
+
     // Estimăm complexitatea pentru a decide max_tokens optim
     // Pentru road trip cu multe orașe trebuie mai mult spațiu
     const numCities = (outboundWPGeos?.length || 0) + (inboundWPGeos?.length || 0) + 2;
@@ -1301,6 +1600,7 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
     let data, text, stopReason;
     let parsedPlan = null;
     let attemptCount = 0;
+    let planCostUsd = 0; // suma tuturor încercărilor (inclusiv reîncercările)
     const MAX_ATTEMPTS = 3;
     let currentMaxTokens = estimatedMaxTokens;
 
@@ -1370,6 +1670,16 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
 
         data = await response.json();
         stopReason = data.stop_reason;
+        // Costul real al apelului (USD per milion de tokeni: Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50)
+        if (data.usage) {
+          const rates = String(data.model || modelToUse).includes('haiku') ? [0.10, 0.50] : [2, 10];
+          const u = data.usage;
+          const inTok = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0);
+          const outTok = u.output_tokens || 0;
+          const cost = (inTok * rates[0] + outTok * rates[1]) / 1e6;
+          planCostUsd += cost;
+          console.log(`💲 ${data.model || modelToUse}: ${inTok} in + ${outTok} out = $${cost.toFixed(4)} (plan total $${planCostUsd.toFixed(4)})`);
+        }
         // Citim blocurile după tip: răspunsul poate începe cu blocuri "thinking"
         text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
         const usage = data.usage || {};
@@ -1711,6 +2021,26 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
       }
     }
 
+    // Țările de pe traseu, în ordine, cu prețurile lor reale (pentru afișare în frontend)
+    {
+      const codes = [fromGeo && fromGeo.country_code];
+      if (Array.isArray(plan.segments)) {
+        for (const seg of plan.segments) for (const c of (seg.cities || [])) codes.push(c.country_code);
+      }
+      for (const c of (plan.cities || [])) codes.push(c.country_code);
+      for (const g of [...(outboundWPGeos || []), ...(inboundWPGeos || [])]) codes.push(g && g.country_code);
+      codes.push(toGeo && toGeo.country_code);
+      plan.price_info = buildPriceInfo(fuelPrices, codes);
+      if (plan.price_info) {
+        plan.price_info.trip_days = tripDaysForCharges;
+        plan.price_info.trip_start = tripStartDate;
+        plan.price_info.exact_dates = !!departureDate;
+        for (const c of plan.price_info.countries) c.road_charge = roadChargeInfo(c.cc, tripDaysForCharges, tripStartDate);
+      }
+      plan.cost_info = buildCostInfo(costLevels, codes);
+      if (hotelRates.length) plan.hotel_rates = hotelRates;
+    }
+
     res.json({
       plan,
       geocoding: { from: fromGeo, to: toGeo, waypoints: outboundWPGeos, waypoints_inbound: inboundWPGeos },
@@ -1740,6 +2070,184 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
     console.error('Server error:', e);
     res.status(500).json({ error: e.message });
   }
+});
+
+// === STAȚII DIN APROPIERE (încărcare electrică / benzinării) ===
+// GET /api/stations?lat=..&lng=..&type=ev|fuel[&radius=km]
+// EV: Open Charge Map dacă există OPENCHARGEMAP_API_KEY în .env, altfel OpenStreetMap (Overpass).
+// Benzinării: OpenStreetMap (Overpass). Prețurile pe stație nu sunt aici — pentru ele frontend-ul
+// trimite la site-urile naționale de prețuri.
+const STATION_CACHE_TTL = 24 * 60 * 60 * 1000;
+const stationCache = new Map();
+// Overpass e doar rezervă: serverele publice sunt des supraîncărcate (decembrie 2026: 502/504).
+const OVERPASS_ENDPOINTS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
+];
+
+// Puterea maximă (kW) din tag-urile OSM socket:*:output (ex. "150" sau "150 kW")
+function maxSocketKw(tags) {
+  let maxKw = null;
+  for (const [k, v] of Object.entries(tags || {})) {
+    if (/^socket:[^:]+:output$/.test(k)) {
+      const kw = parseFloat(String(v).replace(',', '.'));
+      if (!isNaN(kw) && (maxKw == null || kw > maxKw)) maxKw = kw;
+    }
+  }
+  return maxKw;
+}
+
+// Sursa principală fără cheie: căutarea Nominatim după amenity, într-un dreptunghi în jurul punctului.
+// (Aceeași instanță Nominatim folosită la geocoding; max 40 rezultate, cache 24h pe server.)
+async function stationsFromNominatim(lat, lng, type, radiusKm) {
+  const dLat = radiusKm / 111;
+  const dLng = radiusKm / (111 * Math.max(0.2, Math.cos(lat * Math.PI / 180)));
+  const viewbox = [lng - dLng, lat + dLat, lng + dLng, lat - dLat].map(n => n.toFixed(5)).join(',');
+  const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&bounded=1&limit=40&extratags=1&addressdetails=1'
+    + `&amenity=${type === 'ev' ? 'charging_station' : 'fuel'}&viewbox=${viewbox}`;
+  const data = await fetchJsonWithTimeout(url, 15000);
+  if (!Array.isArray(data)) throw new Error('unexpected Nominatim response');
+  return data.map(r => {
+    const t = r.extratags || {};
+    if (t.access === 'private' || t.access === 'no') return null;
+    const a = r.address || {};
+    return {
+      name: r.name || t.brand || t.operator || null,
+      operator: t.operator || t.brand || t.network || null,
+      lat: parseFloat(r.lat), lng: parseFloat(r.lon),
+      address: [a.road, a.house_number, a.city || a.town || a.village].filter(Boolean).join(' ') || null,
+      max_kw: maxSocketKw(t),
+      points: t.capacity ? parseInt(t.capacity) || null : null,
+      cost: t.charge || (t.fee === 'no' ? 'free' : null),
+      opening_hours: t.opening_hours || null
+    };
+  }).filter(s => s && isFinite(s.lat) && isFinite(s.lng));
+}
+
+function distanceKm(lat1, lng1, lat2, lng2) {
+  const toRad = (d) => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+async function stationsFromOverpass(lat, lng, type, radiusKm) {
+  const amenity = type === 'ev' ? 'charging_station' : 'fuel';
+  const query = `[out:json][timeout:20];nwr["amenity"="${amenity}"](around:${Math.round(radiusKm * 1000)},${lat},${lng});out center 60;`;
+  let lastErr;
+  for (const endpoint of OVERPASS_ENDPOINTS) {
+    try {
+      const data = await fetchJsonWithTimeout(endpoint, 25000, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'data=' + encodeURIComponent(query)
+      });
+      if (!Array.isArray(data.elements)) throw new Error('unexpected Overpass response');
+      return data.elements.map(el => {
+        const t = el.tags || {};
+        const sLat = el.lat ?? el.center?.lat, sLng = el.lon ?? el.center?.lon;
+        if (sLat == null || sLng == null) return null;
+        if (t.access === 'private' || t.access === 'no') return null;
+        const maxKw = maxSocketKw(t);
+        return {
+          name: t.name || t.brand || t.operator || null,
+          operator: t.operator || t.brand || t.network || null,
+          lat: sLat, lng: sLng,
+          address: [t['addr:street'], t['addr:housenumber'], t['addr:city']].filter(Boolean).join(' ') || null,
+          max_kw: maxKw,
+          points: t.capacity ? parseInt(t.capacity) || null : null,
+          cost: t['charge'] || (t.fee === 'no' ? 'free' : null),
+          opening_hours: t.opening_hours || null
+        };
+      }).filter(Boolean);
+    } catch (e) {
+      lastErr = e;
+      console.warn(`⚠ Overpass ${endpoint} failed: ${e.message}`);
+    }
+  }
+  throw lastErr || new Error('Overpass unavailable');
+}
+
+async function stationsFromOpenChargeMap(lat, lng, radiusKm) {
+  const url = 'https://api.openchargemap.io/v3/poi/?output=json&compact=false&verbose=false&maxresults=40'
+    + `&latitude=${lat}&longitude=${lng}&distance=${radiusKm}&distanceunit=KM`;
+  const data = await fetchJsonWithTimeout(url, 15000, { headers: { 'X-API-Key': OPENCHARGEMAP_API_KEY } });
+  if (!Array.isArray(data)) throw new Error('unexpected Open Charge Map response');
+  return data.map(p => {
+    const a = p.AddressInfo || {};
+    if (a.Latitude == null || a.Longitude == null) return null;
+    const kws = (p.Connections || []).map(c => c.PowerKW).filter(n => typeof n === 'number');
+    return {
+      name: a.Title || null,
+      operator: (p.OperatorInfo && p.OperatorInfo.Title) || null,
+      lat: a.Latitude, lng: a.Longitude,
+      address: [a.AddressLine1, a.Town].filter(Boolean).join(', ') || null,
+      max_kw: kws.length ? Math.max(...kws) : null,
+      points: p.NumberOfPoints || null,
+      cost: p.UsageCost || null,
+      opening_hours: null
+    };
+  }).filter(Boolean);
+}
+
+app.get('/api/stations', async (req, res) => {
+  const lat = parseFloat(req.query.lat), lng = parseFloat(req.query.lng);
+  const type = req.query.type === 'fuel' ? 'fuel' : 'ev';
+  const radiusKm = Math.max(1, Math.min(20, parseFloat(req.query.radius) || 5));
+  if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+    return res.status(400).json({ error: 'lat/lng required' });
+  }
+  const useOcm = type === 'ev' && !!OPENCHARGEMAP_API_KEY;
+  const key = `${type}:${lat.toFixed(2)}:${lng.toFixed(2)}:${radiusKm}`;
+  const cached = stationCache.get(key);
+  if (cached && Date.now() - cached.at < STATION_CACHE_TTL) return res.json(cached.body);
+
+  try {
+    let raw = null, source = 'OpenStreetMap';
+    if (useOcm) {
+      raw = await stationsFromOpenChargeMap(lat, lng, radiusKm).catch(e => {
+        console.warn('⚠ Open Charge Map failed, falling back to OpenStreetMap:', e.message);
+        return null;
+      });
+      if (raw) source = 'Open Charge Map';
+    }
+    if (!raw) {
+      raw = await stationsFromNominatim(lat, lng, type, radiusKm).catch(e => {
+        console.warn('⚠ Nominatim stations failed, trying Overpass:', e.message);
+        return null;
+      });
+    }
+    if (!raw) raw = await stationsFromOverpass(lat, lng, type, radiusKm);
+    const stations = raw
+      .map(s => ({ ...s, distance_km: Math.round(distanceKm(lat, lng, s.lat, s.lng) * 10) / 10 }))
+      .filter(s => s.distance_km <= radiusKm)
+      .sort((a, b) => a.distance_km - b.distance_km)
+      .slice(0, 15);
+    const body = {
+      type, radius_km: radiusKm, source,
+      attribution: source === 'OpenStreetMap' ? '© OpenStreetMap contributors (ODbL)' : 'Open Charge Map (CC BY 4.0)',
+      stations
+    };
+    stationCache.set(key, { at: Date.now(), body });
+    res.json(body);
+  } catch (e) {
+    console.error('Stations error:', e.message);
+    res.status(502).json({ error: 'Serviciul de hărți nu răspunde acum. Încearcă din nou peste un minut.' });
+  }
+});
+
+// Prețurile curente pe țară (toată lista), pentru frontend sau verificare manuală
+app.get('/api/prices', async (req, res) => {
+  const prices = await getFuelPrices();
+  if (!prices) return res.status(503).json({ error: 'Fuel prices unavailable' });
+  res.json(prices);
+});
+
+// Nivelurile de preț pe țări (Eurostat), pentru verificare manuală
+app.get('/api/cost-levels', async (req, res) => {
+  const d = await getEurostatPrices();
+  if (!d) return res.status(503).json({ error: 'Eurostat prices unavailable' });
+  res.json(d);
 });
 
 // Endpoint pentru a verifica quota curentă (folosit de frontend să afișeze "ai mai N planuri")
@@ -1859,7 +2367,17 @@ app.get('/api/quota', (req, res) => {
 const server = app.listen(PORT, () => {
   console.log(`\n✓ Drum bun v1.8.2 rulează pe http://localhost:${PORT}`);
   console.log(`  Hibrid Sonnet/Haiku (>9 zile) + PDF cu Unsplash + toate fix-urile v1.8.1`);
-  console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi, Unsplash: ${UNSPLASH_ACCESS_KEY ? '✓' : '✗'}`);
+  console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi, Unsplash: ${UNSPLASH_ACCESS_KEY ? '✓' : '✗'}, Open Charge Map: ${OPENCHARGEMAP_API_KEY ? '✓' : '✗ (stații EV din OpenStreetMap)'}`);
+  console.log(ACCOUNTS_REQUIRED ? '  Planuri: cont + sold obligatorii' : '  ⚠ Planuri FĂRĂ cont și fără limită (ACCOUNTS_REQUIRED=0 în .env)');
+  console.log(`  Conturi: ${FREE_PLANS} plan(uri) gratuite la confirmare, ${PHOTO_REWARD} planuri / ${PHOTO_BATCH} fotografii aprobate; email: ${mailEnabled ? '✓ Brevo' : '✗ (linkurile apar în consolă)'}; admini: ${(process.env.ADMIN_EMAILS || '').split(',').filter(Boolean).length}`);
+  resumePendingChecks();
+  getFuelPrices().then(p => console.log(p
+    ? `  Prețuri combustibil: ${Object.keys(p.countries).length} țări, săptămâna ${p.week || '?'}`
+    : '  ⚠ Prețuri combustibil indisponibile momentan (planurile folosesc estimări)'));
+  console.log(`  Prețuri hoteluri (LiteAPI): ${hotelRatesEnabled ? (hotelRatesSandbox ? '✓ sandbox (date de test)' : '✓ live') : '✗ (LITEAPI_KEY lipsește din .env)'}`);
+  getEurostatPrices().then(d => console.log(d
+    ? `  Niveluri de preț Eurostat: ${Object.keys(d.countries).length} țări, an ${d.pli_year}, scumpiri până la ${d.latest_month}`
+    : '  ⚠ Niveluri de preț Eurostat indisponibile (planurile folosesc estimări)'));
   console.log(`  Apasă Ctrl+C pentru a opri serverul.\n`);
 });
 

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum bun</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cont.css">
+<script src="/translations.js"></script>
+<script src="/i18n-account.js"></script>
+</head>
+<body>
+<div class="wrap narrow legal" style="max-width:760px">
+  <div class="topbar">
+    <a class="brand" href="/">Drum bun</a>
+    <div class="row">
+      <select id="langSelect" aria-label="Language" style="width:auto"></select>
+      <a class="btn secondary small" href="/cont.html" id="accountLink"></a>
+    </div>
+  </div>
+
+  <!-- De eliminat înainte de lansare, după verificarea avocatului -->
+  <div class="draft-note">CIORNĂ, de verificat de un avocat înainte de lansare. Completează datele marcate cu [ ].</div>
+
+  <p class="muted small" id="translationNote"></p>
+  <div id="doc"></div>
+</div>
+<script>
+// Textul documentului e în /legal/termeni.<limbă>.html; versiunea română este cea originală.
+const SUPPORTED = (typeof LANGUAGES !== 'undefined' ? LANGUAGES : []).map(l => l.code);
+function pickLang() {
+  const saved = localStorage.getItem('db_lang');
+  if (saved && SUPPORTED.includes(saved)) return saved;
+  const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  return SUPPORTED.includes(nav) ? nav : 'en';
+}
+let lang = pickLang();
+
+async function load() {
+  document.documentElement.lang = lang;
+  document.getElementById('accountLink').textContent = t(lang, 'account_open');
+  const note = document.getElementById('translationNote');
+  note.textContent = t(lang, 'legal_translation_note');
+  let html = null;
+  for (const l of [lang, 'en', 'ro']) {
+    const r = await fetch('/legal/termeni.' + l + '.html');
+    if (r.ok) { html = await r.text(); break; }
+  }
+  const box = document.getElementById('doc');
+  box.innerHTML = html || '';
+  const h1 = box.querySelector('h1');
+  document.title = (h1 ? h1.textContent + ' — ' : '') + 'Drum bun';
+}
+
+const sel = document.getElementById('langSelect');
+for (const l of (typeof LANGUAGES !== 'undefined' ? LANGUAGES : [])) {
+  const o = document.createElement('option');
+  o.value = l.code;
+  o.textContent = (l.flag ? l.flag + ' ' : '') + l.name;
+  sel.appendChild(o);
+}
+sel.value = lang;
+sel.onchange = () => { lang = sel.value; localStorage.setItem('db_lang', lang); load(); };
+load();
+</script>
+</body>
+</html>

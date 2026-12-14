@@ -15,7 +15,8 @@
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
 <script src="translations.js"></script>
-<script src="image-map.js"></script>
+<script src="i18n-account.js"></script>
+<script src="i18n-prices.js"></script>
 <style>
 :root {
   /* Paletă "Cozy Mediteranean" — fundal crem cu accente coral și măsliniu */
@@ -435,7 +436,17 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
   100% { background-position: -200% 0; }
 }
 
+/* Fotografiile Drum bun ale fiecărui oraș din plan */
+.city-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 18px 0 8px; }
+.city-photos figure { margin: 0; position: relative; border-radius: 8px; overflow: hidden; background: var(--bg-warm); }
+.city-photos img { display: block; width: 100%; height: 190px; object-fit: cover; cursor: zoom-in; }
+.city-photos figcaption { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,0.5); color: #fff; font: 11px 'Inter', sans-serif; }
+.city-photos.one img { height: 300px; }
+.route-photos { margin: 28px 0; }
+.route-photos-title { font-size: 22px; font-weight: 400; margin: 0 0 4px; }
+
 @media (max-width: 600px) {
+  .city-photos img, .city-photos.one img { height: 180px; }
   .cover-photo { max-height: 220px; }
   .cover-photo-loading { height: 180px; }
   .cover-photo-credit { font-size: 10px; padding: 3px 8px; }
@@ -832,8 +843,29 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
 .fuel-station-location { font-size: 12px; color: var(--ink-faint); margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; }
 .fuel-station-tip { font-size: 13px; color: var(--ink); line-height: 1.5; padding: 10px; background: var(--bg-card); border-left: 2px solid var(--accent-warm); border-radius: 2px; }
 
+/* Prețuri reale (combustibil, electricitate) + linkuri de prețuri */
+.price-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+.price-table th { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 400; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.12em; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.price-table td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.price-table td.num { font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+.price-table td.highlight, .price-table th.highlight { color: var(--accent); font-weight: 600; }
+.price-local { display: block; font-size: 11px; color: var(--ink-faint); font-weight: 400; }
+.price-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.price-link { display: inline-block; font-size: 12px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 2px; padding: 3px 8px; background: var(--bg); white-space: nowrap; }
+.price-link:hover { border-color: var(--accent); color: var(--accent); }
+.price-source { font-size: 11px; color: var(--ink-faint); font-style: italic; line-height: 1.5; }
+.price-source a { color: inherit; }
+.city-price-links { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 28px; align-items: center; }
+.city-price-links button.price-link { cursor: pointer; font-family: inherit; }
+.station-list { margin: -16px 0 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.station-item { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 2px; padding: 10px 12px; font-size: 12px; line-height: 1.5; }
+.station-item a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.station-item a:hover { color: var(--accent); }
+.station-meta { color: var(--ink-faint); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+.station-status { margin: -16px 0 28px; font-size: 12px; color: var(--ink-faint); }
+
 /* Schedule */
-.schedule { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 28px 32px; margin-bottom: 40px; }
+.schedule {background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 28px 32px; margin-bottom: 40px; }
 .schedule-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 24px; }
 .schedule-day { margin-bottom: 28px; }
 .schedule-day:last-child { margin-bottom: 0; }
@@ -967,38 +999,95 @@ function renderHero(text) {
   });
 }
 
-// === UNSPLASH COVER COMPONENT ===
-// Fetch automat o fotografie reală pentru destinația principală
+// === FOTOGRAFIILE DRUM BUN (biblioteca proprie, poze reale aprobate) ===
+const libraryCache = new Map();
+function fetchLibraryPhotos(lat, lng, limit, radius) {
+  const key = [lat.toFixed(3), lng.toFixed(3), limit, radius].join('|');
+  if (!libraryCache.has(key)) {
+    libraryCache.set(key, fetch(`/api/library/near?lat=${lat}&lng=${lng}&limit=${limit}&radius=${radius}`)
+      .then(r => r.ok ? r.json() : { photos: [] })
+      .then(d => d.photos || [])
+      .catch(() => []));
+  }
+  return libraryCache.get(key);
+}
+// Orașele planului, cu coordonate, în ordine (origine sărită dacă mai sunt și altele)
+function planPhotoTargets(plan) {
+  const all = (plan && plan.cities && plan.cities.length ? plan.cities
+    : ((plan && plan.segments) || []).flatMap(s => s.cities || [])).filter(c => c && c.name && typeof c.lat === 'number' && typeof c.lng === 'number');
+  return all.length > 1 ? all.slice(1).concat(all[0]) : all;
+}
+// Puncte din traseul real (OSRM), cam la 1 km unul de altul, pentru căutarea fotografiilor de pe drum
+function routeSamplePoints(plan) {
+  const geoms = [plan && plan.route_geometry_outbound, plan && plan.route_geometry_inbound].filter(g => g && g.length > 1);
+  if (!geoms.length && plan && plan.route_geometry && plan.route_geometry.length > 1) geoms.push(plan.route_geometry);
+  const all = geoms.flat();
+  if (all.length < 2) return [];
+  let step = 0.009, out;
+  do {
+    out = []; let last = null;
+    for (const p of all) {
+      if (!last || Math.abs(p[0] - last[0]) + Math.abs(p[1] - last[1]) >= step) { out.push(p); last = p; }
+    }
+    step *= 1.5;
+  } while (out.length > 3000);
+  return out;
+}
+const routePhotosCache = new WeakMap();
+function fetchRoutePhotos(plan, limit) {
+  if (!plan) return Promise.resolve([]);
+  const cached = routePhotosCache.get(plan);
+  if (cached) return cached;
+  const points = routeSamplePoints(plan);
+  const p = points.length < 2 ? Promise.resolve([]) : fetch('/api/library/along', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ points, exclude: planPhotoTargets(plan).map(c => [c.lat, c.lng]), corridor_km: 15, limit: limit || 12 })
+  }).then(r => r.ok ? r.json() : { photos: [] }).then(d => d.photos || []).catch(() => []);
+  routePhotosCache.set(plan, p);
+  return p;
+}
+// Imagine → JPEG data URL micșorat (pentru PDF: fără CORS, fără WebP, mărime rezonabilă)
+async function imageToJpegDataUrl(url, maxW) {
+  const blob = await (await fetch(url)).blob();
+  const bmp = await createImageBitmap(blob);
+  const scale = Math.min(1, maxW / bmp.width);
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(bmp.width * scale); cv.height = Math.round(bmp.height * scale);
+  cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+  return cv.toDataURL('image/jpeg', 0.82);
+}
+
+// Coperta: prima destinație care are o fotografie Drum bun; altfel Unsplash (dacă e configurat)
+async function findCoverPhoto(plan) {
+  const targets = planPhotoTargets(plan);
+  for (const c of targets.slice(0, 8)) {
+    const [p] = await fetchLibraryPhotos(c.lat, c.lng, 1, 25);
+    if (p) return { url: p.url, alt: p.city, source: 'library', city: p.city };
+  }
+  const target = targets[0];
+  if (!target) return null;
+  try {
+    const qp = new URLSearchParams({ city: target.name, country: target.country || '' });
+    const data = await fetch(`/api/photo?${qp.toString()}`).then(r => r.json());
+    if (data && data.photo) return { ...data.photo, source: 'unsplash' };
+  } catch (e) {}
+  return null;
+}
+
+// === COVER COMPONENT ===
+// Fotografie reală pentru destinația principală: întâi din biblioteca Drum bun, apoi Unsplash
 function UnsplashCover({ plan, params }) {
   const [photo, setPhoto] = useState(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!plan || !plan.cities || plan.cities.length === 0) return;
-    // Alegem prima destinație notabilă din plan (sărim originea)
-    let target = null;
-    const startIdx = plan.cities.length > 1 ? 1 : 0;
-    for (let i = startIdx; i < plan.cities.length; i++) {
-      const c = plan.cities[i];
-      if (c.name && c.lat != null && c.lng != null) {
-        target = c;
-        break;
-      }
-    }
-    if (!target) return;
-
+    if (!plan) return;
+    let alive = true;
     setLoading(true);
-    const qp = new URLSearchParams({
-      city: target.name,
-      country: target.country || ''
-    });
-    fetch(`/api/photo?${qp.toString()}`)
-      .then(r => r.json())
-      .then(data => {
-        if (data && data.photo) setPhoto(data.photo);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    findCoverPhoto(plan)
+      .then(p => { if (alive) { setPhoto(p); setLoading(false); } })
+      .catch(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
   }, [plan]);
 
   if (loading) {
@@ -1018,11 +1107,62 @@ function UnsplashCover({ plan, params }) {
         className="cover-photo"
         loading="eager"
       />
-      <div className="cover-photo-credit">
-        Photo by <a href={photo.authorUrl} target="_blank" rel="noopener noreferrer">{photo.author}</a>
-        {' '}on{' '}
-        <a href="https://unsplash.com/?utm_source=drumbun&utm_medium=referral" target="_blank" rel="noopener noreferrer">Unsplash</a>
+      {photo.source === 'library' ? (
+        <div className="cover-photo-credit">📷 {photo.city}</div>
+      ) : (
+        <div className="cover-photo-credit">
+          Photo by <a href={photo.authorUrl} target="_blank" rel="noopener noreferrer">{photo.author}</a>
+          {' '}on{' '}
+          <a href="https://unsplash.com/?utm_source=drumbun&utm_medium=referral" target="_blank" rel="noopener noreferrer">Unsplash</a>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Fotografii Drum bun din locurile prin care trece drumul (în afara orașelor planului)
+function RoutePhotos({ plan, tr }) {
+  const [photos, setPhotos] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    fetchRoutePhotos(plan).then(p => { if (alive) setPhotos(p); });
+    return () => { alive = false; };
+  }, [plan]);
+  if (!photos.length) return null;
+  return (
+    <div className="route-photos">
+      <h3 className="serif route-photos-title">📷 {tr("route_photos_title")}</h3>
+      <div className="city-photos">
+        {photos.map(p => (
+          <figure key={p.url}>
+            <img src={p.url} alt={p.city || ''} loading="lazy" onClick={() => window.open(p.url, '_blank')} />
+            <figcaption>{p.city}{p.country ? ', ' + p.country : ''}</figcaption>
+          </figure>
+        ))}
       </div>
+    </div>
+  );
+}
+
+// Până la 3 fotografii Drum bun din orașul respectiv sau din împrejurimi (max 15 km)
+function CityPhotos({ city }) {
+  const [photos, setPhotos] = useState([]);
+  const hasCoords = typeof city.lat === 'number' && typeof city.lng === 'number';
+  useEffect(() => {
+    if (!hasCoords) return;
+    let alive = true;
+    fetchLibraryPhotos(city.lat, city.lng, 3, 15).then(p => { if (alive) setPhotos(p); });
+    return () => { alive = false; };
+  }, [city.lat, city.lng]);
+  if (!photos.length) return null;
+  return (
+    <div className={"city-photos" + (photos.length === 1 ? " one" : "")}>
+      {photos.map(p => (
+        <figure key={p.url}>
+          <img src={p.url} alt={p.city || city.name} loading="lazy" onClick={() => window.open(p.url, '_blank')} />
+          <figcaption>📷 {p.city}{p.distance_km >= 2 ? ' · ' + p.distance_km + ' km' : ''}</figcaption>
+        </figure>
+      ))}
     </div>
   );
 }
@@ -1085,6 +1225,8 @@ function App() {
   const [outboundHours, setOutboundHours] = useState(8);
   const [outboundWaypoints, setOutboundWaypoints] = useState([]);
   const [departureTime, setDepartureTime] = useState('08:00');
+  // Data plecării (opțională): prețuri exacte la hoteluri + vinietele valabile atunci
+  const [departureDate, setDepartureDate] = useState('');
   const [stayDays, setStayDays] = useState(3);
   const [stayNights, setStayNights] = useState(3);
   const [stayMode, setStayMode] = useState('nights'); // 'days' sau 'nights'
@@ -1094,17 +1236,35 @@ function App() {
   const [interests, setInterests] = useState(["lodging", "food", "sights"]);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState(null);
-  const [quota, setQuota] = useState(null);
+  const [account, setAccount] = useState(null); // { user: {email, credits, email_verified, is_admin} | null, ... }
 
-  // Fetch quota la pornire și după fiecare plan
+  // Contul și soldul de planuri: la pornire, după fiecare plan și când utilizatorul revine în tab
+  // (ex. după ce s-a autentificat în pagina de cont deschisă în alt tab)
   useEffect(() => {
-    fetch('/api/quota').then(r => r.json()).then(setQuota).catch(() => {});
+    const refresh = () => fetch('/api/me').then(r => r.json()).then(setAccount).catch(() => {});
+    refresh();
+    window.addEventListener('focus', refresh);
+    return () => window.removeEventListener('focus', refresh);
   }, [results]);
+  const accUser = account && account.user;
+  // accounts_required=false (ACCOUNTS_REQUIRED=0 pe server): planuri fără cont și fără limită
+  const accountsRequired = !account || account.accounts_required !== false;
+  const noCredits = accountsRequired && !!accUser && !accUser.is_admin && accUser.credits <= 0;
+  const needsLogin = accountsRequired && !accUser;
   const [error, setError] = useState(null);
 
   useEffect(() => {
     if (typeof localStorage !== 'undefined') localStorage.setItem('db_lang', lang);
   }, [lang]);
+
+  // Limba aleasă se salvează și în cont (pentru emailuri), dacă utilizatorul e autentificat
+  const accountUserId = account && account.user ? account.user.id : null;
+  const accountLang = account && account.user ? account.user.lang : null;
+  useEffect(() => {
+    if (accountUserId && accountLang !== lang) {
+      fetch('/api/auth/lang', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang }) }).catch(() => {});
+    }
+  }, [lang, accountUserId, accountLang]);
 
   const tr = (key, vars) => t(lang, key, vars);
 
@@ -1142,12 +1302,16 @@ function App() {
             waypoints: inboundWaypoints.filter(w => w && w.trim())
           } : null,
           // Pentru road trip: zilele totale
-          road_trip_days: (mode === "route" && tripStructure === 'roadtrip') ? roadTripDays : null
+          road_trip_days: (mode === "route" && tripStructure === 'roadtrip') ? roadTripDays : null,
+          departure_date: (mode === "route" && departureDate) ? departureDate : null
         })
       });
       if (!response.ok) {
         const err = await response.json().catch(() => ({}));
-        const msg = err.error || ("Server error " + response.status);
+        // Erorile de cont/sold vin cu un cod: le afișăm traduse în limba aleasă
+        const codeKey = err.code ? 'err_' + err.code : null;
+        const translated = codeKey ? tr(codeKey, err.vars) : null;
+        const msg = (translated && translated !== codeKey ? translated : null) || err.error || ("Server error " + response.status);
         const det = err.details ? (' — ' + (typeof err.details === 'string' ? err.details.slice(0, 300) : JSON.stringify(err.details).slice(0, 300))) : '';
         throw new Error(msg + det);
       }
@@ -1192,7 +1356,6 @@ function App() {
               <option key={l.code} value={l.code}>{l.flag} {l.name}</option>
             ))}
           </select>
-          <div className="header-meta">{tr("tagline")} · v1.8.2</div>
         </div>
       </header>
 
@@ -1275,6 +1438,17 @@ function App() {
                     <div className="segment-header">
                       <div className="segment-icon segment-icon-roadtrip">🛣</div>
                       <div className="segment-title">{tr("road_trip_label")}</div>
+                      <div className="segment-days-control" title={tr("departure_date_title")}>
+                        <label className="days-label">{tr("departure_date_label")}</label>
+                        <input
+                          type="date"
+                          value={departureDate}
+                          min={new Date().toISOString().slice(0, 10)}
+                          onChange={(e) => setDepartureDate(e.target.value || '')}
+                          className="days-input"
+                          style={{ width: '140px' }}
+                        />
+                      </div>
                       <div className="segment-days-control">
                         <label className="days-label">{tr("departure_label")}</label>
                         <input
@@ -1342,6 +1516,17 @@ function App() {
                   <div className="segment-header">
                     <div className="segment-icon segment-icon-outbound">→</div>
                     <div className="segment-title">{tr("segment_outbound")}</div>
+                    <div className="segment-days-control" title={tr("departure_date_title")}>
+                      <label className="days-label">{tr("departure_date_label")}</label>
+                      <input
+                        type="date"
+                        value={departureDate}
+                        min={new Date().toISOString().slice(0, 10)}
+                        onChange={(e) => setDepartureDate(e.target.value || '')}
+                        className="days-input"
+                        style={{ width: '140px' }}
+                      />
+                    </div>
                     <div className="segment-days-control">
                       <label className="days-label">{tr("departure_label")}</label>
                       <input
@@ -1578,7 +1763,7 @@ function App() {
               disabled={
                 !from ||
                 interests.length === 0 ||
-                (quota && quota.remaining === 0) ||
+                needsLogin || noCredits ||
                 // Pentru route normal sau roundtrip: trebuie destinație
                 (mode === "route" && tripStructure !== 'roadtrip' && !to) ||
                 // Pentru road trip: trebuie cel puțin 1 waypoint (dus sau întors)
@@ -1589,11 +1774,17 @@ function App() {
             >
               {tr("generate_btn")} →
             </button>
-            {quota && (
-              <div className={"quota-display" + (quota.remaining === 0 ? ' quota-empty' : quota.remaining === 1 ? ' quota-low' : '')}>
-                {quota.remaining === 0
-                  ? `🚫 ${tr("quota_empty", { hours: quota.reset_in_hours || 24 })}`
-                  : `✨ ${tr("quota_remaining", { remaining: quota.remaining, total: quota.limit })}`}
+            {account && accountsRequired && (
+              <div className={"quota-display" + (needsLogin || noCredits ? ' quota-empty' : accUser.credits === 1 && !accUser.is_admin ? ' quota-low' : '')}>
+                {needsLogin ? (
+                  <>🔑 {tr("account_login_needed", { n: account.free_plans })} <a href="/cont.html" target="_blank" rel="noopener">{tr("account_open")}</a></>
+                ) : !accUser.email_verified && !accUser.is_admin && noCredits ? (
+                  <>📧 {tr("account_unverified")} <a href="/cont.html" target="_blank" rel="noopener">{tr("account_open")}</a></>
+                ) : noCredits ? (
+                  <>🚫 {tr("account_no_credits", { batch: account.photo_batch, reward: account.photo_reward })} <a href="/cont.html" target="_blank" rel="noopener">{tr("account_earn")}</a></>
+                ) : (
+                  <>✨ {accUser.is_admin ? tr("account_admin") : tr("account_credits", { n: accUser.credits })} · <a href="/cont.html" target="_blank" rel="noopener">{tr("account_open")}</a></>
+                )}
               </div>
             )}
           </div>
@@ -1803,39 +1994,37 @@ function Results({ data, onReset, tr }) {
       // Folosim aceeași destinație ca în UI: primul oraș notabil cu coordonate
       let coverPhoto = null;
       try {
-        let target = null;
-        const startIdx = plan.cities && plan.cities.length > 1 ? 1 : 0;
-        for (let i = startIdx; i < (plan.cities || []).length; i++) {
-          const c = plan.cities[i];
-          if (c.name && c.lat != null && c.lng != null) {
-            target = c;
-            break;
-          }
-        }
-        if (target) {
-          const qp = new URLSearchParams({ city: target.name, country: target.country || '' });
-          const photoResp = await fetch(`/api/photo?${qp.toString()}`);
-          const photoData = await photoResp.json();
-          if (photoData && photoData.photo) {
-            // Convertim imaginea la data URL pentru a evita CORS și a fi sigur că se include în PDF
-            try {
-              const imgResp = await fetch(photoData.photo.url);
-              const blob = await imgResp.blob();
-              const dataUrl = await new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onloadend = () => resolve(reader.result);
-                reader.onerror = reject;
-                reader.readAsDataURL(blob);
-              });
-              coverPhoto = { ...photoData.photo, dataUrl };
-            } catch (imgErr) {
-              console.warn('Could not convert cover photo to data URL:', imgErr);
-              coverPhoto = photoData.photo; // fallback: URL direct (poate eșua CORS)
-            }
+        // Aceeași copertă ca în pagină: fotografie Drum bun, altfel Unsplash
+        const found = await findCoverPhoto(plan);
+        if (found) {
+          // Convertim imaginea la data URL pentru a evita CORS și a fi sigur că se include în PDF.
+          // WebP → JPEG prin canvas: nu toate generatoarele de PDF citesc WebP.
+          try {
+            coverPhoto = { ...found, dataUrl: await imageToJpegDataUrl(found.url, 1600) };
+          } catch (imgErr) {
+            console.warn('Could not convert cover photo to data URL:', imgErr);
+            coverPhoto = found; // fallback: URL direct (poate eșua CORS)
           }
         }
       } catch (photoErr) {
         console.warn('Cover photo fetch failed for PDF:', photoErr);
+      }
+
+      // Fotografiile Drum bun pentru PDF: câte una la fiecare oraș + până la 6 de pe traseu (micșorate, JPEG)
+      const pdfCityPhotos = new Map();
+      let pdfRoutePhotos = [];
+      try {
+        const coverUrl = coverPhoto && coverPhoto.source === 'library' ? coverPhoto.url : null;
+        await Promise.all((plan.cities || []).map(async (c) => {
+          if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
+          const list = await fetchLibraryPhotos(c.lat, c.lng, 3, 15);
+          const p = list.find(x => x.url !== coverUrl);
+          if (p) pdfCityPhotos.set(c, { ...p, dataUrl: await imageToJpegDataUrl(p.url, 1000) });
+        }));
+        const along = (await fetchRoutePhotos(plan)).slice(0, 6);
+        pdfRoutePhotos = await Promise.all(along.map(async p => ({ ...p, dataUrl: await imageToJpegDataUrl(p.url, 600) })));
+      } catch (e) {
+        console.warn('Library photos for PDF failed:', e);
       }
 
       // Construim conținutul PDF ca HTML — utilizatorul nu îl vede, este off-screen
@@ -1852,7 +2041,6 @@ function Results({ data, onReset, tr }) {
             <div style="width:14px;height:14px;background:#e85a4f;border-radius:50%;"></div>
             <div>
               <div style="font-family:'Fraunces',Georgia,serif;font-size:28px;font-weight:600;letter-spacing:-0.02em;color:#1e2328;line-height:1;">${esc(tr("brand"))}</div>
-              <div style="font-family:'Inter',sans-serif;font-size:11px;color:#7a8285;margin-top:6px;letter-spacing:0.05em;text-transform:uppercase;">${esc(tr("tagline"))}</div>
             </div>
           </div>
           <div style="text-align:right;font-family:'Inter',sans-serif;">
@@ -1869,7 +2057,7 @@ function Results({ data, onReset, tr }) {
           <div style="margin-bottom:28px;border-radius:10px;overflow:hidden;background:#f8f9f7;position:relative;">
             <img src="${esc(imgSrc)}" alt="${esc(coverPhoto.alt || 'destination')}" style="display:block;width:100%;max-height:280px;object-fit:cover;object-position:center;" crossorigin="anonymous" />
             <div style="font-family:'Inter',sans-serif;font-size:9px;color:#9aa1a3;text-align:right;padding:8px 14px;background:#fff;">
-              Photo by ${esc(coverPhoto.author)} on Unsplash
+              ${coverPhoto.source === 'library' ? '📷 ' + esc(coverPhoto.city) : 'Photo by ' + esc(coverPhoto.author) + ' on Unsplash'}
             </div>
           </div>
         `;
@@ -2064,8 +2252,25 @@ function Results({ data, onReset, tr }) {
         `;
       }
 
+      // === FOTOGRAFII DE PE TRASEU ===
+      if (pdfRoutePhotos.length) {
+        html += `
+          <div style="margin-bottom:32px;page-break-inside:avoid;">
+            <div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:600;color:#d4a548;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:10px;">📷 ${esc(tr("route_photos_title"))}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${pdfRoutePhotos.map(p => `
+                <div style="width:220px;">
+                  <img src="${p.dataUrl}" style="display:block;width:220px;height:150px;object-fit:cover;border-radius:6px;" />
+                  <div style="font-family:'Inter',sans-serif;font-size:9px;color:#7a8285;margin-top:3px;">${esc(p.city || '')}${p.country ? ', ' + esc(p.country) : ''}</div>
+                </div>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
       // === CITIES ===
       plan.cities.forEach((city, idx) => {
+        const cityPhoto = pdfCityPhotos.get(city);
         const cityMeta = city.role === "destination" ? tr("destination_label")
           : (city.role === "overnight" ? '🌙 ' + tr("overnight_stop") : tr("trip_quick")) + " · " + (city.duration_min || 60) + " " + tr("duration_min");
         const distMeta = [];
@@ -2088,6 +2293,7 @@ function Results({ data, onReset, tr }) {
               </div>
             </div>
             ${city.country ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#9aa1a3;font-style:italic;margin-left:44px;margin-bottom:8px;">${esc(city.country)}</div>` : ''}
+            ${cityPhoto ? `<div style="margin:6px 0 14px 44px;page-break-inside:avoid;"><img src="${cityPhoto.dataUrl}" style="display:block;width:100%;max-height:240px;object-fit:cover;border-radius:8px;" /><div style="font-family:'Inter',sans-serif;font-size:9px;color:#9aa1a3;margin-top:3px;">📷 ${esc(cityPhoto.city || '')}${cityPhoto.distance_km >= 2 ? ' · ' + cityPhoto.distance_km + ' km' : ''}</div></div>` : ''}
             ${city.reason ? `<div style="font-family:'Fraunces',Georgia,serif;font-size:14px;color:#5a6260;font-style:italic;line-height:1.55;margin-left:44px;margin-bottom:16px;">${esc(city.reason)}</div>` : ''}
             ${params.interests.map(interestId => {
               const places = (city.categories && city.categories[interestId]) || [];
@@ -2122,7 +2328,6 @@ function Results({ data, onReset, tr }) {
               <b style="color:#1e2328;">${esc(tr("brand"))}</b> · ${esc(dateStr)}
             </div>
           </div>
-          <div style="font-family:'Inter',sans-serif;font-size:10px;color:#9aa1a3;">${esc(tr("tagline"))}</div>
         </div>
       `;
 
@@ -2359,12 +2564,17 @@ function Results({ data, onReset, tr }) {
         <div id="map" ref={mapRef}></div>
       </div>
 
+      <RoutePhotos plan={plan} tr={tr} />
+
       <div className="narrative">
         <div className="narrative-label">{tr("summary")}</div>
         <div className="narrative-text">{plan.narrative}</div>
       </div>
 
       {plan.budget && <BudgetBlock budget={plan.budget} currentLevel={params.budget} tr={tr} />}
+
+      {params.vehicle !== 'public' && <PriceInfoBlock info={plan.price_info} vehicle={params.vehicle} lang={params.lang} tr={tr} />}
+      <HotelRatesBlock rates={plan.hotel_rates} tr={tr} />
 
       {plan.fuel_savings && plan.fuel_savings.length > 0 && <FuelSavingsBlock stations={plan.fuel_savings} tr={tr} />}
 
@@ -2446,7 +2656,8 @@ function Results({ data, onReset, tr }) {
               </div>
             );
           }
-          items.push(<CitySection key={city.name + idx} city={city} index={idx} interests={params.interests} tr={tr} />);
+          items.push(<CitySection key={city.name + idx} city={city} index={idx} interests={params.interests} tr={tr}
+            prevCity={idx > 0 ? dedupedCities[idx - 1] : null} params={params} />);
         });
         return items;
       })()}
@@ -2559,16 +2770,275 @@ function FuelSavingsBlock({ stations, tr }) {
   );
 }
 
-function CitySection({ city, index, interests, tr }) {
+// ============================================================
+// === PREȚURI REALE & LINKURI CU PREȚURI ACTUALIZATE ===
+// ============================================================
+const COUNTRY_NAMES_EN = {
+  AL: 'Albania', AD: 'Andorra', AT: 'Austria', BA: 'Bosnia and Herzegovina', BE: 'Belgium', BG: 'Bulgaria',
+  BY: 'Belarus', CH: 'Switzerland', CY: 'Cyprus', CZ: 'Czechia', DE: 'Germany', DK: 'Denmark', EE: 'Estonia',
+  ES: 'Spain', FI: 'Finland', FR: 'France', GB: 'United Kingdom', GR: 'Greece', HR: 'Croatia', HU: 'Hungary',
+  IE: 'Ireland', IS: 'Iceland', IT: 'Italy', LI: 'Liechtenstein', LT: 'Lithuania', LU: 'Luxembourg', LV: 'Latvia',
+  MC: 'Monaco', MD: 'Moldova', ME: 'Montenegro', MK: 'North Macedonia', MT: 'Malta', NL: 'Netherlands',
+  NO: 'Norway', PL: 'Poland', PT: 'Portugal', RO: 'Romania', RS: 'Serbia', SE: 'Sweden', SI: 'Slovenia',
+  SK: 'Slovakia', SM: 'San Marino', TR: 'Turkey', UA: 'Ukraine', XK: 'Kosovo'
+};
+
+// Site-uri naționale cu prețuri pe benzinărie (verificate decembrie 2026)
+const NATIONAL_FUEL_SITES = {
+  RO: [['peco-online.ro', 'https://www.peco-online.ro/'], ['Monitorul Prețurilor', 'https://monitorulpreturilor.info/']],
+  DE: [['clever-tanken.de', 'https://www.clever-tanken.de/']],
+  AT: [['Spritpreisrechner', 'https://www.spritpreisrechner.at/']],
+  FR: [['prix-carburants.gouv.fr', 'https://www.prix-carburants.gouv.fr/']],
+  IT: [['Osservaprezzi Carburanti', 'https://carburanti.mise.gov.it/ospzSearch/home']],
+  ES: [['Geoportal Gasolineras', 'https://geoportalgasolineras.es/geoportal-instalaciones/Inicio']],
+  PT: [['Preços Combustíveis (DGEG)', 'https://precoscombustiveis.dgeg.gov.pt/']],
+  HU: [['holtankoljak.hu', 'https://holtankoljak.hu/']],
+  BG: [['fuelo.net', 'https://bg.fuelo.net/']],
+  PL: [['e-petrol.pl', 'https://www.e-petrol.pl/']],
+  CZ: [['mbenzin.cz', 'https://www.mbenzin.cz/']],
+  GR: [['fuelgr.gr', 'https://www.fuelgr.gr/']],
+  HR: [['mzoe-gor.hr', 'https://www.mzoe-gor.hr/']],
+  SI: [['goriva.si', 'https://goriva.si/']],
+  BE: [['carbu.com', 'https://carbu.com/']],
+  LU: [['carbu.com', 'https://carbu.com/']]
+};
+const NATIONAL_TOLL_SITES = {
+  RO: [['eRovinieta', 'https://www.erovinieta.ro/']]
+};
+
+function regionName(cc, lang) {
+  try {
+    return new Intl.DisplayNames([lang || 'en'], { type: 'region' }).of(cc) || COUNTRY_NAMES_EN[cc] || cc;
+  } catch (e) {
+    return COUNTRY_NAMES_EN[cc] || cc;
+  }
+}
+
+const slugAscii = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[șş]/gi, 's').replace(/[țţ]/gi, 't').trim();
+
+// Prețuri reale la hoteluri (LiteAPI) pentru orașele de noapte: interval pe noapte + câteva hoteluri
+function HotelRatesBlock({ rates, tr }) {
+  if (!Array.isArray(rates) || rates.length === 0) return null;
+  const tierLabel = { budget: tr("hotels_tier_budget"), mid: tr("hotels_tier_mid"), upper: tr("hotels_tier_upper") };
+  const anySandbox = rates.some(r => r.sandbox);
+  return (
+    <div className="fuel-savings-block">
+      <div className="fuel-savings-header">
+        <span className="fuel-savings-icon">🏨</span>
+        <span className="fuel-savings-title serif">{tr("hotels_title")}</span>
+      </div>
+      {rates.map(r => (
+        <div key={r.place + r.checkin} style={{ marginBottom: 16 }}>
+          <p className="fuel-savings-intro">
+            <strong>{r.place}</strong> · {tr("hotels_intro", { count: r.hotels_found, checkin: r.checkin, checkout: r.checkout, nights: r.nights })}
+          </p>
+          <div className="price-links" style={{ marginBottom: 8 }}>
+            <span className="price-link">{tr("hotels_cheap")}: €{r.per_night_eur.low}</span>
+            <span className="price-link">{tr("hotels_typical")}: €{r.per_night_eur.median}</span>
+            <span className="price-link">{tr("hotels_upscale")}: €{r.per_night_eur.high}</span>
+          </div>
+          <div style={{ overflowX: "auto" }}>
+            <table className="price-table">
+              <tbody>
+                {(r.options || []).map(h => (
+                  <tr key={h.id}>
+                    <td>
+                      {h.name}
+                      <span className="price-local">
+                        {[h.stars ? '★'.repeat(Math.round(h.stars)) : null, h.rating ? h.rating + '/10' : null, tierLabel[h.tier]].filter(Boolean).join(' · ')}
+                      </span>
+                    </td>
+                    <td><span className="price-local">{h.address || ''}</span></td>
+                    <td className="num">€{h.per_night_eur}<span className="price-local">{tr("hotels_per_night")}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+      <div className="price-source">
+        {rates.every(r => r.exact_dates) ? tr("hotels_exact_dates") : tr("hotels_sample_date")} {tr("hotels_source")}
+        {anySandbox && <> · <strong>{tr("hotels_sandbox")}</strong></>}
+      </div>
+    </div>
+  );
+}
+
+function PriceInfoBlock({ info, vehicle, lang, tr }) {
+  if (!info || !Array.isArray(info.countries) || info.countries.length === 0) return null;
+  const hl = vehicle === 'diesel' ? 'diesel' : vehicle === 'electric' ? 'kwh' : vehicle === 'petrol' ? 'petrol' : null;
+  const eur = (v) => (v == null ? '—' : '€' + v.toFixed(3));
+  const local = (c, v) => (v != null && c.currency && c.currency !== 'EUR')
+    ? <span className="price-local">{v.toFixed(2)} {c.currency}</span> : null;
+
+  return (
+    <div className="fuel-savings-block">
+      <div className="fuel-savings-header">
+        <span className="fuel-savings-icon">⛽</span>
+        <span className="fuel-savings-title serif">{tr("prices_title")}</span>
+      </div>
+      <p className="fuel-savings-intro">{tr("prices_intro", { week: info.week || "—" })}</p>
+      <div style={{ overflowX: "auto" }}>
+        <table className="price-table">
+          <thead>
+            <tr>
+              <th>{tr("prices_country")}</th>
+              <th className={hl === 'petrol' ? 'highlight' : ''}>{tr("prices_petrol")} €/L</th>
+              <th className={hl === 'diesel' ? 'highlight' : ''}>{tr("prices_diesel")} €/L</th>
+              <th className={hl === 'kwh' ? 'highlight' : ''}>{tr("prices_electricity")} €/kWh</th>
+              <th>{tr("vignette_col")}</th>
+              <th>{tr("prices_links")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {info.countries.map(c => {
+              const nameEn = COUNTRY_NAMES_EN[c.cc];
+              const rc = c.road_charge;
+              const links = [
+                ...(rc && rc.type === 'vignette' && rc.url ? [['🎫 ' + tr("vignette_buy"), rc.url]] : []),
+                ...(NATIONAL_FUEL_SITES[c.cc] || []).map(([label, url]) => ['⛽ ' + label, url]),
+                ...(c.source_url ? [['📊 fuel-prices.eu', c.source_url]] : []),
+                ...(NATIONAL_TOLL_SITES[c.cc] || []).map(([label, url]) => ['🛣 ' + label, url]),
+                ...(nameEn ? [['🛣 ' + tr("prices_tolls"), 'https://www.tolls.eu/' + nameEn.toLowerCase().replace(/ /g, '-')]] : [])
+              ];
+              return (
+                <tr key={c.cc}>
+                  <td>{regionName(c.cc, lang)}{c.missing && <span className="price-local">{tr("prices_na")}</span>}</td>
+                  <td className={"num " + (hl === 'petrol' ? 'highlight' : '')}>{eur(c.petrol_eur)}{local(c, c.petrol_local)}</td>
+                  <td className={"num " + (hl === 'diesel' ? 'highlight' : '')}>{eur(c.diesel_eur)}{local(c, c.diesel_local)}</td>
+                  <td className={"num " + (hl === 'kwh' ? 'highlight' : '')}>{eur(c.kwh_home_eur)}</td>
+                  <td className="num" title={rc && rc.note ? rc.note : undefined}>
+                    {!rc ? '—'
+                      : rc.type === 'vignette' ? (
+                        <>
+                          {rc.currency === 'EUR' ? '€' + rc.total.toFixed(2) : rc.total.toLocaleString() + ' ' + rc.currency}
+                          <span className="price-local">
+                            {(rc.count > 1 ? rc.count + '× ' : '') + (rc.days >= 365 ? tr("vignette_year") : tr("vignette_days", { n: rc.days }))}
+                          </span>
+                        </>
+                      )
+                      : rc.type === 'distance' ? <span className="price-local">{tr("vignette_distance")}</span>
+                      : <span className="price-local">{tr("vignette_free")}</span>}
+                  </td>
+                  <td>
+                    <div className="price-links">
+                      {links.map(([label, url]) => (
+                        <a key={url + label} className="price-link" href={url} target="_blank" rel="noopener noreferrer">{label}</a>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {vehicle === 'electric' && (
+        <div className="price-links" style={{ marginBottom: 12 }}>
+          <span className="price-source" style={{ alignSelf: "center" }}>⚡ {tr("prices_ev_note")}</span>
+          <a className="price-link" href="https://chargemap.com/map" target="_blank" rel="noopener noreferrer">Chargemap</a>
+          <a className="price-link" href="https://www.chargeprice.app/" target="_blank" rel="noopener noreferrer">Chargeprice</a>
+          <a className="price-link" href="https://www.plugshare.com/" target="_blank" rel="noopener noreferrer">PlugShare</a>
+        </div>
+      )}
+      <div className="price-source">
+        {info.eu_avg && info.eu_avg.petrol_eur != null && (
+          <>{tr("prices_eu_avg")}: {tr("prices_petrol").toLowerCase()} {eur(info.eu_avg.petrol_eur)} · {tr("prices_diesel").toLowerCase()} {eur(info.eu_avg.diesel_eur)}. </>
+        )}
+        {tr("prices_source")} <a href={(info.source && info.source.url) || "https://www.fuel-prices.eu/"} target="_blank" rel="noopener noreferrer">fuel-prices.eu</a> (CC BY 4.0).
+        {info.trip_start && <> {tr("vignette_source", { days: info.trip_days || 1, date: info.trip_start })}</>}
+      </div>
+    </div>
+  );
+}
+
+function CityPriceLinks({ city, prevCity, params, tr }) {
+  const [stations, setStations] = useState(null); // null | {loading} | {error} | {data}
+  const cc = (city.country_code || '').toUpperCase();
+  const nameEn = slugAscii(city.name_en || city.name);
+  const countryEn = COUNTRY_NAMES_EN[cc] || city.country || '';
+  const adults = (params && params.adults) || 1;
+  const children = (params && params.children) || 0;
+  const vehicle = params && params.vehicle;
+  const stationType = vehicle === 'electric' ? 'ev' : (vehicle === 'petrol' || vehicle === 'diesel') ? 'fuel' : null;
+  const hasCoords = typeof city.lat === 'number' && typeof city.lng === 'number';
+
+  const bookingUrl = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(nameEn + (countryEn ? ', ' + countryEn : ''))
+    + '&group_adults=' + adults + '&group_children=' + children + '&no_rooms=1';
+  const numbeoUrl = 'https://www.numbeo.com/restaurant-prices/in/' + encodeURIComponent(nameEn.replace(/\s+/g, '-'));
+  const prevEn = prevCity ? slugAscii(prevCity.name_en || prevCity.name) : null;
+  const rome2rioUrl = prevEn && normalizeCity(prevEn) !== normalizeCity(nameEn)
+    ? 'https://www.rome2rio.com/s/' + encodeURIComponent(prevEn) + '/' + encodeURIComponent(nameEn) : null;
+
+  const loadStations = async () => {
+    if (stations && stations.data) { setStations(null); return; }
+    setStations({ loading: true });
+    try {
+      const r = await fetch('/api/stations?type=' + stationType + '&lat=' + city.lat + '&lng=' + city.lng + '&radius=5');
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(body.error || ('HTTP ' + r.status));
+      setStations({ data: body });
+    } catch (e) {
+      setStations({ error: e.message });
+    }
+  };
+
+  return (
+    <>
+      <div className="city-price-links">
+        {city.role !== 'start' && (
+          <a className="price-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">🏨 {tr("city_lodging")}</a>
+        )}
+        <a className="price-link" href={numbeoUrl} target="_blank" rel="noopener noreferrer">🍽 {tr("city_food_prices")}</a>
+        {rome2rioUrl && (
+          <a className="price-link" href={rome2rioUrl} target="_blank" rel="noopener noreferrer">🚆 {tr("city_transport")}</a>
+        )}
+        {stationType && hasCoords && (
+          <button type="button" className="price-link" onClick={loadStations}>
+            {stationType === 'ev' ? '⚡ ' + tr("city_stations_ev") : '⛽ ' + tr("city_stations_fuel")}
+            {stations && stations.data ? ' · ' + tr("stations_hide") : ''}
+          </button>
+        )}
+      </div>
+      {stations && stations.loading && <div className="station-status">{tr("stations_loading")}</div>}
+      {stations && stations.error && <div className="station-status">⚠ {tr("stations_error")}</div>}
+      {stations && stations.data && (
+        stations.data.stations.length === 0
+          ? <div className="station-status">{tr("stations_none", { km: stations.data.radius_km })}</div>
+          : <>
+              <div className="station-list">
+                {stations.data.stations.map((s, i) => (
+                  <div key={i} className="station-item">
+                    <a href={'https://www.google.com/maps/search/?api=1&query=' + s.lat + ',' + s.lng} target="_blank" rel="noopener noreferrer">
+                      {s.name || s.operator || (stationType === 'ev' ? '⚡' : '⛽')}
+                    </a>
+                    <div className="station-meta">
+                      {s.distance_km} km
+                      {s.max_kw ? ' · ' + s.max_kw + ' kW' : ''}
+                      {s.points ? ' · ' + s.points + ' ' + tr("stations_points") : ''}
+                    </div>
+                    {s.operator && s.operator !== s.name && <div className="station-meta">{s.operator}</div>}
+                    {s.address && <div className="station-meta">{s.address}</div>}
+                    {s.cost && <div className="station-meta">💶 {s.cost === 'free' ? tr("stations_free") : s.cost}</div>}
+                  </div>
+                ))}
+              </div>
+              <div className="station-status">{stations.data.attribution}</div>
+            </>
+      )}
+    </>
+  );
+}
+
+function CitySection({ city, index, interests, tr, prevCity, params }) {
   const num = String(index + 1).padStart(2, "0");
   const isDestination = city.role === "destination";
   const isOvernight = city.role === "overnight";
   const roleLabel = isDestination ? tr("destination_label")
     : isOvernight ? "🌙 " + tr("overnight_stop") + " · " + (city.duration_min || 480) + " " + tr("duration_min")
     : "↓ · " + (city.duration_min || 60) + " " + tr("duration_min");
-
-  // Caută o imagine potrivită pentru acest oraș (Unsplash în viitor — momentan eliminat)
-  // const cityImage = ...
 
   return (
     <div className="section">
@@ -2590,7 +3060,11 @@ function CitySection({ city, index, interests, tr }) {
         </span>
       </div>
 
+      <CityPhotos city={city} />
+
       {city.reason && <p className="city-reason">{city.reason}</p>}
+
+      <CityPriceLinks city={city} prevCity={prevCity} params={params} tr={tr} />
 
       {interests.map(interestId => {
         const places = (city.categories && city.categories[interestId]) || [];

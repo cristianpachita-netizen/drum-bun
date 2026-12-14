@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Moderare fotografii — Drum bun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cont.css">
+<style>
+  .review { display: grid; grid-template-columns: minmax(260px, 1.3fr) 1fr; gap: 18px; }
+  @media (max-width: 760px) { .review { grid-template-columns: 1fr; } }
+  .review img { width: 100%; border-radius: 4px; display: block; cursor: zoom-in; }
+  .checks { font-size: 13px; }
+  .checks div { padding: 3px 0; border-bottom: 1px dashed var(--line); }
+  .flag { color: var(--accent-deep); font-weight: 600; }
+  .good { color: #55642a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="/">Drum bun · moderare</a>
+    <div class="row">
+      <a class="btn secondary small" href="/cont.html">Contul meu</a>
+    </div>
+  </div>
+  <div id="globalMsg"></div>
+
+  <div class="tabs" id="tabs"></div>
+  <p class="muted small">Aprobă doar fotografii clare, fără persoane recognoscibile, care par făcute de utilizator.
+    Nu aproba nimic marcat „posibil generată cu AI”. Pentru cele fără date de aparat sau „posibil de pe internet”, caută-le întâi cu Google Images/TinEye (click dreapta pe imagine).
+    Motivul de respingere îl vede utilizatorul: scrie-l în limba lui (afișată lângă email) sau lasă-l gol pentru un mesaj standard tradus.
+    Fotografiile aprobate nu mai pot fi respinse: aprobarea acordă planurile.</p>
+  <p class="small" id="detectorNote"></p>
+  <div class="row" style="margin-bottom:12px">
+    <select id="placeFilter" style="flex:1"><option value="">Toate locurile</option></select>
+  </div>
+  <div id="list"></div>
+
+  <div class="card">
+    <h2>Ajustare manuală sold</h2>
+    <div class="grid2">
+      <div><label for="cr-email">Email utilizator</label><input id="cr-email" type="email"></div>
+      <div><label for="cr-delta">Planuri (+/−)</label><input id="cr-delta" type="number" value="1"></div>
+    </div>
+    <p><button class="btn secondary" id="crBtn">Aplică</button></p>
+  </div>
+</div>
+
+<script>
+const STATUSES = [['pending', 'De aprobat'], ['checking', 'În verificare AI'], ['rejected_auto', 'Respinse automat'], ['approved', 'Aprobate'], ['rejected', 'Respinse manual']];
+let current = 'pending';
+const $ = (id) => document.getElementById(id);
+function msg(text, kind) {
+  const box = $('globalMsg'); box.innerHTML = '';
+  if (!text) return;
+  const d = document.createElement('div'); d.className = 'msg ' + (kind || 'info'); d.textContent = text; box.appendChild(d);
+}
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || ('Eroare ' + r.status));
+  return data;
+}
+function line(parent, label, value, cls) {
+  const d = document.createElement('div');
+  const b = document.createElement('strong'); b.textContent = label + ': ';
+  const s = document.createElement('span'); s.textContent = value; if (cls) s.className = cls;
+  d.append(b, s); parent.appendChild(d);
+}
+const yesNo = (v, badWhenTrue) => v === undefined || v === null ? ['—'] : [v ? 'da' : 'nu', (v === badWhenTrue) ? 'flag' : 'good'];
+
+async function load() {
+  let data;
+  const placeSel = $('placeFilter');
+  try { data = await api('/api/admin/photos?status=' + current + '&place=' + encodeURIComponent(placeSel.value)); }
+  catch (e) { msg(e.message + ' (intră în cont cu un email din ADMIN_EMAILS)', 'error'); return; }
+  $('detectorNote').textContent = data.sightengine_enabled
+    ? '✓ Detectorul specializat de imagini AI (Sightengine) e activ.'
+    : '⚠ Detectorul specializat de imagini AI (Sightengine) nu e configurat: detectarea se bazează pe metadate și pe Claude. Adaugă SIGHTENGINE_API_USER și SIGHTENGINE_API_SECRET în .env.';
+  const keep = placeSel.value;
+  placeSel.innerHTML = '';
+  placeSel.add(new Option(`Toate locurile (${(data.places || []).length})`, ''));
+  for (const pl of data.places || []) placeSel.add(new Option(`${pl.city}${pl.country ? ', ' + pl.country : ''} — ${pl.n}`, pl.city));
+  placeSel.value = keep;
+  placeSel.onchange = load;
+  const tabs = $('tabs'); tabs.innerHTML = '';
+  for (const [key, label] of STATUSES) {
+    const b = document.createElement('button');
+    b.className = 'tab' + (key === current ? ' active' : '');
+    b.textContent = `${label} (${data.counts[key] || 0})`;
+    b.onclick = () => { current = key; placeSel.value = ''; load(); };
+    tabs.appendChild(b);
+  }
+  const list = $('list'); list.innerHTML = '';
+  if (data.photos.length === 0) { list.innerHTML = '<p class="muted">Nimic aici.</p>'; return; }
+  for (const p of data.photos) {
+    const card = document.createElement('div'); card.className = 'card';
+    const wrap = document.createElement('div'); wrap.className = 'review';
+    const img = document.createElement('img'); img.src = p.image_url; img.loading = 'lazy';
+    img.onclick = () => window.open(p.image_url, '_blank');
+    const side = document.createElement('div'); side.className = 'checks';
+    const ai = (p.check && p.check.ai) || {};
+    const c = p.check || {};
+    const FLAG_TEXT = {
+      no_camera_exif: 'fără date de aparat (EXIF) — poate fi descărcată sau trimisă prin WhatsApp',
+      no_date_taken: 'fără data fotografierii în EXIF',
+      possible_ai: 'POSIBIL GENERATĂ CU AI',
+      possible_web_photo: 'posibil luată de pe internet',
+      location_mismatch: 'locul nu se potrivește cu ce arată poza',
+      c2pa_present: 'are Content Credentials (C2PA) — verifică pe contentcredentials.org/verify',
+      ai_metadata: 'MARCAJ DE GENERATOR AI ÎN FIȘIER'
+    };
+    line(side, 'Utilizator', p.user_email + (p.user_lang ? ` (limba: ${p.user_lang})` : ''));
+    line(side, 'Loc', ([p.city, p.country].filter(Boolean).join(', ') || 'necunoscut') + (p.description ? ' — ' + p.description : ''), p.city ? '' : 'flag');
+    if (!p.has_location) line(side, '⚠ Pe hartă', 'fără coordonate: setează locul mai jos (la aprobare îl caut după oraș, dacă există)', 'flag');
+    if (c.sorting) {
+      line(side, 'Import propriu', [c.sorting.subject, 'persoane: ' + (c.sorting.people || '—'), 'calitate ' + (c.sorting.quality ?? '—') + '/10'].filter(Boolean).join(' · '));
+    }
+    line(side, 'Rezoluție', `${p.width}×${p.height}, ${(p.bytes / 1048576).toFixed(1)} MB`);
+    line(side, 'Aparat (EXIF)', p.camera || (p.has_exif ? 'EXIF fără aparat' : 'fără EXIF'), p.camera ? 'good' : 'flag');
+    if (c.date_taken) line(side, 'Data fotografierii', c.date_taken);
+    if (c.software) line(side, 'Software', c.software);
+    if (c.flags && c.flags.length) line(side, '⚠ De verificat', c.flags.map(f => FLAG_TEXT[f] || f).join(' · '), 'flag');
+    if (c.ai_markers && c.ai_markers.length) line(side, 'Marcaje AI în metadate', c.ai_markers.join(', '), 'flag');
+    if (c.sightengine_ai_score != null) line(side, 'Detector AI (Sightengine)', Math.round(c.sightengine_ai_score * 100) + '%', c.sightengine_ai_score >= 0.4 ? 'flag' : 'good');
+    if (c.sightengine_error) line(side, 'Eroare Sightengine', c.sightengine_error, 'flag');
+    if (c.ai_error) line(side, 'Eroare verificare Claude', c.ai_error, 'flag');
+    line(side, 'Claude: probabilitate AI', ai.ai_generated_likelihood != null ? ai.ai_generated_likelihood + '%' : '—', ai.ai_generated_likelihood >= 40 ? 'flag' : 'good');
+    if (ai.ai_signs) line(side, 'Claude: semne AI', ai.ai_signs, 'flag');
+    line(side, 'Claude: subiect', ai.subject || '—');
+    line(side, 'Claude: scor calitate', ai.quality_score != null ? ai.quality_score + '/10' : '—', ai.quality_score >= 6 ? 'good' : 'flag');
+    line(side, 'Claude: claritate', ai.sharpness != null ? ai.sharpness + '/5' : '—', ai.sharpness >= 3 ? 'good' : 'flag');
+    line(side, 'Claude: persoane', ai.people || '—', ai.people === 'none' ? 'good' : ai.people === 'recognizable' ? 'flag' : '');
+    line(side, 'Claude: fotografie reală', ...yesNo(ai.is_real_photo, false));
+    line(side, 'Claude: watermark / text', ...yesNo(ai.watermark_or_text_overlay, true));
+    line(side, 'Claude: posibil de pe internet', ...yesNo(ai.looks_like_stock_or_web_photo, true));
+    line(side, 'Claude: locul se potrivește', ai.location_plausible || '—', ai.location_plausible === 'no' ? 'flag' : '');
+    if (p.reject_reason) line(side, 'Motiv respingere', p.reject_reason, 'flag');
+
+    if (p.status !== 'approved' && p.status !== 'checking') {
+      const placeRow = document.createElement('div'); placeRow.className = 'row'; placeRow.style.marginTop = '14px';
+      const place = document.createElement('input'); place.type = 'text'; place.style.flex = '1';
+      place.placeholder = 'Locul pozei, ex. „Bojnice, Slovacia” sau „Castelul Bran”';
+      place.value = [p.city, p.country].filter(Boolean).join(', ');
+      const setPlace = document.createElement('button'); setPlace.className = 'btn secondary'; setPlace.textContent = 'Setează locul';
+      const doPlace = async (thenApprove) => {
+        try {
+          const r = await api(`/api/admin/photos/${p.id}/place`, { place: place.value });
+          if (thenApprove) await api(`/api/admin/photos/${p.id}/approve`, {});
+          msg(`Loc: ${r.city}, ${r.country}${thenApprove ? ' · aprobată' : ''}.`, 'ok'); load();
+        } catch (e) { msg(e.message, 'error'); }
+      };
+      setPlace.onclick = () => doPlace(false);
+      const setOk = document.createElement('button'); setOk.className = 'btn ok'; setOk.textContent = 'Setează și aprobă';
+      setOk.onclick = () => doPlace(true);
+      place.onkeydown = (e) => { if (e.key === 'Enter') doPlace(true); };
+      placeRow.append(place, setPlace, setOk);
+      side.appendChild(placeRow);
+    }
+    if (p.status !== 'approved') {
+      const actions = document.createElement('div'); actions.className = 'row'; actions.style.marginTop = '14px';
+      const ok = document.createElement('button'); ok.className = 'btn ok'; ok.textContent = 'Aprobă';
+      ok.onclick = async () => {
+        try { const r = await api(`/api/admin/photos/${p.id}/approve`, {}); msg(r.rewarded ? `Aprobată. Utilizatorul a primit ${r.rewarded} planuri.` : 'Aprobată.', 'ok'); load(); }
+        catch (e) { msg(e.message, 'error'); }
+      };
+      const reason = document.createElement('input'); reason.type = 'text'; reason.placeholder = 'Motiv respingere (îl vede utilizatorul)'; reason.style.flex = '1';
+      const no = document.createElement('button'); no.className = 'btn secondary'; no.textContent = 'Respinge';
+      no.onclick = async () => {
+        try { await api(`/api/admin/photos/${p.id}/reject`, { reason: reason.value }); msg('Respinsă.', 'ok'); load(); }
+        catch (e) { msg(e.message, 'error'); }
+      };
+      actions.append(ok, reason, no);
+      side.appendChild(actions);
+    }
+    const del = document.createElement('button'); del.className = 'btn secondary small'; del.style.marginTop = '14px';
+    del.textContent = 'Șterge definitiv';
+    del.onclick = async () => {
+      if (!confirm('Ștergi definitiv această fotografie din aplicație?')) return;
+      try { await api(`/api/admin/photos/${p.id}/delete`, {}); msg('Ștearsă.', 'ok'); card.remove(); }
+      catch (e) { msg(e.message, 'error'); }
+    };
+    side.appendChild(del);
+    wrap.append(img, side); card.appendChild(wrap); list.appendChild(card);
+  }
+}
+
+$('crBtn').onclick = async () => {
+  try {
+    const r = await api('/api/admin/credits', { email: $('cr-email').value, delta: parseInt($('cr-delta').value, 10) });
+    msg(`Sold nou: ${r.credits} planuri.`, 'ok');
+  } catch (e) { msg(e.message, 'error'); }
+};
+
+load();
+</script>
+</body>
+</html>
