@@ -884,7 +884,7 @@ Respond ONLY with valid JSON:
       "reason": "In ${langName}",
       "categories": {
         "${interests[0]}": [
-          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With ${fromCurrency} symbol","rating":"4.5","lat":<num>,"lng":<num>}
+          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With ${fromCurrency} symbol","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","lat":<num>,"lng":<num>}
         ]
       }
     }
@@ -1228,14 +1228,14 @@ Do NOT add buffer days, transition days, "arrival" days, "departure" days, or "l
 For the STAY portion (if any), propose a daily mix WITH STRICT DISTANCE LIMITS:
 
 DISTANCE LIMITS FROM BASE CITY (${toCity || to}) — RESPECT THESE STRICTLY:
-- 🏛 CULTURAL / HISTORIC / NATURAL attractions (waterfalls, caves, castles, citadels, churches, archaeological sites, monasteries, scenic towns, lakes, national parks, viewpoints): maximum 2 HOURS of driving in one direction (≈150-180 km on highway, ≈100-120 km on regular roads)
+- 🏛 CULTURAL / HISTORIC / NATURAL attractions (waterfalls, caves, castles, citadels, churches, archaeological sites, monasteries, scenic towns, lakes, national parks, viewpoints): maximum 250 KM in one direction from the accommodation (≈2.5–3 h on motorway). Prefer closer ones; trips over ~150 km are full-day excursions with an early start (08:00)
 - 🎢 ENTERTAINMENT / RELAXATION (parks, beaches, malls, spas, restaurants, bars, theatres, cinemas, family fun): maximum 30 MINUTES of driving in one direction (≈30-40 km)
 - 🚶 IN-CITY activities (museums, neighborhoods, food, parks): no driving needed
 
 For each excursion entry, include "drive_minutes_from_base" field with realistic driving time from ${toCity || to}. If it exceeds the limit, REPLACE it with a closer alternative.
 
 Daily mix:
-- ~40% should be DAY EXCURSIONS (within the 2h limit above)
+- ~40% should be DAY EXCURSIONS (within the 250 km limit above)
 - ~60% should be activities IN the destination city itself OR very short trips (≤30 min)
 - Vary day to day — don't repeat the same kind of activity
 - Examples for a 6-night stay at Paris: Day 1 in-city, Day 2 Versailles (45min), Day 3 Giverny (1h20), Day 4 in-city (Marais, Musée d'Orsay, Seine cruise at sunset, dinner), Day 5 Fontainebleau (1h), Day 6 Montmartre + Sacré-Cœur, Canal Saint-Martin, dinner and Eiffel Tower lights
@@ -1285,13 +1285,13 @@ Respond ONLY with valid JSON:
           "reason": "Short reason in ${langName}",
           "categories": {
             "${interests[0]}": [
-              {"name":"Real place","description":"In ${langName} (<25 words)","tip":"In ${langName} (<20 words)","price_range":"With currency","rating":"4.5","lat":<num>,"lng":<num>}
+              {"name":"Real place","description":"In ${langName} (<25 words)","tip":"In ${langName} (<20 words)","price_range":"With currency","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","lat":<num>,"lng":<num>}
             ]
           }
         }
       ],
       "schedule": [
-        {"day": 1, "label": "Topic of the day (just description, NO day number, e.g. \"Plimbare prin Marais\" or \"Versailles excursion\"), in ${langName}", "slots": [{"time":"09:00 - 11:00","activity":"In ${langName}","city_ref":"City","type":"drive|visit|meal|rest|sleep"}]}
+        {"day": 1, "label": "Topic of the day (just description, NO day number, e.g. \"Plimbare prin Marais\" or \"Versailles excursion\"), in ${langName}", "rain_alternative": "In ${langName}, or null", "slots": [{"time":"09:00 - 11:00","activity":"In ${langName}","city_ref":"City","type":"drive|visit|meal|rest|sleep"}]}
       ]
     }${trip_structure === 'roundtrip' || (trip_structure === 'roadtrip' && stayDays > 0) ? `,
     {
@@ -1300,14 +1300,14 @@ Respond ONLY with valid JSON:
       "days": <num>, "nights": <num>,
       "base_city": "${toCity || to}",
       "schedule": [
-        {"day": 1, "label": "Topic of the day in ${langName} (NO day number prefix)", "is_excursion": false_or_true, "excursion_destination": "City name if excursion else null",
+        {"day": 1, "label": "Topic of the day in ${langName} (NO day number prefix)", "is_excursion": false_or_true, "excursion_destination": "City name if excursion else null", "rain_alternative": "In ${langName}: 2-3 named indoor places with price, to do instead if it rains (do NOT start with an 'If it rains' label, the app adds it), or null if the day is already indoor",
          "slots": [{"time":"09:00 - 12:00","activity":"In ${langName}","type":"visit|meal|rest","city_ref":"City"}]}
       ],
       "day_activities": [
-        {"name":"Real place IN ${toCity || to}","category":"${interests[0]}","description":"In ${langName}","tip":"In ${langName}","price_range":"with currency","rating":"4.5","lat":<num>,"lng":<num>}
+        {"name":"Real place IN ${toCity || to}","category":"${interests[0]}","description":"In ${langName}","tip":"In ${langName}","price_range":"with currency","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","lat":<num>,"lng":<num>}
       ],
       "excursions": [
-        {"name":"Nearby place or attraction","category_type":"cultural|natural|historic|entertainment|relaxation","distance_km":<num>,"drive_minutes_from_base":<num>,"description":"Why visit, in ${langName}","tip":"In ${langName}","lat":<num>,"lng":<num>,"price_range":"with currency"}
+        {"name":"Nearby place or attraction","category_type":"cultural|natural|historic|entertainment|relaxation","distance_km":<num>,"drive_minutes_from_base":<num>,"description":"Why visit, in ${langName}","tip":"In ${langName}","lat":<num>,"lng":<num>,"price_range":"with currency","tickets_url":"Official website or ticket page URL, or null"}
       ]
     }` : ''}${(trip_structure === 'roundtrip' || trip_structure === 'roadtrip') ? `,
     {
@@ -1320,7 +1320,7 @@ Respond ONLY with valid JSON:
           "lat":<num>,"lng":<num>,"country":"...",
           "duration_min":<num>,"distance_from_previous_km":<num>,"drive_hours_from_previous":<num>,
           "reason":"Short reason in ${langName}",
-          "categories":{"${interests[0]}":[{"name":"...","description":"...","tip":"...","price_range":"...","rating":"4.5","lat":<num>,"lng":<num>}]}
+          "categories":{"${interests[0]}":[{"name":"...","description":"...","tip":"...","price_range":"...","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","lat":<num>,"lng":<num>}]}
         }
       ],
       "schedule":[{"day":1,"label":"Day 1 in ${langName}","slots":[{"time":"09:00-11:00","activity":"In ${langName}","type":"drive|visit|meal"}]}]
@@ -1530,7 +1530,7 @@ Respond ONLY with valid JSON:
       "reason": "Why included (in ${langName})",
       "categories": {
         "${interests[0]}": [
-          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With currency symbol","rating":"4.5","lat":<num>,"lng":<num>}
+          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With currency symbol","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","lat":<num>,"lng":<num>}
         ]
       }
     }
@@ -1605,14 +1605,20 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
     prompt += `
 
 DISCOVERY RULES — apply to every plan:
-1. DAY TRIPS FROM A BASE: wherever the traveler sleeps 2+ nights in the same place, use some of those days for excursions to places up to 2 HOURS OF DRIVING ONE WAY from the base (e.g. a UNESCO town, a lake, a gorge, a wine village). Say the driving time in the activity ("1 h 20 by car"). Add each excursion destination to cities[] (role "stop", with real lat/lng) so it shows on the map, and keep the traveler sleeping at the base.
+1. DAY TRIPS FROM A BASE: wherever the traveler sleeps 2+ nights in the same place, use some of those days for excursions to places up to 250 KM ONE WAY from the accommodation (prefer closer; over ~150 km = full day with an early start) (e.g. a UNESCO town, a lake, a gorge, a wine village). Say the driving time in the activity ("1 h 20 by car"). Add each excursion destination to cities[] (role "stop", with real lat/lng) so it shows on the map, and keep the traveler sleeping at the base.
 2. ALONG THE ROUTE: restaurants may be up to 10 km off the route; recommend fuel stations only if cheaper, max 3 km off the route.
-3. NEVER OMIT, within reach (on the corridor or within 2 h of a base):
+3. NEVER OMIT, within reach (on the corridor or within 250 km of the accommodation):
    - UNESCO World Heritage sites and towns: name them and say "UNESCO" explicitly;
    - leisure / outdoor fun (agrement): lakes and beaches, thermal baths, boat trips, adventure parks, cable cars, scenic drives;
    - local shops and producers: markets, wineries, cheese / ham / honey producers, craft workshops — where to buy local products.
    ALWAYS put them in the schedule (named, with what to do there). Also list them in the city's categories when a fitting category was requested (UNESCO → sights, leisure → entertainment or wellness, local producers → food).
-4. FULL, ACTIVE DAYS — the traveler did not come to sit in the hotel:
+4. ATTRACTION PRICES — for every museum, castle, cave, park, boat trip etc. (in "price_range" and in the schedule slot):
+   - adult price and child price (with the age limit), plus the family ticket when one exists, e.g. "Adult 20 €, copii 6–15 ani 10 €, familie 50 €";
+   - free days / free entry when they exist (e.g. "gratuit în prima duminică a lunii", "gratuit sub 6 ani");
+   - "Gratuit" for free places; prefix estimates with "~";
+   - "tickets_url": the OFFICIAL website or ticket page (never a reseller); null when unknown.
+5. RAINY-DAY ALTERNATIVES — every day with mainly outdoor activities (walks, gardens, viewpoints, lakes, hikes, beaches, open-air markets) gets a "rain_alternative": 2–3 named indoor options near that day's area (museums, thermal baths, covered markets, cellars, caves, aquariums) with their prices. Days that are already indoor get null.
+6. FULL, ACTIVE DAYS — the traveler did not come to sit in the hotel:
    - Sightseeing days run from ~08:30–09:00 until ~22:00, with 6–9 slots: morning visit, second visit, lunch, 2–3 afternoon activities (museum, viewpoint, walk, market, leisure), dinner, and an evening activity (illuminated old town, viewpoint at sunset, concert, wine bar, thermal bath).
    - NO slots like "rest at the hotel", "free time", "relax", "pack the bags" or "return to accommodation". Short breaks are fine only as part of an activity (a coffee in a famous café, a stroll in a park).
    - The day before departure is a full day too — no "departure prep" days.

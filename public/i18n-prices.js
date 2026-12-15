@@ -622,6 +622,24 @@ const ROUTE_HOURS_HINT = {
   sv: 'Vi räknar ut körtiden från den verkliga rutten, stopp inräknade.'
 };
 for (const [l, txt] of Object.entries(ROUTE_HOURS_HINT)) if (I18N_PRICES[l]) I18N_PRICES[l].hours_from_route_hint = txt;
+// Link spre biletele oficiale ale obiectivului + alternativa pentru zilele ploioase
+const TICKETS_RAIN = {
+  ro: ['Bilete oficiale', 'Dacă plouă:'], en: ['Official tickets', 'If it rains:'],
+  bg: ['Официални билети', 'Ако вали:'], hr: ['Službene ulaznice', 'Ako pada kiša:'],
+  cs: ['Oficiální vstupenky', 'Když prší:'], da: ['Officielle billetter', 'Hvis det regner:'],
+  nl: ['Officiële tickets', 'Als het regent:'], et: ['Ametlikud piletid', 'Kui sajab vihma:'],
+  fi: ['Viralliset liput', 'Jos sataa:'], fr: ['Billets officiels', 'S’il pleut :'],
+  de: ['Offizielle Tickets', 'Wenn es regnet:'], el: ['Επίσημα εισιτήρια', 'Αν βρέχει:'],
+  hu: ['Hivatalos jegyek', 'Ha esik az eső:'], ga: ['Ticéid oifigiúla', 'Má bhíonn sé ag cur báistí:'],
+  it: ['Biglietti ufficiali', 'Se piove:'], lv: ['Oficiālās biļetes', 'Ja līst:'],
+  lt: ['Oficialūs bilietai', 'Jei lyja:'], mt: ['Biljetti uffiċjali', 'Jekk tagħmel ix-xita:'],
+  pl: ['Oficjalne bilety', 'Jeśli pada:'], pt: ['Bilhetes oficiais', 'Se chover:'],
+  sk: ['Oficiálne vstupenky', 'Ak prší:'], sl: ['Uradne vstopnice', 'Če dežuje:'],
+  es: ['Entradas oficiales', 'Si llueve:'], sv: ['Officiella biljetter', 'Om det regnar:']
+};
+for (const [l, [tk, rn]] of Object.entries(TICKETS_RAIN)) if (I18N_PRICES[l]) Object.assign(I18N_PRICES[l], { tickets_official: tk, rain_alt_label: rn });
+const OFFICIAL_SITE = { ro: 'Site oficial', en: 'Official website', bg: 'Официален сайт', hr: 'Službena stranica', cs: 'Oficiální web', da: 'Officiel hjemmeside', nl: 'Officiële website', et: 'Ametlik veebileht', fi: 'Virallinen sivusto', fr: 'Site officiel', de: 'Offizielle Website', el: 'Επίσημος ιστότοπος', hu: 'Hivatalos weboldal', ga: 'Suíomh oifigiúil', it: 'Sito ufficiale', lv: 'Oficiālā vietne', lt: 'Oficiali svetainė', mt: 'Sit uffiċjali', pl: 'Oficjalna strona', pt: 'Site oficial', sk: 'Oficiálna stránka', sl: 'Uradna stran', es: 'Web oficial', sv: 'Officiell webbplats' };
+for (const [l, txt] of Object.entries(OFFICIAL_SITE)) if (I18N_PRICES[l]) I18N_PRICES[l].official_site = txt;
 for (const [l, [act, other]] of Object.entries(BUDGET_ROWS)) {
   if (I18N_PRICES[l]) Object.assign(I18N_PRICES[l], { cat_activities: act, cat_other: other });
 }

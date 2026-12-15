@@ -871,6 +871,8 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
 .schedule {background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px; padding: 28px 32px; margin-bottom: 40px; }
 .schedule-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 24px; }
 .schedule-day { margin-bottom: 28px; }
+    .schedule-rain { margin-top: 12px; padding: 9px 12px; border-radius: 6px; background: #eef3f7; color: #2f4b63; font: 13px/1.5 'Inter', sans-serif; }
+    .place-links { display: flex; flex-wrap: wrap; gap: 14px; }
 .schedule-day:last-child { margin-bottom: 0; }
 .schedule-day-label { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
 .schedule-slots { display: flex; flex-direction: column; gap: 10px; }
@@ -2038,6 +2040,8 @@ function Results({ data, onReset, tr }) {
         const coverUrl = coverPhoto ? coverPhoto.url : null;
         await Promise.all((plan.cities || []).map(async (c) => {
           if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
+          // ca în pagină: fără poze pentru orașul de plecare / startul întoarcerii
+          if (c.role === 'start' || (params.from && normalizeCity(c.name) === normalizeCity(params.from))) return;
           const list = await fetchPlacePhotos(c.lat, c.lng, 3, 15);
           const p = list.find(x => x.url !== coverUrl);
           if (p) pdfCityPhotos.set(c, { ...p, dataUrl: await imageToJpegDataUrl(p.url, 1000) });
@@ -2357,6 +2361,7 @@ function Results({ data, onReset, tr }) {
                   </div>
                 </div>
               `).join('')}
+              ${day.rain_alternative ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#3a5e7c;line-height:1.5;background:#eef3f7;padding:8px 12px;border-radius:5px;margin:8px 0 4px 60px;">☔ <b>${esc(tr("rain_alt_label"))}</b> ${esc(stripRainLabel(day.rain_alternative, tr("rain_alt_label")))}</div>` : ''}
             `).join('')}
           </div>
         `;
@@ -2382,6 +2387,7 @@ function Results({ data, onReset, tr }) {
       plan.cities.forEach((city, idx) => {
         const cityPhoto = pdfCityPhotos.get(city);
         const cityMeta = city.role === "destination" ? tr("destination_label")
+          : city.role === "stay" ? '★ ' + (city.stay_nights || 0) + ' ' + (city.stay_nights === 1 ? tr("nights_singular") : tr("nights_plural"))
           : (city.role === "overnight" ? '🌙 ' + tr("overnight_stop") : tr("trip_quick")) + " · " + (city.duration_min || 60) + " " + tr("duration_min");
         const distMeta = [];
         if (city.distance_from_previous_km > 0) {
@@ -2419,6 +2425,7 @@ function Results({ data, onReset, tr }) {
                       </div>
                       ${place.description ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#5a6260;line-height:1.55;margin-bottom:4px;">${esc(place.description)}</div>` : ''}
                       ${place.price_range ? `<div style="font-family:'Inter',sans-serif;font-size:10px;color:#9aa1a3;font-weight:600;margin-bottom:4px;">${esc(place.price_range)}</div>` : ''}
+                      ${safeHttpUrl(place.tickets_url) ? `<div style="font-family:'Inter',sans-serif;font-size:10px;color:#7a8285;margin-bottom:4px;">${(interestId === 'lodging' || interestId === 'food') ? '🌐 ' + esc(tr("official_site")) : '🎟 ' + esc(tr("tickets_official"))}: <b style="color:#1e2328;">${esc(safeHttpUrl(place.tickets_url).replace(/^https?:\/\//, '').replace(/\/$/, ''))}</b></div>` : ''}
                       ${place.tip ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#d4a548;font-style:italic;line-height:1.5;background:#fbeae6;padding:8px 12px;border-radius:5px;margin-top:6px;">💡 ${esc(place.tip)}</div>` : ''}
                     </div>
                   `).join('')}
@@ -2713,6 +2720,9 @@ function Results({ data, onReset, tr }) {
                   </div>
                 ))}
               </div>
+              {day.rain_alternative && (
+                <div className="schedule-rain">☔ <strong>{tr("rain_alt_label")}</strong> {stripRainLabel(day.rain_alternative, tr("rain_alt_label"))}</div>
+              )}
             </div>
           ))}
         </div>
@@ -3153,6 +3163,7 @@ function CitySection({ city, index, interests, tr, prevCity, params }) {
   const isDestination = city.role === "destination";
   const isOvernight = city.role === "overnight";
   const roleLabel = isDestination ? tr("destination_label")
+    : city.role === "stay" ? "★ " + (city.stay_nights || 0) + " " + (city.stay_nights === 1 ? tr("nights_singular") : tr("nights_plural"))
     : isOvernight ? "🌙 " + tr("overnight_stop") + " · " + (city.duration_min || 480) + " " + tr("duration_min")
     : "↓ · " + (city.duration_min || 60) + " " + tr("duration_min");
 
@@ -3195,7 +3206,7 @@ function CitySection({ city, index, interests, tr, prevCity, params }) {
             </div>
             <div className="cards-grid">
               {places.map((place, i) => (
-                <PlaceCard key={i} place={place} city={city.name} tr={tr} />
+                <PlaceCard key={i} place={place} city={city.name} category={interestId} tr={tr} />
               ))}
             </div>
           </div>
@@ -3205,7 +3216,7 @@ function CitySection({ city, index, interests, tr, prevCity, params }) {
   );
 }
 
-function PlaceCard({ place, city, tr }) {
+function PlaceCard({ place, city, category, tr }) {
   const mapsUrl = "https://www.google.com/maps/search/" + encodeURIComponent(place.name + " " + city);
   return (
     <div className="place-card">
@@ -3221,11 +3232,32 @@ function PlaceCard({ place, city, tr }) {
           {place.tip}
         </div>
       )}
-      <a href={mapsUrl} target="_blank" rel="noopener" className="place-link">
-        {tr("open_in_maps")} ↗
-      </a>
+      <div className="place-links">
+        <a href={mapsUrl} target="_blank" rel="noopener" className="place-link">
+          {tr("open_in_maps")} ↗
+        </a>
+        {safeHttpUrl(place.tickets_url) && (
+          <a href={safeHttpUrl(place.tickets_url)} target="_blank" rel="noopener noreferrer" className="place-link">
+            {(category === 'lodging' || category === 'food') ? '🌐 ' + tr("official_site") : '🎟 ' + tr("tickets_official")} ↗
+          </a>
+        )}
+      </div>
     </div>
   );
+}
+
+// AI-ul mai pune singur „Dacă plouă:” la început; eticheta o adăugăm noi, deci o scoatem din text
+function stripRainLabel(text, label) {
+  const t = String(text || '').trim();
+  const l = String(label || '').replace(/[:\s]+$/, '').toLowerCase();
+  if (l && t.toLowerCase().startsWith(l)) return t.slice(l.length).replace(/^[\s:,–-]+/, '');
+  return t;
+}
+
+// Doar linkuri http(s) din răspunsul AI-ului (fără javascript: etc.)
+function safeHttpUrl(u) {
+  if (!u || typeof u !== 'string') return null;
+  try { const x = new URL(u.trim()); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : null; } catch { return null; }
 }
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
