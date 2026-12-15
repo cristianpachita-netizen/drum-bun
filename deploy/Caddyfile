@@ -1,0 +1,31 @@
+# Caddy: HTTPS automat (Let's Encrypt) pentru drum-bun.eu, trimis mai departe la aplicație
+drum-bun.eu {
+	encode zstd gzip
+
+	# planurile pot dura câteva minute: fără limită de timp la răspuns
+	reverse_proxy 127.0.0.1:3100
+
+	# poze trimise de utilizatori: max 20 MB în aplicație
+	request_body {
+		max_size 25MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	log {
+		output file /var/log/caddy/drum-bun.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+}
+
+# www.drum-bun.eu → drum-bun.eu
+www.drum-bun.eu {
+	redir https://drum-bun.eu{uri} permanent
+}

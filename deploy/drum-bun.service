@@ -1,0 +1,28 @@
+[Unit]
+Description=Drum bun (planificator de calatorii)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=drumbun
+Group=drumbun
+WorkingDirectory=/opt/drum-bun
+# Aplicația ascultă doar intern; Caddy o publică pe HTTPS
+Environment=NODE_ENV=production PORT=3100 HOST=127.0.0.1 DATA_DIR=/var/lib/drum-bun
+# Cheile (ANTHROPIC_API_KEY etc.), citite de systemd înainte de a porni aplicația
+EnvironmentFile=/etc/drum-bun/drum-bun.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+
+# Protecții: aplicația poate scrie doar în folderul de date
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/drum-bun
+MemoryMax=1500M
+
+[Install]
+WantedBy=multi-user.target

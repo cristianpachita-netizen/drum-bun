@@ -2,6 +2,7 @@
 // Europa, multilingv, bugetare detaliată, economii combustibil
 
 const express = require('express');
+const { APP_UA } = require('./lib/app-ua');
 const path = require('path');
 
 const app = express();
@@ -205,7 +206,7 @@ async function geocode(query, biasNear) {
 
   const url = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams(params).toString();
   const response = await fetch(url, {
-    headers: { 'User-Agent': 'DrumBun/1.0 (travel-planner)' }
+    headers: { 'User-Agent': APP_UA }
   });
   if (!response.ok) throw new Error('Geocoding failed: ' + response.status);
   let results = await response.json();
@@ -216,7 +217,7 @@ async function geocode(query, biasNear) {
     delete params.viewbox;
     delete params.bounded;
     const url2 = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams(params).toString();
-    const resp2 = await fetch(url2, { headers: { 'User-Agent': 'DrumBun/1.0 (travel-planner)' } });
+    const resp2 = await fetch(url2, { headers: { 'User-Agent': APP_UA } });
     if (resp2.ok) results = await resp2.json();
   }
 
@@ -298,7 +299,7 @@ async function fetchJsonWithTimeout(url, ms = 10000, init = {}) {
     const r = await fetch(url, {
       ...init,
       signal: ctrl.signal,
-      headers: { 'User-Agent': 'DrumBun/1.8 (travel planner)', 'Accept': 'application/json', ...(init.headers || {}) }
+      headers: { 'User-Agent': APP_UA, 'Accept': 'application/json', ...(init.headers || {}) }
     });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return await r.json();
@@ -319,7 +320,7 @@ async function fetchJsonRetry(url, tries = 3) {
 }
 
 // Ultimele prețuri bune, salvate pe disc: rezervă când sursa nu răspunde (și după repornire).
-const FUEL_DISK_CACHE = path.join(__dirname, 'data', 'fuel-prices.json');
+const FUEL_DISK_CACHE = path.join(process.env.DATA_DIR || path.join(__dirname, 'data'), 'fuel-prices.json');
 function readFuelDiskCache() {
   try { const d = JSON.parse(require('fs').readFileSync(FUEL_DISK_CACHE, 'utf8')); return d && d.countries ? d : null; }
   catch (_) { return null; }
@@ -630,7 +631,7 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
         const tid = setTimeout(() => ctrl.abort(), 12000);
         const osrmResp = await fetch(osrmUrl, {
           signal: ctrl.signal,
-          headers: { 'User-Agent': 'DrumBun/0.9 (travel-planner)' }
+          headers: { 'User-Agent': APP_UA }
         });
         clearTimeout(tid);
         if (!osrmResp.ok) {
@@ -705,7 +706,7 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
                 format: 'json', zoom: '10', 'accept-language': 'en'
               }).toString();
           const revResp = await fetch(revUrl, {
-            headers: { 'User-Agent': 'DrumBun/0.8 (travel-planner)' }
+            headers: { 'User-Agent': APP_UA }
           });
           if (revResp.ok) {
             const revData = await revResp.json();
@@ -2568,7 +2569,7 @@ app.get('/api/quota', (req, res) => {
   });
 });
 
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, process.env.HOST || undefined, () => {
   console.log(`\n✓ Drum bun v1.8.2 rulează pe http://localhost:${PORT}`);
   console.log(`  Hibrid Sonnet/Haiku (>9 zile) + PDF cu Unsplash + toate fix-urile v1.8.1`);
   console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi, Unsplash: ${UNSPLASH_ACCESS_KEY ? '✓' : '✗'}, Open Charge Map: ${OPENCHARGEMAP_API_KEY ? '✓' : '✗ (stații EV din OpenStreetMap)'}`);
