@@ -24,7 +24,7 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // === CONTURI, SOLD DE PLANURI, FOTOGRAFII ===
-const { authRouter, loadUser, requirePlanCredit, publicUser, routePasses, ROUTE_REDOS, FREE_PLANS, ACCOUNTS_REQUIRED } = require('./lib/auth');
+const { authRouter, loadUser, requirePlanCredit, publicUser, routePasses, ROUTE_REDOS, testRoutesLeft, TEST_DAILY_ROUTES, FREE_PLANS, ACCOUNTS_REQUIRED } = require('./lib/auth');
 const { COUNTRIES, countryCode } = require('./public/route-key.js');
 const { photosRouter, adminRouter, libraryRouter, resumePendingChecks, PHOTO_BATCH, PHOTO_REWARD } = require('./lib/photos');
 const { wikiPhotosRouter } = require('./lib/wiki-photos');
@@ -67,6 +67,8 @@ app.get('/api/me', (req, res) => {
     photo_reward: PHOTO_REWARD,
     route_redos: ROUTE_REDOS,
     route_passes: routePasses(req.user),
+    test_daily_routes: TEST_DAILY_ROUTES,
+    test_routes_left: testRoutesLeft(req.user),
     email_enabled: mailEnabled
   });
 });

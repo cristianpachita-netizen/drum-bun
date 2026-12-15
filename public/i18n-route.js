@@ -27,8 +27,35 @@ const T = {
   es: ['País', '— elige el país —', 'Drum bun solo crea planes en Europa.', 'Elige el país de cada lugar.', 'No encontramos «{place}» ({country}). Comprueba el nombre y el país.', 'Esta ruta ya está pagada. Cambios gratuitos restantes: {n}', 'Un plan incluye también {n} cambios gratuitos de la misma ruta (p. ej. olvidaste a los niños o elegiste mal el combustible).'],
   sv: ['Land', '— välj land —', 'Drum bun gör bara planer inom Europa.', 'Välj land för varje plats.', 'Vi hittade inte ”{place}” ({country}). Kontrollera namnet och landet.', 'Den här rutten är redan betald. Gratis ändringar kvar: {n}', 'En plan omfattar även {n} gratis ändringar av samma rutt (t.ex. om du glömde barnen eller valde fel bränsle).']
 };
+// Perioada de teste (TEST_DAILY_ROUTES pe server)
+const TEST = {
+  ro: 'Perioadă de teste — trasee gratuite rămase azi: {n} din {max}',
+  en: 'Test period — free routes left today: {n} of {max}',
+  bg: 'Тестов период — оставащи безплатни маршрути днес: {n} от {max}',
+  hr: 'Testno razdoblje — preostale besplatne rute danas: {n} od {max}',
+  cs: 'Testovací období — trasy zdarma zbývající dnes: {n} z {max}',
+  da: 'Testperiode — gratis ruter tilbage i dag: {n} af {max}',
+  nl: 'Testperiode — gratis routes over vandaag: {n} van {max}',
+  et: 'Testperiood — tasuta marsruute täna alles: {n}/{max}',
+  fi: 'Testijakso — ilmaisia reittejä jäljellä tänään: {n}/{max}',
+  fr: 'Période de test — itinéraires gratuits restants aujourd’hui : {n} sur {max}',
+  de: 'Testphase — heute verbleibende kostenlose Routen: {n} von {max}',
+  el: 'Δοκιμαστική περίοδος — δωρεάν διαδρομές που απομένουν σήμερα: {n} από {max}',
+  hu: 'Tesztidőszak — ma hátralévő ingyenes útvonalak: {n}/{max}',
+  ga: 'Tréimhse thástála — bealaí saor in aisce fágtha inniu: {n} as {max}',
+  it: 'Periodo di prova — percorsi gratuiti rimasti oggi: {n} su {max}',
+  lv: 'Testa periods — šodien atlikušie bezmaksas maršruti: {n} no {max}',
+  lt: 'Bandomasis laikotarpis — šiandien liko nemokamų maršrutų: {n} iš {max}',
+  mt: 'Perjodu ta’ prova — rotot b’xejn li fadal illum: {n} minn {max}',
+  pl: 'Okres testowy — darmowe trasy pozostałe na dziś: {n} z {max}',
+  pt: 'Período de testes — percursos gratuitos restantes hoje: {n} de {max}',
+  sk: 'Testovacie obdobie — trasy zadarmo zostávajúce dnes: {n} z {max}',
+  sl: 'Testno obdobje — preostale brezplačne poti danes: {n} od {max}',
+  es: 'Periodo de pruebas — rutas gratuitas restantes hoy: {n} de {max}',
+  sv: 'Testperiod — gratis rutter kvar i dag: {n} av {max}'
+};
 if (typeof I18N === 'undefined') return;
 for (const [l, v] of Object.entries(T)) {
-  I18N[l] = Object.assign(I18N[l] || {}, Object.fromEntries(KEYS.map((k, i) => [k, v[i]])));
+  I18N[l] = Object.assign(I18N[l] || {}, Object.fromEntries(KEYS.map((k, i) => [k, v[i]])), { test_routes_left: TEST[l] });
 }
 })();

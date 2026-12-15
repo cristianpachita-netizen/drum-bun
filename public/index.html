@@ -1401,7 +1401,7 @@ function App() {
     outbound: { waypoints: outboundWaypoints }, inbound: { waypoints: inboundWaypoints }
   });
   const routePass = (accUser && !accUser.is_admin && (account.route_passes || []).find(p => p.key === currentRoute)) || null;
-  const noCredits = accountsRequired && !!accUser && !accUser.is_admin && accUser.credits <= 0 && !routePass;
+  const noCredits = accountsRequired && !!accUser && !accUser.is_admin && accUser.credits <= 0 && !routePass && !(account.test_routes_left > 0);
   const needsLogin = accountsRequired && !accUser;
   const [error, setError] = useState(null);
 
@@ -1992,7 +1992,7 @@ function App() {
               </div>
             )}
             {account && accountsRequired && account.route_redos > 0 && !routePass && !(accUser && accUser.is_admin) && (
-              <div className="route-pass-info">♻️ {tr("route_pass_info", { n: account.route_redos })}</div>
+              <div className="route-pass-info">{account.test_daily_routes > 0 && accUser && <>🧪 {tr("test_routes_left", { n: account.test_routes_left, max: account.test_daily_routes })}<br/></>}♻️ {tr("route_pass_info", { n: account.route_redos })}</div>
             )}
             {isIOSBrowser && <div className="ios-hint">📱 {tr("ios_install_hint")}</div>}
           </div>
