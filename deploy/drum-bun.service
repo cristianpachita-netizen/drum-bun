@@ -22,7 +22,7 @@ PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
 ReadWritePaths=/var/lib/drum-bun
-MemoryMax=1500M
+MemoryMax=80%
 
 [Install]
 WantedBy=multi-user.target

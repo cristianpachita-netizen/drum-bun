@@ -6,7 +6,8 @@
 set -euo pipefail
 
 DOMAIN="${DOMAIN:-drum-bun.eu}"
-REPO="${REPO:-git@github.com:cristianpachita-netizen/drum-bun.git}"
+# Repo public: descărcare prin HTTPS. Pentru un repo privat: REPO=git@github.com:... (cu deploy key)
+REPO="${REPO:-https://github.com/cristianpachita-netizen/drum-bun.git}"
 BRANCH="${BRANCH:-main}"
 APP_DIR=/opt/drum-bun
 DATA_DIR=/var/lib/drum-bun
@@ -24,6 +25,13 @@ apt-get -y upgrade
 apt-get install -y git curl ufw sqlite3 gnupg debian-keyring debian-archive-keyring apt-transport-https unattended-upgrades
 # actualizările de securitate se instalează singure
 dpkg-reconfigure -f noninteractive unattended-upgrades
+
+# Memorie de rezervă pe disc (2 GB): serverele mici (1 GB RAM) nu se blochează la poze mari sau la npm
+if ! swapon --show | grep -q .; then
+  fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  grep -q "^/swapfile" /etc/fstab || echo "/swapfile none swap sw 0 0" >> /etc/fstab
+  echo "vm.swappiness=10" > /etc/sysctl.d/90-drum-bun-swap.conf && sysctl -q -p /etc/sysctl.d/90-drum-bun-swap.conf
+fi
 
 echo "== 2/8 Firewall: doar SSH, HTTP, HTTPS"
 ufw allow OpenSSH
@@ -66,13 +74,15 @@ chmod 700 "$ENV_DIR" /var/backups/drum-bun
 
 echo "== 6/8 Codul de pe GitHub"
 KEY=$APP_HOME/.ssh/id_ed25519
-if [ ! -f "$KEY" ]; then
+if [ "${REPO#git@}" != "$REPO" ] && [ ! -f "$KEY" ]; then
   sudo -u "$APP_USER" mkdir -p "$APP_HOME/.ssh"
   sudo -u "$APP_USER" chmod 700 "$APP_HOME/.ssh"
   sudo -u "$APP_USER" ssh-keygen -q -t ed25519 -N "" -f "$KEY" -C "drum-bun-server"
   ssh-keyscan -t ed25519 github.com 2>/dev/null | sudo -u "$APP_USER" tee -a "$APP_HOME/.ssh/known_hosts" >/dev/null
 fi
-if [ ! -d "$APP_DIR/.git" ]; then
+if [ ! -d "$APP_DIR/.git" ] && [ "${REPO#git@}" = "$REPO" ]; then
+  sudo -u "$APP_USER" git clone --branch "$BRANCH" "$REPO" "$APP_DIR"
+elif [ ! -d "$APP_DIR/.git" ]; then
   echo
   echo "Adaugă cheia de mai jos pe GitHub: repo drum-bun → Settings → Deploy keys → Add deploy key"
   echo "(titlu: server drum-bun.eu; NU bifa „Allow write access”):"

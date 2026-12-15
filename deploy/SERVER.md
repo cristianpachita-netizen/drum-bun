@@ -62,7 +62,7 @@ bash /root/setup.sh
 
 Până unești pull request-ul în `main`, folosește ramura de lucru: `BRANCH=preturi-reale bash /root/setup.sh`.
 
-La un moment dat scriptul afișează o cheie care începe cu `ssh-ed25519` și se oprește. Pe GitHub:
+Repo-ul e public, așa că serverul descarcă singur codul. Doar dacă faci repo-ul privat, rulezi cu `REPO=git@github.com:cristianpachita-netizen/drum-bun.git`. Atunci scriptul afișează o cheie care începe cu `ssh-ed25519` și se oprește. Pe GitHub:
 
 1. Deschide repo-ul drum-bun → **Settings** → **Deploy keys** → **Add deploy key**.
 2. Titlu: `server drum-bun.eu`. Lipește cheia și **nu** bifa „Allow write access”.
