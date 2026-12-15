@@ -1,6 +1,6 @@
 # Drum bun · v0.6
 
-Planificator inteligent de călătorii pentru întreaga Europă, disponibil în **toate cele 24 de limbi oficiale UE**, cu bugetare detaliată pentru grupuri și PDF elegant.
+Planificator inteligent de călătorii pentru toată lumea, disponibil în **toate cele 24 de limbi oficiale UE**, cu bugetare detaliată pentru grupuri și PDF elegant.
 
 ## Ce e nou în v0.6
 
@@ -12,7 +12,7 @@ Planificator inteligent de călătorii pentru întreaga Europă, disponibil în 
 
 ## Tot ce poate (păstrat din v0.5)
 
-- 🌍 **Toată Europa** — geocoding pe orice țară, multi-valută automat
+- 🌍 **Toată lumea** — alegi țara la plecare și la sosire (prețurile oficiale la combustibil și vinietele sunt doar pentru Europa), multi-valută automat
 - 💰 **Bugetare detaliată** — total min/max, 5 categorii, comparație 3 niveluri
 - ⛽ **Economii combustibil & încărcare** — benzinării și stații EV recomandate pe traseu
 - 📍 **Adrese exacte sau obiective** (Stadion, Berlin Hauptbahnhof, Plaza Mayor)

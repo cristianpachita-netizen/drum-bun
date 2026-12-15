@@ -1,7 +1,7 @@
 {
-  "name": "Drum bun · European trip planner",
+  "name": "Drum bun · Trip planner",
   "short_name": "Drum bun",
-  "description": "AI trip planner for Europe: route, stops, hotels, real prices.",
+  "description": "AI trip planner: route, stops, hotels, real prices.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

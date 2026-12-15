@@ -31,7 +31,7 @@ const LANGUAGES = [
 // Mapare cod țară ISO → valută folosită
 // Folosit pentru afișarea prețurilor în valuta locală a fiecărei țări vizitate
 const COUNTRY_CURRENCY = {
-  AT: 'EUR', BE: 'EUR', BG: 'BGN', HR: 'EUR', CY: 'EUR', CZ: 'CZK',
+  AT: 'EUR', BE: 'EUR', BG: 'EUR', HR: 'EUR', CY: 'EUR', CZ: 'CZK',
   DK: 'DKK', EE: 'EUR', FI: 'EUR', FR: 'EUR', DE: 'EUR', GR: 'EUR',
   HU: 'HUF', IE: 'EUR', IT: 'EUR', LV: 'EUR', LT: 'EUR', LU: 'EUR',
   MT: 'EUR', NL: 'EUR', PL: 'PLN', PT: 'EUR', RO: 'RON', SK: 'EUR',

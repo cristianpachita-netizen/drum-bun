@@ -14,7 +14,7 @@
 <script>
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 </script>
-<title>Drum bun · European trip planner</title>
+<title>Drum bun · Trip planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -1330,9 +1330,14 @@ function LoadingProgress({ tr }) {
 
 // Țara localității (obligatorie), cu numele în limba aleasă
 function CountrySelect({ value, onChange, lang, tr }) {
-  const options = React.useMemo(() => window.DrumBunRoute.COUNTRIES
-    .map(cc => [cc, regionName(cc, lang)])
-    .sort((a, b) => a[1].localeCompare(b[1], lang)), [lang]);
+  const options = React.useMemo(() => {
+    let names = null;
+    try { names = new Intl.DisplayNames([lang], { type: 'region' }); } catch (e) {}
+    const sorter = new Intl.Collator(lang);
+    return window.DrumBunRoute.COUNTRIES
+      .map(cc => [cc, (names && names.of(cc)) || regionName(cc, 'en')])
+      .sort((a, b) => sorter.compare(a[1], b[1]));
+  }, [lang]);
   return (
     <select className="country-select" aria-label={tr("field_country")} value={value} onChange={(e) => onChange(e.target.value)}>
       <option value="">{tr("country_choose")}</option>
@@ -1557,7 +1562,7 @@ function App() {
                 <label>{mode === "citybreak" ? "✈ " + tr("cb_city").toUpperCase() : "📍 " + (mode === "route" ? tr("field_from") : tr("field_from_around")).toUpperCase()}</label>
                 <input value={from} onChange={(e) => setFrom(e.target.value)} placeholder={mode === "citybreak" ? tr("cb_city_placeholder") : tr("placeholder_from")} />
                 <CountrySelect value={fromCountry} onChange={setFromCountry} lang={lang} tr={tr} />
-                <div className="field-hint">{mode === "citybreak" ? tr("cb_city_hint") : tr("field_hint_from")} {tr("country_only_europe")}</div>
+                <div className="field-hint">{mode === "citybreak" ? tr("cb_city_hint") : tr("field_hint_from")}</div>
               </div>
               {mode === "route" && tripStructure !== 'roadtrip' && (
                 <div className="field">

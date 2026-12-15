@@ -25,7 +25,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // === CONTURI, SOLD DE PLANURI, FOTOGRAFII ===
 const { authRouter, loadUser, requirePlanCredit, publicUser, routePasses, ROUTE_REDOS, testRoutesLeft, TEST_DAILY_ROUTES, FREE_PLANS, ACCOUNTS_REQUIRED } = require('./lib/auth');
-const { COUNTRIES, countryCode } = require('./public/route-key.js');
+const { COUNTRY_CURRENCY } = require('./lib/country-currency');
+const { EUROPE, countryCode } = require('./public/route-key.js');
 const { photosRouter, adminRouter, libraryRouter, resumePendingChecks, PHOTO_BATCH, PHOTO_REWARD } = require('./lib/photos');
 const { wikiPhotosRouter } = require('./lib/wiki-photos');
 const { mailEnabled } = require('./lib/mailer');
@@ -161,15 +162,18 @@ setInterval(() => {
 // Trust proxy headers (necesar pentru Railway/Cloudflare)
 app.set('trust proxy', true);
 
-const COUNTRY_CURRENCY = {
-  AT: 'EUR', BE: 'EUR', BG: 'BGN', HR: 'EUR', CY: 'EUR', CZ: 'CZK',
-  DK: 'DKK', EE: 'EUR', FI: 'EUR', FR: 'EUR', DE: 'EUR', GR: 'EUR',
-  HU: 'HUF', IE: 'EUR', IT: 'EUR', LV: 'EUR', LT: 'EUR', LU: 'EUR',
-  MT: 'EUR', NL: 'EUR', PL: 'PLN', PT: 'EUR', RO: 'RON', SK: 'EUR',
-  SI: 'EUR', ES: 'EUR', SE: 'SEK',
-  GB: 'GBP', CH: 'CHF', NO: 'NOK', IS: 'ISK', UA: 'UAH', RS: 'RSD',
-  BA: 'BAM', AL: 'ALL', MK: 'MKD', ME: 'EUR', MD: 'MDL', TR: 'TRY',
-  BY: 'BYN', RU: 'RUB', LI: 'CHF', AD: 'EUR', MC: 'EUR', SM: 'EUR', VA: 'EUR'
+// Teritorii pe care Nominatim le ține la altă țară (Puerto Rico → us): căutăm în ambele, cu numele teritoriului
+const TERRITORY_OF = {};
+for (const [parent, list] of Object.entries({
+  fr: 'GP MQ GF RE YT PM BL MF PF NC WF', us: 'PR VI GU AS MP', cn: 'HK MO', nl: 'AW CW SX BQ',
+  no: 'SJ', fi: 'AX', au: 'CX CC NF', ma: 'EH'
+})) for (const cc of list.split(' ')) TERRITORY_OF[cc] = parent;
+
+// Peste atâtea ore de condus pe sens, programul nu mai încape într-un plan
+const MAX_DRIVE_HOURS = 70;
+
+const regionNameIn = (cc, lang) => {
+  try { return new Intl.DisplayNames([LANG_NAMES[lang] ? lang : 'en'], { type: 'region' }).of(cc); } catch (e) { return cc; }
 };
 
 const LANG_NAMES = {
@@ -183,17 +187,20 @@ const LANG_NAMES = {
   sl: 'Slovenian (slovenščina)', es: 'Spanish (español)', sv: 'Swedish (svenska)'
 };
 
-// country: cod ISO (caută doar în țara aceea); fără el, căutăm doar în țările europene acceptate.
-// Altfel „Cape Town” ajungea în California.
+// country: cod ISO (caută doar în țara aceea) sau o listă de coduri; fără el, în toată lumea.
+// Fără țară, „Cape Town” ajungea în California.
 async function geocode(query, biasNear, country) {
   // Folosim 5 rezultate ca să putem alege pe cel mai important
   // biasNear: { lat, lng, radiusKm } — opțional, restrânge căutarea în zonă
+  const cc1 = typeof country === 'string' ? country : null;
+  const parent = cc1 && TERRITORY_OF[cc1];
   const params = {
-    q: query, format: 'json', limit: '5',
+    q: parent ? `${query}, ${regionNameIn(cc1, 'en')}` : query, format: 'json', limit: '5',
     addressdetails: '1', 'accept-language': 'en',
-    extratags: '0',
-    countrycodes: (country ? [country] : COUNTRIES).join(',').toLowerCase()
+    extratags: '0'
   };
+  if (cc1) params.countrycodes = (parent ? cc1 + ',' + parent : cc1).toLowerCase();
+  else if (country) params.countrycodes = country.join(',').toLowerCase();
 
   // BIAS GEOGRAFIC: dacă avem un punct de referință (ex: punctul anterior din rută),
   // construim un viewbox pentru a prioritiza rezultate din zonă.
@@ -262,13 +269,13 @@ async function geocode(query, biasNear, country) {
   scored.sort((a, b) => b.score - a.score);
   const best = scored[0].r;
 
-  const countryCode = (best.address && best.address.country_code || '').toUpperCase();
+  const countryCode = cc1 || (best.address && best.address.country_code || '').toUpperCase();
   return {
     query, display_name: best.display_name,
     lat: parseFloat(best.lat), lng: parseFloat(best.lon),
     type: best.type, country_code: countryCode,
-    country: best.address && best.address.country,
-    currency: COUNTRY_CURRENCY[countryCode] || 'EUR',
+    country: parent ? regionNameIn(cc1, 'en') : best.address && best.address.country,
+    currency: COUNTRY_CURRENCY[countryCode] || 'USD',
     city: extractCity(best),
     importance: parseFloat(best.importance || 0)
   };
@@ -277,6 +284,9 @@ async function geocode(query, biasNear, country) {
 function extractCity(r) {
   if (!r || !r.address) return null;
   const a = r.address;
+  // Dacă rezultatul e chiar localitatea, numele ei e cel bun: adresa poate avea alt oraș
+  // („Knysna, George, Western Cape” → Knysna, nu George).
+  if (r.name && ['city', 'town', 'village', 'hamlet'].includes(r.addresstype)) return r.name;
   return a.city || a.town || a.village || a.municipality || a.county || null;
 }
 
@@ -517,11 +527,10 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
     const needsTo = mode === 'route' && trip_structure !== 'roadtrip';
     const toCC = needsTo ? countryCode(to_country) : fromCC;
     if (!fromCC || !toCC) {
-      return res.status(400).json({ error: 'Alege țara pentru fiecare localitate (doar Europa). Reîncarcă pagina dacă nu vezi câmpul.', code: 'country_required' });
+      return res.status(400).json({ error: 'Alege țara pentru fiecare localitate. Reîncarcă pagina dacă nu vezi câmpul.', code: 'country_required' });
     }
     const placeNotFound = (place, cc) => {
-      let country = cc;
-      try { country = new Intl.DisplayNames([LANG_NAMES[language] ? language : 'en'], { type: 'region' }).of(cc); } catch (e) {}
+      const country = regionNameIn(cc, language);
       return res.status(400).json({ error: `Nu am găsit „${place}” (${country}).`, code: 'place_not_found', vars: { place, country } });
     };
 
@@ -584,6 +593,8 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
     const langName = LANG_NAMES[lang] || 'English';
 
     let fromGeo = null, toGeo = null;
+    const inEurope = EUROPE.includes(fromCC) && EUROPE.includes(toCC);
+    const stopCountries = inEurope ? EUROPE : null;
     let outboundWPGeos = []; // for outbound segment
     let inboundWPGeos = [];  // for inbound segment
     try {
@@ -597,7 +608,7 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
           await new Promise(r => setTimeout(r, 1100));
           try {
             const bias = prevGeo ? { lat: prevGeo.lat, lng: prevGeo.lng, radiusKm: 800 } : null;
-            const wpGeo = await geocode(wp, bias);
+            const wpGeo = await geocode(wp, bias, stopCountries);
             if (wpGeo) {
               outboundWPGeos.push(wpGeo);
               prevGeo = wpGeo; // următorul waypoint biasat spre acesta
@@ -617,7 +628,7 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
           await new Promise(r => setTimeout(r, 1100));
           try {
             const bias = prevGeo ? { lat: prevGeo.lat, lng: prevGeo.lng, radiusKm: 800 } : null;
-            const wpGeo = await geocode(wp, bias);
+            const wpGeo = await geocode(wp, bias, stopCountries);
             if (wpGeo) {
               inboundWPGeos.push(wpGeo);
               prevGeo = wpGeo;
@@ -635,6 +646,7 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
     // Alias pentru compatibilitate cu codul existent (folosit la OSRM)
     const waypointGeos = outboundWPGeos;
 
+    let noRoad = false; // între puncte nu există drum (ocean, insule fără feribot)
     // Helper OSRM: primește array de [lng, lat] și returnează { geometry, distanceKm, durationHours }
     async function callOSRM(coords, label) {
       if (coords.length < 2) return null;
@@ -650,12 +662,21 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
         });
         clearTimeout(tid);
         if (!osrmResp.ok) {
-          console.warn(`✗ OSRM ${label} HTTP ${osrmResp.status}`);
+          const body = await osrmResp.json().catch(() => ({}));
+          if (body.code === 'NoRoute' || body.code === 'NoSegment') noRoad = true;
+          console.warn(`✗ OSRM ${label} HTTP ${osrmResp.status} ${body.code || ''}`);
           return null;
         }
         const osrmData = await osrmResp.json();
         if (osrmData.code !== 'Ok' || !osrmData.routes || !osrmData.routes[0]) {
           console.warn(`✗ OSRM ${label} code=${osrmData.code}`);
+          return null;
+        }
+        // Peste ocean, OSRM mută punctul pe alt continent și inventează un drum; abaterea îl dă de gol
+        const off = Math.max(0, ...(osrmData.waypoints || []).map(w => w.distance || 0));
+        if (off > 50000) {
+          console.warn(`✗ OSRM ${label}: punct mutat cu ${Math.round(off / 1000)} km, nu există drum`);
+          noRoad = true;
           return null;
         }
         const route = osrmData.routes[0];
@@ -699,6 +720,13 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
           [fromGeo.lng, fromGeo.lat]
         ];
         inboundOSRM = await callOSRM(inCoords, 'INBOUND');
+      }
+      if (noRoad) {
+        return res.status(400).json({ error: `Nu există drum cu mașina între ${from} și ${to}. Pentru destinații la care ajungi cu avionul, alege City break.`, code: 'no_road_route', vars: { from, to } });
+      }
+      const longest = Math.max(outboundOSRM ? outboundOSRM.durationHours : 0, inboundOSRM ? inboundOSRM.durationHours : 0);
+      if (longest > MAX_DRIVE_HOURS) {
+        return res.status(400).json({ error: `Traseul are cam ${Math.round(longest)} ore de condus pe sens; maximul e ${MAX_DRIVE_HOURS}. Împarte-l în etape.`, code: 'route_too_long', vars: { hours: Math.round(longest), max: MAX_DRIVE_HOURS } });
       }
     } else if (mode === 'route') {
       console.warn(`✗ Skipping OSRM: fromGeo=${!!fromGeo}, toGeo=${!!toGeo}`);
@@ -749,7 +777,7 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
     const fromCurrency = fromGeo ? fromGeo.currency : 'EUR';
     const toCurrency = toGeo ? toGeo.currency : 'EUR';
     const sameCurrency = fromCurrency === toCurrency;
-    const budgetCurrency = sameCurrency ? fromCurrency : 'EUR';
+    const budgetCurrency = sameCurrency ? fromCurrency : (EUROPE.includes(fromCC) || EUROPE.includes(toCC)) ? 'EUR' : 'USD';
 
     const CATEGORY_DESC = {
       lodging: 'lodging (hotels, hostels, guesthouses with good value)',
@@ -834,7 +862,7 @@ The user did NOT explicitly select shopping, but real travelers like to bring ba
         ? `User is at "${fromLabel}" (city: ${fromCity}, country: ${fromCountry}, currency: ${fromCurrency}, coords: ${fromGeo.lat.toFixed(4)}, ${fromGeo.lng.toFixed(4)}).`
         : `User is in ${from} (country: ${fromCC}).`;
 
-      prompt = `You are a local European travel guide with knowledge of all EU countries.
+      prompt = `You are an experienced local travel guide for the area below.
 
 ${locationContext} They have ${hours} hours available to explore (up to ~50km). Group: ${personsContext}. Budget: ${budgetText}. Transport: ${vehicleText}.
 
@@ -925,7 +953,7 @@ STRICT: ALL user text in ${langName}. Categories: ${interests.join(', ')}. 2-3 r
         : from;
       const cur = fromCurrency;
 
-      prompt = `You are a local European city guide. Plan a CITY BREAK for travelers who ARRIVE BY PLANE and have NO car.
+      prompt = `You are an experienced local city guide. Plan a CITY BREAK for travelers who ARRIVE BY PLANE and have NO car.
 
 City: ${cityContext}.
 Arrival: day 1 at ${arrivalTime} (landing time)${airport ? ` at ${airport}` : ' at the city\'s main airport'}.
@@ -1269,7 +1297,7 @@ ROAD TRIP STRUCTURE:
         ? `\n\nTRIP CROSSES BORDERS from ${fromCountry} to ${toCountry}. Use ${budgetCurrency} as primary currency for total budget.`
         : '';
 
-      prompt = `You are a European travel planner. The user wants a structured trip plan organized in segments.
+      prompt = `You are an expert road-trip planner. The user wants a structured trip plan organized in segments.
 
 ORIGIN: ${fromContext}
 DESTINATION: ${toContext}
@@ -1549,7 +1577,7 @@ When picking intermediate stops/cities, you MUST choose ones that are ON OR VERY
         ? '\n\nNOTE: User entered specific address/landmark. Make sure recommendations for that city are NEAR that exact point, not just anywhere in the city.'
         : '';
 
-      prompt = `You are a local European travel guide with deep knowledge of all EU countries and major European destinations.
+      prompt = `You are an experienced local travel guide for the countries on this route.
 
 Plan trip from ${fromContext} to ${toContext}.${waypointsContext}${osrmDistanceKm ? `\n\nREAL ROAD DISTANCE (OSRM): ${Math.round(osrmDistanceKm)} km, about ${osrmDurationHours ? osrmDurationHours.toFixed(1) : '?'} h of pure driving. Use this, not an estimate.` : ''}${corridorHint}${crossBorderHint}${exactPointHint}
 
@@ -1588,7 +1616,7 @@ CRITICAL: "lodging" category included ONLY if trip_type is "overnight"/"multiday
 DISTANCE & DRIVING RULES (very important):
 - "distance_km" MUST be the ROAD distance (the actual length of highways/roads driven), NEVER the straight-line/as-the-crow-flies distance.
 - For each city in the route, "distance_from_previous_km" MUST also be the road distance from the previous stop.
-- Use realistic European road network knowledge: motorways (A-roads, autostrăzi, autoroutes), national roads, geographic detours (mountains, rivers, borders).
+- Use realistic knowledge of the local road network: motorways, national roads, geographic detours (mountains, rivers, borders).
 - Examples of correct road distances: Bucharest → Sibiu ≈ 270km (via A1), Berlin → Munich ≈ 590km (via A9), Madrid → Barcelona ≈ 620km (via A-2), Paris → Lyon ≈ 465km (via A6).
 - "drive_hours" must match: distance / realistic_avg_speed where realistic_avg_speed accounts for motorway (~110 km/h), national roads (~70-80 km/h), urban (~40 km/h), border crossings, fuel/rest stops (~15min per 2h driving).
 - Cross-border trips often need slightly more time for customs (EU internal: minimal; non-Schengen: 15-45min).
@@ -1730,6 +1758,7 @@ SEASONAL EVENTS: include Christmas markets, winter markets/fairs, carnivals, win
 
     // Reguli de descoperire (toate modurile): excursii din punctul de ședere, abateri de la traseu,
     // și categorii care nu trebuie omise (UNESCO, agrement, produse locale)
+    if (!inEurope) prompt += `\n\nOUTSIDE EUROPE: the official fuel prices, price levels and vignettes above cover European countries only. For other countries use your best current estimate in local currency, say in the notes that it is an estimate, and never apply European prices or vignette rules there. In the narrative remind the traveler briefly to check visa/entry rules, the driving permit and official travel advice for the destination; plan only areas that are reasonably safe for tourists.`;
     if (toGeo && fromGeo) prompt += `\n\nCOUNTRIES (chosen by the traveler, never use a same-named place elsewhere): start ${fromGeo.city || from} = ${fromGeo.country || fromCC}; destination ${toGeo.city || to} = ${toGeo.country || toCC}.`;
     prompt += `
 
@@ -2257,6 +2286,8 @@ CITY BREAK OVERRIDES — the traveler has NO car, so for the rules above:
         plan.price_info.trip_start = tripStartDate;
         plan.price_info.exact_dates = !!departureDate;
         for (const c of plan.price_info.countries) c.road_charge = roadChargeInfo(c.cc, tripDaysForCharges, tripStartDate);
+        // În afara Europei nu avem prețuri oficiale: nu arătăm un tabel gol
+        if (plan.price_info.countries.every(c => c.missing && !c.road_charge)) plan.price_info = null;
       }
       plan.cost_info = buildCostInfo(costLevels, codes);
       if (hotelRates.length) plan.hotel_rates = hotelRates;
