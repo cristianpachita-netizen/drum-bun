@@ -809,6 +809,20 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
 .leaflet-control-attribution { background: rgba(250, 246, 237, 0.9) !important; color: var(--ink-faint) !important; }
 .leaflet-control-attribution a { color: var(--ink-dim) !important; }
 
+.boot-title { font-family: 'Fraunces', serif; font-weight: 400; font-size: 40px; line-height: 1.15; margin: 60px 0; }
+/* Textul despre aplicație, sub formular (lib/seo.js) */
+.about { max-width: 1305px; margin: 0 auto; padding: 16px 40px 64px; color: var(--ink-dim); line-height: 1.6; font-size: 15px; }
+.about-intro { font-size: 17px; max-width: 820px; margin-bottom: 8px; }
+.about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.about h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; color: var(--ink); margin: 28px 0 12px; }
+.about ol, .about ul { padding-left: 22px; }
+.about li { margin-bottom: 8px; }
+.about details { border-top: 1px solid var(--line); padding: 12px 0; }
+.about summary { cursor: pointer; color: var(--ink); }
+.about summary h3 { display: inline; font-size: 16px; font-weight: 600; }
+.about details p { margin-top: 6px; max-width: 820px; }
+.about-langs { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; }
+.about-langs a { color: var(--ink-dim); }
 .map-container.tall { height: 520px; }
 .map-pin { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #fffdf7; border: 2px solid var(--pin, #e85a4f); font-size: 15px; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
 .map-popup-price { margin-top: 4px; color: var(--ink-dim); }
@@ -965,6 +979,9 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
   .summary-band { grid-template-columns: 1fr; gap: 16px; }
   .form-card { padding: 24px; }
   .section-header { flex-wrap: wrap; }
+  .about { padding: 8px 16px 48px; }
+  .about-cols { grid-template-columns: 1fr; }
+  .boot-title { font-size: 30px; margin: 32px 16px; }
   .map-container { height: 300px; }
   .map-container.tall { height: 400px; }
   .budget-comparison-grid { grid-template-columns: 1fr; }
@@ -1357,7 +1374,9 @@ function App() {
     ? (navigator.language.split('-')[0] || 'en')
     : 'en';
   const savedLang = (typeof localStorage !== 'undefined' && localStorage.getItem('db_lang')) || initialLang;
-  const validLang = LANGUAGES.find(l => l.code === savedLang) ? savedLang : 'en';
+  // Adresa pe limbă (/ro, /de …) are prioritate; „/” folosește limba salvată sau a browserului
+  const pathLang = window.location.pathname.slice(1);
+  const validLang = [pathLang, savedLang].find(c => LANGUAGES.some(l => l.code === c)) || 'en';
 
   const [lang, setLang] = useState(validLang);
   const [mode, setMode] = useState("route");
@@ -1418,6 +1437,20 @@ function App() {
 
   useEffect(() => {
     if (typeof localStorage !== 'undefined') localStorage.setItem('db_lang', lang);
+    // Adresa, titlul și textul de sub formular urmează limba aleasă
+    document.documentElement.lang = lang;
+    const path = lang === 'en' ? '/' : '/' + lang;
+    if (window.location.pathname === path) return;
+    window.history.replaceState(null, '', path + window.location.search + window.location.hash);
+    let current = true;
+    fetch(path).then(r => r.ok ? r.text() : Promise.reject()).then(html => {
+      if (!current) return;
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const next = doc.getElementById('about'), old = document.getElementById('about');
+      if (next && old) old.replaceWith(document.importNode(next, true));
+      document.title = doc.title;
+    }).catch(() => {});
+    return () => { current = false; };
   }, [lang]);
 
   // Limba aleasă se salvează și în cont (pentru emailuri), dacă utilizatorul e autentificat

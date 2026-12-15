@@ -21,7 +21,8 @@ if (!ANTHROPIC_API_KEY) {
 }
 
 app.use(express.json({ limit: '1mb' }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(require('./lib/seo').seoRouter); // pagina principală pe limbi, robots.txt, sitemap.xml, llms.txt
+app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 
 // === CONTURI, SOLD DE PLANURI, FOTOGRAFII ===
 const { authRouter, loadUser, requirePlanCredit, publicUser, routePasses, ROUTE_REDOS, testRoutesLeft, TEST_DAILY_ROUTES, FREE_PLANS, ACCOUNTS_REQUIRED } = require('./lib/auth');

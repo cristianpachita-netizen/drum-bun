@@ -1,8 +1,8 @@
 // Service worker: face aplicația instalabilă pe telefon și o deschide și fără semnal
 // (ultima versiune descărcată). Întâi rețeaua, ca actualizările să apară imediat; cache doar ca rezervă.
 // Nu atinge /api/ (planuri, conturi, poze) și nici cererile care nu sunt GET.
-const CACHE = 'drum-bun-v4';
-const SHELL = ['/', '/index.html', '/translations.js', '/i18n-account.js', '/i18n-prices.js', '/i18n-tolls.js',
+const CACHE = 'drum-bun-v5';
+const SHELL = ['/', '/translations.js', '/i18n-account.js', '/i18n-prices.js', '/i18n-tolls.js',
   '/i18n-citybreak.js', '/i18n-mobile.js', '/i18n-route.js', '/route-key.js', '/manifest.webmanifest', '/icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -26,6 +26,6 @@ self.addEventListener('fetch', (e) => {
         caches.open(CACHE).then(c => c.put(req, copy));
       }
       return res;
-    }).catch(() => caches.match(req).then(r => r || caches.match('/index.html')))
+    }).catch(() => caches.match(req).then(r => r || caches.match('/')))
   );
 });
