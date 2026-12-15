@@ -884,7 +884,7 @@ Respond ONLY with valid JSON:
       "reason": "In ${langName}",
       "categories": {
         "${interests[0]}": [
-          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With ${fromCurrency} symbol","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","lat":<num>,"lng":<num>}
+          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With ${fromCurrency} symbol","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
         ]
       }
     }
@@ -1285,7 +1285,7 @@ Respond ONLY with valid JSON:
           "reason": "Short reason in ${langName}",
           "categories": {
             "${interests[0]}": [
-              {"name":"Real place","description":"In ${langName} (<25 words)","tip":"In ${langName} (<20 words)","price_range":"With currency","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","lat":<num>,"lng":<num>}
+              {"name":"Real place","description":"In ${langName} (<25 words)","tip":"In ${langName} (<20 words)","price_range":"With currency","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
             ]
           }
         }
@@ -1304,10 +1304,10 @@ Respond ONLY with valid JSON:
          "slots": [{"time":"09:00 - 12:00","activity":"In ${langName}","type":"visit|meal|rest","city_ref":"City"}]}
       ],
       "day_activities": [
-        {"name":"Real place IN ${toCity || to}","category":"${interests[0]}","description":"In ${langName}","tip":"In ${langName}","price_range":"with currency","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","lat":<num>,"lng":<num>}
+        {"name":"Real place IN ${toCity || to}","category":"${interests[0]}","description":"In ${langName}","tip":"In ${langName}","price_range":"with currency","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
       ],
       "excursions": [
-        {"name":"Nearby place or attraction","category_type":"cultural|natural|historic|entertainment|relaxation","distance_km":<num>,"drive_minutes_from_base":<num>,"description":"Why visit, in ${langName}","tip":"In ${langName}","lat":<num>,"lng":<num>,"price_range":"with currency","tickets_url":"Official website or ticket page URL, or null"}
+        {"name":"Nearby place or attraction","category_type":"cultural|natural|historic|entertainment|relaxation","distance_km":<num>,"drive_minutes_from_base":<num>,"description":"Why visit, in ${langName}","tip":"In ${langName}","lat":<num>,"lng":<num>,"price_range":"with currency","tickets_url":"Official website or ticket page URL, or null","deals":"In ${langName}, or null"}
       ]
     }` : ''}${(trip_structure === 'roundtrip' || trip_structure === 'roadtrip') ? `,
     {
@@ -1320,7 +1320,7 @@ Respond ONLY with valid JSON:
           "lat":<num>,"lng":<num>,"country":"...",
           "duration_min":<num>,"distance_from_previous_km":<num>,"drive_hours_from_previous":<num>,
           "reason":"Short reason in ${langName}",
-          "categories":{"${interests[0]}":[{"name":"...","description":"...","tip":"...","price_range":"...","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","lat":<num>,"lng":<num>}]}
+          "categories":{"${interests[0]}":[{"name":"...","description":"...","tip":"...","price_range":"...","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}]}
         }
       ],
       "schedule":[{"day":1,"label":"Day 1 in ${langName}","slots":[{"time":"09:00-11:00","activity":"In ${langName}","type":"drive|visit|meal"}]}]
@@ -1530,7 +1530,7 @@ Respond ONLY with valid JSON:
       "reason": "Why included (in ${langName})",
       "categories": {
         "${interests[0]}": [
-          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With currency symbol","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","lat":<num>,"lng":<num>}
+          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With currency symbol","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
         ]
       }
     }
@@ -1596,7 +1596,8 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
       ? (trip_structure === 'roadtrip' ? (road_trip_days || 7) : Math.max(1, totalTripDays || 1))
       : Math.max(1, Math.ceil((Number(hours) || 24) / 24));
     if (departureDate) {
-      prompt += `\n\nTRAVEL DATES: the trip starts on ${departureDate}. Take the season, weather, daylight, opening periods and typical prices of that time of year into account.`;
+      prompt += `\n\nTRAVEL DATES: the trip starts on ${departureDate} and lasts ${totalTripDays || road_trip_days || 1} day(s). Take the season, weather, daylight, opening periods and typical prices of that time of year into account.
+SEASONAL EVENTS: include Christmas markets, winter markets/fairs, carnivals, wine or food festivals and other well-known events ONLY if they are open on the days the traveler is in that place. Christmas markets usually run from late November; many close on 23-24 December, some stay open until early January, and a few winter markets/fairs run into February — check per city. Name the event, give its running dates for that year (prefix "~" if unsure), put it in the schedule (evenings suit Christmas markets) and in the city categories. Never include an event that is closed on those dates.`;
     }
     if (vehicle !== 'public') prompt += vignettePromptBlock(tripDaysForCharges, tripStartDate);
 
@@ -1616,7 +1617,8 @@ DISCOVERY RULES — apply to every plan:
    - adult price and child price (with the age limit), plus the family ticket when one exists, e.g. "Adult 20 €, copii 6–15 ani 10 €, familie 50 €";
    - free days / free entry when they exist (e.g. "gratuit în prima duminică a lunii", "gratuit sub 6 ani");
    - "Gratuit" for free places; prefix estimates with "~";
-   - "tickets_url": the OFFICIAL website or ticket page (never a reseller); null when unknown.
+   - "tickets_url": the OFFICIAL website or ticket page (never a reseller); null when unknown;
+   - "deals": every discount or free entry that applies to THIS traveler group (free day that falls on their dates, kids free under X, family ticket, senior/student, combined ticket, city card that includes it and whether it pays off for their days); in the schedule slot mark them with "🎁" (e.g. "🎁 gratuit pentru copii sub 6 ani").
 5. RAINY-DAY ALTERNATIVES — every day with mainly outdoor activities (walks, gardens, viewpoints, lakes, hikes, beaches, open-air markets) gets a "rain_alternative": 2–3 named indoor options near that day's area (museums, thermal baths, covered markets, cellars, caves, aquariums) with their prices. Days that are already indoor get null.
 6. FULL, ACTIVE DAYS — the traveler did not come to sit in the hotel:
    - Sightseeing days run from ~08:30–09:00 until ~22:00, with 6–9 slots: morning visit, second visit, lunch, 2–3 afternoon activities (museum, viewpoint, walk, market, leisure), dinner, and an evening activity (illuminated old town, viewpoint at sunset, concert, wine bar, thermal bath).

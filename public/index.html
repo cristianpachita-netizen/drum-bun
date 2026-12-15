@@ -873,6 +873,7 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
 .schedule-day { margin-bottom: 28px; }
     .schedule-rain { margin-top: 12px; padding: 9px 12px; border-radius: 6px; background: #eef3f7; color: #2f4b63; font: 13px/1.5 'Inter', sans-serif; }
     .place-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .place-deal { margin: 6px 0 4px; padding: 6px 10px; border-radius: 5px; background: #e8f3ea; color: #2e6b3a; font: 600 12px/1.45 'Inter', sans-serif; }
 .schedule-day:last-child { margin-bottom: 0; }
 .schedule-day-label { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
 .schedule-slots { display: flex; flex-direction: column; gap: 10px; }
@@ -2425,6 +2426,7 @@ function Results({ data, onReset, tr }) {
                       </div>
                       ${place.description ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#5a6260;line-height:1.55;margin-bottom:4px;">${esc(place.description)}</div>` : ''}
                       ${place.price_range ? `<div style="font-family:'Inter',sans-serif;font-size:10px;color:#9aa1a3;font-weight:600;margin-bottom:4px;">${esc(place.price_range)}</div>` : ''}
+                      ${place.deals ? `<div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:600;color:#2e6b3a;background:#e8f3ea;padding:5px 9px;border-radius:4px;margin-bottom:4px;">🎁 ${esc(String(place.deals).replace(/^\s*🎁\s*/u, ''))}</div>` : ''}
                       ${safeHttpUrl(place.tickets_url) ? `<div style="font-family:'Inter',sans-serif;font-size:10px;color:#7a8285;margin-bottom:4px;">${(interestId === 'lodging' || interestId === 'food') ? '🌐 ' + esc(tr("official_site")) : '🎟 ' + esc(tr("tickets_official"))}: <b style="color:#1e2328;">${esc(safeHttpUrl(place.tickets_url).replace(/^https?:\/\//, '').replace(/\/$/, ''))}</b></div>` : ''}
                       ${place.tip ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#d4a548;font-style:italic;line-height:1.5;background:#fbeae6;padding:8px 12px;border-radius:5px;margin-top:6px;">💡 ${esc(place.tip)}</div>` : ''}
                     </div>
@@ -3226,6 +3228,7 @@ function PlaceCard({ place, city, category, tr }) {
       </div>
       {place.description && <div className="place-desc">{place.description}</div>}
       {place.price_range && <div className="place-meta">{place.price_range}</div>}
+      {place.deals && <div className="place-deal">🎁 {String(place.deals).replace(/^\s*🎁\s*/u, '')}</div>}
       {place.tip && (
         <div className="place-tip">
           <div className="place-tip-label">💡 {tr("insider_tip")}</div>
