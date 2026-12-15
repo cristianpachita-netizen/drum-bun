@@ -24,8 +24,8 @@ Apasă Enter la toate întrebările. Cheia publică e în `C:\Users\<tu>\.ssh\id
 
 1. Cont pe hetzner.com → Cloud → proiect nou → **Add Server**.
 2. Alegeri:
-   - **Location:** Falkenstein sau Nuremberg (Germania, în UE);
-   - **Image:** Ubuntu 24.04;
+   - **Location:** Falkenstein, Nuremberg (Germania) sau Helsinki (Finlanda), toate în UE;
+   - **Image:** Ubuntu 24.04 sau 26.04;
    - **Type:** CX22 (2 vCPU, 4 GB RAM), în jur de 5 €/lună;
    - **SSH key:** lipește conținutul lui `id_ed25519.pub`;
    - **Backups:** bifează. Costă +20% și păstrează copii ale întregului server, în afara lui.

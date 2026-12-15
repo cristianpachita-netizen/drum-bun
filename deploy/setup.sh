@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instalare Drum bun pe un server nou cu Ubuntu 24.04. Se rulează o singură dată, ca root:
+# Instalare Drum bun pe un server nou cu Ubuntu 24.04 sau 26.04. Se rulează o singură dată, ca root:
 #   bash setup.sh                         (ramura main)
 #   BRANCH=preturi-reale bash setup.sh    (altă ramură)
 # Poate fi rulat din nou fără griji: sare peste ce e deja făcut.
@@ -32,11 +32,21 @@ ufw allow 443/tcp
 ufw allow 443/udp
 ufw --force enable
 
-echo "== 3/8 Node.js 24"
-if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 24 ]; then
-  curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
-  apt-get install -y nodejs
+echo "== 3/8 Node.js (minim 22.13, pentru baza de date node:sqlite)"
+node_ok() {
+  command -v node >/dev/null && node -e 'const [a,b]=process.versions.node.split(".").map(Number); process.exit(a>22||(a===22&&b>=13)?0:1)'
+}
+if ! node_ok; then
+  # întâi Node 24 de la NodeSource; dacă nu suportă încă versiunea de Ubuntu, pachetul din Ubuntu
+  if curl -fsSL https://deb.nodesource.com/setup_24.x | bash -; then
+    apt-get install -y nodejs
+  else
+    echo "NodeSource indisponibil pentru acest Ubuntu; folosesc Node.js din Ubuntu"
+    apt-get install -y nodejs npm
+  fi
 fi
+node_ok || { echo "EROARE: e nevoie de Node.js 22.13 sau mai nou; acum: $(node -v 2>/dev/null || echo lipsă)"; exit 1; }
+command -v npm >/dev/null || apt-get install -y npm
 node -v
 
 echo "== 4/8 Caddy (HTTPS automat)"
