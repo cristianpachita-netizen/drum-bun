@@ -614,6 +614,8 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
     } catch (e) {
       console.warn('Geocoding warning:', e.message);
     }
+    // City break: un singur oraș; „to” e chiar orașul (pentru hoteluri, prețuri, poze)
+    if (mode === 'citybreak') toGeo = fromGeo;
     // Alias pentru compatibilitate cu codul existent (folosit la OSRM)
     const waypointGeos = outboundWPGeos;
 
@@ -892,6 +894,110 @@ Respond ONLY with valid JSON:
 }
 
 STRICT: ALL user text in ${langName}. Categories: ${interests.join(', ')}. 2-3 real places per cat per city. Lat/lng required. fuel_savings: 2-4 stations. Valid JSON only.`;
+    } else if (mode === 'citybreak') {
+      // ========== CITY BREAK: sosire cu avionul, 1–5 nopți într-un singur oraș, fără mașină ==========
+      const cb = req.body.city_break || {};
+      const hhmm = (s, def) => (typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s)) ? s : def;
+      const arrivalTime = hhmm(cb.arrival_time, '10:00');
+      const departureTime = hhmm(cb.departure_time, '18:00');
+      const airport = typeof cb.airport === 'string' ? cb.airport.trim().slice(0, 80) : '';
+      stayNights = Math.max(1, Math.min(5, parseInt(cb.nights) || 2));
+      totalTripDays = stayNights + 1;
+      totalTripNights = stayNights;
+      const cityContext = fromGeo
+        ? `"${fromLabel}" (city: ${fromCity}, country: ${fromCountry}, currency: ${fromCurrency}, coords: ${fromGeo.lat.toFixed(4)}, ${fromGeo.lng.toFixed(4)})`
+        : from;
+      const cur = fromCurrency;
+
+      prompt = `You are a local European city guide. Plan a CITY BREAK for travelers who ARRIVE BY PLANE and have NO car.
+
+City: ${cityContext}.
+Arrival: day 1 at ${arrivalTime} (landing time)${airport ? ` at ${airport}` : ' at the city\'s main airport'}.
+Departure: day ${totalTripDays} — the flight leaves at ${departureTime}.
+Nights: ${stayNights}. Days: ${totalTripDays}.
+Group: ${personsContext}. Budget level: ${budgetText}. Interests: ${interests.join(', ')}.
+
+CRITICAL LANGUAGE INSTRUCTION: Respond entirely in ${langName}. ALL user-facing text MUST be in ${langName}. Only JSON keys stay in English.
+
+TIMING RULES:
+- DAY 1 starts at landing: allow ~45 min (hand luggage) to ~1 h (checked bags) to leave the airport, then the transfer to the city, drop the bags at the hotel (check-in usually from 14:00–15:00; luggage storage is free earlier), then sightseeing until ~22:00. If landing is after ~20:00, day 1 is only transfer + a late dinner/walk.
+- LAST DAY: check-out by ~11:00 (leave bags at the hotel), sightseeing near the hotel or on the way, and LEAVE FOR THE AIRPORT so you arrive 2 h before the flight (2.5 h for non-Schengen). Say the exact time to leave ("Plecare spre aeroport la 15:10"). No activity after that. Dinner on the last day only if the flight is after ~21:30, and then at the airport or before leaving.
+- Days in between are full (08:30–22:00).
+
+AIRPORT TRANSFER — real options with current prices for the group, duration and where to buy the ticket: train/metro/express bus/shuttle/taxi or ride-hailing. Recommend the best one for this group and arrival time (late-night → taxi). Same for the way back.
+
+LOCAL TRANSPORT — getting around without a car:
+- Walking where it makes sense; otherwise metro/tram/bus with the real ticket types and prices (single, 24/48/72 h pass, family ticket, children free under X).
+- The CITY CARD (e.g. Vienna City Card, Prague Visitor Pass, Budapest Card): price for ${stayNights + 1} days and whether it PAYS OFF for THIS plan (compare with the tickets + entries it includes). Say clearly "merită" / "nu merită" and why.
+- In schedule slots between two areas, say how to get there ("10 min cu metroul M1, stația X").
+
+DAY TRIPS: only if the stay is 3+ nights, at most 1 day trip by train/bus (max ~1.5 h each way), with the ticket price. Otherwise stay in the city. Never suggest renting a car.
+
+BUDGET (TOTAL for the group, ${cur}): flights are NOT included (say so in the note of "other"). Categories:
+- "transport": airport transfers both ways + local transport / city card;
+- "food", "lodging" (${stayNights} nights), "activities" (tickets, with children discounts), "other" (tips, city tax per night per person, souvenirs).
+Do NOT include fuel, tolls or vignettes.
+${shoppingRules}
+
+Respond ONLY with valid JSON:
+
+{
+  "trip_type": "citybreak",
+  "trip_type_label": "Short label in ${langName} (e.g. 'City break de ${stayNights} nopți la ${fromCity}')",
+  "total_days": ${totalTripDays}, "total_nights": ${stayNights},
+  "currency": "${cur}",
+  "narrative": "Short paragraph (<70 words) in ${langName}.",
+  "airport_transfer": {
+    "airport": "Airport name and code, e.g. 'Viena-Schwechat (VIE)'",
+    "arrival": [{"mode":"train|metro|bus|shuttle|taxi","name":"e.g. City Airport Train (CAT)","duration_min":<num>,"price":"for the group, with ${cur}, plus per person","where_to_buy":"In ${langName}","recommended":true_or_false,"tickets_url":"official URL or null"}],
+    "departure": [{"mode":"...","name":"...","duration_min":<num>,"price":"...","where_to_buy":"...","recommended":true_or_false,"tickets_url":"official URL or null"}],
+    "leave_for_airport_at": "HH:MM on the last day"
+  },
+  "local_transport": {
+    "summary": "In ${langName}: how to get around (<40 words)",
+    "tickets": [{"name":"e.g. Bilet 72 h","price":"with ${cur}","note":"In ${langName}: who it suits, children discounts"}],
+    "city_card": {"name":"Real card name or null","price":"for ${stayNights + 1} days, with ${cur}","includes":"In ${langName}","worth_it":true_or_false,"why":"In ${langName}, compare with this plan","tickets_url":"official URL or null"}
+  },
+  "budget": {
+    "currency": "${cur}", "for_persons": ${totalPersons}, "adults": ${numAdults}, "children": ${numChildren},
+    "total_min": <num>, "total_max": <num>, "per_adult_min": <num>, "per_adult_max": <num>,
+    "breakdown": {
+      "transport": {"min": <num>, "max": <num>, "note": "in ${langName}"},
+      "food": {"min": <num>, "max": <num>, "note": "in ${langName}"},
+      "lodging": {"min": <num>, "max": <num>, "note": "${stayNights} nights — in ${langName}"},
+      "activities": {"min": <num>, "max": <num>, "note": "in ${langName}"},
+      "other": {"min": <num>, "max": <num>, "note": "in ${langName} — flights not included"}
+    },
+    "comparison": {
+      "low": {"total_min": <num>, "total_max": <num>, "label_translated": "Low in ${langName}"},
+      "medium": {"total_min": <num>, "total_max": <num>, "label_translated": "Medium in ${langName}"},
+      "high": {"total_min": <num>, "total_max": <num>, "label_translated": "Generous in ${langName}"}
+    }
+  },
+  "schedule": [
+    {"day": 1, "label": "Topic of the day in ${langName} (NO day number)", "rain_alternative": "In ${langName}: 2-3 named indoor places with price (do NOT start with an 'If it rains' label), or null if the day is already indoor",
+     "slots": [{"time": "${arrivalTime} - 12:00", "activity": "In ${langName}", "city_ref": "${fromCity}", "type": "flight|transfer|visit|meal|transport|market|shopping"}]}
+  ],
+  "cities": [
+    {
+      "name": "${fromCity}", "role": "destination", "lat": <num>, "lng": <num>,
+      "country": "Country", "country_code": "ISO alpha-2", "name_en": "City name in English", "currency": "${cur}",
+      "reason": "In ${langName}",
+      "categories": {
+        "${interests[0]}": [
+          {"name":"Real name","description":"In ${langName} (<35 words)","tip":"In ${langName} (<25 words)","price_range":"With currency","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
+        ]
+      }
+    }
+  ]
+}
+
+STRICT RULES:
+- The schedule has EXACTLY ${totalTripDays} days. Day 1 starts with the landing at ${arrivalTime}; day ${totalTripDays} ends with the transfer to the airport.
+- cities[0] is ${fromCity}. Add a second entry (role "stop") ONLY for a day-trip destination.
+- In ${fromCity}: 3-4 places per requested category (lodging: 3-4 hotels in well-connected areas, with price per night; say the nearest metro/tram stop).
+- Group the days by neighbourhood to avoid zig-zagging across the city.
+- Real places with lat/lng. Strict valid JSON.`;
     } else if (useSegments) {
       // ========== NEW: SEGMENT-BASED PROMPT (roundtrip / oneway / roadtrip) ==========
       const fromContext = fromGeo
@@ -1559,7 +1665,7 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
 
     // Prețuri reale la combustibil/electricitate (cache 6h; null dacă sursa nu răspunde)
     const fuelPrices = await getFuelPrices();
-    prompt += fuelPricesPromptBlock(
+    if (mode !== 'citybreak') prompt += fuelPricesPromptBlock(
       fuelPrices, vehicle,
       mode === 'around' ? fromCurrency : budgetCurrency,
       vehicleProfile.fuel_factor
@@ -1571,7 +1677,12 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
     // Prețuri reale la hoteluri (LiteAPI) pentru orașele de noapte cunoscute dinainte.
     // Nu pentru rulotă (acolo se doarme la camping) și nu pentru excursii fără noapte.
     let hotelRates = [];
-    if (hotelRatesEnabled && useSegments && vType !== 'caravan' && !isDayTrip) {
+    if (hotelRatesEnabled && mode === 'citybreak' && toGeo) {
+      hotelRates = await getHotelRates([{ name: toGeo.city || toGeo.display_name, lat: toGeo.lat, lng: toGeo.lng, country_code: toGeo.country_code, nights: stayNights, day_offset: 0 }],
+        { adults: numAdults, children: numChildren, startDate: departureDate });
+      console.log(`🏨 LiteAPI city break: ${hotelRates.map(r => `${r.place} ${r.hotels_found} hoteluri ~${r.per_night_eur.median}€/noapte`).join(', ') || 'nimic'}`);
+      prompt += hotelRatesPromptBlock(hotelRates, budgetCurrency);
+    } else if (hotelRatesEnabled && useSegments && vType !== 'caravan' && !isDayTrip) {
       const targets = [];
       const place = (g, extra) => g && typeof g.lat === 'number'
         ? { name: g.city || g.query || g.display_name, lat: g.lat, lng: g.lng, country_code: g.country_code, ...extra } : null;
@@ -1592,14 +1703,14 @@ OUTPUT LENGTH LIMITS (CRITICAL — strict to avoid response truncation):
     const tripStartDate = departureDate || (() => {
       const d = new Date(); d.setUTCDate(d.getUTCDate() + REF_DAYS_AHEAD); return d.toISOString().slice(0, 10);
     })();
-    const tripDaysForCharges = useSegments
+    const tripDaysForCharges = mode === 'citybreak' ? totalTripDays : useSegments
       ? (trip_structure === 'roadtrip' ? (road_trip_days || 7) : Math.max(1, totalTripDays || 1))
       : Math.max(1, Math.ceil((Number(hours) || 24) / 24));
     if (departureDate) {
       prompt += `\n\nTRAVEL DATES: the trip starts on ${departureDate} and lasts ${totalTripDays || road_trip_days || 1} day(s). Take the season, weather, daylight, opening periods and typical prices of that time of year into account.
 SEASONAL EVENTS: include Christmas markets, winter markets/fairs, carnivals, wine or food festivals and other well-known events ONLY if they are open on the days the traveler is in that place. Christmas markets usually run from late November; many close on 23-24 December, some stay open until early January, and a few winter markets/fairs run into February — check per city. Name the event, give its running dates for that year (prefix "~" if unsure), put it in the schedule (evenings suit Christmas markets) and in the city categories. Never include an event that is closed on those dates.`;
     }
-    if (vehicle !== 'public') prompt += vignettePromptBlock(tripDaysForCharges, tripStartDate);
+    if (vehicle !== 'public' && mode !== 'citybreak') prompt += vignettePromptBlock(tripDaysForCharges, tripStartDate);
 
     // Reguli de descoperire (toate modurile): excursii din punctul de ședere, abateri de la traseu,
     // și categorii care nu trebuie omise (UNESCO, agrement, produse locale)
@@ -1627,13 +1738,22 @@ DISCOVERY RULES — apply to every plan:
    - DINNER: never starts before 18:30. Every evening (sightseeing and driving days alike) has a dinner slot naming 1–2 specific real restaurants in the place where the traveler is at that time, with the local dish to try.
    - Driving days: fill the stops with real things to see and eat, and end with dinner at the overnight place. FINAL DAY HOME: if the traveler is still on the road at dinner time (arriving home after ~19:30), put dinner at a good restaurant ON THE WAY, starting NOT EARLIER than 18:30 (plan the afternoon driving/stops so the traveler reaches it around 18:30–20:00); if they arrive home earlier, add NO dinner slot — the day simply ends with the arrival home. Never a restaurant in the home city.`;
 
+    if (mode === 'citybreak') {
+      prompt += `
+
+CITY BREAK OVERRIDES — the traveler has NO car, so for the rules above:
+- ignore fuel stations, route deviations, vignettes and "driving days";
+- "day trips from a base" means at most one train/bus day trip (only with 3+ nights, max ~1.5 h each way), with the ticket price — never by car;
+- UNESCO / leisure / local shops: within the city or reachable by public transport;
+- the final day ends with the transfer to the airport (no dinner rule about arriving home).`;
+    }
     // Estimăm complexitatea pentru a decide max_tokens optim
     // Pentru road trip cu multe orașe trebuie mai mult spațiu
     const numCities = (outboundWPGeos?.length || 0) + (inboundWPGeos?.length || 0) + 2;
     // Limitele sunt cu ~50% peste cele de pe modelele 4.x: Sonnet/Haiku 5.5 numără
     // același text cu ~30% mai mulți tokeni, iar gândirea (thinking) intră tot în max_tokens.
     const MAX_TOKENS_CAP = 48000;
-    const estimatedMaxTokens = useSegments
+    const estimatedMaxTokens = mode === 'citybreak' ? Math.min(MAX_TOKENS_CAP, 22000 + stayNights * 2500) : useSegments
       // mai multe orașe și zile = mai mult conținut (programul are acum 6–9 activități pe zi)
       ? Math.min(MAX_TOKENS_CAP, 21000 + numCities * 3000 + Math.max(0, (totalTripDays || road_trip_days || 3) - 5) * 1500)
       : 30000;
@@ -2097,6 +2217,12 @@ DISCOVERY RULES — apply to every plan:
         console.log(`✓ Deduplicated ${merged} consecutive duplicate city entries in plan.cities[]`);
         plan.cities = dedupedCities;
       }
+    }
+
+    // City break: nopțile pentru banda de sus (planul nu are segmente)
+    if (mode === 'citybreak') {
+      plan.trip_type = 'citybreak';
+      plan.overnight_stays = plan.total_nights || stayNights;
     }
 
     // Țările de pe traseu, în ordine, cu prețurile lor reale (pentru afișare în frontend)
