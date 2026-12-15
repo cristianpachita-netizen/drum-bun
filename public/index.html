@@ -31,6 +31,8 @@
   <script src="i18n-tolls.js"></script>
 <script src="i18n-citybreak.js"></script>
 <script src="i18n-mobile.js"></script>
+<script src="i18n-route.js"></script>
+<script src="route-key.js"></script>
 <style>
 :root {
   /* Paletă "Cozy Mediteranean" — fundal crem cu accente coral și măsliniu */
@@ -106,6 +108,8 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
   border-radius: 2px; transition: border-color 0.2s;
 }
 .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+.field .country-select { margin-top: 6px; }
+.route-pass-info { margin-top: 8px; font-size: 12px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
 .field-hint { font-size: 11px; color: var(--ink-faint); font-style: italic; margin-top: 2px; line-height: 1.4; }
 .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 24px; }
 .form-grid-5 {
@@ -1324,6 +1328,19 @@ function LoadingProgress({ tr }) {
   );
 }
 
+// Țara localității (obligatorie), cu numele în limba aleasă
+function CountrySelect({ value, onChange, lang, tr }) {
+  const options = React.useMemo(() => window.DrumBunRoute.COUNTRIES
+    .map(cc => [cc, regionName(cc, lang)])
+    .sort((a, b) => a[1].localeCompare(b[1], lang)), [lang]);
+  return (
+    <select className="country-select" aria-label={tr("field_country")} value={value} onChange={(e) => onChange(e.target.value)}>
+      <option value="">{tr("country_choose")}</option>
+      {options.map(([cc, name]) => <option key={cc} value={cc}>{name}</option>)}
+    </select>
+  );
+}
+
 function App() {
   const initialLang = (typeof navigator !== 'undefined' && navigator.language)
     ? (navigator.language.split('-')[0] || 'en')
@@ -1335,6 +1352,8 @@ function App() {
   const [mode, setMode] = useState("route");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [fromCountry, setFromCountry] = useState("");
+  const [toCountry, setToCountry] = useState("");
   const [hours, setHours] = useState(8);
   const [budget, setBudget] = useState("medium");
   const [vehicle, setVehicle] = useState("petrol");
@@ -1376,7 +1395,13 @@ function App() {
   const accUser = account && account.user;
   // accounts_required=false (ACCOUNTS_REQUIRED=0 pe server): planuri fără cont și fără limită
   const accountsRequired = !account || account.accounts_required !== false;
-  const noCredits = accountsRequired && !!accUser && !accUser.is_admin && accUser.credits <= 0;
+  // Ruta scrisă acum în formular e deja plătită și mai are refaceri gratuite?
+  const currentRoute = window.DrumBunRoute.routeKey({
+    mode, trip_structure: tripStructure, from, from_country: fromCountry, to, to_country: toCountry,
+    outbound: { waypoints: outboundWaypoints }, inbound: { waypoints: inboundWaypoints }
+  });
+  const routePass = (accUser && !accUser.is_admin && (account.route_passes || []).find(p => p.key === currentRoute)) || null;
+  const noCredits = accountsRequired && !!accUser && !accUser.is_admin && accUser.credits <= 0 && !routePass;
   const needsLogin = accountsRequired && !accUser;
   const [error, setError] = useState(null);
 
@@ -1418,6 +1443,8 @@ function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           from, to: mode === "route" ? (tripStructure === 'roadtrip' ? from : to) : mode === "citybreak" ? from : null,
+          from_country: fromCountry,
+          to_country: mode === "route" && tripStructure !== 'roadtrip' ? toCountry : fromCountry,
           hours, budget, vehicle: mode === "citybreak" ? "public" : vehicle, vehicle_type: vehicleType, interests, mode, language: lang,
           city_break: mode === "citybreak" ? { nights: cbNights, arrival_time: cbArrival, departure_time: cbDeparture, airport: cbAirport.trim() } : null,
           adults, children,
@@ -1529,12 +1556,14 @@ function App() {
               <div className="field">
                 <label>{mode === "citybreak" ? "✈ " + tr("cb_city").toUpperCase() : "📍 " + (mode === "route" ? tr("field_from") : tr("field_from_around")).toUpperCase()}</label>
                 <input value={from} onChange={(e) => setFrom(e.target.value)} placeholder={mode === "citybreak" ? tr("cb_city_placeholder") : tr("placeholder_from")} />
-                <div className="field-hint">{mode === "citybreak" ? tr("cb_city_hint") : tr("field_hint_from")}</div>
+                <CountrySelect value={fromCountry} onChange={setFromCountry} lang={lang} tr={tr} />
+                <div className="field-hint">{mode === "citybreak" ? tr("cb_city_hint") : tr("field_hint_from")} {tr("country_only_europe")}</div>
               </div>
               {mode === "route" && tripStructure !== 'roadtrip' && (
                 <div className="field">
                   <label>📍 {tr("field_to").toUpperCase()}</label>
                   <input value={to} onChange={(e) => setTo(e.target.value)} placeholder={tr("placeholder_to")} />
+                  <CountrySelect value={toCountry} onChange={setToCountry} lang={lang} tr={tr} />
                   <div className="field-hint">{tr("field_hint_to")}</div>
                 </div>
               )}
@@ -1934,11 +1963,11 @@ function App() {
               className="submit-btn"
               onClick={generatePlan}
               disabled={
-                !from ||
+                !from || !fromCountry ||
                 interests.length === 0 ||
                 needsLogin || noCredits ||
                 // Pentru route normal sau roundtrip: trebuie destinație
-                (mode === "route" && tripStructure !== 'roadtrip' && !to) ||
+                (mode === "route" && tripStructure !== 'roadtrip' && (!to || !toCountry)) ||
                 // Pentru road trip: trebuie cel puțin 1 waypoint (dus sau întors)
                 (mode === "route" && tripStructure === 'roadtrip' &&
                   outboundWaypoints.filter(w => w && w.trim()).length === 0 &&
@@ -1955,10 +1984,15 @@ function App() {
                   <>📧 {tr("account_unverified")} <a href="/cont.html" target="_blank" rel="noopener">{tr("account_open")}</a></>
                 ) : noCredits ? (
                   <>🚫 {tr("account_no_credits", { batch: account.photo_batch, reward: account.photo_reward })} <a href="/cont.html" target="_blank" rel="noopener">{tr("account_earn")}</a></>
+                ) : routePass ? (
+                  <>♻️ {tr("route_pass_left", { n: routePass.left })}</>
                 ) : (
                   <>✨ {accUser.is_admin ? tr("account_admin") : tr("account_credits", { n: accUser.credits })} · <a href="/cont.html" target="_blank" rel="noopener">{tr("account_open")}</a></>
                 )}
               </div>
+            )}
+            {account && accountsRequired && account.route_redos > 0 && !routePass && !(accUser && accUser.is_admin) && (
+              <div className="route-pass-info">♻️ {tr("route_pass_info", { n: account.route_redos })}</div>
             )}
             {isIOSBrowser && <div className="ios-hint">📱 {tr("ios_install_hint")}</div>}
           </div>

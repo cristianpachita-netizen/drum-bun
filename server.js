@@ -24,7 +24,8 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // === CONTURI, SOLD DE PLANURI, FOTOGRAFII ===
-const { authRouter, loadUser, requirePlanCredit, publicUser, FREE_PLANS, ACCOUNTS_REQUIRED } = require('./lib/auth');
+const { authRouter, loadUser, requirePlanCredit, publicUser, routePasses, ROUTE_REDOS, FREE_PLANS, ACCOUNTS_REQUIRED } = require('./lib/auth');
+const { COUNTRIES, countryCode } = require('./public/route-key.js');
 const { photosRouter, adminRouter, libraryRouter, resumePendingChecks, PHOTO_BATCH, PHOTO_REWARD } = require('./lib/photos');
 const { wikiPhotosRouter } = require('./lib/wiki-photos');
 const { mailEnabled } = require('./lib/mailer');
@@ -64,6 +65,8 @@ app.get('/api/me', (req, res) => {
     free_plans: FREE_PLANS,
     photo_batch: PHOTO_BATCH,
     photo_reward: PHOTO_REWARD,
+    route_redos: ROUTE_REDOS,
+    route_passes: routePasses(req.user),
     email_enabled: mailEnabled
   });
 });
@@ -178,13 +181,16 @@ const LANG_NAMES = {
   sl: 'Slovenian (slovenščina)', es: 'Spanish (español)', sv: 'Swedish (svenska)'
 };
 
-async function geocode(query, biasNear) {
+// country: cod ISO (caută doar în țara aceea); fără el, căutăm doar în țările europene acceptate.
+// Altfel „Cape Town” ajungea în California.
+async function geocode(query, biasNear, country) {
   // Folosim 5 rezultate ca să putem alege pe cel mai important
   // biasNear: { lat, lng, radiusKm } — opțional, restrânge căutarea în zonă
   const params = {
     q: query, format: 'json', limit: '5',
     addressdetails: '1', 'accept-language': 'en',
-    extratags: '0'
+    extratags: '0',
+    countrycodes: (country ? [country] : COUNTRIES).join(',').toLowerCase()
   };
 
   // BIAS GEOGRAFIC: dacă avem un punct de referință (ex: punctul anterior din rută),
@@ -213,7 +219,7 @@ async function geocode(query, biasNear) {
 
   // Dacă bounded='1' n-a găsit nimic, încercăm fără limitare (fallback)
   if ((!results || results.length === 0) && biasNear && biasNear.radiusKm) {
-    console.log(`  ↪ geocode "${query}" empty in bias zone, retrying globally...`);
+    console.log(`  ↪ geocode "${query}" empty in bias zone, retrying without bias...`);
     delete params.viewbox;
     delete params.bounded;
     const url2 = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams(params).toString();
@@ -223,12 +229,7 @@ async function geocode(query, biasNear) {
 
   if (!results || results.length === 0) return null;
 
-  // Alegem cel mai bun: prioritate la (a) Europa, (b) importance mare, (c) tipul de rezultat
-  const EU_LIKE = new Set([
-    'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT',
-    'LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
-    'GB','CH','NO','IS','UA','RS','BA','AL','MK','ME','MD','TR','LI','AD','MC','SM','VA'
-  ]);
+  // Alegem cel mai bun: numele, importanța, tipul de rezultat și apropierea
   const RANK_TYPES = { city: 5, town: 4, administrative: 3, village: 2, hamlet: 1 };
   // Numele cerut trebuie să fie chiar numele locului, nu un nume alternativ:
   // „Salzburg” e și numele german al Ocnei Sibiului; fără asta, apropierea de Arad o alegea pe ea.
@@ -236,10 +237,8 @@ async function geocode(query, biasNear) {
   const wanted = norm(String(query).split(',')[0]);
 
   const scored = results.map(r => {
-    const cc = (r.address && r.address.country_code || '').toUpperCase();
     const importance = parseFloat(r.importance || 0);
     const typeBonus = RANK_TYPES[r.type] || 0;
-    const euBonus = EU_LIKE.has(cc) ? 1.0 : 0;
     // BONUS suplimentar dacă rezultatul e aproape de biasNear (proximitate geografică)
     let proximityBonus = 0;
     if (biasNear && typeof biasNear.lat === 'number') {
@@ -256,7 +255,7 @@ async function geocode(query, biasNear) {
     // „Cluj” → „Cluj-Napoca” contează ca potrivire (toate cuvintele cerute apar în nume)
     const ownWords = new Set(ownName.split(' '));
     const nameBonus = wanted && (ownName === wanted || wanted.split(' ').every(w => ownWords.has(w))) ? 1.5 : 0;
-    return { r, score: importance + typeBonus * 0.05 + euBonus * 0.8 + proximityBonus + nameBonus };
+    return { r, score: importance + typeBonus * 0.05 + proximityBonus + nameBonus };
   });
   scored.sort((a, b) => b.score - a.score);
   const best = scored[0].r;
@@ -494,7 +493,7 @@ function parsePlanText(text) {
 app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) => {
   try {
     const {
-      from, to, hours, budget, vehicle, vehicle_type, interests, mode, language, adults, children, waypoints,
+      from, to, from_country, to_country, hours, budget, vehicle, vehicle_type, interests, mode, language, adults, children, waypoints,
       // Noua structură pe segmente:
       trip_structure,
       outbound,
@@ -510,6 +509,19 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
     if (!from || !interests || !Array.isArray(interests) || interests.length === 0) {
       return res.status(400).json({ error: 'Missing params: from, interests required' });
     }
+
+    // Țara e obligatorie: același nume de oraș există în mai multe țări
+    const fromCC = countryCode(from_country);
+    const needsTo = mode === 'route' && trip_structure !== 'roadtrip';
+    const toCC = needsTo ? countryCode(to_country) : fromCC;
+    if (!fromCC || !toCC) {
+      return res.status(400).json({ error: 'Alege țara pentru fiecare localitate (doar Europa). Reîncarcă pagina dacă nu vezi câmpul.', code: 'country_required' });
+    }
+    const placeNotFound = (place, cc) => {
+      let country = cc;
+      try { country = new Intl.DisplayNames([LANG_NAMES[language] ? language : 'en'], { type: 'region' }).of(cc); } catch (e) {}
+      return res.status(400).json({ error: `Nu am găsit „${place}” (${country}).`, code: 'place_not_found', vars: { place, country } });
+    };
 
     const numAdults = Math.max(1, Math.min(10, parseInt(adults) || 1));
     const numChildren = Math.max(0, Math.min(10, parseInt(children) || 0));
@@ -573,7 +585,8 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
     let outboundWPGeos = []; // for outbound segment
     let inboundWPGeos = [];  // for inbound segment
     try {
-      fromGeo = await geocode(from);
+      fromGeo = await geocode(from, null, fromCC);
+      if (!fromGeo) return placeNotFound(from, fromCC);
       if (mode === 'route') {
         // OUTBOUND: pentru fiecare waypoint, biasăm spre punctul anterior din rută
         // ca să evităm Nis (Serbia) → Nice (France).
@@ -593,9 +606,9 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
         }
         if (to) {
           await new Promise(r => setTimeout(r, 1100));
-          const bias = prevGeo ? { lat: prevGeo.lat, lng: prevGeo.lng, radiusKm: 800 } : null;
-          toGeo = await geocode(to, bias);
-          if (toGeo) prevGeo = toGeo;
+          toGeo = await geocode(to, null, toCC); // țara aleasă e de ajuns, fără apropiere de plecare
+          if (!toGeo) return placeNotFound(to, toCC);
+          prevGeo = toGeo;
         }
         // INBOUND: la fel, biasat după punctul anterior (destinația sau ultimul waypoint outbound)
         for (const wp of inboundWP) {
@@ -817,7 +830,7 @@ The user did NOT explicitly select shopping, but real travelers like to bring ba
     if (mode === 'around') {
       const locationContext = fromGeo
         ? `User is at "${fromLabel}" (city: ${fromCity}, country: ${fromCountry}, currency: ${fromCurrency}, coords: ${fromGeo.lat.toFixed(4)}, ${fromGeo.lng.toFixed(4)}).`
-        : `User is in ${from}.`;
+        : `User is in ${from} (country: ${fromCC}).`;
 
       prompt = `You are a local European travel guide with knowledge of all EU countries.
 
@@ -1715,6 +1728,7 @@ SEASONAL EVENTS: include Christmas markets, winter markets/fairs, carnivals, win
 
     // Reguli de descoperire (toate modurile): excursii din punctul de ședere, abateri de la traseu,
     // și categorii care nu trebuie omise (UNESCO, agrement, produse locale)
+    if (toGeo && fromGeo) prompt += `\n\nCOUNTRIES (chosen by the traveler, never use a same-named place elsewhere): start ${fromGeo.city || from} = ${fromGeo.country || fromCC}; destination ${toGeo.city || to} = ${toGeo.country || toCC}.`;
     prompt += `
 
 DISCOVERY RULES — apply to every plan:
