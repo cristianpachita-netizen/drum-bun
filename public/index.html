@@ -389,6 +389,7 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
 
 /* === COVER PHOTO BAND (Unsplash) — fotografie reală a destinației === */
 .cover-photo-band {
+  text-align: center;
   position: relative;
   margin: 22px 0;
   border-radius: 10px;
@@ -404,6 +405,7 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
   object-fit: cover;
   object-position: center;
 }
+.cover-photo.tall { width: auto; max-width: 100%; height: 420px; max-height: none; margin: 0 auto; object-fit: contain; }
 .cover-photo-credit {
   position: absolute;
   bottom: 8px;
@@ -441,16 +443,18 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
 /* Fotografiile Drum bun ale fiecărui oraș din plan */
 .city-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 18px 0 8px; }
 .city-photos figure { margin: 0; position: relative; border-radius: 8px; overflow: hidden; background: var(--bg-warm); }
-.city-photos img { display: block; width: 100%; height: 190px; object-fit: cover; cursor: zoom-in; }
+.city-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; cursor: zoom-in; }
+.city-photos img.tall { object-fit: contain; background: #2d2a26; }
 .city-photos figcaption { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,0.5); color: #fff; font: 11px 'Inter', sans-serif; max-width: calc(100% - 16px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .city-photos figcaption .photo-credit { font-size: 9px; opacity: 0.85; }
     .city-photos figcaption .photo-credit a { color: #fff; text-decoration: underline; }
-.city-photos.one img { height: 300px; }
+.city-photos.one { grid-template-columns: minmax(0, 640px); }
+.city-photos.one img { aspect-ratio: 3 / 2; }
 .route-photos { margin: 28px 0; }
 .route-photos-title { font-size: 22px; font-weight: 400; margin: 0 0 4px; }
 
 @media (max-width: 600px) {
-  .city-photos img, .city-photos.one img { height: 180px; }
+  .city-photos img, .city-photos.one img { aspect-ratio: 4 / 3; }
   .cover-photo { max-height: 220px; }
   .cover-photo-loading { height: 180px; }
   .cover-photo-credit { font-size: 10px; padding: 3px 8px; }
@@ -1118,8 +1122,9 @@ async function findCoverPhoto(plan) {
   const targets = planPhotoTargets(plan);
   // prima destinație din plan care are o poză liberă Wikimedia
   for (const c of targets.slice(0, 5)) {
-    const [w] = await fetchWikiPhotos(c.lat, c.lng, 1);
-    if (w) return { url: w.url, alt: w.city, source: 'wikimedia', city: w.city, author: w.author, license: w.license, page: w.page };
+    const list = await fetchWikiPhotos(c.lat, c.lng, 3);
+    const w = list.find(x => x.ratio >= 1.25) || list[0];
+    if (w) return { url: w.url, alt: w.city, source: 'wikimedia', city: w.city, author: w.author, license: w.license, page: w.page, ratio: w.ratio };
   }
   const target = targets[0];
   if (!target) return null;
@@ -1161,7 +1166,7 @@ function UnsplashCover({ plan, params }) {
       <img
         src={photo.url}
         alt={photo.alt || 'destination'}
-        className="cover-photo"
+        className={"cover-photo" + (photo.ratio && photo.ratio < 1.1 ? " tall" : "")}
         loading="eager"
       />
       {photo.source === 'library' ? (
@@ -1220,7 +1225,7 @@ function CityPhotos({ city }) {
     <div className={"city-photos" + (photos.length === 1 ? " one" : "")}>
       {photos.map(p => (
         <figure key={p.url}>
-          <img src={p.url} alt={p.city || city.name} loading="lazy" onClick={() => window.open(p.source === 'wikimedia' ? p.page : p.url, '_blank')} />
+          <img src={p.url} alt={p.city || city.name} loading="lazy" className={p.ratio && p.ratio < 1.1 ? "tall" : ""} onClick={() => window.open(p.source === 'wikimedia' ? p.page : p.url, '_blank')} />
           <PhotoCaption p={p} />
         </figure>
       ))}
@@ -2154,7 +2159,7 @@ function Results({ data, onReset, tr }) {
         const imgSrc = coverPhoto.dataUrl || coverPhoto.url;
         html += `
           <div style="margin-bottom:28px;border-radius:10px;overflow:hidden;background:#f8f9f7;position:relative;">
-            <img src="${esc(imgSrc)}" alt="${esc(coverPhoto.alt || 'destination')}" style="display:block;width:100%;max-height:280px;object-fit:cover;object-position:center;" crossorigin="anonymous" />
+            <img src="${esc(imgSrc)}" alt="${esc(coverPhoto.alt || 'destination')}" style="display:block;${coverPhoto.ratio && coverPhoto.ratio < 1.1 ? 'height:340px;width:auto;margin:0 auto;' : 'width:100%;max-height:280px;object-fit:cover;object-position:center;'}" crossorigin="anonymous" />
             <div style="font-family:'Inter',sans-serif;font-size:9px;color:#9aa1a3;text-align:right;padding:8px 14px;background:#fff;">
               ${coverPhoto.source === 'library' ? '📷 ' + esc(coverPhoto.city) : coverPhoto.source === 'wikimedia' ? '📷 ' + esc(coverPhoto.city) + ' · ' + esc(coverPhoto.author) + ', ' + esc(coverPhoto.license) + ' · Wikimedia Commons' : 'Photo by ' + esc(coverPhoto.author) + ' on Unsplash'}
             </div>
@@ -2493,7 +2498,7 @@ function Results({ data, onReset, tr }) {
               </div>
             </div>
             ${city.country ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#9aa1a3;font-style:italic;margin-left:44px;margin-bottom:8px;">${esc(city.country)}</div>` : ''}
-            ${cityPhoto ? `<div style="margin:6px 0 14px 44px;page-break-inside:avoid;"><img src="${cityPhoto.dataUrl}" style="display:block;width:100%;max-height:240px;object-fit:cover;border-radius:8px;" /><div style="font-family:'Inter',sans-serif;font-size:9px;color:#9aa1a3;margin-top:3px;">📷 ${esc(cityPhoto.city || '')}${cityPhoto.distance_km >= 2 ? ' · ' + cityPhoto.distance_km + ' km' : ''}${cityPhoto.source === 'wikimedia' ? ' · ' + esc(cityPhoto.author) + ', ' + esc(cityPhoto.license) + ' · Wikimedia Commons' : ''}</div></div>` : ''}
+            ${cityPhoto ? `<div style="margin:6px 0 14px 44px;page-break-inside:avoid;"><img src="${cityPhoto.dataUrl}" style="display:block;${cityPhoto.ratio && cityPhoto.ratio < 1.1 ? 'height:320px;width:auto;' : 'width:100%;max-width:640px;height:auto;'}border-radius:8px;" /><div style="font-family:'Inter',sans-serif;font-size:9px;color:#9aa1a3;margin-top:3px;">📷 ${esc(cityPhoto.city || '')}${cityPhoto.distance_km >= 2 ? ' · ' + cityPhoto.distance_km + ' km' : ''}${cityPhoto.source === 'wikimedia' ? ' · ' + esc(cityPhoto.author) + ', ' + esc(cityPhoto.license) + ' · Wikimedia Commons' : ''}</div></div>` : ''}
             ${city.reason ? `<div style="font-family:'Fraunces',Georgia,serif;font-size:14px;color:#5a6260;font-style:italic;line-height:1.55;margin-left:44px;margin-bottom:16px;">${esc(city.reason)}</div>` : ''}
             ${params.interests.map(interestId => {
               const places = (city.categories && city.categories[interestId]) || [];
