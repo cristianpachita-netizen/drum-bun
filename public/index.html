@@ -809,6 +809,11 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
 .leaflet-control-attribution { background: rgba(250, 246, 237, 0.9) !important; color: var(--ink-faint) !important; }
 .leaflet-control-attribution a { color: var(--ink-dim) !important; }
 
+.map-container.tall { height: 520px; }
+.map-pin { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #fffdf7; border: 2px solid var(--pin, #e85a4f); font-size: 15px; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+.map-popup-price { margin-top: 4px; color: var(--ink-dim); }
+.map-popup-link { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 600; }
+.leaflet-control-layers { font-family: 'Inter', sans-serif; font-size: 13px; background: var(--bg-card) !important; color: var(--ink) !important; }
 .narrative { background: var(--bg-card); border-left: 3px solid var(--accent); padding: 28px 32px; margin-bottom: 40px; border-radius: 2px; }
 .narrative-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 12px; }
 .narrative-text { font-family: 'Fraunces', serif; font-size: 18px; line-height: 1.6; font-weight: 300; color: var(--ink); }
@@ -961,6 +966,7 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
   .form-card { padding: 24px; }
   .section-header { flex-wrap: wrap; }
   .map-container { height: 300px; }
+  .map-container.tall { height: 400px; }
   .budget-comparison-grid { grid-template-columns: 1fr; }
   .header { flex-wrap: wrap; }
 }
@@ -2113,8 +2119,46 @@ function Results({ data, onReset, tr }) {
       attribution: '© OpenStreetMap', maxZoom: 18
     }).addTo(map);
 
+    const escHtml = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
+
+    // City break: obiectivele, restaurantele și hotelurile din plan, câte un strat pe categorie (se pot ascunde)
+    const placePoints = []; // doar din orașul principal, pentru încadrarea hărții
+    const citiesWithPlaces = new Set();
+    if (params.mode === 'citybreak') {
+      map.zoomControl.setPosition('bottomleft'); // sus ar acoperi fereastra unui punct pe telefon
+      const PIN_COLORS = { sights: '#e85a4f', food: '#d99a2b', lodging: '#3a5e7c', entertainment: '#8a4f9e', wellness: '#4f8a6b' };
+      const layers = {};
+      cities.forEach((city, cityIdx) => {
+        Object.entries(city.categories || {}).forEach(([cat, places]) => {
+          (Array.isArray(places) ? places : []).forEach(p => {
+            const lat = Number(p && p.lat), lng = Number(p && p.lng);
+            // coordonate lipsă sau greșite (la peste 30 km de oraș): locul rămâne doar în listă
+            if (!lat || !lng || map.distance([lat, lng], [city.lat, city.lng]) > 30000) return;
+            const def = CATEGORIES_DEF.find(c => c.id === cat);
+            const pin = L.divIcon({
+              html: '<div class="map-pin" style="--pin:' + (PIN_COLORS[cat] || '#9a8a7c') + '">' + (def ? def.icon : '📍') + '</div>',
+              className: '', iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14]
+            });
+            const url = 'https://www.google.com/maps/search/' + encodeURIComponent(p.name + ' ' + city.name);
+            const label = (def ? def.icon + ' ' : '') + tr('cat_' + cat);
+            if (!layers[label]) layers[label] = L.layerGroup().addTo(map);
+            L.marker([lat, lng], { icon: pin, title: p.name, alt: p.name, zIndexOffset: cat === 'sights' ? 500 : 0 })
+              .bindPopup('<b>' + escHtml(p.name) + '</b>'
+                + (p.description ? '<br>' + escHtml(p.description) : '')
+                + (p.price_range ? '<div class="map-popup-price">' + escHtml(p.price_range) + '</div>' : '')
+                + '<a class="map-popup-link" href="' + escHtml(url) + '" target="_blank" rel="noopener">' + escHtml(tr('open_in_maps')) + ' ↗</a>', { maxWidth: window.innerWidth < 700 ? 200 : 260, autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [56, 10] })
+              .addTo(layers[label]);
+            citiesWithPlaces.add(city);
+            if (cityIdx === 0) placePoints.push([lat, lng]);
+          });
+        });
+      });
+      if (Object.keys(layers).length > 1) L.control.layers(null, layers, { collapsed: window.innerWidth < 700 }).addTo(map);
+    }
+
     const markers = [];
     cities.forEach((city, idx) => {
+      if (idx === 0 && citiesWithPlaces.has(city)) return; // în oraș ajung punctele locurilor
       const isDestination = city.role === "destination";
       const isOvernight = city.role === "overnight";
       const isStart = idx === 0 && params.mode === "route";
@@ -2124,7 +2168,7 @@ function Results({ data, onReset, tr }) {
         className: '', iconSize: [28, 28], iconAnchor: [14, 14]
       });
       const marker = L.marker([city.lat, city.lng], { icon }).addTo(map);
-      marker.bindPopup('<b>' + city.name + '</b><br>' + (city.reason || ''));
+      marker.bindPopup('<b>' + escHtml(city.name) + '</b><br>' + escHtml(city.reason || ''));
       markers.push(marker);
     });
 
@@ -2154,7 +2198,9 @@ function Results({ data, onReset, tr }) {
       }
     }
 
-    if (markers.length > 0) {
+    if (placePoints.length > 0) {
+      map.fitBounds(L.latLngBounds(placePoints), { padding: [36, 36], maxZoom: 16 });
+    } else if (markers.length > 0) {
       // Includem și rutele reale în bounds dacă există
       let bounds = null;
       const addGeom = (geom) => {
@@ -2891,7 +2937,7 @@ function Results({ data, onReset, tr }) {
         </>)}
       </div>
 
-      <div className="map-container">
+      <div className={"map-container" + (params.mode === "citybreak" ? " tall" : "")}>
         <div id="map" ref={mapRef}></div>
       </div>
 
