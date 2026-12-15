@@ -3,6 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Aplicație instalabilă pe telefon (PWA) -->
+<meta name="theme-color" content="#e85a4f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Drum bun">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+</script>
 <title>Drum bun · European trip planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +30,7 @@
 <script src="i18n-prices.js"></script>
   <script src="i18n-tolls.js"></script>
 <script src="i18n-citybreak.js"></script>
+<script src="i18n-mobile.js"></script>
 <style>
 :root {
   /* Paletă "Cozy Mediteranean" — fundal crem cu accente coral și măsliniu */
@@ -948,6 +960,50 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
   .budget-comparison-grid { grid-template-columns: 1fr; }
   .header { flex-wrap: wrap; }
 }
+.install-btn { padding: 7px 12px; border: 1px solid var(--accent); border-radius: 4px; background: transparent; color: var(--accent); font: 600 12px 'Inter', sans-serif; cursor: pointer; white-space: nowrap; }
+.install-btn:hover { background: var(--accent); color: var(--bg); }
+.ios-hint { margin-top: 14px; text-align: center; font: 12px/1.5 'Inter', sans-serif; color: var(--ink-faint); }
+
+/* === TELEFON: tot formularul și planul în lățimea ecranului === */
+@media (max-width: 600px) {
+  /* iPhone mărește pagina la câmpuri cu text sub 16 px */
+  input, select, textarea, .days-input, .waypoint-input { font-size: 16px; }
+  .brand h1 { font-size: 22px; }
+  .header-right { gap: 8px; }
+  .install-btn { padding: 6px 8px; font-size: 11px; }
+  .mode-tab { flex: 1; padding: 12px 6px; font-size: 10px; letter-spacing: 0.06em; text-align: center; }
+  .trip-structure-tabs { gap: 0; }
+  .ts-tab { flex: 1; padding: 10px 4px; font-size: 10px; letter-spacing: 0.03em; }
+  .form-card { padding: 18px 14px; }
+  .segment-card { padding: 14px 12px; }
+  .segment-header { flex-wrap: wrap; row-gap: 10px; }
+  .segment-title { flex: 1 1 calc(100% - 60px); }
+  .segment-days-control { flex: 1 1 100%; justify-content: space-between; }
+  .segment-days-control input[type="date"] { width: auto !important; flex: 1; max-width: 190px; }
+  .stay-mode-toggle { flex: 1 1 100%; }
+  .segment-days-control input[type="time"] { width: 120px !important; }
+  /* planul */
+  .summary-band { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; padding: 20px 16px; }
+  .summary-route { grid-column: 1 / -1; gap: 8px 12px; }
+  .route-name { font-size: 18px; }
+  .stat-label { font-size: 9px; letter-spacing: 0.08em; }
+  .stat-value { font-size: 19px; }
+  .schedule-slot { grid-template-columns: 24px 1fr; gap: 4px 10px; }
+  .slot-time { grid-column: 1 / -1; padding-top: 0; }
+  /* prețurile pe țări: câte un card pe țară în loc de tabel lat */
+  .country-prices thead { display: none; }
+  .country-prices, .country-prices tbody { display: block; }
+  .country-prices tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .country-prices td { border: none; padding: 0; }
+  .country-prices td:first-child { grid-column: 1 / -1; font-weight: 600; }
+  .country-prices td:last-child { grid-column: 1 / -1; }
+  .country-prices td[data-label]::before { content: attr(data-label); display: block; font: 9px 'JetBrains Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 2px; }
+  .cbt { padding: 18px 14px; }
+  .cbt-title { font-size: 19px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .results-actions { justify-content: stretch; }
+  .results-actions .action-btn { flex: 1; }
+}
 </style>
 </head>
 <body>
@@ -1339,6 +1395,15 @@ function App() {
 
   const tr = (key, vars) => t(lang, key, vars);
 
+  // Instalare pe telefon: Android/Chrome oferă evenimentul; pe iPhone se face din meniul Distribuie
+  const [installEvt, setInstallEvt] = useState(null);
+  useEffect(() => {
+    const h = (e) => { e.preventDefault(); setInstallEvt(e); };
+    window.addEventListener('beforeinstallprompt', h);
+    return () => window.removeEventListener('beforeinstallprompt', h);
+  }, []);
+  const isIOSBrowser = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
+
   const toggleInterest = (id) => {
     setInterests(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
   };
@@ -1425,6 +1490,11 @@ function App() {
           <h1 dangerouslySetInnerHTML={{ __html: tr("brand").replace(/\b(bun|Road|Strecke|Route|Strada|Camino)\b/i, '<em>$1</em>') }}></h1>
         </div>
         <div className="header-right">
+          {installEvt && (
+            <button type="button" className="install-btn" onClick={() => { installEvt.prompt(); setInstallEvt(null); }}>
+              ⤓ {tr("install_app")}
+            </button>
+          )}
           <select className="lang-selector" value={lang} onChange={(e) => setLang(e.target.value)}>
             {LANGUAGES.map(l => (
               <option key={l.code} value={l.code}>{l.flag} {l.name}</option>
@@ -1533,7 +1603,7 @@ function App() {
                           value={departureTime}
                           onChange={(e) => setDepartureTime(e.target.value || '08:00')}
                           className="days-input"
-                          style={{ width: '90px' }}
+                          style={{ width: '112px' }}
                         />
                       </div>
                       <div className="segment-days-control">
@@ -1611,7 +1681,7 @@ function App() {
                         value={departureTime}
                         onChange={(e) => setDepartureTime(e.target.value || '08:00')}
                         className="days-input"
-                        style={{ width: '90px' }}
+                        style={{ width: '112px' }}
                       />
                     </div>
                   </div>
@@ -1768,7 +1838,7 @@ function App() {
                     </div>
                     <div className="segment-days-control">
                       <label className="days-label">{tr("cb_landing")}</label>
-                      <input type="time" value={cbArrival} onChange={(e) => setCbArrival(e.target.value || '10:00')} className="days-input" style={{ width: '90px' }} />
+                      <input type="time" value={cbArrival} onChange={(e) => setCbArrival(e.target.value || '10:00')} className="days-input" style={{ width: '112px' }} />
                     </div>
                   </div>
                   <div className="segment-waypoints">
@@ -1793,7 +1863,7 @@ function App() {
                     <div className="segment-title">{tr("cb_departure")}</div>
                     <div className="segment-days-control">
                       <label className="days-label">{tr("cb_takeoff")}</label>
-                      <input type="time" value={cbDeparture} onChange={(e) => setCbDeparture(e.target.value || '18:00')} className="days-input" style={{ width: '90px' }} />
+                      <input type="time" value={cbDeparture} onChange={(e) => setCbDeparture(e.target.value || '18:00')} className="days-input" style={{ width: '112px' }} />
                     </div>
                   </div>
                   <div className="segment-hint">🧭 {tr("cb_departure_hint")}</div>
@@ -1890,6 +1960,7 @@ function App() {
                 )}
               </div>
             )}
+            {isIOSBrowser && <div className="ios-hint">📱 {tr("ios_install_hint")}</div>}
           </div>
         </>
       )}
@@ -3189,7 +3260,7 @@ function PriceInfoBlock({ info, vehicle, lang, tr }) {
       </div>
       <p className="fuel-savings-intro">{tr("prices_intro", { week: info.week || "—" })}</p>
       <div style={{ overflowX: "auto" }}>
-        <table className="price-table">
+        <table className="price-table country-prices">
           <thead>
             <tr>
               <th>{tr("prices_country")}</th>
@@ -3214,10 +3285,10 @@ function PriceInfoBlock({ info, vehicle, lang, tr }) {
               return (
                 <tr key={c.cc}>
                   <td>{regionName(c.cc, lang)}{c.missing && <span className="price-local">{tr("prices_na")}</span>}</td>
-                  <td className={"num " + (hl === 'petrol' ? 'highlight' : '')}>{eur(c.petrol_eur)}{local(c, c.petrol_local)}</td>
-                  <td className={"num " + (hl === 'diesel' ? 'highlight' : '')}>{eur(c.diesel_eur)}{local(c, c.diesel_local)}</td>
-                  <td className={"num " + (hl === 'kwh' ? 'highlight' : '')}>{eur(c.kwh_home_eur)}</td>
-                  <td className="num" title={rc && rc.note ? tollText(rc, 'note', lang) : undefined}>
+                  <td data-label={tr("prices_petrol") + " €/L"} className={"num " + (hl === 'petrol' ? 'highlight' : '')}>{eur(c.petrol_eur)}{local(c, c.petrol_local)}</td>
+                  <td data-label={tr("prices_diesel") + " €/L"} className={"num " + (hl === 'diesel' ? 'highlight' : '')}>{eur(c.diesel_eur)}{local(c, c.diesel_local)}</td>
+                  <td data-label={tr("prices_electricity") + " €/kWh"} className={"num " + (hl === 'kwh' ? 'highlight' : '')}>{eur(c.kwh_home_eur)}</td>
+                  <td data-label={tr("vignette_col")} className="num" title={rc && rc.note ? tollText(rc, 'note', lang) : undefined}>
                     {!rc ? '—'
                       : rc.type === 'vignette' ? (
                         <>
