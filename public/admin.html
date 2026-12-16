@@ -41,6 +41,11 @@
   <div id="list"></div>
 
   <div class="card">
+    <h2>Cereri de expediții</h2>
+    <div id="expeditions" class="small"></div>
+  </div>
+
+  <div class="card">
     <h2>Ajustare manuală sold</h2>
     <div class="grid2">
       <div><label for="cr-email">Email utilizator</label><input id="cr-email" type="email"></div>
@@ -72,6 +77,24 @@ function line(parent, label, value, cls) {
   d.append(b, s); parent.appendChild(d);
 }
 const yesNo = (v, badWhenTrue) => v === undefined || v === null ? ['—'] : [v ? 'da' : 'nu', (v === badWhenTrue) ? 'flag' : 'good'];
+
+async function loadExpeditions() {
+  const box = $('expeditions'); box.innerHTML = '';
+  let list;
+  try { list = (await api('/api/admin/expeditions')).requests; } catch (e) { box.textContent = e.message; return; }
+  if (!list.length) { box.textContent = 'Nicio cerere deocamdată.'; return; }
+  for (const r of list) {
+    const d = document.createElement('div'); d.style.cssText = 'border-top:1px solid var(--line);padding:10px 0';
+    line(d, 'Nr. ' + r.id, `${r.origin} – ${r.destination}, ${r.days} zile`);
+    line(d, 'Detalii', [r.depart, (r.people || 1) + ' pers.', r.vehicle, 'limba ' + r.lang, r.created_at + ' UTC'].filter(Boolean).join(' · '));
+    line(d, 'Email', r.email);
+    if (r.note) line(d, 'Mesaj', r.note);
+    const b = document.createElement('button'); b.className = 'btn secondary small'; b.textContent = 'Șterge';
+    b.onclick = async () => { if (!confirm('Ștergi cererea nr. ' + r.id + '?')) return; try { await api('/api/admin/expeditions/' + r.id + '/delete', {}); loadExpeditions(); } catch (e) { msg(e.message, 'error'); } };
+    d.appendChild(b); box.appendChild(d);
+  }
+}
+loadExpeditions();
 
 async function load() {
   let data;

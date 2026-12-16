@@ -27,3 +27,9 @@ tfoot td { font-weight: 600; border-bottom: 0; }
 .foot { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 18px; }
 @media (max-width: 600px) { h1 { font-size: 30px; } .map { height: 300px; } th, td { padding: 8px 10px; font-size: 14px; } }
 .tolls { margin: 20px 0 4px; }
+.idea { display: flex; flex-direction: column; margin: 0; }
+.idea p { flex: 1; }
+.packs { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.packs p { margin: 6px 0 0; }
+.promo { background: var(--bg-warm); }
+.hp { position: absolute; left: -9999px; }
