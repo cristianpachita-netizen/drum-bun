@@ -57,15 +57,19 @@ app.use('/api', (req, res, next) => {
 });
 app.use(loadUser);
 app.use('/api/auth', authRouter);
-app.use('/api/photos', photosRouter);
+// Fotografiile trimise de utilizatori sunt oprite implicit (dec. 2026); PHOTOS_ENABLED=1 le pornește la loc.
+// La repornire trebuie readuse și textele despre recompensă (lib/seo-content.js, err_no_credits) și termenii.
+const PHOTOS_ENABLED = process.env.PHOTOS_ENABLED === '1';
+if (PHOTOS_ENABLED) app.use('/api/photos', photosRouter);
 app.use('/api/admin', adminRouter);
-app.use('/api/library', libraryRouter);
+if (PHOTOS_ENABLED) app.use('/api/library', libraryRouter);
 app.use('/api/wiki-photos', wikiPhotosRouter); // poze libere Wikimedia unde biblioteca n-are
 app.get('/api/me', (req, res) => {
   res.json({
     user: publicUser(req.user),
     accounts_required: ACCOUNTS_REQUIRED,
     free_plans: FREE_PLANS,
+    photos_enabled: PHOTOS_ENABLED,
     photo_batch: PHOTO_BATCH,
     photo_reward: PHOTO_REWARD,
     route_redos: ROUTE_REDOS,
@@ -2687,8 +2691,8 @@ const server = app.listen(PORT, process.env.HOST || undefined, () => {
   console.log(`  Hibrid Sonnet/Haiku (>9 zile) + PDF cu Unsplash + toate fix-urile v1.8.1`);
   console.log(`  Per-IP: ${PER_IP_DAILY_LIMIT}/zi, Global: ${GLOBAL_DAILY_LIMIT}/zi, Unsplash: ${UNSPLASH_ACCESS_KEY ? '✓' : '✗'}, Open Charge Map: ${OPENCHARGEMAP_API_KEY ? '✓' : '✗ (stații EV din OpenStreetMap)'}`);
   console.log(ACCOUNTS_REQUIRED ? '  Planuri: cont + sold obligatorii' : '  ⚠ Planuri FĂRĂ cont și fără limită (ACCOUNTS_REQUIRED=0 în .env)');
-  console.log(`  Conturi: ${FREE_PLANS} plan(uri) gratuite la confirmare, ${PHOTO_REWARD} planuri / ${PHOTO_BATCH} fotografii aprobate; email: ${mailEnabled ? '✓ Brevo' : '✗ (linkurile apar în consolă)'}; admini: ${(process.env.ADMIN_EMAILS || '').split(',').filter(Boolean).length}`);
-  resumePendingChecks();
+  console.log(`  Conturi: ${FREE_PLANS} plan(uri) gratuite la confirmare, ${PHOTOS_ENABLED ? `${PHOTO_REWARD} planuri / ${PHOTO_BATCH} fotografii aprobate` : 'fotografii oprite'}; email: ${mailEnabled ? '✓ Brevo' : '✗ (linkurile apar în consolă)'}; admini: ${(process.env.ADMIN_EMAILS || '').split(',').filter(Boolean).length}`);
+  if (PHOTOS_ENABLED) resumePendingChecks();
   getFuelPrices().then(p => console.log(p
     ? `  Prețuri combustibil: ${Object.keys(p.countries).length} țări, săptămâna ${p.week || '?'}`
     : '  ⚠ Prețuri combustibil indisponibile momentan (planurile folosesc estimări)'));

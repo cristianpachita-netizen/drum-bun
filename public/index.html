@@ -2054,7 +2054,7 @@ function App() {
                 ) : !accUser.email_verified && !accUser.is_admin && noCredits ? (
                   <>📧 {tr("account_unverified")} <a href="/cont.html" target="_blank" rel="noopener">{tr("account_open")}</a></>
                 ) : noCredits ? (
-                  <>🚫 {tr("account_no_credits", { batch: account.photo_batch, reward: account.photo_reward })} <a href="/cont.html" target="_blank" rel="noopener">{tr("account_earn")}</a></>
+                  <>🚫 {account.photos_enabled ? tr("account_no_credits", { batch: account.photo_batch, reward: account.photo_reward }) : tr("err_no_credits")} <a href="/cont.html" target="_blank" rel="noopener">{tr(account.photos_enabled ? "account_earn" : "account_open")}</a></>
                 ) : routePass ? (
                   <>♻️ {tr("route_pass_left", { n: routePass.left })}</>
                 ) : (

@@ -92,7 +92,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card hidden" data-photos>
       <h2 data-i18n="earn_title"></h2>
       <p id="earnIntro"></p>
       <div class="progress"><div id="progressBar" style="width:0%"></div></div>
@@ -132,7 +132,7 @@
       </form>
     </div>
 
-    <div class="card">
+    <div class="card hidden" data-photos>
       <div class="row" style="justify-content:space-between">
         <h2 style="margin:0" data-i18n="my_photos_title"></h2>
         <button class="btn secondary small" id="refreshPhotos" data-i18n="btn_reload"></button>
@@ -183,7 +183,7 @@ function applyI18n() {
   document.querySelectorAll('[data-i18n-link]').forEach(renderLinkText);
   if (account) {
     const n = account.free_plans;
-    $('freeInfo').textContent = n > 1 ? tr('free_info_many', { n }) : n === 1 ? tr('free_info_one') : tr('free_info_none');
+    $('freeInfo').textContent = n > 1 ? tr('free_info_many', { n }) : n === 1 ? tr('free_info_one') : account.photos_enabled ? tr('free_info_none') : '';
     $('earnIntro').textContent = tr('earn_intro', { batch: account.photo_batch, reward: account.photo_reward });
   }
   $('ruleSharp').textContent = tr('rule_sharp', { min: photoInfo ? photoInfo.min_long : 1600 });
@@ -258,7 +258,9 @@ async function loadMe() {
     $('accCredits').textContent = me.is_admin ? '∞' : me.credits;
     show($('verifyBox'), !me.email_verified);
     if (me.lang !== lang) api('/api/auth/lang', { body: { lang } }).catch(() => {});
-    await loadPhotos();
+    // Fotografiile pot fi oprite din server (PHOTOS_ENABLED)
+    document.querySelectorAll('[data-photos]').forEach(el => show(el, account.photos_enabled));
+    if (account.photos_enabled) await loadPhotos();
   }
   applyI18n();
 }
