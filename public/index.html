@@ -1488,6 +1488,7 @@ function App() {
   }, [lang, accountUserId, accountLang]);
 
   const tr = (key, vars) => t(lang, key, vars);
+  tr.person = (kind, n) => personWord(lang, kind, n); // „1 copil”, „2 copii”
 
   // Instalare pe telefon: Android/Chrome oferă evenimentul; pe iPhone se face din meniul Distribuie
   const [installEvt, setInstallEvt] = useState(null);
@@ -2308,7 +2309,7 @@ function Results({ data, onReset, tr }) {
       const routeTitle = params.mode === "route" ? params.from : params.from;
       const routeTitleB = params.mode === "route" ? params.to : '';
       const dateStr = new Date().toLocaleDateString(params.lang || 'en', { year: 'numeric', month: 'long', day: 'numeric' });
-      const personsText = params.adults + ' ' + tr("adults_short") + (params.children > 0 ? ' + ' + params.children + ' ' + tr("children_short") : '');
+      const personsText = params.adults + ' ' + tr.person("adults", params.adults) + (params.children > 0 ? ' + ' + params.children + ' ' + tr.person("children", params.children) : '');
 
       // === FETCH UNSPLASH COVER PHOTO pentru PDF ===
       // Folosim aceeași destinație ca în UI: primul oraș notabil cu coordonate
@@ -2856,8 +2857,8 @@ function Results({ data, onReset, tr }) {
             {plan.free_hours != null && <span><strong>{plan.free_hours}h</strong> {tr("free_label")}</span>}
             {plan.overnight_stays > 0 && <span><strong>{plan.overnight_stays}</strong> {plan.overnight_stays === 1 ? tr("nights_singular") : tr("nights_plural")}</span>}
             <span>
-              <strong>{params.adults}</strong> {tr("adults_short")}
-              {params.children > 0 && <> · <strong>{params.children}</strong> {tr("children_short")}</>}
+              <strong>{params.adults}</strong> {tr.person("adults", params.adults)}
+              {params.children > 0 && <> · <strong>{params.children}</strong> {tr.person("children", params.children)}</>}
             </span>
           </div>
         </div>
@@ -3195,8 +3196,8 @@ function BudgetBlock({ budget, currentLevel, tr }) {
         <span className="budget-title serif">{tr("budget_section")}</span>
         {isGroup && (
           <span className="budget-group-badge">
-            {tr("budget_for_group")} · {budget.adults} {tr("adults_short")}
-            {budget.children > 0 && " + " + budget.children + " " + tr("children_short")}
+            {tr("budget_for_group")} · {budget.adults} {tr.person("adults", budget.adults)}
+            {budget.children > 0 && " + " + budget.children + " " + tr.person("children", budget.children)}
           </span>
         )}
       </div>

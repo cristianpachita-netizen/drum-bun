@@ -1351,7 +1351,7 @@ VEHICLE PROFILE — ${vType.toUpperCase()}:
 GROUP BUDGET RULES:
 - Fuel: per VEHICLE (does NOT scale with persons)
 - Food: per person × ${totalPersons}; children ~60-70% of adult portion
-- Lodging: ${numAdults} adults + ${numChildren} children typically need ${Math.ceil(totalPersons / 2)} room(s) or 1 family room
+- Lodging: ${personsContext} typically need ${Math.ceil(totalPersons / 2)} room(s) or 1 family room
 - Activities: per person; children often 50% off or free
 - Other (tolls, parking): per vehicle
 - ALL budget numbers are TOTAL for the ENTIRE group, NOT per person
@@ -1629,7 +1629,7 @@ VEHICLE PROFILE — ${vType.toUpperCase()}:
 GROUP BUDGET CALCULATION RULES:
 - Fuel cost: per VEHICLE (does NOT scale with persons)
 - Food: per person × ${totalPersons}; children cost ~60-70% of adult portion
-- Lodging: optimize for ${totalPersons} persons. ${numAdults} adults + ${numChildren} children typically need ${Math.ceil(totalPersons / 2)} room(s) or 1 family room. Children often free or discounted.
+- Lodging: optimize for ${totalPersons} persons. ${personsContext} typically need ${Math.ceil(totalPersons / 2)} room(s) or 1 family room. Children often free or discounted.
 - Activities/sights: per person; children often 50% off or free under certain age
 - Other (tolls, parking): per vehicle
 - ALL budget numbers are TOTAL for the entire group, NOT per person
@@ -1789,6 +1789,7 @@ SEASONAL EVENTS: include Christmas markets, winter markets/fairs, carnivals, win
     // Reguli de descoperire (toate modurile): excursii din punctul de ședere, abateri de la traseu,
     // și categorii care nu trebuie omise (UNESCO, agrement, produse locale)
     if (!inEurope) prompt += `\n\nOUTSIDE EUROPE: the official fuel prices, price levels and vignettes above cover European countries only. For other countries use your best current estimate in local currency, say in the notes that it is an estimate, and never apply European prices or vignette rules there. In the narrative remind the traveler briefly to check visa/entry rules, the driving permit and official travel advice for the destination; plan only areas that are reasonably safe for tourists.`;
+    prompt += '\n\nGRAMMAR: after the number 1 use the singular (Romanian "1 copil", "1 adult", never "1 copii"), in the output language; plural only from 2 up.';
     prompt += '\n\nEXCLUDED COUNTRIES: never route through, stop in, recommend or mention places in Ukraine or Russia; near their borders stay on this side.';
     if (toGeo && fromGeo) prompt += `\n\nCOUNTRIES (chosen by the traveler, never use a same-named place elsewhere): start ${fromGeo.city || from} = ${fromGeo.country || fromCC}; destination ${toGeo.city || to} = ${toGeo.country || toCC}.`;
     prompt += `

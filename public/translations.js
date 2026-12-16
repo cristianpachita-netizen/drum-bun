@@ -2538,6 +2538,20 @@ function t(lang, key, vars) {
   return str;
 }
 
+// Singularul [adult, copil] pentru „1 adult”, „1 copil”; de la 2 în sus: adults_short / children_short
+const ONE_PERSON = {
+  bg: ['възрастен', 'дете'], hr: ['odrasla osoba', 'dijete'], cs: ['dospělý', 'dítě'], da: ['voksen', 'barn'],
+  nl: ['volwassene', 'kind'], en: ['adult', 'child'], et: ['täiskasvanu', 'laps'], fi: ['aikuinen', 'lapsi'],
+  fr: ['adulte', 'enfant'], de: ['Erwachsener', 'Kind'], el: ['ενήλικας', 'παιδί'], hu: ['felnőtt', 'gyermek'],
+  ga: ['duine fásta', 'pháiste'], it: ['adulto', 'bambino'], lv: ['pieaugušais', 'bērns'], lt: ['suaugusysis', 'vaikas'],
+  mt: ['adult', 'tifel/tifla'], pl: ['dorosły', 'dziecko'], pt: ['adulto', 'criança'], ro: ['adult', 'copil'],
+  sk: ['dospelý', 'dieťa'], sl: ['odrasel', 'otrok'], es: ['adulto', 'niño'], sv: ['vuxen', 'barn']
+};
+function personWord(lang, kind, n) {
+  if (Number(n) === 1) return (ONE_PERSON[lang] || ONE_PERSON.en)[kind === 'children' ? 1 : 0];
+  return t(lang, kind + '_short');
+}
+
 // Numele limbii pentru prompt-ul Claude (ca să răspundă în limba corectă)
 const LANG_NAMES_FOR_PROMPT = {
   bg: 'Bulgarian (български)', hr: 'Croatian (hrvatski)', cs: 'Czech (čeština)',
