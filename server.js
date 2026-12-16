@@ -28,7 +28,7 @@ app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 const { authRouter, loadUser, requirePlanCredit, publicUser, routePasses, ROUTE_REDOS, testRoutesLeft, TEST_DAILY_ROUTES, FREE_PLANS, ACCOUNTS_REQUIRED } = require('./lib/auth');
 const { COUNTRY_CURRENCY } = require('./lib/country-currency');
 const { EUROPE, countryCode } = require('./public/route-key.js');
-const { isExcluded, crossesExcluded, findDetour } = require('./lib/excluded-countries');
+const { noTransitCountryAt, crossesNoTransit, findDetour } = require('./lib/no-transit');
 const { photosRouter, adminRouter, libraryRouter, resumePendingChecks, PHOTO_BATCH, PHOTO_REWARD } = require('./lib/photos');
 const { wikiPhotosRouter } = require('./lib/wiki-photos');
 const { mailEnabled } = require('./lib/mailer');
@@ -241,7 +241,8 @@ async function geocode(query, biasNear, country) {
   if (!results || results.length === 0) return null;
 
   // Alegem cel mai bun: numele, importanța, tipul de rezultat și apropierea
-  const RANK_TYPES = { city: 5, town: 4, administrative: 3, village: 2, hamlet: 1 };
+  // addresstype, nu type: și orașul, și județul au type „administrative”, iar „Suceava” ieșea în mijlocul județului
+  const RANK_TYPES = { city: 5, town: 4, municipality: 3, village: 2, hamlet: 1 };
   // Numele cerut trebuie să fie chiar numele locului, nu un nume alternativ:
   // „Salzburg” e și numele german al Ocnei Sibiului; fără asta, apropierea de Arad o alegea pe ea.
   const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -249,7 +250,7 @@ async function geocode(query, biasNear, country) {
 
   const scored = results.map(r => {
     const importance = parseFloat(r.importance || 0);
-    const typeBonus = RANK_TYPES[r.type] || 0;
+    const typeBonus = RANK_TYPES[r.addresstype] || 0;
     // BONUS suplimentar dacă rezultatul e aproape de biasNear (proximitate geografică)
     let proximityBonus = 0;
     if (biasNear && typeof biasNear.lat === 'number') {
@@ -648,12 +649,18 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
     // Alias pentru compatibilitate cu codul existent (folosit la OSRM)
     const waypointGeos = outboundWPGeos;
 
+    // Țările atinse de călătorie: plecare, destinație, opriri alese. Doar prin ele se poate trece (lib/no-transit.js)
+    const tripCountries = [...new Set([fromCC, toCC, ...outboundWPGeos.map(g => g.country_code), ...inboundWPGeos.map(g => g.country_code)])];
+    // Avertisment de zonă de război: cine MERGE în Ucraina (destinație sau oprire), nu cine pleacă de acolo
+    const warZone = [...outboundWPGeos, ...inboundWPGeos].some(g => g.country_code === 'UA')
+      || (toCC === 'UA' && trip_structure !== 'roadtrip') || (fromCC === 'UA' && mode !== 'route');
+
     let noRoad = false; // între puncte nu există drum (ocean, insule fără feribot)
     // Helper OSRM: primește array de [lng, lat] și returnează { geometry, distanceKm, durationHours }
     async function callOSRM(coords, label) {
       const direct = await callOSRMOnce(coords, label);
-      if (!direct || !crossesExcluded(direct.geometry)) return direct;
-      // Traseul intră în Ucraina sau Rusia: ocolim, etapă cu etapă
+      if (!direct || !crossesNoTransit(direct.geometry, tripCountries)) return direct;
+      // Traseul ar tranzita Ucraina sau Rusia: ocolim, etapă cu etapă
       const pause = () => new Promise(r => setTimeout(r, 400));
       const full = [coords[0]];
       for (let i = 1; i < coords.length; i++) {
@@ -662,12 +669,12 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
         if (coords.length > 2) {
           await pause();
           const r = await callOSRMOnce(leg, label + ' etapa ' + i);
-          crosses = !r || crossesExcluded(r.geometry);
+          crosses = !r || crossesNoTransit(r.geometry, tripCountries);
         }
         if (crosses) {
-          const via = await findDetour(leg[0], leg[1], async (c) => { await pause(); return callOSRMOnce(c, label + ' ocolire'); });
+          const via = await findDetour(leg[0], leg[1], async (c) => { await pause(); return callOSRMOnce(c, label + ' ocolire'); }, tripCountries);
           if (!via) {
-            console.warn(`✗ OSRM ${label}: nu există traseu care să ocolească țările excluse`);
+            console.warn(`✗ OSRM ${label}: nu există traseu care să ocolească Ucraina / Rusia`);
             noRoad = true;
             return null;
           }
@@ -728,6 +735,11 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
     let routeGeometry = null; // legacy: pentru compatibilitate, geometria principală (dus)
     let osrmDistanceKm = null;
     let osrmDurationHours = null;
+
+    // Între Ucraina și Rusia / Belarus granițele sunt închise: nu există drum de propus
+    if (tripCountries.includes('UA') && (tripCountries.includes('RU') || tripCountries.includes('BY'))) {
+      return res.status(400).json({ error: `Nu există drum cu mașina între ${from} și ${to}.`, code: 'no_road_route', vars: { from, to: to || outboundWP[0] || inboundWP[0] || from } });
+    }
 
     if (mode === 'route' && fromGeo && toGeo) {
       const outCoords = [
@@ -1790,7 +1802,18 @@ SEASONAL EVENTS: include Christmas markets, winter markets/fairs, carnivals, win
     // și categorii care nu trebuie omise (UNESCO, agrement, produse locale)
     if (!inEurope) prompt += `\n\nOUTSIDE EUROPE: the official fuel prices, price levels and vignettes above cover European countries only. For other countries use your best current estimate in local currency, say in the notes that it is an estimate, and never apply European prices or vignette rules there. In the narrative remind the traveler briefly to check visa/entry rules, the driving permit and official travel advice for the destination; plan only areas that are reasonably safe for tourists.`;
     prompt += '\n\nGRAMMAR: after the number 1 use the singular (Romanian "1 copil", "1 adult", never "1 copii"), in the output language; plural only from 2 up.';
-    prompt += '\n\nEXCLUDED COUNTRIES: never route through, stop in, recommend or mention places in Ukraine or Russia; near their borders stay on this side.';
+    // Duratele din program trebuie să se potrivească cu drumul real (Lviv–Kiev, 540 km, ieșea în 4 ore)
+    const drives = [['OUTBOUND', outboundOSRM], ['INBOUND', inboundOSRM]].filter(([, r]) => r && r.durationHours);
+    if (drives.length) prompt += `\n\nDRIVING TIMES IN THE SCHEDULE — check them before answering:\n`
+      + drives.map(([n, r]) => `- ${n}: ${r.distanceKm} km = ${r.durationHours} h of pure driving, average ${Math.round(r.distanceKm / r.durationHours)} km/h. The driving slots of this direction must add up to at least ${r.durationHours} h, not counting stops, meals and border queues.`).join('\n')
+      + `\n- Each driving slot lasts at least (km of that leg / average speed above). Never shorten a leg so the day fits: leave earlier, make fewer stops, arrive later or sleep on the way. Mind time-zone changes.`;
+    const noTransit = [['UA', 'Ukraine'], ['RU', 'Russia']].filter(([cc]) => !tripCountries.includes(cc)).map(([, name]) => name);
+    if (noTransit.length) prompt += `\n\nNO TRANSIT: never route through, stop in or suggest excursions to ${noTransit.join(' or ')}; near the border stay on this side.`;
+    if (warZone) prompt += `\n\nWAR ZONE — part of this trip is in Ukraine, which is at war. This overrides every rule above:
+- start "narrative" with a clear warning that Ukraine is a war zone and that the traveler must check the official travel advice;
+- the airspace is closed to civil flights: never suggest flying in or out; entry is by road, train or bus${mode === 'citybreak' ? '. Read the arrival and departure times as arrival and departure by TRAIN or BUS; in "airport_transfer" put the main railway station instead of an airport' : ''};
+- never suggest places near the front line, in occupied areas or in the regions bordering Russia and Belarus;
+- no outdoor night activities: mention the night curfew, air-raid alerts and shelters, and advise checking on the spot which sights are open.`;
     if (toGeo && fromGeo) prompt += `\n\nCOUNTRIES (chosen by the traveler, never use a same-named place elsewhere): start ${fromGeo.city || from} = ${fromGeo.country || fromCC}; destination ${toGeo.city || to} = ${toGeo.country || toCC}.`;
     prompt += `
 
@@ -1825,16 +1848,14 @@ CITY BREAK OVERRIDES — the traveler has NO car, so for the rules above:
 - UNESCO / leisure / local shops: within the city or reachable by public transport;
 - the final day ends with the transfer to the airport (no dinner rule about arriving home).`;
     }
+    prompt += `\n\nCOMPLETENESS — check before answering: the main destination (and every overnight city) lists 2–3 real places in "categories" for EACH requested category: ${interests.join(', ')}. Naming restaurants or hotels only in the schedule is not enough; never leave a requested category empty or out. Every day of the trip has its full schedule.`;
     // Estimăm complexitatea pentru a decide max_tokens optim
     // Pentru road trip cu multe orașe trebuie mai mult spațiu
     const numCities = (outboundWPGeos?.length || 0) + (inboundWPGeos?.length || 0) + 2;
-    // Limitele sunt cu ~50% peste cele de pe modelele 4.x: Sonnet/Haiku 5.5 numără
-    // același text cu ~30% mai mulți tokeni, iar gândirea (thinking) intră tot în max_tokens.
+    // max_tokens e doar un plafon (se plătește ce se folosește) și cuprinde și gândirea: îl punem la maximum
+    // din start, ca răspunsul să nu fie tăiat și cerut a doua oară.
     const MAX_TOKENS_CAP = 48000;
-    const estimatedMaxTokens = mode === 'citybreak' ? Math.min(MAX_TOKENS_CAP, 22000 + stayNights * 2500) : useSegments
-      // mai multe orașe și zile = mai mult conținut (programul are acum 6–9 activități pe zi)
-      ? Math.min(MAX_TOKENS_CAP, 21000 + numCities * 3000 + Math.max(0, (totalTripDays || road_trip_days || 3) - 5) * 1500)
-      : 30000;
+    const estimatedMaxTokens = MAX_TOKENS_CAP;
     console.log(`📊 Estimated complexity: ${numCities} cities, max_tokens=${estimatedMaxTokens}`);
 
     // Notă: structured outputs (output_config.format cu JSON schema) NU se poate folosi aici —
@@ -1869,11 +1890,12 @@ CITY BREAK OVERRIDES — the traveler has NO car, so for the rules above:
         console.log(`🤖 Model: ${modelToUse} ${isLongRoadTrip ? '(Haiku for long road trip)' : '(Sonnet for quality)'}`);
       }
 
-      // Pe modelele 5.5 thinking-ul e adaptiv și pornit implicit; îl dozăm prin effort.
+      // Pe modelele 5.5 thinking-ul e adaptiv și pornit implicit; îl dozăm prin effort. Cu „medium”, gândirea
+      // lua uneori două treimi din max_tokens: răspuns tăiat, al doilea apel, 8 minute și 0,70 $ pe plan (dec. 2026).
       const requestBody = {
         model: modelToUse,
         max_tokens: currentMaxTokens,
-        output_config: { effort: 'medium' },
+        output_config: { effort: 'low' },
         messages: [{ role: 'user', content: prompt }]
       };
       const requestHeaders = {
@@ -2347,7 +2369,8 @@ CITY BREAK OVERRIDES — the traveler has NO car, so for the rules above:
           const sh = (stay && stay.hours) || 0;
           return trip_structure !== 'oneway' && (oh + ih) > 0 && (oh + ih) <= 14 && sd === 0 && !sh;
         })() : false,
-        departure_time: (outbound && outbound.departure_time) || null
+        departure_time: (outbound && outbound.departure_time) || null,
+        war_zone: warZone
       }
     });
   } catch (e) {
@@ -2395,12 +2418,12 @@ async function stationsFromNominatim(lat, lng, type, radiusKm) {
     const t = r.extratags || {};
     if (t.access === 'private' || t.access === 'no') return null;
     const a = r.address || {};
-    if (['ua', 'ru'].includes(a.country_code)) return null;
     return {
       name: r.name || t.brand || t.operator || null,
       operator: t.operator || t.brand || t.network || null,
       lat: parseFloat(r.lat), lng: parseFloat(r.lon),
       address: [a.road, a.house_number, a.city || a.town || a.village].filter(Boolean).join(' ') || null,
+      cc: (a.country_code || '').toUpperCase() || null,
       max_kw: maxSocketKw(t),
       points: t.capacity ? parseInt(t.capacity) || null : null,
       cost: t.charge || (t.fee === 'no' ? 'free' : null),
@@ -2502,10 +2525,14 @@ app.get('/api/stations', async (req, res) => {
         return null;
       });
     }
-    const exactCountry = !!raw && source === 'OpenStreetMap';
     if (!raw) raw = await stationsFromOverpass(lat, lng, type, radiusKm);
-    // Nominatim dă țara exactă; la celelalte surse ne luăm după graniță (aproximativă la 1-2 km)
-    if (!exactCountry) raw = raw.filter(s => !isExcluded(s.lng, s.lat));
+    // Lângă graniță nu trimitem pe nimeni în Ucraina sau Rusia după combustibil, doar dacă e deja acolo.
+    // Nominatim dă țara exactă (cc); la celelalte surse ne luăm după graniță (aproximativă la 1-2 km).
+    const here = noTransitCountryAt(lng, lat);
+    raw = raw.filter(s => {
+      const cc = s.cc || noTransitCountryAt(s.lng, s.lat);
+      return cc === here || !['UA', 'RU'].includes(cc);
+    });
     const stations = raw
       .map(s => ({ ...s, distance_km: Math.round(distanceKm(lat, lng, s.lat, s.lng) * 10) / 10 }))
       .filter(s => s.distance_km <= radiusKm)

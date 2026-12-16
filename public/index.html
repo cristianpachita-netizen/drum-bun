@@ -32,6 +32,7 @@
 <script src="i18n-citybreak.js"></script>
 <script src="i18n-mobile.js"></script>
 <script src="i18n-route.js"></script>
+<script src="i18n-safety.js"></script>
 <script src="route-key.js"></script>
 <style>
 :root {
@@ -1868,7 +1869,7 @@ function App() {
                         )}
                       </div>
                     </div>
-                    {(stayMode === 'nights' ? stayNights : stayDays) > 0 && (
+                    {(stayMode === 'nights' ? stayNights : stayDays) > 1 && (
                       <div className="segment-hint">
                         {stayMode === 'nights'
                           ? tr("stay_nights_explanation", { nights: stayNights, days: stayNights })
@@ -2057,13 +2058,14 @@ function App() {
                 ) : routePass ? (
                   <>♻️ {tr("route_pass_left", { n: routePass.left })}</>
                 ) : (
-                  <>✨ {accUser.is_admin ? tr("account_admin") : tr("account_credits", { n: accUser.credits })} · <a href="/cont.html" target="_blank" rel="noopener">{tr("account_open")}</a></>
+                  <>✨ {accUser.is_admin ? tr("account_admin") : accUser.credits === 1 ? tr("account_credits_one") : tr("account_credits", { n: accUser.credits })} · <a href="/cont.html" target="_blank" rel="noopener">{tr("account_open")}</a></>
                 )}
               </div>
             )}
             {account && accountsRequired && account.route_redos > 0 && !routePass && !(accUser && accUser.is_admin) && (
               <div className="route-pass-info">{account.test_daily_routes > 0 && accUser && <>🧪 {tr("test_routes_left", { n: account.test_routes_left, max: account.test_daily_routes })}<br/></>}♻️ {tr("route_pass_info", { n: account.route_redos })}</div>
             )}
+            {((mode === "route" && tripStructure !== 'roadtrip') ? toCountry : mode === "route" ? null : fromCountry) === 'UA' && <WarZoneNotice tr={tr} />}
             {isIOSBrowser && <div className="ios-hint">📱 {tr("ios_install_hint")}</div>}
           </div>
         </>
@@ -2106,6 +2108,16 @@ function App() {
       {results && !loading && (
         <Results data={results} onReset={reset} tr={tr} />
       )}
+    </div>
+  );
+}
+
+// Destinația e în Ucraina: avertisment în formular, pe plan și în PDF
+function WarZoneNotice({ tr }) {
+  return (
+    <div className="plan-warning war-zone" role="alert">
+      <span className="plan-warning-icon">⚠️</span>
+      <span className="plan-warning-text"><strong>{tr("war_zone_title")}.</strong> {tr("war_zone_text")}</span>
     </div>
   );
 }
@@ -2419,6 +2431,14 @@ function Results({ data, onReset, tr }) {
         `;
       }
 
+      if (meta && meta.war_zone) {
+        html += `
+          <div style="background:#fbeae6;border:1px solid #e85a4f;border-radius:8px;padding:14px 18px;margin-bottom:28px;font-family:'Inter',sans-serif;font-size:12px;line-height:1.55;color:#1e2328;">
+            <b>⚠ ${esc(tr("war_zone_title"))}.</b> ${esc(tr("war_zone_text"))}
+          </div>
+        `;
+      }
+
       // === STAT CARDS ===
       const fuelStr = (plan.fuel_cost != null && plan.fuel_cost !== '') ? fmtMoney(plan.fuel_cost, plan.currency || (plan.budget && plan.budget.currency)) : '—';
       const budgetStr = plan.budget ? (fmtMoney(plan.budget.total_min, plan.budget.currency) + ' – ' + fmtMoney(plan.budget.total_max, plan.budget.currency)) : '—';
@@ -2682,7 +2702,7 @@ function Results({ data, onReset, tr }) {
               ${pdfRoutePhotos.map(p => `
                 <div style="width:220px;">
                   <img src="${p.dataUrl}" style="display:block;width:220px;height:150px;object-fit:cover;border-radius:6px;" />
-                  <div style="font-family:'Inter',sans-serif;font-size:9px;color:#7a8285;margin-top:3px;">${esc(p.city || '')}${p.country ? ', ' + esc(p.country) : ''}</div>
+                  <div style="font-family:'Inter',sans-serif;font-size:9px;color:#7a8285;margin-top:3px;">${esc(p.city || '')}${p.country ? ', ' + esc(countryInLang(p.country, params.lang)) : ''}</div>
                 </div>`).join('')}
             </div>
           </div>
@@ -2714,7 +2734,7 @@ function Results({ data, onReset, tr }) {
                 ${distMeta.length > 0 ? `<div style="margin-top:3px;font-size:10px;color:#e85a4f;font-weight:600;letter-spacing:0.05em;">${esc(distMeta.join('  ·  '))}</div>` : ''}
               </div>
             </div>
-            ${city.country ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#9aa1a3;font-style:italic;margin-left:44px;margin-bottom:8px;">${esc(city.country)}</div>` : ''}
+            ${city.country ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#9aa1a3;font-style:italic;margin-left:44px;margin-bottom:8px;">${esc(countryInLang(city.country, params.lang))}</div>` : ''}
             ${cityPhoto ? `<div style="margin:6px 0 14px 44px;page-break-inside:avoid;"><img src="${cityPhoto.dataUrl}" style="display:block;${cityPhoto.ratio && cityPhoto.ratio < 1.1 ? 'height:320px;width:auto;' : 'width:100%;max-width:640px;height:auto;'}border-radius:8px;" /><div style="font-family:'Inter',sans-serif;font-size:9px;color:#9aa1a3;margin-top:3px;">📷 ${esc(cityPhoto.city || '')}${cityPhoto.distance_km >= 2 ? ' · ' + cityPhoto.distance_km + ' km' : ''}${cityPhoto.source === 'wikimedia' ? ' · ' + esc(cityPhoto.author) + ', ' + esc(cityPhoto.license) + ' · Wikimedia Commons' : ''}</div></div>` : ''}
             ${city.reason ? `<div style="font-family:'Fraunces',Georgia,serif;font-size:14px;color:#5a6260;font-style:italic;line-height:1.55;margin-left:44px;margin-bottom:16px;">${esc(city.reason)}</div>` : ''}
             ${params.interests.map(interestId => {
@@ -2833,8 +2853,10 @@ function Results({ data, onReset, tr }) {
     }
   };
 
-  const fromCountry = data.geocoding && data.geocoding.from && data.geocoding.from.country;
-  const toCountry = data.geocoding && data.geocoding.to && data.geocoding.to.country;
+  // Numele țării în limba planului, nu în engleză
+  const countryOf = (g) => g && (g.country_code ? regionName(g.country_code, params.lang) : g.country);
+  const fromCountry = countryOf(data.geocoding && data.geocoding.from);
+  const toCountry = countryOf(data.geocoding && data.geocoding.to);
 
   return (
     <div className="results">
@@ -2865,6 +2887,7 @@ function Results({ data, onReset, tr }) {
       )}
 
       {/* === BANNER DE AVERTIZARE dacă planul are zile lipsă === */}
+      {meta && meta.war_zone && <WarZoneNotice tr={tr} />}
       {plan.warning && (
         <div className="plan-warning">
           <span className="plan-warning-icon">⚠️</span>
@@ -2932,7 +2955,7 @@ function Results({ data, onReset, tr }) {
                       <div className="route-point">
                         <span className="route-label">{idx === intermediateCities.length - 1 ? tr("stat_destination") : ""}</span>
                         <span className="route-name serif" style={{fontSize: intermediateCities.length > 3 ? '18px' : null}}>{c.name}</span>
-                        {c.country && <span className="route-country">{c.country}</span>}
+                        {c.country && <span className="route-country">{countryInLang(c.country, params.lang)}</span>}
                       </div>
                     </React.Fragment>
                   ))}
@@ -3323,6 +3346,20 @@ const NATIONAL_TOLL_SITES = {
   RO: [['eRovinieta', 'https://www.erovinieta.ro/']]
 };
 
+// Țara vine din plan în engleză („Poland”; așa o cer Booking și pozele): pe ecran și în PDF o arătăm în limba planului
+let countryCodeByEnglishName = null;
+function countryInLang(name, lang) {
+  if (!name) return name;
+  if (!countryCodeByEnglishName) {
+    countryCodeByEnglishName = {};
+    window.DrumBunRoute.COUNTRIES.forEach(cc => {
+      [regionName(cc, 'en'), COUNTRY_NAMES_EN[cc]].forEach(n => { if (n) countryCodeByEnglishName[n.toLowerCase()] = cc; });
+    });
+    Object.assign(countryCodeByEnglishName, { 'czech republic': 'CZ', 'turkey': 'TR', 'usa': 'US', 'uk': 'GB', 'bosnia and herzegovina': 'BA', 'the netherlands': 'NL' });
+  }
+  const cc = countryCodeByEnglishName[String(name).trim().toLowerCase()];
+  return cc ? regionName(cc, lang) : name;
+}
 function regionName(cc, lang) {
   try {
     return new Intl.DisplayNames([lang || 'en'], { type: 'region' }).of(cc) || COUNTRY_NAMES_EN[cc] || cc;
@@ -3573,7 +3610,7 @@ function CitySection({ city, index, interests, tr, prevCity, params }) {
         <div style={{ flex: 1 }}>
           <h3 className="section-title serif">{city.name}</h3>
           {city.exact_address && <div className="exact-address-line">📍 {shortenAddress(city.exact_address)}</div>}
-          {city.country && <div className="country-badge">{city.country}</div>}
+          {city.country && <div className="country-badge">{countryInLang(city.country, params.lang)}</div>}
         </div>
         <span className="section-meta">
           {roleLabel}
