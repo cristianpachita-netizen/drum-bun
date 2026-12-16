@@ -28,6 +28,7 @@ app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 const { authRouter, loadUser, requirePlanCredit, publicUser, routePasses, ROUTE_REDOS, testRoutesLeft, TEST_DAILY_ROUTES, FREE_PLANS, ACCOUNTS_REQUIRED } = require('./lib/auth');
 const { COUNTRY_CURRENCY } = require('./lib/country-currency');
 const { EUROPE, countryCode } = require('./public/route-key.js');
+const { isExcluded, crossesExcluded, findDetour } = require('./lib/excluded-countries');
 const { photosRouter, adminRouter, libraryRouter, resumePendingChecks, PHOTO_BATCH, PHOTO_REWARD } = require('./lib/photos');
 const { wikiPhotosRouter } = require('./lib/wiki-photos');
 const { mailEnabled } = require('./lib/mailer');
@@ -650,6 +651,34 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
     let noRoad = false; // între puncte nu există drum (ocean, insule fără feribot)
     // Helper OSRM: primește array de [lng, lat] și returnează { geometry, distanceKm, durationHours }
     async function callOSRM(coords, label) {
+      const direct = await callOSRMOnce(coords, label);
+      if (!direct || !crossesExcluded(direct.geometry)) return direct;
+      // Traseul intră în Ucraina sau Rusia: ocolim, etapă cu etapă
+      const pause = () => new Promise(r => setTimeout(r, 400));
+      const full = [coords[0]];
+      for (let i = 1; i < coords.length; i++) {
+        const leg = [coords[i - 1], coords[i]];
+        let crosses = true;
+        if (coords.length > 2) {
+          await pause();
+          const r = await callOSRMOnce(leg, label + ' etapa ' + i);
+          crosses = !r || crossesExcluded(r.geometry);
+        }
+        if (crosses) {
+          const via = await findDetour(leg[0], leg[1], async (c) => { await pause(); return callOSRMOnce(c, label + ' ocolire'); });
+          if (!via) {
+            console.warn(`✗ OSRM ${label}: nu există traseu care să ocolească țările excluse`);
+            noRoad = true;
+            return null;
+          }
+          full.push(...via);
+        }
+        full.push(coords[i]);
+      }
+      await pause();
+      return callOSRMOnce(full, label + ' ocolit');
+    }
+    async function callOSRMOnce(coords, label) {
       if (coords.length < 2) return null;
       const coordStr = coords.map(c => c.join(',')).join(';');
       const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson&steps=false`;
@@ -1760,6 +1789,7 @@ SEASONAL EVENTS: include Christmas markets, winter markets/fairs, carnivals, win
     // Reguli de descoperire (toate modurile): excursii din punctul de ședere, abateri de la traseu,
     // și categorii care nu trebuie omise (UNESCO, agrement, produse locale)
     if (!inEurope) prompt += `\n\nOUTSIDE EUROPE: the official fuel prices, price levels and vignettes above cover European countries only. For other countries use your best current estimate in local currency, say in the notes that it is an estimate, and never apply European prices or vignette rules there. In the narrative remind the traveler briefly to check visa/entry rules, the driving permit and official travel advice for the destination; plan only areas that are reasonably safe for tourists.`;
+    prompt += '\n\nEXCLUDED COUNTRIES: never route through, stop in, recommend or mention places in Ukraine or Russia; near their borders stay on this side.';
     if (toGeo && fromGeo) prompt += `\n\nCOUNTRIES (chosen by the traveler, never use a same-named place elsewhere): start ${fromGeo.city || from} = ${fromGeo.country || fromCC}; destination ${toGeo.city || to} = ${toGeo.country || toCC}.`;
     prompt += `
 
@@ -2335,7 +2365,7 @@ const stationCache = new Map();
 // Overpass e doar rezervă: serverele publice sunt des supraîncărcate (decembrie 2026: 502/504).
 const OVERPASS_ENDPOINTS = [
   'https://overpass-api.de/api/interpreter',
-  'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
+  'https://overpass.private.coffee/api/interpreter'
 ];
 
 // Puterea maximă (kW) din tag-urile OSM socket:*:output (ex. "150" sau "150 kW")
@@ -2364,6 +2394,7 @@ async function stationsFromNominatim(lat, lng, type, radiusKm) {
     const t = r.extratags || {};
     if (t.access === 'private' || t.access === 'no') return null;
     const a = r.address || {};
+    if (['ua', 'ru'].includes(a.country_code)) return null;
     return {
       name: r.name || t.brand || t.operator || null,
       operator: t.operator || t.brand || t.network || null,
@@ -2470,7 +2501,10 @@ app.get('/api/stations', async (req, res) => {
         return null;
       });
     }
+    const exactCountry = !!raw && source === 'OpenStreetMap';
     if (!raw) raw = await stationsFromOverpass(lat, lng, type, radiusKm);
+    // Nominatim dă țara exactă; la celelalte surse ne luăm după graniță (aproximativă la 1-2 km)
+    if (!exactCountry) raw = raw.filter(s => !isExcluded(s.lng, s.lat));
     const stations = raw
       .map(s => ({ ...s, distance_km: Math.round(distanceKm(lat, lng, s.lat, s.lng) * 10) / 10 }))
       .filter(s => s.distance_km <= radiusKm)

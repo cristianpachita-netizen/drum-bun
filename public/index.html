@@ -1411,7 +1411,32 @@ function App() {
   const [cbAirport, setCbAirport] = useState('');
   const [interests, setInterests] = useState(["lodging", "food", "sights"]);
   const [loading, setLoading] = useState(false);
-  const [results, setResults] = useState(null);
+  // Planul rămâne în fila de browser: la „înapoi” sau reîncărcare apare din nou, nu se pierde.
+  // Se scoate la citire și se rescrie după afișare, ca un plan stricat să nu blocheze pagina la fiecare deschidere.
+  const [results, setResults] = useState(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('db_plan'));
+      sessionStorage.removeItem('db_plan');
+      return saved && saved.plan && saved.params ? saved : null;
+    } catch (e) { return null; }
+  });
+  useEffect(() => {
+    try {
+      if (results) sessionStorage.setItem('db_plan', JSON.stringify(results));
+      else sessionStorage.removeItem('db_plan');
+    } catch (e) {}
+  }, [results]);
+  // Linkurile de limbă din josul paginii schimbă limba pe loc, fără să închidă planul
+  useEffect(() => {
+    const onClick = (e) => {
+      const a = e.target.closest && e.target.closest('.about-langs a');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      setLang(a.hreflang);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
   const [account, setAccount] = useState(null); // { user: {email, credits, email_verified, is_admin} | null, ... }
 
   // Contul și soldul de planuri: la pornire, după fiecare plan și când utilizatorul revine în tab
@@ -2148,8 +2173,10 @@ function Results({ data, onReset, tr }) {
     const map = L.map(mapRef.current, { scrollWheelZoom: false });
     mapInstance.current = map;
 
+    // Fără linkul „Leaflet”, care se deschidea peste plan; OpenStreetMap trebuie menționat (licență), în filă nouă
+    map.attributionControl.setPrefix(false);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap', maxZoom: 18
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', maxZoom: 18
     }).addTo(map);
 
     const escHtml = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
