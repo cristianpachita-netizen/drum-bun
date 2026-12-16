@@ -2065,7 +2065,7 @@ function App() {
             {account && accountsRequired && account.route_redos > 0 && !routePass && !(accUser && accUser.is_admin) && (
               <div className="route-pass-info">{account.test_daily_routes > 0 && accUser && <>🧪 {tr("test_routes_left", { n: account.test_routes_left, max: account.test_daily_routes })}<br/></>}♻️ {tr("route_pass_info", { n: account.route_redos })}</div>
             )}
-            {((mode === "route" && tripStructure !== 'roadtrip') ? toCountry : mode === "route" ? null : fromCountry) === 'UA' && <WarZoneNotice tr={tr} />}
+            <TravelNotice tr={tr} kind={{ UA: 'war_zone', RU: 'russia' }[(mode === "route" && tripStructure !== 'roadtrip') ? toCountry : mode === "route" ? '' : fromCountry]} />
             {isIOSBrowser && <div className="ios-hint">📱 {tr("ios_install_hint")}</div>}
           </div>
         </>
@@ -2112,12 +2112,14 @@ function App() {
   );
 }
 
-// Destinația e în Ucraina: avertisment în formular, pe plan și în PDF
-function WarZoneNotice({ tr }) {
+// Destinația e în Ucraina sau Rusia: avertisment în formular, pe plan și în PDF
+const travelNoticeKind = (meta) => !meta ? null : meta.war_zone ? 'war_zone' : meta.russia_trip ? 'russia' : null;
+function TravelNotice({ tr, kind }) {
+  if (!kind) return null;
   return (
     <div className="plan-warning war-zone" role="alert">
       <span className="plan-warning-icon">⚠️</span>
-      <span className="plan-warning-text"><strong>{tr("war_zone_title")}.</strong> {tr("war_zone_text")}</span>
+      <span className="plan-warning-text"><strong>{tr(kind + "_title")}.</strong> {tr(kind + "_text")}</span>
     </div>
   );
 }
@@ -2431,10 +2433,11 @@ function Results({ data, onReset, tr }) {
         `;
       }
 
-      if (meta && meta.war_zone) {
+      const noticeKind = travelNoticeKind(meta);
+      if (noticeKind) {
         html += `
           <div style="background:#fbeae6;border:1px solid #e85a4f;border-radius:8px;padding:14px 18px;margin-bottom:28px;font-family:'Inter',sans-serif;font-size:12px;line-height:1.55;color:#1e2328;">
-            <b>⚠ ${esc(tr("war_zone_title"))}.</b> ${esc(tr("war_zone_text"))}
+            <b>⚠ ${esc(tr(noticeKind + "_title"))}.</b> ${esc(tr(noticeKind + "_text"))}
           </div>
         `;
       }
@@ -2887,7 +2890,7 @@ function Results({ data, onReset, tr }) {
       )}
 
       {/* === BANNER DE AVERTIZARE dacă planul are zile lipsă === */}
-      {meta && meta.war_zone && <WarZoneNotice tr={tr} />}
+      <TravelNotice tr={tr} kind={travelNoticeKind(meta)} />
       {plan.warning && (
         <div className="plan-warning">
           <span className="plan-warning-icon">⚠️</span>

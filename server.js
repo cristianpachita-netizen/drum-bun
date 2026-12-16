@@ -651,9 +651,10 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
 
     // Țările atinse de călătorie: plecare, destinație, opriri alese. Doar prin ele se poate trece (lib/no-transit.js)
     const tripCountries = [...new Set([fromCC, toCC, ...outboundWPGeos.map(g => g.country_code), ...inboundWPGeos.map(g => g.country_code)])];
-    // Avertisment de zonă de război: cine MERGE în Ucraina (destinație sau oprire), nu cine pleacă de acolo
-    const warZone = [...outboundWPGeos, ...inboundWPGeos].some(g => g.country_code === 'UA')
-      || (toCC === 'UA' && trip_structure !== 'roadtrip') || (fromCC === 'UA' && mode !== 'route');
+    // Avertisment pentru cine MERGE în Ucraina sau Rusia (destinație sau oprire), nu pentru cine pleacă de acolo
+    const goesTo = (cc) => [...outboundWPGeos, ...inboundWPGeos].some(g => g.country_code === cc)
+      || (mode === 'route' ? toCC === cc && trip_structure !== 'roadtrip' : fromCC === cc);
+    const warZone = goesTo('UA'), russiaTrip = goesTo('RU');
 
     let noRoad = false; // între puncte nu există drum (ocean, insule fără feribot)
     // Helper OSRM: primește array de [lng, lat] și returnează { geometry, distanceKm, durationHours }
@@ -1809,6 +1810,7 @@ SEASONAL EVENTS: include Christmas markets, winter markets/fairs, carnivals, win
       + `\n- Each driving slot lasts at least (km of that leg / average speed above). Never shorten a leg so the day fits: leave earlier, make fewer stops, arrive later or sleep on the way. Mind time-zone changes.`;
     const noTransit = [['UA', 'Ukraine'], ['RU', 'Russia']].filter(([cc]) => !tripCountries.includes(cc)).map(([, name]) => name);
     if (noTransit.length) prompt += `\n\nNO TRANSIT: never route through, stop in or suggest excursions to ${noTransit.join(' or ')}; near the border stay on this side.`;
+    if (russiaTrip) prompt += '\n\nRUSSIA: say briefly in "narrative" that many European countries advise against non-essential travel to Russia and that the traveler must check the official travel advice, visa rules and how payments work there. Never suggest places in the regions bordering Ukraine or in occupied areas.';
     if (warZone) prompt += `\n\nWAR ZONE — part of this trip is in Ukraine, which is at war. This overrides every rule above:
 - start "narrative" with a clear warning that Ukraine is a war zone and that the traveler must check the official travel advice;
 - the airspace is closed to civil flights: never suggest flying in or out; entry is by road, train or bus${mode === 'citybreak' ? '. Read the arrival and departure times as arrival and departure by TRAIN or BUS; in "airport_transfer" put the main railway station instead of an airport' : ''};
@@ -2370,7 +2372,8 @@ CITY BREAK OVERRIDES — the traveler has NO car, so for the rules above:
           return trip_structure !== 'oneway' && (oh + ih) > 0 && (oh + ih) <= 14 && sd === 0 && !sh;
         })() : false,
         departure_time: (outbound && outbound.departure_time) || null,
-        war_zone: warZone
+        war_zone: warZone,
+        russia_trip: russiaTrip
       }
     });
   } catch (e) {

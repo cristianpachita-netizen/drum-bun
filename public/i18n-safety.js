@@ -1,4 +1,4 @@
-// Avertismentul pentru călătoriile în Ucraina (titlu, text) și „1 plan disponibil” la singular, în cele 24 de limbi.
+// Avertismentele pentru călătoriile în Ucraina și Rusia (titlu, text) și „1 plan disponibil” la singular, în cele 24 de limbi.
 // De revăzut când se redeschide spațiul aerian sau se încheie războiul (verificat ultima dată: dec. 2026).
 (function () {
 const T = {
@@ -27,8 +27,37 @@ const T = {
   es: ['Ucrania es zona de guerra', 'Hay ataques con misiles y drones en todo el país. El espacio aéreo está cerrado a los vuelos civiles, así que solo se entra por tierra. Antes de salir, lee las recomendaciones de viaje del ministerio de Asuntos Exteriores de tu país.', 'Tienes 1 plan disponible'],
   sv: ['Ukraina är en krigszon', 'Robot- och drönarattacker sker i hela landet. Luftrummet är stängt för civilflyg, så inresa sker bara landvägen. Läs reseråden från ditt lands utrikesdepartement innan du reser.', 'Du har 1 plan tillgänglig']
 };
+const RUSSIA = {
+  ro: ['Atenție la călătoriile în Rusia', 'Multe țări europene recomandă evitarea călătoriilor neesențiale în Rusia, din cauza războiului din Ucraina. Înainte de plecare, citește avertizările de călătorie ale Ministerului de Externe din țara ta.'],
+  en: ['Take care when travelling to Russia', 'Many European countries advise against non-essential travel to Russia because of the war in Ukraine. Before you leave, read the travel advice of your country’s foreign ministry.'],
+  bg: ['Внимание при пътуване до Русия', 'Много европейски държави препоръчват да се избягват пътувания до Русия, които не са наложителни, заради войната в Украйна. Преди тръгване прочети препоръките за пътуване на външното министерство на твоята държава.'],
+  hr: ['Oprez pri putovanju u Rusiju', 'Mnoge europske države preporučuju izbjegavanje putovanja u Rusiju koja nisu nužna zbog rata u Ukrajini. Prije polaska pročitaj putna upozorenja ministarstva vanjskih poslova svoje zemlje.'],
+  cs: ['Pozor při cestách do Ruska', 'Mnoho evropských zemí kvůli válce na Ukrajině nedoporučuje cesty do Ruska, které nejsou nezbytné. Před cestou si přečti cestovní doporučení ministerstva zahraničí své země.'],
+  da: ['Vær forsigtig ved rejser til Rusland', 'Mange europæiske lande fraråder ikke-nødvendige rejser til Rusland på grund af krigen i Ukraine. Læs udenrigsministeriets rejsevejledning i dit land, før du rejser.'],
+  nl: ['Let op bij reizen naar Rusland', 'Veel Europese landen raden niet-noodzakelijke reizen naar Rusland af vanwege de oorlog in Oekraïne. Lees voor vertrek het reisadvies van het ministerie van Buitenlandse Zaken van je land.'],
+  et: ['Ole Venemaale reisides ettevaatlik', 'Paljud Euroopa riigid soovitavad Ukraina sõja tõttu vältida Venemaale reise, mis ei ole hädavajalikud. Enne reisi loe oma riigi välisministeeriumi reisihoiatusi.'],
+  fi: ['Ole varovainen Venäjälle matkustaessasi', 'Monet Euroopan maat kehottavat välttämään muita kuin välttämättömiä matkoja Venäjälle Ukrainan sodan vuoksi. Lue ennen lähtöä oman maasi ulkoministeriön matkustustiedote.'],
+  fr: ['Prudence pour les voyages en Russie', 'De nombreux pays européens déconseillent les voyages non essentiels en Russie en raison de la guerre en Ukraine. Avant de partir, lisez les conseils aux voyageurs du ministère des Affaires étrangères de votre pays.'],
+  de: ['Vorsicht bei Reisen nach Russland', 'Viele europäische Länder raten wegen des Krieges in der Ukraine von nicht notwendigen Reisen nach Russland ab. Lies vor der Abreise die Reisehinweise des Außenministeriums deines Landes.'],
+  el: ['Προσοχή στα ταξίδια στη Ρωσία', 'Πολλές ευρωπαϊκές χώρες συνιστούν να αποφεύγονται τα μη απαραίτητα ταξίδια στη Ρωσία λόγω του πολέμου στην Ουκρανία. Πριν φύγεις, διάβασε τις ταξιδιωτικές οδηγίες του υπουργείου Εξωτερικών της χώρας σου.'],
+  hu: ['Óvatosan az oroszországi utazással', 'Sok európai ország az ukrajnai háború miatt nem javasolja a nem feltétlenül szükséges utazást Oroszországba. Indulás előtt olvasd el országod külügyminisztériumának utazási tanácsait.'],
+  ga: ['Bí cúramach agus tú ag taisteal chun na Rúise', 'Molann go leor tíortha Eorpacha gan taisteal neamhriachtanach a dhéanamh chun na Rúise mar gheall ar an gcogadh san Úcráin. Sula n-imíonn tú, léigh comhairle taistil roinn gnóthaí eachtracha do thíre.'],
+  it: ['Attenzione ai viaggi in Russia', 'Molti paesi europei sconsigliano i viaggi non essenziali in Russia a causa della guerra in Ucraina. Prima di partire leggi gli avvisi di viaggio del ministero degli Esteri del tuo paese.'],
+  lv: ['Esi piesardzīgs, ceļojot uz Krieviju', 'Daudzas Eiropas valstis kara Ukrainā dēļ iesaka izvairīties no ceļojumiem uz Krieviju, kas nav nepieciešami. Pirms izbraukšanas izlasi savas valsts Ārlietu ministrijas ceļošanas brīdinājumus.'],
+  lt: ['Būkite atsargūs keliaudami į Rusiją', 'Daugelis Europos šalių dėl karo Ukrainoje rekomenduoja vengti nebūtinų kelionių į Rusiją. Prieš išvykdami perskaitykite savo šalies užsienio reikalų ministerijos rekomendacijas.'],
+  mt: ['Oqgħod attent jekk tivvjaġġa lejn ir-Russja', 'Ħafna pajjiżi Ewropej jagħtu parir kontra vjaġġi mhux essenzjali lejn ir-Russja minħabba l-gwerra fl-Ukrajna. Qabel titlaq, aqra l-pariri tal-ivvjaġġar tal-ministeru tal-affarijiet barranin ta’ pajjiżek.'],
+  pl: ['Uważaj, podróżując do Rosji', 'Wiele krajów europejskich odradza podróże do Rosji, które nie są konieczne, z powodu wojny w Ukrainie. Przed wyjazdem przeczytaj ostrzeżenia ministerstwa spraw zagranicznych swojego kraju.'],
+  pt: ['Atenção às viagens para a Rússia', 'Muitos países europeus desaconselham viagens não essenciais à Rússia devido à guerra na Ucrânia. Antes de partir, leia os conselhos aos viajantes do Ministério dos Negócios Estrangeiros do seu país.'],
+  sk: ['Pozor pri cestách do Ruska', 'Mnohé európske krajiny pre vojnu na Ukrajine neodporúčajú cesty do Ruska, ktoré nie sú nevyhnutné. Pred cestou si prečítaj cestovné odporúčania ministerstva zahraničných vecí svojej krajiny.'],
+  sl: ['Previdno pri potovanju v Rusijo', 'Številne evropske države zaradi vojne v Ukrajini odsvetujejo nenujna potovanja v Rusijo. Pred odhodom preberi potovalna opozorila ministrstva za zunanje zadeve svoje države.'],
+  es: ['Precaución al viajar a Rusia', 'Muchos países europeos desaconsejan los viajes no esenciales a Rusia debido a la guerra en Ucrania. Antes de salir, lee las recomendaciones de viaje del ministerio de Asuntos Exteriores de tu país.'],
+  sv: ['Var försiktig vid resor till Ryssland', 'Många europeiska länder avråder från icke nödvändiga resor till Ryssland på grund av kriget i Ukraina. Läs reseråden från ditt lands utrikesdepartement innan du reser.']
+};
 if (typeof I18N === 'undefined') return;
 for (const [l, [title, text, one]] of Object.entries(T)) {
   I18N[l] = Object.assign(I18N[l] || {}, { war_zone_title: title, war_zone_text: text, account_credits_one: one });
+}
+for (const [l, [title, text]] of Object.entries(RUSSIA)) {
+  I18N[l] = Object.assign(I18N[l] || {}, { russia_title: title, russia_text: text });
 }
 })();
