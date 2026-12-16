@@ -267,7 +267,34 @@ const T = {
     "Rutten tar cirka {hours} timmars körning per väg; max är {max}. Dela upp den i kortare etapper."
   ]
 };
+const CALENDAR = {
+  "ro": "Adaugă în calendar",
+  "en": "Add to calendar",
+  "bg": "Добави в календара",
+  "hr": "Dodaj u kalendar",
+  "cs": "Přidat do kalendáře",
+  "da": "Føj til kalender",
+  "nl": "Toevoegen aan agenda",
+  "et": "Lisa kalendrisse",
+  "fi": "Lisää kalenteriin",
+  "fr": "Ajouter au calendrier",
+  "de": "Zum Kalender hinzufügen",
+  "el": "Προσθήκη στο ημερολόγιο",
+  "hu": "Hozzáadás a naptárhoz",
+  "ga": "Cuir leis an bhféilire",
+  "it": "Aggiungi al calendario",
+  "lv": "Pievienot kalendāram",
+  "lt": "Pridėti į kalendorių",
+  "mt": "Żid mal-kalendarju",
+  "pl": "Dodaj do kalendarza",
+  "pt": "Adicionar ao calendário",
+  "sk": "Pridať do kalendára",
+  "sl": "Dodaj v koledar",
+  "es": "Añadir al calendario",
+  "sv": "Lägg till i kalendern"
+}; // butonul care salvează programul ca fișier .ics
 if (typeof I18N === 'undefined') return;
+for (const [l, s] of Object.entries(CALENDAR)) I18N[l] = Object.assign(I18N[l] || {}, { add_to_calendar: s });
 for (const [l, v] of Object.entries(T)) {
   I18N[l] = Object.assign(I18N[l] || {}, Object.fromEntries(KEYS.map((k, i) => [k, v[i]])));
 }

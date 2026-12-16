@@ -21,6 +21,7 @@ if (!ANTHROPIC_API_KEY) {
 }
 
 app.use(express.json({ limit: '1mb' }));
+app.use(require('./lib/route-pages').routePagesRouter(() => getFuelPrices())); // /ro/trasee: trasee cu mașina gata pregătite
 app.use(require('./lib/seo').seoRouter); // pagina principală pe limbi, robots.txt, sitemap.xml, llms.txt
 app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 

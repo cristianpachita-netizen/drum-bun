@@ -822,6 +822,7 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
 .about summary { cursor: pointer; color: var(--ink); }
 .about summary h3 { display: inline; font-size: 16px; font-weight: 600; }
 .about details p { margin-top: 6px; max-width: 820px; }
+.about-routes a { color: var(--ink-dim); }
 .about-langs { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; }
 .about-langs a { color: var(--ink-dim); }
 .map-container.tall { height: 520px; }
@@ -1379,12 +1380,20 @@ function App() {
   const pathLang = window.location.pathname.slice(1);
   const validLang = [pathLang, savedLang].find(c => LANGUAGES.some(l => l.code === c)) || 'en';
 
+  // Formular completat din paginile de trasee: /ro?from=București&fc=RO&to=Viena&tc=AT&nights=3
+  const [prefill] = useState(() => {
+    const q = new URLSearchParams(window.location.search);
+    const cc = (k) => window.DrumBunRoute.COUNTRIES.includes(q.get(k)) ? q.get(k) : '';
+    const n = parseInt(q.get('nights'), 10);
+    return q.get('from') && q.get('to')
+      ? { from: q.get('from').slice(0, 80), to: q.get('to').slice(0, 80), fc: cc('fc'), tc: cc('tc'), nights: n >= 1 && n <= 14 ? n : 3 } : null;
+  });
   const [lang, setLang] = useState(validLang);
   const [mode, setMode] = useState("route");
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
-  const [fromCountry, setFromCountry] = useState("");
-  const [toCountry, setToCountry] = useState("");
+  const [from, setFrom] = useState(prefill ? prefill.from : "");
+  const [to, setTo] = useState(prefill ? prefill.to : "");
+  const [fromCountry, setFromCountry] = useState(prefill ? prefill.fc : "");
+  const [toCountry, setToCountry] = useState(prefill ? prefill.tc : "");
   const [hours, setHours] = useState(8);
   const [budget, setBudget] = useState("medium");
   const [vehicle, setVehicle] = useState("petrol");
@@ -1399,8 +1408,8 @@ function App() {
   const [departureTime, setDepartureTime] = useState('08:00');
   // Data plecării (opțională): prețuri exacte la hoteluri + vinietele valabile atunci
   const [departureDate, setDepartureDate] = useState('');
-  const [stayDays, setStayDays] = useState(3);
-  const [stayNights, setStayNights] = useState(3);
+  const [stayDays, setStayDays] = useState(prefill ? prefill.nights : 3);
+  const [stayNights, setStayNights] = useState(prefill ? prefill.nights : 3);
   const [stayMode, setStayMode] = useState('nights'); // 'days' sau 'nights'
   const [inboundHours, setInboundHours] = useState(8);
   const [inboundWaypoints, setInboundWaypoints] = useState([]);
@@ -1415,6 +1424,7 @@ function App() {
   // Planul rămâne în fila de browser: la „înapoi” sau reîncărcare apare din nou, nu se pierde.
   // Se scoate la citire și se rescrie după afișare, ca un plan stricat să nu blocheze pagina la fiecare deschidere.
   const [results, setResults] = useState(() => {
+    if (prefill) return null; // a cerut un traseu nou
     try {
       const saved = JSON.parse(sessionStorage.getItem('db_plan'));
       sessionStorage.removeItem('db_plan');
@@ -1427,6 +1437,8 @@ function App() {
       else sessionStorage.removeItem('db_plan');
     } catch (e) {}
   }, [results]);
+  // După completare, adresa rămâne curată: reîncărcarea nu mai rescrie formularul
+  useEffect(() => { if (prefill) window.history.replaceState(null, '', window.location.pathname); }, []);
   // Linkurile de limbă din josul paginii schimbă limba pe loc, fără să închidă planul
   useEffect(() => {
     const onClick = (e) => {
@@ -2865,6 +2877,9 @@ function Results({ data, onReset, tr }) {
     <div className="results">
       <div className="results-actions">
         <button className="action-btn" onClick={exportPDF}>📄 {tr("export_pdf")}</button>
+        {params.departure_date && plan.schedule && plan.schedule.length > 0 && (
+          <button className="action-btn" onClick={() => downloadCalendar(plan, params)}>📅 {tr("add_to_calendar")}</button>
+        )}
         <button className="action-btn" onClick={onReset}>← {tr("new_plan")}</button>
       </div>
 
@@ -3348,6 +3363,44 @@ const NATIONAL_FUEL_SITES = {
 const NATIONAL_TOLL_SITES = {
   RO: [['eRovinieta', 'https://www.erovinieta.ro/']]
 };
+
+// Programul pe zile ca fișier .ics (Google Calendar, Apple, Outlook). Orele sunt locale, fără fus: rămân cele din plan.
+function calendarFile(schedule, startDate) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const text = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/[;,]/g, m => '\\' + m).replace(/\r?\n/g, '\\n');
+  // Standardul cere rânduri de cel mult 75 de octeți
+  const fold = (line) => {
+    let out = '', size = 0;
+    for (const ch of line) {
+      const n = new TextEncoder().encode(ch).length;
+      if (size + n > 74) { out += '\r\n '; size = 1; }
+      out += ch; size += n;
+    }
+    return out;
+  };
+  const [y, m, d] = startDate.split('-').map(Number);
+  const at = (day, h, min) => { const t = new Date(Date.UTC(y, m - 1, d + day, h, min)); return `${t.getUTCFullYear()}${pad(t.getUTCMonth() + 1)}${pad(t.getUTCDate())}T${pad(t.getUTCHours())}${pad(t.getUTCMinutes())}00`; };
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+  const rows = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Drum bun//drum-bun.eu//RO', 'CALSCALE:GREGORIAN'];
+  schedule.forEach((day, i) => (day.slots || []).forEach((slot, j) => {
+    const t = String(slot.time || '').match(/(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})/);
+    if (!t) return;
+    const [h1, m1, h2, m2] = t.slice(1).map(Number);
+    const next = h2 * 60 + m2 <= h1 * 60 + m1 ? 1 : 0; // trece de miezul nopții
+    rows.push('BEGIN:VEVENT', `UID:${stamp}-${i}-${j}@drum-bun.eu`, 'DTSTAMP:' + stamp, 'DTSTART:' + at(i, h1, m1), 'DTEND:' + at(i + next, h2, m2),
+      'SUMMARY:' + text(slot.activity), ...(slot.city_ref ? ['LOCATION:' + text(slot.city_ref)] : []), 'END:VEVENT');
+  }));
+  rows.push('END:VCALENDAR');
+  return rows.map(fold).join('\r\n') + '\r\n';
+}
+function downloadCalendar(plan, params) {
+  const url = URL.createObjectURL(new Blob([calendarFile(plan.schedule, params.departure_date)], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'drum-bun-' + params.departure_date + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
 
 // Țara vine din plan în engleză („Poland”; așa o cer Booking și pozele): pe ecran și în PDF o arătăm în limba planului
 let countryCodeByEnglishName = null;

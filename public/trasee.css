@@ -1,0 +1,28 @@
+/* Paginile de trasee (/ro/trasee), peste cont.css */
+.crumbs { color: var(--ink-dim); margin-bottom: 14px; }
+h1 { font-size: 38px; }
+h2 { font-size: 26px; margin-top: 36px; }
+h3 { font-size: 18px; margin: 0 0 4px; }
+.card h2 { margin-top: 0; }
+.lead { font-size: 18px; color: var(--ink-dim); max-width: 760px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 22px 0; }
+.facts div { background: var(--bg-card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+.facts span { display: block; font-size: 13px; color: var(--ink-dim); }
+.facts b { font-family: 'Fraunces', serif; font-weight: 500; font-size: 24px; }
+.map { height: 380px; border: 1px solid var(--line); border-radius: 6px; margin: 22px 0 12px; background: var(--bg-soft); z-index: 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--bg-card); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--ink-dim); font-weight: 500; }
+tfoot td { font-weight: 600; border-bottom: 0; }
+.leg { font-size: 13px; color: var(--accent-deep); }
+.stops { padding-left: 22px; }
+.stops li { margin-bottom: 18px; }
+.stops p, .day p { margin: 4px 0 0; }
+.day { border-top: 1px solid var(--line); padding: 14px 0; }
+.cta { margin-top: 36px; background: var(--bg-warm); }
+.routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 26px; }
+.route { display: block; color: var(--ink); text-decoration: none; margin: 0; }
+.route:hover { border-color: var(--accent); }
+.foot { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 18px; }
+@media (max-width: 600px) { h1 { font-size: 30px; } .map { height: 300px; } th, td { padding: 8px 10px; font-size: 14px; } }
