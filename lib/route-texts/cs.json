@@ -1,0 +1,383 @@
+{
+  "ui": {
+    "base": "cesty-autem",
+    "suffix": "-autem",
+    "locale": "cs-CZ",
+    "og": "cs_CZ",
+    "by": "autem",
+    "all": "Všechny trasy",
+    "plan": "Naplánovat cestu",
+    "crumb": "Cesty autem",
+    "allLink": "Všechny cesty autem",
+    "heading": "Hotové trasy pro cestu autem",
+    "indexTitle": "Cesty autem po Evropě: mýtné, cena paliva a zastávky",
+    "indexH1": "Autem po Evropě",
+    "indexDesc": "Hotové trasy pro cesty autem po Evropě: vzdálenost, palivo, mýtné, dálniční známky, doporučené zastávky a plán po dnech. {list} a další.",
+    "indexLead": "Vzdálenost, palivo, mýtné a dálniční známky, dobrá místa na zastávku a ukázkový program. Vyber si trasu, nebo si",
+    "indexLead2": "naplánuj vlastní",
+    "oneWay": "benzin ~{n} € jedním směrem",
+    "foot": "Drum bun je online plánovač cest.",
+    "home": "Úvod",
+    "terms": "Podmínky a ochrana soukromí",
+    "distance": "Vzdálenost",
+    "driving": "Doba jízdy",
+    "petrolOne": "Benzin, jedním směrem",
+    "roundTrip": "Celkem tam i zpět",
+    "cta": "Vytvořit můj plán pro tuto trasu →",
+    "map": "Mapa trasy",
+    "way": "Kudy se jede:",
+    "gmaps": "Otevřít v Mapách Google",
+    "costH": "Kolik to stojí: palivo, mýtné a dálniční známky",
+    "th": ["Země", "km", "Benzin", "Nafta", "Mýtné a dálniční známky"],
+    "total": "Celkem jedním směrem",
+    "vigTotal": "dálniční známky ~{n} € na celou cestu",
+    "tollsH": "Mýtné po jednotlivých úsecích",
+    "method": "Počítáno pro auto se spotřebou {p} l benzinu nebo {d} l nafty na 100 km a pro cestu v délce {days} dní.",
+    "week": "Průměrné ceny na čerpacích stanicích, týden od {w}:",
+    "via": "prostřednictvím fuel-prices.eu",
+    "checked": "Ceny dálničních známek ověřeny {v}. Před nákupem se podívej na oficiální stránky.",
+    "tollChecked": "Mýtné pro osobní auta ověřeno {d}; někde se liší podle dne a hodiny.",
+    "free": "zdarma",
+    "barrier": "mýtné podle ujeté vzdálenosti",
+    "days": "{n} dní",
+    "day": "1 den",
+    "year": "1 rok",
+    "toll": "mýtné ~{n} €",
+    "stops": "Doporučené zastávky",
+    "leg": "{km} km · ~{h} od předchozí zastávky",
+    "start": "Start",
+    "program": "Ukázkový program",
+    "boxH": "Chceš plán hodinu po hodině pro celou svou skupinu?",
+    "boxP": "Zadej, kolik dospělých a dětí jede, jaký máš rozpočet a auto. Dostaneš zastávky, památky s cenami, restaurace, mapu a PDF. První plán je zdarma po potvrzení e-mailu.",
+    "boxB": "Naplánovat trasu {a} – {b} →",
+    "tips": "Dobré vědět",
+    "faq": "Časté dotazy",
+    "others": "Další cesty autem",
+    "qKm": "Kolik kilometrů měří trasa {a} – {b}?",
+    "aKm": "Po doporučené trase asi {km} km, tedy zhruba {h} jízdy bez přestávek a kolon.",
+    "qCost": "Kolik stojí cesta autem na trase {a} – {b}?",
+    "aCost": "Tam i zpět asi {n} €{x} pro benzinové auto se spotřebou {p} l na 100 km. Vycházíme z oficiálních průměrných cen pro týden od {w}.",
+    "xToll": " (včetně mýtného)",
+    "xVig": " (včetně dálničních známek)",
+    "xBoth": " (včetně dálničních známek a mýtného)",
+    "desc": "{a} – {b} autem: {km} km, asi {h} jízdy. Cena paliva, mýtného a dálničních známek, doporučené zastávky a plán po dnech."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Paříž",
+      "to": "Barcelona",
+      "title": "Paříž – Barcelona autem: mýtné, palivo a zastávky",
+      "intro": "Cesta z Paříže do Barcelony přes Clermont-Ferrand a po dálnici A75 je malebná a vyjde levněji než údolím Rhôny: na A75 se platí jen za viadukt Millau. Počítej se dvěma dny a noclehem v Auvergne nebo v departementu Aveyron.",
+      "road": "Paříž – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barcelona",
+      "tollNotes": [
+        "Paříž – Clermont-Ferrand (A10/A71): asi 43,40 €",
+        "Viadukt Millau (A75): 11,30 €, od 15. června do 15. září 13,80 €",
+        "Béziers – Le Perthus (A9): asi 14,50 €",
+        "Španělsko: AP-7 je mezi hranicí a Barcelonou od září 2021 zdarma"
+      ],
+      "stops": [
+        ["Paříž", "Vyraz před 7. hodinou ranní nebo už večer předem, ať nestojíš v kolonách na výjezdu z města."],
+        ["Clermont-Ferrand", "Katedrála z černého lávového kamene a půl hodiny cesty odtud sopka Puy de Dôme. Dobré místo na oběd."],
+        ["Millau", "Viadukt dosahuje výšky 343 m a pěkně ho uvidíš z odpočívadla Aire du Viaduc. Samotné městečko hned vedle kaňonu řeky Tarn se hodí na přespání."],
+        ["Perpignan", "Palác mallorských králů a uličky starého města. Poslední přestávka před hranicí."],
+        ["Barcelona", "Sagrada Família, Park Güell, Gotická čtvrť a pláž Barceloneta. Vstupenky do Gaudího staveb si rezervuj předem."]
+      ],
+      "days": [
+        ["1. den: Paříž – Millau", "Oběd v Clermont-Ferrandu, potom po A75 přes Centrální masiv. Večer a nocleh v Millau."],
+        ["2. den: Millau – Barcelona", "Přestávka v Perpignanu nebo v Collioure, odpoledne příjezd do Barcelony."],
+        ["3. a 4. den: Barcelona", "Jeden den s Gaudím, druhý pro Gotickou čtvrť, tržnici La Boqueria a Montjuïc."],
+        ["5. a 6. den: cesta zpět", "Stejnou trasou, s noclehem v Clermont-Ferrandu, nebo v Narbonne, pokud chceš ještě chvíli k moři."]
+      ],
+      "tips": [
+        "V Barceloně platí od pondělí do pátku od 7 do 20 hodin nízkoemisní zóna. Auta registrovaná mimo Španělsko je potřeba předem zaregistrovat online, teprve pak do ní smějí. Vyřiď to asi tři týdny před odjezdem na oficiálních stránkách města.",
+        "A75 stoupá nad 1 000 m n. m. Od 1. listopadu do 31. března jsou na části trasy povinné zimní pneumatiky (symbol 3PMSF) nebo řetězy. Podívej se i na předpověď počasí.",
+        "V Barceloně nenechávej v autě nic na očích a vyber si uzavřené parkoviště."
+      ],
+      "faq": [
+        ["Je lepší jet přes Millau, nebo přes Lyon?", "Přes Millau, pokud chceš klidnější a levnější cestu. Přes Lyon platíš mýtné skoro po celé trase a v létě bývá dálnice hodně plná."],
+        ["Dá se cesta z Paříže do Barcelony zvládnout za jeden den?", "Se dvěma řidiči ano, ale znamená to skoro 11 hodin za volantem bez přestávek. Přespat po cestě je bezpečnější a příjemnější."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon",
+      "to": "Florencie",
+      "title": "Lyon – Florencie autem: mýtné, tunel Fréjus a zastávky",
+      "intro": "Z Lyonu do Florencie se jede asi 9 hodin, přes Alpy a podél ligurského pobřeží. Nejvíc tu nestojí palivo, ale mýtné, a to kvůli tunelu Fréjus. Počítej s ním v rozpočtu.",
+      "road": "Lyon – Chambéry – Modane – tunel Fréjus – Turín – Janov – La Spezia – Lucca – Florencie",
+      "tollNotes": [
+        "Lyon – Chambéry (A43): 13,40 €",
+        "Chambéry – Aiton: asi 4,20 €, potom Aiton – Modane: 10,20 €",
+        "Tunel Fréjus: 55,50 € jedním směrem, 69,20 € za zpáteční jízdenku s platností 7 dní",
+        "Bardonecchia – Turín (A32): asi 13 €",
+        "Turín – Florencie: asi 39,70 €"
+      ],
+      "stops": [
+        ["Lyon", "V zimě nevyjížděj v sobotu mezi 7. a 11. hodinou: to všichni míří na hory lyžovat."],
+        ["Chambéry", "Sloní fontána a staré město. Ideální na kávu, než začnou hory."],
+        ["Turín", "Mole Antonelliana, Egyptské muzeum a historické kavárny. Výborné místo na nocleh."],
+        ["Janov", "Starý přístav, akvárium a paláce na Strada Nuova. Ochutnej focacciu."],
+        ["Florencie", "Dóm, galerie Uffizi, Ponte Vecchio a výhled z Piazzale Michelangelo."]
+      ],
+      "days": [
+        ["1. den: Lyon – Turín", "Vyraz pozdě dopoledne, projeď tunelem Fréjus a dej si v Turíně aperitivo."],
+        ["2. den: Turín – Florencie", "Oběd v Janově, procházka po hradbách v Lucce a příjezd v podvečer."],
+        ["3. a 4. den: Florencie", "První den Uffizi a dóm, druhý den čtvrť Oltrarno nebo výlet do Chianti."],
+        ["5. a 6. den: cesta zpět", "Podél pobřeží, s noclehem v Janově nebo v Turíně."]
+      ],
+      "tips": [
+        "Pokud se vracíš do 7 dnů, kup si do tunelu Fréjus rovnou zpáteční jízdenku: je jen o 13,70 € dražší než jednosměrná.",
+        "Centrum Florencie je zóna s omezeným vjezdem (ZTL), kterou hlídají kamery. Nech auto mimo ni, nebo požádej hotel, aby tvou SPZ nahlásil.",
+        "Tunel Fréjus se některé noci kvůli údržbě zavírá. Než vyrazíš na noc, podívej se do kalendáře na sftrf.fr."
+      ],
+      "faq": [
+        ["Jak ušetřit na mýtném mezi Lyonem a Florencií?", "Nejsnáz ušetříš za zpáteční jízdenku do tunelu Fréjus. V létě se dá tunel zdarma objet přes průsmyk Mont Cenis, trvá to asi o hodinu déle. V zimě je průsmyk zavřený, obvykle od poloviny listopadu do poloviny května."],
+        ["Tunel Fréjus, nebo Mont Blanc?", "Z Lyonu je to přes Fréjus kratší. Tunel pod Mont Blankem se vyplatí hlavně tehdy, když vyjíždíš ze Ženevy nebo z Annecy."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Paříž",
+      "to": "Saint-Malo",
+      "title": "Paříž – Saint-Malo autem: mýtné, zastávky a Mont-Saint-Michel",
+      "intro": "Pohodový prodloužený víkend: Chartres, Rennes, Mont-Saint-Michel a nakonec hradby Saint-Malo. Dobrá zpráva pro peněženku: rychlostní silnice v Bretani jsou zdarma.",
+      "road": "Paříž – Chartres – Le Mans – Laval – Rennes – Saint-Malo, se zajížďkou na Mont-Saint-Michel",
+      "tollNotes": [
+        "Paříž – La Gravelle (A11/A81): 32,30 €",
+        "Z La Gravelle do Rennes a Saint-Malo: zdarma"
+      ],
+      "stops": [
+        ["Paříž", "V pátek vyjeď před 15. hodinou, nebo až po 20. hodině."],
+        ["Chartres", "Katedrála se slavnými vitrážemi, památka světového dědictví UNESCO, jen něco přes hodinu od Paříže."],
+        ["Rennes", "Hrázděné domy, bretaňský parlament a v sobotu dopoledne trh Marché des Lices."],
+        ["Mont-Saint-Michel", "Leží už v Normandii, ale kousek odtud. Přijeď brzy ráno nebo až k večeru, když zájezdy odjedou."],
+        ["Saint-Malo", "Procházka po hradbách, pláže a skočné přílivy, které patří k nejvyšším v Evropě."]
+      ],
+      "days": [
+        ["1. den: Paříž – Rennes", "Prohlídka katedrály v Chartres, oběd a večer v centru Rennes."],
+        ["2. den: Mont-Saint-Michel a Saint-Malo", "Dopoledne Mont-Saint-Michel, k obědu ústřice v Cancale a pak dál do Saint-Malo."],
+        ["3. den: Smaragdové pobřeží", "Hradby, Dinard a potom mys Fréhel nebo středověké městečko Dinan."],
+        ["4. den: cesta zpět", "Poslední procházka po pláži a rovnou do Paříže."]
+      ],
+      "tips": [
+        "Parkoviště u Mont-Saint-Michel je placené a leží asi 2,5 km daleko. Kyvadlový autobus až k hoře je zdarma.",
+        "Před cestou si zjisti časy přílivu a odlivu: moře krajinu úplně promění a rozhoduje o tom, kdy se dostaneš pěšky k pevnosti Fort National a na ostrůvek Grand Bé.",
+        "V létě je skoro nemožné zaparkovat uvnitř hradeb Saint-Malo. Nech auto na parkovišti za hradbami."
+      ],
+      "faq": [
+        ["Kolik stojí mýtné z Paříže do Saint-Malo?", "32,30 € pro osobní auto, a to po La Gravelle. Odtud je cesta až do Saint-Malo zdarma."],
+        ["Stačí dvě noci?", "Na Saint-Malo a okolí ano. Pokud máš o jednu nebo dvě noci víc, pokračuj na Pobřeží růžové žuly."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "Mnichov",
+      "to": "Benátky",
+      "title": "Mnichov – Benátky autem: mýtné, palivo a zastávky",
+      "intro": "Přes Brenner se z Mnichova do Benátek jede asi šest a půl hodiny. Se zastávkou v Bolzanu a noclehem ve Veroně se z cesty stane první den dovolené.",
+      "road": "Mnichov – Kufstein – Innsbruck – Brenner – Bolzano – Trento – Verona – Padova – Benátky",
+      "tollNotes": [
+        "Brennerská dálnice A13: 12,50 € za průjezd, navíc k dálniční známce (cena pro rok 2026)",
+        "Brenner – Verona (A22): 16,80 €",
+        "Verona – Benátky (A4): asi 8,70 €"
+      ],
+      "stops": [
+        ["Mnichov", "O prázdninových víkendech se snaž vyjet před 6. hodinou ranní. V sobotu se kolony před Brennerem často tvoří už dopoledne."],
+        ["Innsbruck", "Zlatá stříška a staré město, ideální na druhou snídani."],
+        ["Bolzano", "Podloubí na Via dei Portici, Piazza Walther a ledový muž Ötzi v archeologickém muzeu."],
+        ["Verona", "Aréna, Piazza delle Erbe a večer sklenka Valpolicelly. Ideální na nocleh po cestě."],
+        ["Benátky", "Náměstí svatého Marka, Dóžecí palác a most Rialto a k tomu ostrovy Murano a Burano."]
+      ],
+      "days": [
+        ["1. den: Mnichov – Verona", "Oběd v Bolzanu, odpoledne dál do Verony, večer ve starém městě."],
+        ["2. den: Verona – Benátky", "Dopoledne ve Veroně, po cestě zastávka v Padově, odpoledne příjezd do Benátek."],
+        ["3. a 4. den: Benátky", "Brzy ráno náměstí svatého Marka, potom čtvrti Dorsoduro a Cannaregio. Druhý den ostrovy."],
+        ["5. den: cesta zpět", "Rovnou přes Brenner. Pokud máš čas, vrať se přes Dolomity a Cortinu d'Ampezzo."]
+      ],
+      "tips": [
+        "V Benátkách se autem nejezdí. Zaparkuj v Mestre a pokračuj vlakem nebo tramvají, nebo nech auto na Tronchettu či na Piazzale Roma.",
+        "V některé dny platí jednodenní návštěvníci Benátek vstupní poplatek. Pokud v Benátkách přespíš, neplatíš, ale musíš si online vyřídit výjimku. Termíny najdeš na oficiálních stránkách města.",
+        "Most Lueg těsně před Brennerem se přestavuje, nejspíš až do roku 2030, a v mnoha dnech je průjezdný jen jeden pruh. Před odjezdem se podívej do dopravního kalendáře ASFINAG.",
+        "Řada historických center v Itálii, i to ve Veroně, patří do zón s omezeným vjezdem (ZTL), které hlídají kamery. Bez povolení tam nevjížděj."
+      ],
+      "faq": [
+        ["Potřebuji na trasu Mnichov – Benátky dálniční známku?", "Ano, na dálnice v Rakousku. Za Brennerskou dálnici se navíc platí zvlášť. V Itálii platíš na mýtné bráně podle ujeté vzdálenosti."],
+        ["Dá se Brenner objet?", "Ano, po silnici Felbertauern nebo po Taurské dálnici. I tam se ale platí a vyplatí se to hlavně tehdy, když je Brenner ucpaný nebo když vyjíždíš z míst na východ od Mnichova."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlín",
+      "to": "Vídeň",
+      "via": "Praha",
+      "title": "Berlín – Praha – Vídeň autem: známky, náklady a zastávky",
+      "intro": "Tři metropole na jedné trase a k tomu Drážďany a Brno: Berlín – Praha – Vídeň patří k nejhezčím cestám za městy střední Evropy. Kromě dvou dálničních známek tu neplatíš žádné mýtné.",
+      "road": "Berlín – Drážďany – Ústí nad Labem – Praha – Brno – Mikulov – Vídeň",
+      "tollNotes": [
+        "Česko a Rakousko: stačí dálniční známka, na této trase žádné další mýtné"
+      ],
+      "stops": [
+        ["Berlín", "Vyraz před 7. hodinou a na druhou snídani budeš v Drážďanech."],
+        ["Drážďany", "Frauenkirche, Zwinger a Brühlova terasa jsou od sebe jen pár minut chůze."],
+        ["Praha", "Karlův most brzy ráno, Hrad, Malá Strana a večer na Vinohradech. Stojí za dvě noci."],
+        ["Brno", "Vila Tugendhat (rezervuj s velkým předstihem), hrad Špilberk a spousta dobrých kaváren."],
+        ["Vídeň", "Schönbrunn, katedrála svatého Štěpána, Hofburg a odpoledne ve vídeňské kavárně."]
+      ],
+      "days": [
+        ["1. den: Berlín – Praha", "Oběd a procházka starým městem v Drážďanech, večer příjezd do Prahy."],
+        ["2. den: Praha", "Dopoledne Karlův most a Hrad, odpoledne Staré Město a Josefov."],
+        ["3. den: Praha – Vídeň", "Oběd v Brně, pozdě odpoledne příjezd do Vídně."],
+        ["4. a 5. den: Vídeň", "Schönbrunn a centrum, potom muzea, Naschmarkt a Prátr."],
+        ["6. den: cesta zpět", "Asi osm hodin jízdy. S dalším noclehem v Drážďanech to bude pohodlnější."]
+      ],
+      "tips": [
+        "Česká dálniční známka je jen elektronická. Kup ji na oficiálním webu edalnice.cz, jiní prodejci si účtují přirážku.",
+        "V Praze je řada ulic vyhrazená rezidentům (modré zóny). Využij parkoviště P+R u metra.",
+        "Ve Vídni je parkování na ulici ve všech okresech placené a časově omezené. I tady vyjde levněji P+R.",
+        "V Česku platí pro řidiče nulová tolerance alkoholu."
+      ],
+      "faq": [
+        ["Jaké dálniční známky potřebuji na trasu Berlín – Praha – Vídeň?", "Dvě: českou a rakouskou. V Německu jsou dálnice pro osobní auta zdarma. Aktuální ceny najdeš v tabulce výše."],
+        ["Kolik dní si vyhradit?", "Aspoň pět, ideálně šest nebo sedm. Vyjdou tak dvě noci na Prahu a tři na Vídeň."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt nad Mohanem",
+      "short": "Frankfurt",
+      "to": "Riva del Garda",
+      "toShort": "Lago di Garda",
+      "title": "Frankfurt – Lago di Garda autem: mýtné, palivo a zastávky",
+      "intro": "Z Frankfurtu do Rivy na severním konci Lago di Garda se jede něco přes osm hodin. S dětmi nebo při odpoledním odjezdu je pohodlnější přespat v Tyrolsku.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – Fernpass – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": [
+        "Brennerská dálnice A13: 12,50 € za průjezd, navíc k dálniční známce (cena pro rok 2026)",
+        "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €",
+        "Dál do Affi, na jižní a východní břeh: 15,80 € místo 13,00 €"
+      ],
+      "stops": [
+        ["Frankfurt", "Vyhni se pátečnímu odpoledni. Když vyjedeš před 5. hodinou ranní, dostaneš se přes Fernpass většinou bez problémů."],
+        ["Ulm", "Chrám Ulmer Münster s věží vysokou 161,5 m a rybářská čtvrť u Dunaje."],
+        ["Innsbruck", "Staré město se Zlatou stříškou. Dobré místo na nocleh po cestě."],
+        ["Bolzano", "Oběd v podloubí a první espresso dovolené."],
+        ["Riva del Garda", "Promenáda u jezera, windsurfaři u Torbole a stará silnice Ponale s výhledy na jezero."]
+      ],
+      "days": [
+        ["1. den: Frankfurt – Innsbruck", "Přestávka v Ulmu a večerní procházka starým Innsbruckem."],
+        ["2. den: Innsbruck – Riva", "Dopoledne přes Brenner, oběd v Bolzanu a odpoledne už u jezera."],
+        ["3. až 6. den: Lago di Garda", "Malcesine a lanovka na Monte Baldo, lodí do Limone, den ve Veroně a den na pláži."],
+        ["7. den: cesta zpět", "Vyjeď brzy, dokud je Brenner volný. S přestávkami počítej asi s deseti hodinami."]
+      ],
+      "tips": [
+        "Rakouskou dálniční známku potřebuješ od najetí na dálnici u Imstu nebo u Innsbrucku. K tomu se platí zvlášť Brenner.",
+        "Do Rivy, Torbole a Limone sjeď na exitu Rovereto Sud, do Bardolina, Lazise a Peschiery na exitu Affi.",
+        "O prázdninových víkendech bývá Fernpass ucpaný. Trasa přes Mnichov a Kufstein je o něco delší, ale celá vede po dálnici.",
+        "Most Lueg těsně před Brennerem se přestavuje, nejspíš až do roku 2030, a v mnoha dnech je průjezdný jen jeden pruh. Před odjezdem se podívej do dopravního kalendáře ASFINAG.",
+        "Na silnicích kolem jezera je v létě hustý provoz. Do Limone nebo Malcesine se obvykle pohodlněji dostaneš lodí."
+      ],
+      "faq": [
+        ["Kolik stojí mýtné z Frankfurtu k Lago di Garda?", "Do Rivy zaplatíš v každém směru 12,50 € za Brenner a 13,00 € na A22. Připočti rakouskou dálniční známku, která platí 10 dní, takže na týdenní dovolenou stačí tam i zpět."],
+        ["Dá se to zvládnout za jeden den?", "Ano, se dvěma řidiči a brzkým odjezdem. Včetně přestávek a kolon počítej s deseti až jedenácti hodinami."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid",
+      "to": "Lisabon",
+      "title": "Madrid – Lisabon autem: mýtné, palivo a zastávky",
+      "intro": "Z Madridu do Lisabonu je to asi sedm hodin jízdy a cesta stojí za to: Trujillo, Mérida i Évora leží skoro po trase. Ve Španělsku neplatíš nic, mýtné začíná až za portugalskou hranicí.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lisabon",
+      "tollNotes": [
+        "A-5 z Madridu do Badajozu: zdarma",
+        "Hranice – Lisabon (A6/A2 a most 25 de Abril): 21,35 € při cestě tam",
+        "Cestou zpět 19,10 €: most se platí jen ve směru do Lisabonu"
+      ],
+      "stops": [
+        ["Madrid", "V pátek a před svátky vyjeď před 14. hodinou, nebo až po 21. hodině."],
+        ["Trujillo", "Náměstí Plaza Mayor, hrad a snídaně se sýrem z Extremadury, třeba Torta del Casar nebo Ibores."],
+        ["Mérida", "Římské divadlo, římský most a Národní muzeum římského umění. Ideální na nocleh v půlce cesty."],
+        ["Évora", "Římský chrám, Kaple kostí a kuchyně kraje Alentejo."],
+        ["Lisabon", "Alfama, Belém, vyhlídky a odpoledne v Sintře nebo v Cascais."]
+      ],
+      "days": [
+        ["1. den: Madrid – Mérida", "Oběd a procházka v Trujillu. Odpoledne římské divadlo v Méridě."],
+        ["2. den: Mérida – Lisabon", "Dopoledne v Évoře, oběd v Alenteju a odpoledne příjezd do Lisabonu."],
+        ["3. a 4. den: Lisabon", "Jeden den pro Alfamu, Baixu a Chiado, druhý pro Belém a Sintru."],
+        ["5. den: cesta zpět", "Rovnou do Madridu po portugalské A6 a španělské A-5, s obědem v Elvasu nebo v Badajozu."]
+      ],
+      "tips": [
+        "Na portugalských dálnicích A6 a A2 jsou mýtné brány, kde zaplatíš kartou i hotově. Do zelených pruhů Via Verde bez příslušného zařízení nejezdi.",
+        "Na některých portugalských dálnicích se mýtné vybírá jen elektronicky. Pokud chceš po zemi cestovat, zjisti si předem, jak zaplatit se zahraniční SPZ.",
+        "V Portugalsku je o hodinu méně než v pevninském Španělsku.",
+        "Ulice v centru Lisabonu jsou úzké a místo k parkování se hledá těžko. Nech auto na parkovišti a jezdi metrem nebo tramvají."
+      ],
+      "faq": [
+        ["Kolik stojí mýtné z Madridu do Lisabonu?", "Pro osobní auto asi 21 € tam a 19 € zpět, vše v Portugalsku. Španělská A-5 je zdarma."],
+        ["Dá se do Lisabonu dojet bez mýtného?", "Ano, ale nestačí jet z Elvasu po N4 přes Estremoz a Montemor-o-Novo: mosty 25 de Abril a Vasco da Gama jsou ve směru do Lisabonu zpoplatněné. Když nechceš platit vůbec nic, přejeď řeku Tejo po mostě ve Vila Franca de Xira severně od města. Trvá to mnohem déle, ale projedeš vesnicemi kraje Alentejo."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona",
+      "to": "Nice",
+      "title": "Barcelona – Nice autem: mýtné, palivo a zastávky",
+      "intro": "Sedm hodin jízdy podél Středozemního moře, z Costa Brava na Francouzskou riviéru. V Katalánsku je dálnice zdarma, ve Francii ale mýtné vyjde skoro na 60 € v každém směru, tak s ním počítej v rozpočtu.",
+      "road": "Barcelona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nice",
+      "tollNotes": [
+        "AP-7 z Barcelony na hranici: od září 2021 zdarma",
+        "Le Perthus – Arles (A9/A54): 31,30 €",
+        "Arles – Aix: 5,20 €; Aix – Nice (A8): 21,20 €"
+      ],
+      "stops": [
+        ["Barcelona", "Vyjeď brzy: o letních víkendech se AP-7 zaplní už během dopoledne."],
+        ["Girona", "Židovská čtvrť, katedrála a barevné domy nad řekou Onyar."],
+        ["Narbonne", "Katedrála Saint-Just a tržnice Les Halles, ideální na oběd."],
+        ["Aix-en-Provence", "Bulvár Cours Mirabeau, trhy a Cézannův ateliér. Výborná volba na nocleh."],
+        ["Nice", "Promenade des Anglais, staré město a výhled ze Zámeckého vrchu."]
+      ],
+      "days": [
+        ["1. den: Barcelona – Aix-en-Provence", "Káva v Gironě, oběd v Narbonne a nocleh v Aix."],
+        ["2. den: Aix – Nice", "Dopoledne na trhu v Aix, odpoledne příjezd do Nice."],
+        ["3. a 4. den: Nice a Riviéra", "Jeden den ve městě, druhý mezi Èze, Monakem a Villefranche-sur-Mer, nejlépe vlakem."],
+        ["5. den: cesta zpět", "Asi sedm hodin jízdy. Jestli můžeš, přespi v Arles nebo v Montpellier."]
+      ],
+      "tips": [
+        "Na francouzských mýtných branách zaplatíš kartou. Vyhni se pruhům označeným jen písmenem „t“: jsou pro auta s jednotkou elektronického mýta.",
+        "Na francouzských dálnicích platí limit 130 km/h, za deště 110 km/h.",
+        "Některá francouzská města omezují vjezd aut s nejvyššími emisemi. Na oficiálních stránkách si ověř, jestli potřebuješ plaketu Crit'Air.",
+        "Parkování na Riviéře je v létě drahé. Nice, Monako a Antibes spojuje vlak podél pobřeží."
+      ],
+      "faq": [
+        ["Kolik stojí mýtné z Barcelony do Nice?", "Pro osobní auto asi 58 € v každém směru, vše ve Francii."],
+        ["Dá se to zvládnout za jeden den?", "Ano, je to asi sedm hodin bez přestávek. S noclehem v Aix-en-Provence nebo v Arles si ale cestu užiješ mnohem víc."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid",
+      "to": "Granada",
+      "via": "Sevilla",
+      "title": "Madrid – Sevilla – Granada autem: trasa na 5 dní a náklady",
+      "intro": "Córdoba, Sevilla a Granada během jediné cesty, a to bez jediného mýtného. Trasa vede po A-4 na jih, po A-92 protíná Andalusii a do Madridu se vrací přes Jaén.",
+      "road": "Madrid – Despeñaperros – Córdoba – Sevilla – Antequera – Granada, zpět přes Jaén",
+      "tollNotes": [
+        "A-4, A-92 a A-44: dálnice bez mýtného"
+      ],
+      "stops": [
+        ["Madrid", "Vyjeď před 8. hodinou a do Córdoby dorazíš na oběd."],
+        ["Córdoba", "Mešita-katedrála Mezquita, židovská čtvrť a miska salmoreja. Na to hlavní stačí tři až čtyři hodiny."],
+        ["Sevilla", "Palác Real Alcázar, Giralda, Triana a Plaza de España. Aspoň dvě noci."],
+        ["Granada", "Alhambra, Albaicín při západu slunce a tapas, které dostaneš ke každému pití."]
+      ],
+      "days": [
+        ["1. den: Madrid – Córdoba – Sevilla", "Oběd a prohlídka Córdoby. V podvečer příjezd do Sevilly."],
+        ["2. den: Sevilla", "Hned ráno Alcázar, potom katedrála a Giralda. Večer Triana."],
+        ["3. den: Sevilla – Granada", "Zastávka v Antequeře: dolmeny nebo skalní útvary El Torcal. K večeru Albaicín."],
+        ["4. den: Granada", "Alhambra a Generalife. Odpoledne arabské lázně nebo čtvrť Sacromonte."],
+        ["5. den: Granada – Madrid", "Asi čtyři a půl hodiny jízdy. Pokud máš čas, zajeď si do Úbedy a Baezy."]
+      ],
+      "tips": [
+        "Vstupenky do Alhambry kupuj týdny dopředu a jen na oficiálních stránkách: bývají vyprodané, hlavně na jaře a na podzim.",
+        "V centrech Granady, Córdoby a Sevilly jsou ulice s omezeným vjezdem, které hlídají kamery. Než tam vjedeš, zeptej se v hotelu, kudy k němu dojet.",
+        "V Granadě navíc platí nepřetržitě nízkoemisní zóna. Na oficiálních stránkách města si ověř, jestli tam tvoje auto smí, zvlášť pokud je registrované mimo Španělsko.",
+        "V červenci a srpnu bývá v Córdobě a Seville často přes 40 °C. Nejlepší je jet od března do května nebo v říjnu a listopadu."
+      ],
+      "faq": [
+        ["Platí se mezi Madridem, Sevillou a Granadou mýtné?", "Ne. Celá trasa vede po dálnicích bez mýtného."],
+        ["Kolik dní je potřeba?", "Za pět dní stihneš to hlavní bez spěchu. Se sedmi můžeš přidat Rondu, Cádiz nebo bílé vesničky."]
+      ]
+    }
+  }
+}

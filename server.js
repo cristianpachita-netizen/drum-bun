@@ -21,7 +21,8 @@ if (!ANTHROPIC_API_KEY) {
 }
 
 app.use(express.json({ limit: '1mb' }));
-app.use(require('./lib/route-pages').routePagesRouter(() => getFuelPrices())); // /ro/trasee: trasee cu mașina gata pregătite
+const { routePagesRouter, knownPlace } = require('./lib/route-pages');
+app.use(routePagesRouter(() => getFuelPrices())); // /ro/trasee: trasee cu mașina gata pregătite
 app.use(require('./lib/seo').seoRouter); // pagina principală pe limbi, robots.txt, sitemap.xml, llms.txt
 app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 
@@ -197,6 +198,7 @@ const LANG_NAMES = {
 // country: cod ISO (caută doar în țara aceea) sau o listă de coduri; fără el, în toată lumea.
 // Fără țară, „Cape Town” ajungea în California.
 async function geocode(query, biasNear, country) {
+  query = knownPlace(query, country);
   // Folosim 5 rezultate ca să putem alege pe cel mai important
   // biasNear: { lat, lng, radiusKm } — opțional, restrânge căutarea în zonă
   const cc1 = typeof country === 'string' ? country : null;

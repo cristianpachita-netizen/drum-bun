@@ -1,0 +1,689 @@
+{
+  "ui": {
+    "base": "roadtrips",
+    "suffix": "-met-de-auto",
+    "locale": "nl-NL",
+    "og": "nl_NL",
+    "by": "met de auto",
+    "all": "Alle routes",
+    "plan": "Plan een reis",
+    "crumb": "Roadtrips",
+    "allLink": "Alle roadtrips met de auto",
+    "heading": "Kant-en-klare roadtrips",
+    "indexTitle": "Roadtrips door Europa: tol, brandstofkosten en stops",
+    "indexH1": "Roadtrips door Europa met de auto",
+    "indexDesc": "Kant-en-klare roadtrips door Europa: afstand, brandstof, tol, vignetten, leuke stops en een programma per dag. {list} en meer.",
+    "indexLead": "Afstand, brandstof, tol en vignetten, fijne plekken om te stoppen en een voorbeeldprogramma. Kies een route of",
+    "indexLead2": "plan je eigen reis",
+    "oneWay": "benzine ~{n} € enkele reis",
+    "foot": "Drum bun is een online reisplanner.",
+    "home": "Startpagina",
+    "terms": "Voorwaarden en privacy",
+    "distance": "Afstand",
+    "driving": "Rijtijd",
+    "petrolOne": "Benzine, enkele reis",
+    "roundTrip": "Totaal, heen en terug",
+    "cta": "Maak mijn plan voor deze route →",
+    "map": "Kaart van de route",
+    "way": "De route:",
+    "gmaps": "Openen in Google Maps",
+    "costH": "Wat kost de rit: brandstof, tol en vignetten",
+    "th": [
+      "Land",
+      "km",
+      "Benzine",
+      "Diesel",
+      "Vignet en tol"
+    ],
+    "total": "Totaal, enkele reis",
+    "vigTotal": "vignetten ~{n} € voor de hele reis",
+    "tollsH": "De tol per traject",
+    "method": "Berekend voor een auto die {p} l benzine of {d} l diesel per 100 km verbruikt en een reis van {days} dagen.",
+    "week": "Gemiddelde prijzen aan de pomp, week van {w}:",
+    "via": "via fuel-prices.eu",
+    "checked": "Vignetprijzen gecontroleerd op {v}. Kijk voor je betaalt nog even op de officiële website.",
+    "tollChecked": "Toltarieven voor personenauto’s gecontroleerd op {d}; sommige verschillen per dag en tijdstip.",
+    "free": "gratis",
+    "barrier": "tol op basis van afstand",
+    "days": "{n} dagen",
+    "day": "1 dag",
+    "year": "1 jaar",
+    "toll": "tol ~{n} €",
+    "stops": "Aanbevolen stops",
+    "leg": "{km} km · ~{h} vanaf de vorige stop",
+    "start": "Start",
+    "program": "Voorbeeldprogramma",
+    "boxH": "Liever een plan van uur tot uur voor je eigen groep?",
+    "boxP": "Vertel ons met hoeveel volwassenen en kinderen je reist, wat je budget is en met welke auto je gaat. Je krijgt stops, bezienswaardigheden met prijzen, restaurants, een kaart en een pdf. Het eerste plan is gratis zodra je je e-mailadres hebt bevestigd.",
+    "boxB": "Plan {a} – {b} →",
+    "tips": "Goed om te weten",
+    "faq": "Veelgestelde vragen",
+    "others": "Meer roadtrips",
+    "qKm": "Hoeveel kilometer is de rit {a} – {b}?",
+    "aKm": "Ongeveer {km} km via de aanbevolen route. Reken op zo’n {h} rijden, zonder pauzes en files.",
+    "qCost": "Wat kost de rit {a} – {b} met de auto?",
+    "aCost": "Ongeveer {n} € heen en terug voor een benzineauto met een verbruik van {p} l per 100 km{x}. We rekenen met de officiële gemiddelde prijzen van de week van {w}.",
+    "xToll": ", inclusief tol",
+    "xVig": ", inclusief vignetten",
+    "xBoth": ", inclusief vignetten en tol",
+    "desc": "{a} – {b} met de auto: {km} km, ongeveer {h} rijden. Kosten voor brandstof, tol en vignetten, aanbevolen stops en een programma per dag."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Parijs",
+      "to": "Barcelona",
+      "title": "Parijs – Barcelona met de auto: tol, brandstof en stops",
+      "intro": "Van Parijs naar Barcelona rijd je via Clermont-Ferrand en de A75 mooier én goedkoper dan door het Rhônedal: de A75 is gratis, op het viaduct van Millau na. Trek er twee dagen voor uit, met een overnachting in de Auvergne of de Aveyron.",
+      "road": "Parijs – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barcelona",
+      "tollNotes": [
+        "Parijs – Clermont-Ferrand (A10/A71): ongeveer 43,40 €",
+        "Viaduct van Millau (A75): 11,30 €, of 13,80 € van 15 juni tot 15 september",
+        "Béziers – Le Perthus (A9): ongeveer 14,50 €",
+        "Spanje: de AP-7 is sinds september 2021 gratis tussen de grens en Barcelona"
+      ],
+      "stops": [
+        [
+          "Parijs",
+          "Vertrek vóór 7 uur ’s ochtends of al de avond ervoor, zo vermijd je de files bij het verlaten van de stad."
+        ],
+        [
+          "Clermont-Ferrand",
+          "Een kathedraal van zwarte lavasteen en, op een halfuur rijden, de vulkaan Puy de Dôme. Een goede plek om te lunchen."
+        ],
+        [
+          "Millau",
+          "Het viaduct is 343 m hoog en vanaf rustplaats Aire du Viaduc heb je er mooi zicht op. Het stadje ligt vlak bij de kloven van de Tarn en is prima om te overnachten."
+        ],
+        [
+          "Perpignan",
+          "Het paleis van de koningen van Mallorca en de straatjes van de oude stad. De laatste pauze voor de grens."
+        ],
+        [
+          "Barcelona",
+          "De Sagrada Família, Park Güell, de gotische wijk en het strand van Barceloneta. Boek de bezienswaardigheden van Gaudí vooraf."
+        ]
+      ],
+      "days": [
+        [
+          "Dag 1: Parijs – Millau",
+          "Lunch in Clermont-Ferrand, daarna over de A75 dwars door het Centraal Massief. Avond en overnachting in Millau."
+        ],
+        [
+          "Dag 2: Millau – Barcelona",
+          "Pauze in Perpignan of Collioure, aankomst in Barcelona in de namiddag."
+        ],
+        [
+          "Dag 3 en 4: Barcelona",
+          "Een dag voor Gaudí, daarna de gotische wijk, de Boqueria-markt en de Montjuïc."
+        ],
+        [
+          "Dag 5 en 6: terugreis",
+          "Dezelfde route, met een overnachting in Clermont-Ferrand, of in Narbonne als je nog even aan zee wilt zijn."
+        ]
+      ],
+      "tips": [
+        "Barcelona heeft een lage-emissiezone (milieuzone), die geldt van maandag tot en met vrijdag van 7 tot 20 uur. Een auto met een buitenlandse nummerplaat moet je online registreren voordat je er rijdt. Doe dat ongeveer drie weken voor vertrek op de officiële website van de stad.",
+        "De A75 komt boven de 1.000 m. Van 1 november tot en met 31 maart zijn winterbanden (3PMSF-symbool) of sneeuwkettingen verplicht op een deel van de route. Check ook het weerbericht.",
+        "Laat in Barcelona niets zichtbaar in de auto liggen en kies een afgesloten parkeergarage."
+      ],
+      "faq": [
+        [
+          "Kun je beter via Millau of via Lyon rijden?",
+          "Via Millau als je rustiger en goedkoper wilt rijden. Via Lyon betaal je bijna de hele weg tol en is het in de zomer vaak erg druk op de snelweg."
+        ],
+        [
+          "Kun je in één dag van Parijs naar Barcelona rijden?",
+          "Met twee bestuurders kan het, maar je zit dan bijna 11 uur achter het stuur, pauzes niet meegerekend. Met een overnachting onderweg is het veiliger en een stuk aangenamer."
+        ]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon",
+      "to": "Florence",
+      "title": "Lyon – Florence met de auto: tol, Fréjustunnel en stops",
+      "intro": "Van Lyon naar Florence is het ongeveer 9 uur rijden, door de Alpen en langs de Ligurische kust. Het meeste geld gaat niet naar brandstof maar naar tol, door de Fréjustunnel. Houd daar dus rekening mee in je budget.",
+      "road": "Lyon – Chambéry – Modane – Fréjustunnel – Turijn – Genua – La Spezia – Lucca – Florence",
+      "tollNotes": [
+        "Lyon – Chambéry (A43): 13,40 €",
+        "Chambéry – Aiton: ongeveer 4,20 €, daarna Aiton – Modane: 10,20 €",
+        "Fréjustunnel: 55,50 € voor een enkele reis, 69,20 € voor een retour dat 7 dagen geldig is",
+        "Bardonecchia – Turijn (A32): ongeveer 13 €",
+        "Turijn – Florence: ongeveer 39,70 €"
+      ],
+      "stops": [
+        [
+          "Lyon",
+          "Vertrek op zaterdagen in de winter liever niet tussen 7 en 11 uur: dan is iedereen op weg naar de skigebieden."
+        ],
+        [
+          "Chambéry",
+          "De Olifantenfontein en de oude stad, voor een koffie voordat je de bergen in rijdt."
+        ],
+        [
+          "Turijn",
+          "De Mole Antonelliana, het Egyptisch Museum en de historische cafés. Een heel goede plek om te overnachten."
+        ],
+        [
+          "Genua",
+          "De oude haven, het aquarium en de palazzi van de Strada Nuova. Proef zeker de focaccia."
+        ],
+        [
+          "Florence",
+          "De Duomo, de Uffizi, de Ponte Vecchio en het uitzicht vanaf het Piazzale Michelangelo."
+        ]
+      ],
+      "days": [
+        [
+          "Dag 1: Lyon – Turijn",
+          "Vertrek laat in de ochtend, neem de Fréjustunnel en sluit de dag af met een aperitivo in Turijn."
+        ],
+        [
+          "Dag 2: Turijn – Florence",
+          "Lunch in Genua, een wandeling over de stadsmuren van Lucca en aankomst in de vroege avond."
+        ],
+        [
+          "Dag 3 en 4: Florence",
+          "De eerste dag de Uffizi en de Duomo, daarna de wijk Oltrarno of een uitstap naar de Chianti."
+        ],
+        [
+          "Dag 5 en 6: terugreis",
+          "Langs de kust, met een overnachting in Genua of Turijn."
+        ]
+      ],
+      "tips": [
+        "Ben je binnen 7 dagen terug? Koop dan meteen een retour voor de Fréjustunnel: dat kost maar 13,70 € meer dan een enkele reis.",
+        "Het centrum van Florence is een zone met beperkt verkeer (ZTL) en cameratoezicht. Laat de auto erbuiten staan of vraag je hotel om je nummerplaat aan te melden.",
+        "De Fréjustunnel is sommige nachten dicht voor onderhoud. Vertrek je laat, kijk dan eerst op de kalender op sftrf.fr."
+      ],
+      "faq": [
+        [
+          "Hoe betaal je minder tol tussen Lyon en Florence?",
+          "Je bespaart het makkelijkst met een retour voor de Fréjustunnel. In de zomer kun je de tunnel gratis vermijden via de bergpas Mont Cenis; dat kost ongeveer een uur extra. In de winter is de pas gesloten, meestal van half november tot half mei."
+        ],
+        [
+          "Fréjus of Mont Blanc?",
+          "Vanuit Lyon is de Fréjustunnel de directere route. De Mont Blanctunnel is vooral interessant als je in Genève of Annecy vertrekt."
+        ]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Parijs",
+      "to": "Saint-Malo",
+      "title": "Parijs – Saint-Malo met de auto: tol, stops en Mont-Saint-Michel",
+      "intro": "Een ontspannen lang weekend: Chartres, Rennes, de Mont-Saint-Michel en tot slot de stadsmuren van Saint-Malo. Goed nieuws over de tol: de expreswegen in Bretagne zijn gratis.",
+      "road": "Parijs – Chartres – Le Mans – Laval – Rennes – Saint-Malo, met een omweg langs de Mont-Saint-Michel",
+      "tollNotes": [
+        "Parijs – La Gravelle (A11/A81): 32,30 €",
+        "Van La Gravelle naar Rennes en Saint-Malo: gratis"
+      ],
+      "stops": [
+        [
+          "Parijs",
+          "Vertrek op vrijdag vóór 15 uur of na 20 uur."
+        ],
+        [
+          "Chartres",
+          "De kathedraal met de glas-in-loodramen staat op de Werelderfgoedlijst en ligt op iets meer dan een uur van Parijs."
+        ],
+        [
+          "Rennes",
+          "Vakwerkhuizen, het parlement van Bretagne en op zaterdagochtend de Marché des Lices."
+        ],
+        [
+          "Mont-Saint-Michel",
+          "Ligt in Normandië, maar wel heel dichtbij. Kom vroeg in de ochtend of laat op de dag, als de groepen weg zijn."
+        ],
+        [
+          "Saint-Malo",
+          "Een wandeling over de stadsmuren, de stranden en het springtij, met waterstanden die tot de hoogste van Europa behoren."
+        ]
+      ],
+      "days": [
+        [
+          "Dag 1: Parijs – Rennes",
+          "Bezoek de kathedraal van Chartres, ga lunchen en breng de avond door in het centrum van Rennes."
+        ],
+        [
+          "Dag 2: Mont-Saint-Michel en Saint-Malo",
+          "’s Ochtends de Mont-Saint-Michel, als lunch oesters in Cancale en daarna door naar Saint-Malo."
+        ],
+        [
+          "Dag 3: de Smaragdkust",
+          "De stadsmuren, Dinard en daarna Cap Fréhel of het middeleeuwse stadje Dinan."
+        ],
+        [
+          "Dag 4: terugreis",
+          "Nog één strandwandeling en dan rechtstreeks terug naar Parijs."
+        ]
+      ],
+      "tips": [
+        "Bij de Mont-Saint-Michel is parkeren betaald en sta je op ongeveer 2,5 km afstand. De pendelbus naar de Mont is gratis.",
+        "Bekijk de getijden voor je gaat: de zee verandert het landschap helemaal en bepaalt wanneer je naar het Fort National en Grand Bé kunt lopen.",
+        "In de zomer is parkeren binnen de muren van Saint-Malo bijna onmogelijk. Gebruik de parkeerterreinen erbuiten."
+      ],
+      "faq": [
+        [
+          "Hoeveel tol betaal je tussen Parijs en Saint-Malo?",
+          "32,30 € voor een personenauto, tot La Gravelle. Vanaf daar rijd je gratis tot in Saint-Malo."
+        ],
+        [
+          "Zijn twee nachten genoeg?",
+          "Ja, voor Saint-Malo en omgeving. Heb je een of twee nachten extra, rijd dan door naar de Roze Granietkust."
+        ]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "München",
+      "to": "Venetië",
+      "title": "München – Venetië met de auto: tol, brandstof en stops",
+      "intro": "Via de Brennerpas is het ongeveer zesenhalf uur rijden van München naar Venetië. Met een stop in Bolzano en een nacht in Verona wordt de heenreis meteen je eerste vakantiedag.",
+      "road": "München – Kufstein – Innsbruck – Brenner – Bolzano – Trento – Verona – Padua – Venetië",
+      "tollNotes": [
+        "Brennersnelweg A13: 12,50 € per rit, boven op het vignet (tarief 2026)",
+        "Brenner – Verona (A22): 16,80 €",
+        "Verona – Venetië (A4): ongeveer 8,70 €"
+      ],
+      "stops": [
+        [
+          "München",
+          "Probeer in vakantieweekends vóór 6 uur ’s ochtends te vertrekken. Op zaterdag staat er bij de Brenner vaak al in de ochtend file."
+        ],
+        [
+          "Innsbruck",
+          "Het Gouden Dak en de oude stad, een fijne plek voor een tweede ontbijt."
+        ],
+        [
+          "Bolzano",
+          "De arcades van de Via dei Portici, het Piazza Walther en ijsman Ötzi in het archeologisch museum."
+        ],
+        [
+          "Verona",
+          "De Arena, het Piazza delle Erbe en ’s avonds een glas Valpolicella. Ideaal om onderweg te overnachten."
+        ],
+        [
+          "Venetië",
+          "Het San Marcoplein, het Dogepaleis en de Rialtobrug, plus de eilanden Murano en Burano."
+        ]
+      ],
+      "days": [
+        [
+          "Dag 1: München – Verona",
+          "Lunch in Bolzano, in de namiddag verder naar Verona en ’s avonds de oude stad in."
+        ],
+        [
+          "Dag 2: Verona – Venetië",
+          "’s Ochtends Verona, onderweg een stop in Padua, aankomst in Venetië in de namiddag."
+        ],
+        [
+          "Dag 3 en 4: Venetië",
+          "Vroeg in de ochtend naar het San Marcoplein, daarna Dorsoduro en Cannaregio. De tweede dag de eilanden."
+        ],
+        [
+          "Dag 5: terugreis",
+          "Rechtstreeks over de Brenner. Heb je de tijd, rijd dan terug door de Dolomieten via Cortina d’Ampezzo."
+        ]
+      ],
+      "tips": [
+        "In Venetië rijden geen auto’s. Parkeer in Mestre en neem de trein of de tram, of zet de auto op Tronchetto of bij het Piazzale Roma.",
+        "Op bepaalde dagen betalen dagbezoekers in Venetië een toegangsbijdrage. Overnacht je in Venetië, dan betaal je niet, maar je moet de vrijstelling wel online aanvragen. De data staan op de officiële website van de stad.",
+        "De Luegbrug, vlak voor de Brenner, wordt waarschijnlijk tot 2030 vernieuwd en op veel dagen is er maar één rijstrook open. Bekijk voor vertrek de verkeerskalender van ASFINAG.",
+        "Veel oude binnensteden in Italië, ook die van Verona, zijn zones met beperkt verkeer (ZTL) en camera’s. Rijd er niet in zonder vergunning."
+      ],
+      "faq": [
+        [
+          "Heb ik een vignet nodig voor München – Venetië?",
+          "Ja, voor de snelwegen in Oostenrijk. Voor de Brennersnelweg betaal je daarbovenop aparte tol. In Italië betaal je bij het tolstation, op basis van de afstand."
+        ],
+        [
+          "Is er een route die de Brenner vermijdt?",
+          "Ja, via de Felbertauernstrasse of de Tauernsnelweg. Ook daar betaal je tol. Ze zijn vooral interessant als het vaststaat op de Brenner of als je ten oosten van München vertrekt."
+        ]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlijn",
+      "to": "Wenen",
+      "via": "Praag",
+      "title": "Berlijn – Praag – Wenen met de auto: vignetten, kosten en stops",
+      "intro": "Drie hoofdsteden op één route, met Dresden en Brno erbij: Berlijn – Praag – Wenen is een van de mooiste stedenreizen van Centraal-Europa. Behalve de twee vignetten betaal je geen tol.",
+      "road": "Berlijn – Dresden – Ústí nad Labem – Praag – Brno – Mikulov – Wenen",
+      "tollNotes": [
+        "Tsjechië en Oostenrijk: alleen het vignet, geen extra tol op deze route"
+      ],
+      "stops": [
+        [
+          "Berlijn",
+          "Vertrek je vóór 7 uur ’s ochtends, dan ben je voor een tweede ontbijt in Dresden."
+        ],
+        [
+          "Dresden",
+          "De Frauenkirche, het Zwinger en de Brühlsche Terrasse liggen maar een paar minuten lopen van elkaar."
+        ],
+        [
+          "Praag",
+          "Vroeg in de ochtend de Karelsbrug, dan de burcht, Malá Strana en een avond in Vinohrady. Twee nachten zeker waard."
+        ],
+        [
+          "Brno",
+          "Villa Tugendhat (ruim vooraf boeken), kasteel Špilberk en volop goede cafés."
+        ],
+        [
+          "Wenen",
+          "Schönbrunn, de Stephansdom, de Hofburg en een namiddag in een koffiehuis."
+        ]
+      ],
+      "days": [
+        [
+          "Dag 1: Berlijn – Praag",
+          "Lunch en een wandeling door de oude stad in Dresden, ’s avonds aankomst in Praag."
+        ],
+        [
+          "Dag 2: Praag",
+          "’s Ochtends de Karelsbrug en de burcht, na de lunch de oude stad en Josefov."
+        ],
+        [
+          "Dag 3: Praag – Wenen",
+          "Lunch in Brno, aankomst in Wenen laat in de namiddag."
+        ],
+        [
+          "Dag 4 en 5: Wenen",
+          "Schönbrunn en het centrum, daarna musea, de Naschmarkt en het Prater."
+        ],
+        [
+          "Dag 6: terugreis",
+          "Ongeveer acht uur rijden. Met nog een nacht in Dresden wordt het een stuk relaxter."
+        ]
+      ],
+      "tips": [
+        "Het Tsjechische vignet is er alleen digitaal. Koop het op de officiële website edalnice.cz; andere verkopers rekenen een toeslag.",
+        "In Praag zijn veel straten voorbehouden aan bewoners (blauwe zones). Parkeer op een P+R bij de metro.",
+        "In Wenen is parkeren op straat in alle districten betaald en beperkt in tijd. Ook hier is P+R voordeliger.",
+        "In Tsjechië geldt voor bestuurders een alcohollimiet van nul."
+      ],
+      "faq": [
+        [
+          "Welke vignetten heb ik nodig voor Berlijn – Praag – Wenen?",
+          "Twee: een voor Tsjechië en een voor Oostenrijk. In Duitsland zijn de snelwegen gratis voor personenauto’s. De actuele prijzen staan in de tabel hierboven."
+        ],
+        [
+          "Hoeveel dagen moet ik uittrekken?",
+          "Minstens vijf, en liefst zes of zeven. Dan heb je twee nachten voor Praag en drie voor Wenen."
+        ]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt am Main",
+      "short": "Frankfurt",
+      "to": "Riva del Garda",
+      "toShort": "Gardameer",
+      "title": "Frankfurt – Gardameer met de auto: tol, brandstof en stops",
+      "intro": "Van Frankfurt naar Riva, aan de noordkant van het Gardameer, is het iets meer dan acht uur rijden. Reis je met kinderen of vertrek je pas in de namiddag, dan is een overnachting in Tirol prettiger.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – Fernpas – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": [
+        "Brennersnelweg A13: 12,50 € per rit, boven op het vignet (tarief 2026)",
+        "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €",
+        "Verder tot Affi, voor de zuid- en oostoever: 15,80 € in plaats van 13,00 €"
+      ],
+      "stops": [
+        [
+          "Frankfurt",
+          "Vermijd de vrijdagmiddag. Vertrek je vóór 5 uur ’s ochtends, dan kom je meestal vlot over de Fernpas."
+        ],
+        [
+          "Ulm",
+          "De Münster met zijn 161,5 meter hoge toren en het Fischerviertel, de oude visserswijk aan de Donau."
+        ],
+        [
+          "Innsbruck",
+          "De oude stad met het Gouden Dak. Een goede plek om onderweg te overnachten."
+        ],
+        [
+          "Bolzano",
+          "Lunch onder de arcades en de eerste espresso van de vakantie."
+        ],
+        [
+          "Riva del Garda",
+          "De promenade langs het meer, de windsurfers bij Torbole en de oude Ponaleweg met uitzicht over het water."
+        ]
+      ],
+      "days": [
+        [
+          "Dag 1: Frankfurt – Innsbruck",
+          "Pauze in Ulm en ’s avonds een wandeling door de oude stad van Innsbruck."
+        ],
+        [
+          "Dag 2: Innsbruck – Riva",
+          "’s Ochtends over de Brenner, lunch in Bolzano, in de namiddag aan het meer."
+        ],
+        [
+          "Dag 3 tot en met 6: Gardameer",
+          "Malcesine en de kabelbaan naar de Monte Baldo, met de boot naar Limone, een dag Verona en een dag aan het strand."
+        ],
+        [
+          "Dag 7: terugreis",
+          "Vertrek vroeg, als het op de Brenner nog rustig is. Reken met pauzes op ongeveer tien uur."
+        ]
+      ],
+      "tips": [
+        "Het Oostenrijkse vignet heb je nodig vanaf de snelweg bij Imst of Innsbruck. De tol voor de Brenner komt daar nog bij.",
+        "Neem voor Riva, Torbole en Limone de afrit Rovereto Sud, en voor Bardolino, Lazise en Peschiera de afrit Affi.",
+        "Op de Fernpas staat in vakantieweekends vaak file. De route via München en Kufstein is iets langer, maar helemaal snelweg.",
+        "De Luegbrug, vlak voor de Brenner, wordt waarschijnlijk tot 2030 vernieuwd en op veel dagen is er maar één rijstrook open. Bekijk voor vertrek de verkeerskalender van ASFINAG.",
+        "Op de wegen langs het meer is het druk in de zomer. Voor een uitstap naar Limone of Malcesine is de boot meestal relaxter."
+      ],
+      "faq": [
+        [
+          "Hoeveel tol betaal je van Frankfurt naar het Gardameer?",
+          "Tot Riva betaal je per richting 12,50 € op de Brenner en 13,00 € op de A22. Daar komt het Oostenrijkse vignet bij. Dat is 10 dagen geldig, genoeg voor een week vakantie inclusief heen- en terugreis."
+        ],
+        [
+          "Kun je het in één dag rijden?",
+          "Ja, met twee bestuurders en een vroege start. Reken op tien tot elf uur, pauzes en drukte meegerekend."
+        ]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid",
+      "to": "Lissabon",
+      "title": "Madrid – Lissabon met de auto: tol, brandstof en stops",
+      "intro": "Van Madrid naar Lissabon is het ongeveer zeven uur rijden, en de weg is de moeite waard: Trujillo, Mérida en Évora liggen bijna op de route. In Spanje betaal je niets; de tol begint pas over de grens met Portugal.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lissabon",
+      "tollNotes": [
+        "A-5 van Madrid naar Badajoz: gratis",
+        "Grens – Lissabon (A6/A2 en de brug 25 de Abril): 21,35 € op de heenweg",
+        "Op de terugweg 19,10 €: voor de brug betaal je alleen richting Lissabon"
+      ],
+      "stops": [
+        [
+          "Madrid",
+          "Vertrek op vrijdag en voor feestdagen vóór 14 uur of na 21 uur."
+        ],
+        [
+          "Trujillo",
+          "De Plaza Mayor, het kasteel en een ontbijt met kaas uit Extremadura, zoals Torta del Casar of Ibores."
+        ],
+        [
+          "Mérida",
+          "Het Romeinse theater, de Romeinse brug en het Nationaal Museum voor Romeinse Kunst. Perfect om halverwege te overnachten."
+        ],
+        [
+          "Évora",
+          "De Romeinse tempel, de Bottenkapel en de keuken van de Alentejo."
+        ],
+        [
+          "Lissabon",
+          "Alfama, Belém, de uitkijkpunten en een namiddag in Sintra of Cascais."
+        ]
+      ],
+      "days": [
+        [
+          "Dag 1: Madrid – Mérida",
+          "Lunch en een wandeling in Trujillo. In de namiddag het Romeinse theater in Mérida."
+        ],
+        [
+          "Dag 2: Mérida – Lissabon",
+          "Een ochtend in Évora, lunch in de Alentejo en aankomst in Lissabon in de namiddag."
+        ],
+        [
+          "Dag 3 en 4: Lissabon",
+          "Eén dag voor Alfama, Baixa en Chiado, en één voor Belém en Sintra."
+        ],
+        [
+          "Dag 5: terugreis",
+          "Rechtstreeks naar Madrid over de Portugese A6 en de Spaanse A-5, met lunch in Elvas of Badajoz."
+        ]
+      ],
+      "tips": [
+        "Op de Portugese A6 en A2 staan tolstations waar je met kaart of contant kunt betalen. Neem de groene rijstroken van Via Verde niet als je geen geschikt tolkastje hebt.",
+        "Op sommige Portugese snelwegen kun je alleen elektronisch tol betalen. Wil je rondreizen in het land, zoek dan vooraf uit hoe je met een buitenlandse nummerplaat betaalt.",
+        "In Portugal is het een uur vroeger dan op het Spaanse vasteland.",
+        "In het centrum van Lissabon zijn de straten smal en vind je moeilijk een parkeerplaats. Zet de auto in een parkeergarage en neem de metro of de tram."
+      ],
+      "faq": [
+        [
+          "Hoeveel tol betaal je van Madrid naar Lissabon?",
+          "Met een personenauto ongeveer 21 € op de heenweg en 19 € op de terugweg, allemaal in Portugal. De Spaanse A-5 is gratis."
+        ],
+        [
+          "Kun je zonder tol naar Lissabon rijden?",
+          "Ja, maar vanaf Elvas de N4 via Estremoz en Montemor-o-Novo nemen is niet genoeg: voor de bruggen 25 de Abril en Vasco da Gama betaal je richting Lissabon tol. Wil je helemaal niets betalen, steek de Taag dan over via de brug van Vila Franca de Xira, ten noorden van de stad. Dat duurt veel langer, maar je rijdt wel door de dorpen van de Alentejo."
+        ]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona",
+      "to": "Nice",
+      "title": "Barcelona – Nice met de auto: tol, brandstof en stops",
+      "intro": "Zeven uur rijden langs de Middellandse Zee, van de Costa Brava naar de Côte d’Azur. In Catalonië is de snelweg gratis, maar in Frankrijk loopt de tol op tot bijna 60 € per richting. Neem dat dus mee in je budget.",
+      "road": "Barcelona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nice",
+      "tollNotes": [
+        "AP-7 van Barcelona tot de grens: gratis sinds september 2021",
+        "Le Perthus – Arles (A9/A54): 31,30 €",
+        "Arles – Aix: 5,20 €; Aix – Nice (A8): 21,20 €"
+      ],
+      "stops": [
+        [
+          "Barcelona",
+          "Vertrek vroeg: in zomerweekends loopt de AP-7 halverwege de ochtend al vol."
+        ],
+        [
+          "Girona",
+          "De Joodse wijk, de kathedraal en de kleurrijke huizen aan de rivier de Onyar."
+        ],
+        [
+          "Narbonne",
+          "De kathedraal Saint-Just en de markthal Les Halles, ideaal voor de lunch."
+        ],
+        [
+          "Aix-en-Provence",
+          "De Cours Mirabeau, de markten en het atelier van Cézanne. Een uitstekende plek om te overnachten."
+        ],
+        [
+          "Nice",
+          "De Promenade des Anglais, de oude stad en het uitzicht vanaf de kasteelheuvel."
+        ]
+      ],
+      "days": [
+        [
+          "Dag 1: Barcelona – Aix-en-Provence",
+          "Koffie in Girona, lunch in Narbonne en overnachten in Aix."
+        ],
+        [
+          "Dag 2: Aix – Nice",
+          "’s Ochtends naar de markt in Aix, aankomst in Nice in de namiddag."
+        ],
+        [
+          "Dag 3 en 4: Nice en de Côte d’Azur",
+          "Eén dag in de stad en één dag langs Èze, Monaco en Villefranche-sur-Mer, bij voorkeur met de trein."
+        ],
+        [
+          "Dag 5: terugreis",
+          "Ongeveer zeven uur rijden. Overnacht als het kan in Arles of Montpellier."
+        ]
+      ],
+      "tips": [
+        "Bij de Franse tolstations kun je met kaart betalen. Vermijd de rijstroken waar alleen de letter ‘t’ boven staat: die zijn voor auto’s met een tolkastje.",
+        "Op Franse snelwegen mag je 130 km/u, en 110 km/u als het regent.",
+        "Verschillende Franse steden weren de meest vervuilende auto’s. Kijk op de officiële website of je het Crit’Air-vignet nodig hebt.",
+        "Parkeren aan de Côte d’Azur is duur in de zomer. De trein langs de kust verbindt Nice, Monaco en Antibes."
+      ],
+      "faq": [
+        [
+          "Hoeveel tol betaal je van Barcelona naar Nice?",
+          "Ongeveer 58 € per richting voor een personenauto, allemaal in Frankrijk."
+        ],
+        [
+          "Kun je het in één dag rijden?",
+          "Ja, het is ongeveer zeven uur zonder pauzes. Maar met een nacht in Aix-en-Provence of Arles wordt de reis zoveel leuker."
+        ]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid",
+      "to": "Granada",
+      "via": "Sevilla",
+      "title": "Madrid – Sevilla – Granada met de auto: route in 5 dagen en kosten",
+      "intro": "Córdoba, Sevilla en Granada in één reis, zonder ook maar één keer tol te betalen. De route volgt de A-4 naar het zuiden, doorkruist Andalusië over de A-92 en gaat via Jaén terug naar Madrid.",
+      "road": "Madrid – Despeñaperros – Córdoba – Sevilla – Antequera – Granada, terug via Jaén",
+      "tollNotes": [
+        "A-4, A-92 en A-44: tolvrije snelwegen"
+      ],
+      "stops": [
+        [
+          "Madrid",
+          "Vertrek je vóór 8 uur ’s ochtends, dan ben je op tijd in Córdoba voor de lunch."
+        ],
+        [
+          "Córdoba",
+          "De Mezquita (de moskee-kathedraal), de Joodse wijk en een kom salmorejo. In drie of vier uur zie je het belangrijkste."
+        ],
+        [
+          "Sevilla",
+          "Het Real Alcázar, de Giralda, Triana en de Plaza de España. Blijf minstens twee nachten."
+        ],
+        [
+          "Granada",
+          "Het Alhambra, de wijk Albaicín bij zonsondergang en de tapas die je bij elk drankje krijgt."
+        ]
+      ],
+      "days": [
+        [
+          "Dag 1: Madrid – Córdoba – Sevilla",
+          "Lunch en bezienswaardigheden in Córdoba. Aankomst in Sevilla in de vroege avond."
+        ],
+        [
+          "Dag 2: Sevilla",
+          "Meteen ’s ochtends het Alcázar, daarna de kathedraal en de Giralda. ’s Avonds naar Triana."
+        ],
+        [
+          "Dag 3: Sevilla – Granada",
+          "Een stop in Antequera voor de dolmens of El Torcal. Laat in de namiddag naar de Albaicín."
+        ],
+        [
+          "Dag 4: Granada",
+          "Het Alhambra en het Generalife. In de namiddag de Arabische baden of Sacromonte."
+        ],
+        [
+          "Dag 5: Granada – Madrid",
+          "Ongeveer vierenhalf uur rijden. Heb je tijd, maak dan een omweg langs Úbeda en Baeza."
+        ]
+      ],
+      "tips": [
+        "Koop tickets voor het Alhambra weken vooraf en alleen op de officiële website: ze raken uitverkocht, vooral in de lente en de herfst.",
+        "In het centrum van Granada, Córdoba en Sevilla zijn straten met beperkte toegang en cameratoezicht. Vraag je hotel hoe je er moet komen voordat je de stad in rijdt.",
+        "In Granada geldt bovendien dag en nacht een lage-emissiezone (milieuzone). Kijk op de officiële website van de stad of je auto erin mag, zeker als die een buitenlandse nummerplaat heeft.",
+        "In juli en augustus wordt het in Córdoba en Sevilla vaak warmer dan 40 °C. De beste periodes zijn maart tot en met mei en oktober tot en met november."
+      ],
+      "faq": [
+        [
+          "Betaal je tol tussen Madrid, Sevilla en Granada?",
+          "Nee. De hele route loopt over tolvrije snelwegen."
+        ],
+        [
+          "Hoeveel dagen heb je nodig?",
+          "In vijf dagen zie je de belangrijkste bezienswaardigheden zonder te haasten. Met zeven dagen heb je ook tijd voor Ronda, Cádiz of de witte dorpen."
+        ]
+      ]
+    }
+  }
+}

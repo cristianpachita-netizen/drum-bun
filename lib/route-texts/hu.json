@@ -1,0 +1,383 @@
+{
+  "ui": {
+    "base": "autos-utak",
+    "suffix": "-autoval",
+    "locale": "hu-HU",
+    "og": "hu_HU",
+    "by": "autóval",
+    "all": "Minden útvonal",
+    "plan": "Utazás tervezése",
+    "crumb": "Autós utak",
+    "allLink": "Minden autós útvonal",
+    "heading": "Kész autós útvonalak",
+    "indexTitle": "Autós utak Európában: útdíj, üzemanyagköltség és megállók",
+    "indexH1": "Autós utak Európában",
+    "indexDesc": "Kész autós útvonalak Európában: távolság, üzemanyag, útdíj, matricák, ajánlott megállók és napi program. {list} és más utak.",
+    "indexLead": "Távolság, üzemanyag, útdíj és matricák, jó megállók és egy mintaprogram. Válassz útvonalat, vagy",
+    "indexLead2": "tervezd meg a sajátodat",
+    "oneWay": "benzin ~{n} € egy irányban",
+    "foot": "A Drum bun online útitervező.",
+    "home": "Kezdőlap",
+    "terms": "Felhasználási feltételek és adatvédelem",
+    "distance": "Távolság",
+    "driving": "Vezetési idő",
+    "petrolOne": "Benzin, egy irányban",
+    "roundTrip": "Összesen, oda-vissza",
+    "cta": "Kérem a tervemet erre az útvonalra →",
+    "map": "Útvonaltérkép",
+    "way": "Az útvonal:",
+    "gmaps": "Megnyitás a Google Térképen",
+    "costH": "Mennyibe kerül: üzemanyag, útdíj és matricák",
+    "th": ["Ország", "km", "Benzin", "Dízel", "Útdíj és matrica"],
+    "total": "Összesen, egy irányban",
+    "vigTotal": "matricák ~{n} € az egész útra",
+    "tollsH": "Útdíjak szakaszonként",
+    "method": "A számítás 100 km-en {p} l benzint vagy {d} l gázolajat fogyasztó autóval és {days} napos utazással készült.",
+    "week": "Heti átlagárak a kutakon ({w}):",
+    "via": "a fuel-prices.eu oldalról",
+    "checked": "A matricaárak utolsó ellenőrzése: {v} Fizetés előtt nézd meg a hivatalos oldalt is.",
+    "tollChecked": "A személyautós útdíjak utolsó ellenőrzése: {d} Néhány díj a naptól és az időponttól is függ.",
+    "free": "díjmentes",
+    "barrier": "km-alapú útdíj",
+    "days": "{n} nap",
+    "day": "1 nap",
+    "year": "1 év",
+    "toll": "útdíj ~{n} €",
+    "stops": "Ajánlott megállók",
+    "leg": "{km} km · ~{h} az előző megállótól",
+    "start": "Indulás",
+    "program": "Mintaprogram",
+    "boxH": "Óráról órára szóló tervet szeretnél a társaságodnak?",
+    "boxP": "Add meg, hány felnőtt és gyerek utazik, mekkora a költségkeret és milyen autóval mentek. Megállókat, látnivalókat árakkal, éttermeket, térképet és PDF-et kapsz. Az első terv ingyenes, miután megerősítetted az e-mail-címedet.",
+    "boxB": "Tervezd meg: {a} – {b} →",
+    "tips": "Jó tudni",
+    "faq": "Gyakori kérdések",
+    "others": "További autós utak",
+    "qKm": "{a} – {b}: hány kilométer az út?",
+    "aKm": "Az ajánlott útvonalon kb. {km} km, ami pihenők és dugók nélkül nagyjából {h} vezetés.",
+    "qCost": "{a} – {b}: mennyibe kerül az út autóval?",
+    "aCost": "Oda-vissza kb. {n} € egy olyan benzines autóval, amely {p} litert fogyaszt 100 km-en{x}. A számítás a hivatalos heti átlagárakon alapul ({w}).",
+    "xToll": ", útdíjjal együtt",
+    "xVig": ", matricákkal együtt",
+    "xBoth": ", matricákkal és útdíjjal együtt",
+    "desc": "{a} – {b} autóval: {km} km, kb. {h} vezetés. Üzemanyag-, útdíj- és matricaköltségek, ajánlott megállók és napi program."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Párizs",
+      "to": "Barcelona",
+      "title": "Párizs – Barcelona autóval: útdíj, üzemanyag és megállók",
+      "intro": "Párizsból Clermont-Ferrand felé, az A75-ös autópályán szép tájakon át és olcsóbban jutsz el Barcelonába, mint a Rhône völgyében: az A75-ös a millau-i viadukt kivételével díjmentes. Szánj rá két napot, egy éjszakával Auvergne-ben vagy Aveyronban.",
+      "road": "Párizs – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barcelona",
+      "tollNotes": [
+        "Párizs – Clermont-Ferrand (A10/A71): kb. 43,40 €",
+        "Millau-i viadukt (A75): 11,30 €, június 15. és szeptember 15. között 13,80 €",
+        "Béziers – Le Perthus (A9): kb. 14,50 €",
+        "Spanyolország: az AP-7-es a határ és Barcelona között 2021 szeptembere óta díjmentes"
+      ],
+      "stops": [
+        ["Párizs", "Indulj reggel 7 előtt vagy már előző este, hogy elkerüld a városból kivezető utak dugóit."],
+        ["Clermont-Ferrand", "Fekete lávakőből épült katedrális, félórányira pedig a Puy de Dôme vulkánja. Jó hely egy ebédre."],
+        ["Millau", "A viadukt 343 méter magas, a legszebben az Aire du Viaduc pihenőhely kilátójából látszik. A városban jó megszállni, közvetlenül mellette kezdődnek a Tarn szurdokai."],
+        ["Perpignan", "A mallorcai királyok palotája és az óváros sikátorai. Az utolsó megálló a határ előtt."],
+        ["Barcelona", "Sagrada Família, Güell park, gótikus negyed és a Barceloneta strandja. A Gaudí-épületekbe előre foglalj jegyet."]
+      ],
+      "days": [
+        ["1. nap: Párizs – Millau", "Ebéd Clermont-Ferrand-ban, aztán az A75-ösön át a Francia-középhegységen. Este és szállás Millau-ban."],
+        ["2. nap: Millau – Barcelona", "Pihenő Perpignanban vagy Collioure-ban, délutáni érkezés Barcelonába."],
+        ["3–4. nap: Barcelona", "Egy nap Gaudíé, a másikon jöhet a gótikus negyed, a Boqueria piac és a Montjuïc."],
+        ["5–6. nap: hazaút", "Ugyanazon az úton vissza, egy éjszakával Clermont-Ferrand-ban, vagy Narbonne-ban, ha a tengerből is szeretnél még egy kicsit."]
+      ],
+      "tips": [
+        "Barcelonában alacsony kibocsátású övezet működik, hétfőtől péntekig 7 és 20 óra között. Ha az autód nem spanyol rendszámú, az interneten regisztrálnod kell, mielőtt behajtasz. Intézd el nagyjából három héttel az indulás előtt, a város hivatalos oldalán.",
+        "Az A75-ös 1000 méter fölé is felkapaszkodik. November 1. és március 31. között az út egy részén kötelező a téli gumi (3PMSF jelöléssel) vagy a hólánc. Az időjárás-előrejelzést is nézd meg.",
+        "Barcelonában ne hagyj semmit látható helyen az autóban, és zárt parkolóházat válassz."
+      ],
+      "faq": [
+        ["Millau vagy Lyon felé érdemes menni?", "Millau felé, ha nyugodtabb és olcsóbb útra vágysz. Lyon felé szinte végig útdíjat fizetsz, és nyáron gyakran nagy a forgalom az autópályán."],
+        ["Le lehet vezetni a Párizs – Barcelona utat egy nap alatt?", "Két sofőrrel igen, de ez pihenők nélkül is majdnem 11 óra a volánnál. Egy közbeiktatott éjszakával biztonságosabb és kellemesebb."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon",
+      "to": "Firenze",
+      "title": "Lyon – Firenze autóval: útdíj, Fréjus-alagút és megállók",
+      "intro": "Lyonból Firenzébe nagyjából 9 óra az út az Alpokon át, majd a liguriai tengerpart mentén. A legnagyobb tétel nem az üzemanyag, hanem az útdíj a Fréjus-alagút miatt, ezért ezzel előre számolj.",
+      "road": "Lyon – Chambéry – Modane – Fréjus-alagút – Torino – Genova – La Spezia – Lucca – Firenze",
+      "tollNotes": [
+        "Lyon – Chambéry (A43): 13,40 €",
+        "Chambéry – Aiton: kb. 4,20 €, majd Aiton – Modane: 10,20 €",
+        "Fréjus-alagút: 55,50 € egy irányban, 69,20 € a 7 napig érvényes retúrjegy",
+        "Bardonecchia – Torino (A32): kb. 13 €",
+        "Torino – Firenze: kb. 39,70 €"
+      ],
+      "stops": [
+        ["Lyon", "Téli szombatokon ne reggel 7 és 11 óra között indulj: ilyenkor tart mindenki a síterepek felé."],
+        ["Chambéry", "Az elefántos szökőkút és az óváros, egy kávéra a hegyek előtt."],
+        ["Torino", "A Mole Antonelliana, az Egyiptomi Múzeum és a patinás kávéházak. Kiváló hely egy éjszakára."],
+        ["Genova", "A régi kikötő, az akvárium és a Strada Nuova palotái. Kóstold meg a focacciát."],
+        ["Firenze", "A dóm, az Uffizi, a Ponte Vecchio és a kilátás a Piazzale Michelangelóról."]
+      ],
+      "days": [
+        ["1. nap: Lyon – Torino", "Késő délelőtti indulás, át a Fréjus-alagúton, este aperitivo Torinóban."],
+        ["2. nap: Torino – Firenze", "Ebéd Genovában, séta Lucca városfalán, érkezés kora este."],
+        ["3–4. nap: Firenze", "Első nap az Uffizi és a dóm, másnap az Oltrarno negyed vagy egy kirándulás Chiantiba."],
+        ["5–6. nap: hazaút", "A tengerpart mentén, egy éjszakával Genovában vagy Torinóban."]
+      ],
+      "tips": [
+        "Ha 7 napon belül visszafelé is jössz, rögtön retúrjegyet vegyél a Fréjus-alagútra: csak 13,70 €-val drágább az egyirányúnál.",
+        "Firenze belvárosa kamerákkal figyelt, korlátozott forgalmú övezet (ZTL). Hagyd kint az autót, vagy kérd meg a szállodát, hogy jelentse be a rendszámodat.",
+        "A Fréjus-alagutat karbantartás miatt néhány éjszaka lezárják. Késői indulás előtt nézd meg a naptárat az sftrf.fr oldalon."
+      ],
+      "faq": [
+        ["Hogyan fizethetek kevesebb útdíjat Lyon és Firenze között?", "Az első spórolás a Fréjus-alagút retúrjegye. Nyáron a Mont Cenis-hágón át díjmentesen kikerülheted az alagutat, ez nagyjából egy órával hosszabb. A hágó télen zárva van, általában november közepétől május közepéig."],
+        ["Fréjus vagy Mont Blanc?", "Lyonból a Fréjus-alagút esik útba. A Mont Blanc-alagút főleg akkor jó választás, ha Genfből vagy Annecyból indulsz."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Párizs",
+      "to": "Saint-Malo",
+      "title": "Párizs – Saint-Malo autóval: útdíj, megállók, Mont-Saint-Michel",
+      "intro": "Könnyű program egy hosszú hétvégére: Chartres, Rennes, a Mont-Saint-Michel, végül Saint-Malo városfalai. Az útdíjról jó hírünk van: Bretagne-ban az autóutak díjmentesek.",
+      "road": "Párizs – Chartres – Le Mans – Laval – Rennes – Saint-Malo, kitérővel a Mont-Saint-Michelhez",
+      "tollNotes": [
+        "Párizs – La Gravelle (A11/A81): 32,30 €",
+        "La Gravelle-től Rennes-ig és Saint-Malóig: díjmentes"
+      ],
+      "stops": [
+        ["Párizs", "Pénteken 15 óra előtt vagy 20 óra után indulj."],
+        ["Chartres", "A világörökséghez tartozó katedrális és színes üvegablakai, alig több mint egy órára Párizstól."],
+        ["Rennes", "Favázas házak, Bretagne parlamentjének épülete, szombat délelőttönként pedig a Marché des Lices piac."],
+        ["Mont-Saint-Michel", "Normandiában van, de egészen közel. Kora reggel vagy késő délután érkezz, amikor a csoportok már elmentek."],
+        ["Saint-Malo", "Séta a városfalon, strandok és nagydagály, amely Európában az egyik legmagasabb."]
+      ],
+      "days": [
+        ["1. nap: Párizs – Rennes", "A chartres-i katedrális, ebéd, este pedig Rennes belvárosa."],
+        ["2. nap: Mont-Saint-Michel és Saint-Malo", "Délelőtt a Mont-Saint-Michel, ebédre osztriga Cancale-ban, aztán irány Saint-Malo."],
+        ["3. nap: a Smaragd-part", "A városfal, Dinard, majd a Fréhel-fok vagy Dinan középkori városa."],
+        ["4. nap: hazaút", "Egy utolsó séta a parton, aztán egyenesen vissza Párizsba."]
+      ],
+      "tips": [
+        "A Mont-Saint-Michelnél a parkoló fizetős, és kb. 2,5 km-re van. Az onnan induló buszjárat ingyenes.",
+        "Indulás előtt nézd meg az árapály időpontjait: a tenger teljesen átrajzolja a tájat, és ettől függ, mikor lehet gyalog átmenni a Fort Nationalhoz és a Grand Bé szigetére.",
+        "Nyáron Saint-Malo falain belül szinte lehetetlen parkolni. Használd a falakon kívüli parkolókat."
+      ],
+      "faq": [
+        ["Mennyi az útdíj Párizs és Saint-Malo között?", "Személyautóval 32,30 €, La Gravelle-ig. Onnan egészen Saint-Malóig díjmentes az út."],
+        ["Elég két éjszaka?", "Igen, Saint-Malóra és környékére elég. Ha van még egy-két éjszakád, menj tovább a Rózsaszín gránitpartra."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "München",
+      "to": "Velence",
+      "title": "München – Velence autóval: útdíj, üzemanyag és megállók",
+      "intro": "A Brenner-hágón át Münchenből Velencébe nagyjából hat és fél óra az út. Egy bolzanói megállóval és egy veronai éjszakával már az utazás is a nyaralás első napja.",
+      "road": "München – Kufstein – Innsbruck – Brenner – Bolzano – Trento – Verona – Padova – Velence",
+      "tollNotes": [
+        "Brenner-autópálya, A13: áthaladásonként 12,50 €, a matricán felül (2026-os ár)",
+        "Brenner – Verona (A22): 16,80 €",
+        "Verona – Velence (A4): kb. 8,70 €"
+      ],
+      "stops": [
+        ["München", "Ünnepi és szünidei hétvégéken próbálj reggel 6 előtt elindulni. Szombatonként a Brennernél gyakran már délelőtt áll a sor."],
+        ["Innsbruck", "Az Aranytető és az óváros, éppen jó egy második reggelire."],
+        ["Bolzano", "A Via dei Portici árkádjai, a Piazza Walther és Ötzi, a jégember a régészeti múzeumban."],
+        ["Verona", "Az Aréna, a Piazza delle Erbe és este egy pohár valpolicella. Ideális hely, ha útközben megszállnál."],
+        ["Velence", "A Szent Márk tér, a Dózse-palota és a Rialto híd, meg a szigetek: Murano és Burano."]
+      ],
+      "days": [
+        ["1. nap: München – Verona", "Ebéd Bolzanóban, délután tovább Veronába, este séta az óvárosban."],
+        ["2. nap: Verona – Velence", "Délelőtt Verona, útközben megálló Padovában, délután érkezés Velencébe."],
+        ["3–4. nap: Velence", "Kora reggel a Szent Márk tér, aztán Dorsoduro és Cannaregio. A második napon a szigetek."],
+        ["5. nap: hazaút", "Egyenesen a Brenneren át. Ha van időd, gyere vissza a Dolomitokon keresztül, Cortina d’Ampezzo felé."]
+      ],
+      "tips": [
+        "Velencében nincs autóforgalom. Parkolj Mestrében, és menj tovább vonattal vagy villamossal, vagy hagyd az autót a Tronchettón, illetve a Piazzale Románál.",
+        "Bizonyos napokon az egynapos látogatóknak belépődíjat kell fizetniük Velencében. Ha a városban töltöd az éjszakát, nem fizetsz, de a mentességet az interneten igényelned kell. A napok listája a város hivatalos oldalán található.",
+        "A Brenner előtti Lueg-hidat átépítik, várhatóan 2030-ig, és sok napon csak egy sáv járható. Indulás előtt nézd meg az ASFINAG forgalmi naptárát.",
+        "Sok olasz óváros, köztük Veronáé is, kamerákkal figyelt, korlátozott forgalmú övezet (ZTL). Engedély nélkül ne hajts be."
+      ],
+      "faq": [
+        ["Kell matrica a München – Velence útra?", "Igen, az ausztriai autópályákra. A Brenner-autópályán ezen felül külön útdíjat kell fizetni. Olaszországban a fizetőkapuknál, a megtett távolság szerint fizetsz."],
+        ["El lehet kerülni a Brennert?", "Igen, a Felbertauern úton vagy a Tauern-autópályán. Ezek is díjkötelesek, és főleg akkor éri meg őket választani, ha a Brenner bedugult, vagy ha Münchentől keletre indulsz."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlin",
+      "to": "Bécs",
+      "via": "Prága",
+      "title": "Berlin – Prága – Bécs autóval: matricák, költségek és megállók",
+      "intro": "Három főváros egy úton, ráadásnak Drezda és Brünn: a Berlin – Prága – Bécs útvonal Közép-Európa egyik legszebb városnéző körútja. A két matricán kívül nem kell útdíjat fizetni.",
+      "road": "Berlin – Drezda – Ústí nad Labem – Prága – Brünn – Mikulov – Bécs",
+      "tollNotes": [
+        "Csehország és Ausztria: csak matrica kell, ezen az útvonalon nincs további útdíj"
+      ],
+      "stops": [
+        ["Berlin", "Ha reggel 7 előtt elindulsz, a második reggelidet már Drezdában eheted meg."],
+        ["Drezda", "A Frauenkirche, a Zwinger és a Brühl-terasz csak néhány perc sétára van egymástól."],
+        ["Prága", "Kora reggel a Károly híd, aztán a vár, a Malá Strana és egy este Vinohradyban. Megér két éjszakát."],
+        ["Brünn", "A Tugendhat-villa (jóval előre foglalj), a Špilberk vára és rengeteg jó kávézó."],
+        ["Bécs", "Schönbrunn, a Stephansdom, a Hofburg és egy délután egy kávéházban."]
+      ],
+      "days": [
+        ["1. nap: Berlin – Prága", "Ebéd és séta Drezda óvárosában, este érkezés Prágába."],
+        ["2. nap: Prága", "Délelőtt a Károly híd és a vár, délután az Óváros és Josefov."],
+        ["3. nap: Prága – Bécs", "Ebéd Brünnben, késő délutáni érkezés Bécsbe."],
+        ["4–5. nap: Bécs", "Schönbrunn és a belváros, aztán múzeumok, a Naschmarkt és a Práter."],
+        ["6. nap: hazaút", "Nagyjából nyolc óra vezetés. Még egy drezdai éjszakával kényelmesebb."]
+      ],
+      "tips": [
+        "A cseh matrica csak elektronikus. Az edalnice.cz hivatalos oldalon vedd meg; a többi árus felárat számít fel.",
+        "Prágában sok utcában csak a helyi lakók parkolhatnak (kék zónák). Használj metró melletti P+R parkolót.",
+        "Bécsben minden kerületben fizetős és időkorlátos az utcai parkolás. A P+R itt is olcsóbb.",
+        "Csehországban a sofőrökre zéró tolerancia vonatkozik: alkohol után nem vezethetsz."
+      ],
+      "faq": [
+        ["Milyen matrica kell a Berlin – Prága – Bécs útra?", "Kettő: egy cseh és egy osztrák. A németországi autópályák személyautóval díjmentesek. Az aktuális árakat a fenti táblázatban találod."],
+        ["Hány napot szánjak rá?", "Legalább ötöt, de inkább hatot vagy hetet. Így két éjszaka jut Prágára és három Bécsre."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt am Main",
+      "short": "Frankfurt",
+      "to": "Riva del Garda",
+      "toShort": "Garda-tó",
+      "title": "Frankfurt – Garda-tó autóval: útdíj, üzemanyag és megállók",
+      "intro": "Frankfurtból a Garda-tó északi csücskében fekvő Riváig valamivel több mint nyolc óra az út. Gyerekekkel, vagy ha délután indulsz, kényelmesebb megszállni egy éjszakára Tirolban.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – Fern-hágó – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": [
+        "Brenner-autópálya, A13: áthaladásonként 12,50 €, a matricán felül (2026-os ár)",
+        "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €",
+        "Tovább Affiig, ha a déli vagy a keleti partra tartasz: 13,00 € helyett 15,80 €"
+      ],
+      "stops": [
+        ["Frankfurt", "A péntek délutánt kerüld el. Ha hajnali 5 előtt elindulsz, a Fern-hágón általában gond nélkül átjutsz."],
+        ["Ulm", "A Münster 161,5 méteres tornyával és a halásznegyed a Duna partján."],
+        ["Innsbruck", "Az óváros az Aranytetővel. Jó hely, ha útközben megszállnál."],
+        ["Bolzano", "Ebéd az árkádok alatt és a nyaralás első eszpresszója."],
+        ["Riva del Garda", "A tóparti sétány, a szörfösök Torbolénál és a régi Ponale út, ahonnan belátni a tavat."]
+      ],
+      "days": [
+        ["1. nap: Frankfurt – Innsbruck", "Pihenő Ulmban, este séta Innsbruck óvárosában."],
+        ["2. nap: Innsbruck – Riva", "Délelőtt át a Brenneren, ebéd Bolzanóban, délután már a tónál."],
+        ["3–6. nap: Garda-tó", "Malcesine és a Monte Baldo-i felvonó, Limone hajóval, egy nap Veronában és egy nap a strandon."],
+        ["7. nap: hazaút", "Indulj korán, amíg a Brenner még üres. Pihenőkkel együtt nagyjából tíz órával számolj."]
+      ],
+      "tips": [
+        "Az osztrák matrica az Imst vagy Innsbruck környéki autópálya-felhajtótól kell. A Brenner útdíja ezen felül fizetendő.",
+        "Riva, Torbole és Limone felé a Rovereto Sud kijáratnál hajts le, Bardolino, Lazise és Peschiera felé Affinál.",
+        "Ünnepi és szünidei hétvégéken a Fern-hágó gyakran bedugul. München és Kufstein felé kicsit hosszabb az út, de végig autópálya.",
+        "A Brenner előtti Lueg-hidat átépítik, várhatóan 2030-ig, és sok napon csak egy sáv járható. Indulás előtt nézd meg az ASFINAG forgalmi naptárát.",
+        "A tóparti utak nyáron zsúfoltak. Limonéba vagy Malcesinébe hajóval általában nyugodtabb az út."
+      ],
+      "faq": [
+        ["Mennyi az útdíj Frankfurttól a Garda-tóig?", "Riváig irányonként 12,50 €-t fizetsz a Brenneren és 13,00 €-t az A22-esen. Ehhez jön az osztrák matrica, amely 10 napig érvényes, így egy egyhetes nyaralásra oda-vissza elég."],
+        ["Le lehet vezetni egy nap alatt?", "Igen, két sofőrrel és korai indulással. Pihenőkkel és forgalommal együtt tíz-tizenegy órával számolj."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid",
+      "to": "Lisszabon",
+      "title": "Madrid – Lisszabon autóval: útdíj, üzemanyag és megállók",
+      "intro": "Madridból Lisszabonba nagyjából hét óra az út, és megéri autóval menni: Trujillo, Mérida és Évora szinte útba esik. Spanyolországban semmit sem fizetsz, az útdíj csak a portugál határ után kezdődik.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lisszabon",
+      "tollNotes": [
+        "A-5-ös Madridtól Badajozig: díjmentes",
+        "Határ – Lisszabon (A6/A2 és a 25 de Abril híd): odafelé 21,35 €",
+        "Visszafelé 19,10 €: a hídon csak Lisszabon felé kell fizetni"
+      ],
+      "stops": [
+        ["Madrid", "Pénteken és ünnepnapok előtt 14 óra előtt vagy 21 óra után indulj."],
+        ["Trujillo", "A Plaza Mayor, a vár és egy reggeli extremadurai sajtokkal, például Torta del Casarral vagy Ibores sajttal."],
+        ["Mérida", "A római színház, a római híd és a Római Művészet Nemzeti Múzeuma. Félúton tökéletes egy éjszakára."],
+        ["Évora", "A római templom, a Csontkápolna és az alentejói konyha."],
+        ["Lisszabon", "Alfama, Belém, a kilátóteraszok és egy délután Sintrában vagy Cascaisban."]
+      ],
+      "days": [
+        ["1. nap: Madrid – Mérida", "Ebéd és séta Trujillóban. Délután Mérida római színháza."],
+        ["2. nap: Mérida – Lisszabon", "Délelőtt Évora, ebéd Alentejóban, délután érkezés Lisszabonba."],
+        ["3–4. nap: Lisszabon", "Egy nap Alfama, Baixa és Chiado, a másik Belém és Sintra."],
+        ["5. nap: hazaút", "Egyenesen Madridba a portugál A6-oson és a spanyol A-5-ösön, ebéddel Elvasban vagy Badajozban."]
+      ],
+      "tips": [
+        "A portugál A6-oson és A2-esen fizetőkapuk vannak, ahol kártyával vagy készpénzzel is fizethetsz. A zöld Via Verde sávokba ne hajts be megfelelő készülék nélkül.",
+        "Néhány portugál autópályán csak elektronikusan lehet útdíjat fizetni. Ha az országot is bejárnád, nézz utána előre, hogyan fizethetsz külföldi rendszámmal.",
+        "Portugáliában egy órával kevesebb van, mint Spanyolország szárazföldi részén.",
+        "Lisszabon belvárosában szűkek az utcák, és nehéz parkolóhelyet találni. Hagyd az autót egy parkolóházban, és járj metróval vagy villamossal."
+      ],
+      "faq": [
+        ["Mennyi az útdíj Madrid és Lisszabon között?", "Személyautóval odafelé kb. 21 €, visszafelé 19 €, mindez Portugáliában. A spanyol A-5-ös díjmentes."],
+        ["El lehet jutni Lisszabonba útdíj nélkül?", "Igen, de ahhoz nem elég az N4-esen menni Elvastól Estremozon és Montemor-o-Novón át: a 25 de Abril és a Vasco da Gama hídon Lisszabon felé fizetni kell. Ha semmit sem akarsz fizetni, a várostól északra, a Vila Franca de Xira-i hídon kelj át a Tejón. Ez sokkal tovább tart, cserébe Alentejo falvain át vezet az út."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona",
+      "to": "Nizza",
+      "title": "Barcelona – Nizza autóval: útdíj, üzemanyag és megállók",
+      "intro": "Hét óra vezetés a Földközi-tenger mentén, a Costa Bravától a Francia Riviéráig. Katalóniában díjmentes az autópálya, Franciaországban viszont irányonként majdnem 60 € az útdíj, úgyhogy számolj vele a költségvetésben.",
+      "road": "Barcelona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nizza",
+      "tollNotes": [
+        "AP-7-es Barcelonától a határig: 2021 szeptembere óta díjmentes",
+        "Le Perthus – Arles (A9/A54): 31,30 €",
+        "Arles – Aix: 5,20 €; Aix – Nizza (A8): 21,20 €"
+      ],
+      "stops": [
+        ["Barcelona", "Indulj korán: nyári hétvégéken az AP-7-es délelőtt közepére megtelik."],
+        ["Girona", "A zsidónegyed, a katedrális és a színes házak az Onyar folyó fölött."],
+        ["Narbonne", "A Saint-Just-katedrális és a Les Halles vásárcsarnok, ahol ebédelni is érdemes."],
+        ["Aix-en-Provence", "A Cours Mirabeau, a piacok és Cézanne műterme. Nagyon jó választás éjszakára."],
+        ["Nizza", "A Promenade des Anglais, az óváros és a kilátás a Várhegyről."]
+      ],
+      "days": [
+        ["1. nap: Barcelona – Aix-en-Provence", "Kávé Gironában, ebéd Narbonne-ban, éjszaka Aix-ben."],
+        ["2. nap: Aix – Nizza", "Délelőtt az aix-i piac, délután érkezés Nizzába."],
+        ["3–4. nap: Nizza és a Riviéra", "Egy nap a városban, egy másik Èze, Monaco és Villefranche-sur-Mer között, lehetőleg vonattal."],
+        ["5. nap: hazaút", "Nagyjából hét óra vezetés. Ha teheted, tölts el egy éjszakát Arles-ban vagy Montpellier-ben."]
+      ],
+      "tips": [
+        "A francia fizetőkapuknál kártyával is fizethetsz. Kerüld azokat a sávokat, amelyeket csak egy „t” betű jelöl: ezek az elektronikus útdíjfizető készülékkel közlekedőknek vannak fenntartva.",
+        "A francia autópályákon 130 km/h a megengedett sebesség, esőben 110 km/h.",
+        "Több francia város korlátozza a leginkább szennyező autók behajtását. A hivatalos oldalon nézd meg, kell-e neked Crit'Air matrica.",
+        "Nyáron drága a parkolás a Riviérán. A part menti vonat összeköti Nizzát, Monacót és Antibes-ot."
+      ],
+      "faq": [
+        ["Mennyi az útdíj Barcelona és Nizza között?", "Személyautóval irányonként kb. 58 €, teljes egészében Franciaországban."],
+        ["Le lehet vezetni egy nap alatt?", "Igen, pihenők nélkül nagyjából hét óra. De egy Aix-en-Provence-ban vagy Arles-ban töltött éjszakával sokkal szebb az utazás."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid",
+      "to": "Granada",
+      "via": "Sevilla",
+      "title": "Madrid – Sevilla – Granada autóval: 5 napos útvonal, költségek",
+      "intro": "Córdoba, Sevilla és Granada egyetlen úton, egy cent útdíj nélkül. Az útvonal az A-4-esen halad dél felé, az A-92-esen szeli át Andalúziát, és Jaénon át tér vissza Madridba.",
+      "road": "Madrid – Despeñaperros – Córdoba – Sevilla – Antequera – Granada, vissza Jaénon át",
+      "tollNotes": [
+        "A-4-es, A-92-es és A-44-es: díjmentes autópályák"
+      ],
+      "stops": [
+        ["Madrid", "Ha reggel 8 előtt elindulsz, ebédre Córdobában vagy."],
+        ["Córdoba", "A Mezquita, vagyis a mecset-katedrális, a zsidónegyed és egy tál salmorejo. A legfontosabbakra elég három-négy óra."],
+        ["Sevilla", "A Real Alcázar, a Giralda, Triana és a Plaza de España. Legalább két éjszaka."],
+        ["Granada", "Az Alhambra, az Albaicín naplementekor és a tapas, amelyet minden ital mellé adnak."]
+      ],
+      "days": [
+        ["1. nap: Madrid – Córdoba – Sevilla", "Ebéd és városnézés Córdobában. Kora esti érkezés Sevillába."],
+        ["2. nap: Sevilla", "Reggel elsőként az Alcázar, aztán a katedrális és a Giralda. Este Triana."],
+        ["3. nap: Sevilla – Granada", "Megálló Antequerában a dolmenek vagy az El Torcal kedvéért. Késő délután az Albaicín."],
+        ["4. nap: Granada", "Az Alhambra és a Generalife. Délután az arab fürdő vagy a Sacromonte."],
+        ["5. nap: Granada – Madrid", "Nagyjából négy és fél óra vezetés. Ha van időd, tegyél egy kitérőt Úbeda és Baeza felé."]
+      ],
+      "tips": [
+        "Az Alhambrába hetekkel előre vedd meg a jegyet, és csak a hivatalos oldalon: elfogy, főleg tavasszal és ősszel.",
+        "Granada, Córdoba és Sevilla belvárosában kamerákkal figyelt, korlátozott behajtású utcák vannak. Mielőtt behajtasz, kérdezd meg a szállodádat, hogyan közelítheted meg.",
+        "Granadában alacsony kibocsátású övezet is van, éjjel-nappal érvényben. A város hivatalos oldalán nézd meg, behajthatsz-e az autóddal, főleg ha nem spanyol rendszámú.",
+        "Júliusban és augusztusban Córdobában és Sevillában gyakran 40 °C fölé megy a hőmérséklet. A legjobb időszak márciustól májusig és októbertől novemberig tart."
+      ],
+      "faq": [
+        ["Kell útdíjat fizetni Madrid, Sevilla és Granada között?", "Nem. Az egész útvonal díjmentes autópályákon vezet."],
+        ["Hány nap kell hozzá?", "Öt nap alatt kapkodás nélkül megnézheted a legfontosabb látnivalókat. Hét napba Ronda, Cádiz vagy a fehér falvak is beleférnek."]
+      ]
+    }
+  }
+}

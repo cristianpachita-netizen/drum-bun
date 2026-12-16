@@ -1,0 +1,383 @@
+{
+  "ui": {
+    "base": "turais-bhothair",
+    "suffix": "-sa-charr",
+    "locale": "ga-IE",
+    "og": "ga_IE",
+    "by": "sa charr",
+    "all": "Gach bealach",
+    "plan": "Pleanáil turas",
+    "crumb": "Turais bhóthair",
+    "allLink": "Gach turas bóthair sa charr",
+    "heading": "Turais bhóthair atá réidh duit",
+    "indexTitle": "Turais bhóthair san Eoraip: dolaí, costais bhreosla agus stadanna",
+    "indexH1": "Turais bhóthair san Eoraip sa charr",
+    "indexDesc": "Turais bhóthair san Eoraip atá réidh duit: fad, breosla, dolaí, vinéid, stadanna molta agus plean lá ar lá. {list} agus tuilleadh.",
+    "indexLead": "Fad, breosla, dolaí agus vinéid, áiteanna maithe le stopadh agus clár samplach. Roghnaigh bealach nó",
+    "indexLead2": "pleanáil do cheann féin",
+    "oneWay": "peitreal ~{n} € bealach amháin",
+    "foot": "Is pleanálaí taistil ar líne é Drum bun.",
+    "home": "Baile",
+    "terms": "Téarmaí agus príobháideachas",
+    "distance": "Fad",
+    "driving": "Am tiomána",
+    "petrolOne": "Peitreal, bealach amháin",
+    "roundTrip": "Iomlán, anonn agus anall",
+    "cta": "Cruthaigh mo phlean don bhealach seo →",
+    "map": "Léarscáil an bhealaigh",
+    "way": "An bealach:",
+    "gmaps": "Oscail in Google Maps",
+    "costH": "An costas: breosla, dolaí agus vinéid",
+    "th": ["Tír", "km", "Peitreal", "Díosal", "Dolaí agus vinéid"],
+    "total": "Iomlán, bealach amháin",
+    "vigTotal": "vinéid ~{n} € don turas ar fad",
+    "tollsH": "Na dolaí, píosa ar phíosa",
+    "method": "Ríofa do charr a ídíonn {p} l peitril nó {d} l díosail in aghaidh 100 km agus do thuras {days} lá.",
+    "week": "Meánphraghsanna ag na caidéil, seachtain an {w}:",
+    "via": "trí fuel-prices.eu",
+    "checked": "Seiceáladh praghsanna na vinéad ar an {v}. Féach ar an suíomh oifigiúil sula n-íocann tú.",
+    "tollChecked": "Seiceáladh na dolaí do charranna ar an {d}; athraíonn cuid acu de réir an dáta agus an ama.",
+    "free": "saor in aisce",
+    "barrier": "dola de réir faid",
+    "days": "{n} lá",
+    "day": "1 lá",
+    "year": "1 bhliain",
+    "toll": "dolaí ~{n} €",
+    "stops": "Stadanna molta",
+    "leg": "{km} km · ~{h} ón stad roimhe",
+    "start": "Tús",
+    "program": "Clár samplach",
+    "boxH": "Ar mhaith leat plean uair ar uair do do ghrúpa?",
+    "boxP": "Inis dúinn cé mhéad duine fásta agus páiste atá ag taisteal, cén buiséad atá agat agus cén carr atá agat. Gheobhaidh tú stadanna, radharcanna le praghsanna, bialanna, léarscáil agus PDF. Tá an chéad phlean saor in aisce tar éis duit do sheoladh ríomhphoist a dheimhniú.",
+    "boxB": "Pleanáil {a} – {b} →",
+    "tips": "Nithe is fiú a bheith ar eolas agat",
+    "faq": "Ceisteanna coitianta",
+    "others": "Tuilleadh turas bóthair",
+    "qKm": "Cé mhéad ciliméadar atá sa turas {a} – {b}?",
+    "aKm": "Thart ar {km} km ar an mbealach molta, is é sin timpeall {h} tiomána gan sosanna ná moill tráchta.",
+    "qCost": "Cé mhéad a chosnaíonn an turas {a} – {b} sa charr?",
+    "aCost": "Thart ar {n} € anonn agus anall i gcarr peitril a ídíonn {p} l in aghaidh 100 km{x}. Tá an figiúr bunaithe ar na meánphraghsanna oifigiúla do sheachtain an {w}.",
+    "xToll": ", dolaí san áireamh",
+    "xVig": ", vinéid san áireamh",
+    "xBoth": ", vinéid agus dolaí san áireamh",
+    "desc": "{a} – {b} sa charr: {km} km, thart ar {h} tiomána. Costais bhreosla, dolaí agus vinéad, stadanna molta agus plean lá ar lá."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Páras",
+      "to": "Barcelona",
+      "title": "Páras – Barcelona sa charr: dolaí, breosla agus stadanna",
+      "intro": "Tá an bealach ó Pháras go Barcelona trí Clermont-Ferrand agus feadh an A75 go hálainn, agus tá sé níos saoire ná gleann na Róine: níl aon dola ar an A75 ach amháin ag Tarbhealach Millau. Tabhair dhá lá dó, agus caith oíche in Auvergne nó in Aveyron.",
+      "road": "Páras – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barcelona",
+      "tollNotes": [
+        "Páras – Clermont-Ferrand (A10/A71): thart ar 43.40 €",
+        "Tarbhealach Millau (A75): 11.30 €, nó 13.80 € ón 15 Meitheamh go dtí an 15 Meán Fómhair",
+        "Béziers – Le Perthus (A9): thart ar 14.50 €",
+        "An Spáinn: tá an AP-7 saor in aisce idir an teorainn agus Barcelona ó Mheán Fómhair 2021"
+      ],
+      "stops": [
+        ["Páras", "Imigh roimh 7 r.n., nó an tráthnóna roimh ré, chun na scuainí amach as an gcathair a sheachaint."],
+        ["Clermont-Ferrand", "Ardeaglais a tógadh as cloch dhubh laibhe agus, leathuair an chloig uaithi, bolcán Puy de Dôme. Áit mhaith le haghaidh lóin."],
+        ["Millau", "Tá an tarbhealach 343 m ar airde, agus tá radharc breá air ón limistéar scíthe Aire du Viaduc. Oireann an baile go maith don oíche, agus ailt an Tarn buailte leis."],
+        ["Perpignan", "Pálás Ríthe Mhallarca agus lánaí an tseanbhaile. An sos deireanach roimh an teorainn."],
+        ["Barcelona", "An Sagrada Família, Park Güell, an Cheathrú Ghotach agus trá Barceloneta. Cuir ticéid do shaothair Gaudí in áirithe roimh ré."]
+      ],
+      "days": [
+        ["Lá 1: Páras – Millau", "Lón in Clermont-Ferrand, ansin trasna an Massif Central ar an A75. Tráthnóna agus oíche in Millau."],
+        ["Lá 2: Millau – Barcelona", "Sos in Perpignan nó in Collioure, agus Barcelona a bhaint amach san iarnóin."],
+        ["Lá 3 agus 4: Barcelona", "Lá amháin le haghaidh Gaudí, ansin an Cheathrú Ghotach, margadh Boqueria agus Montjuïc."],
+        ["Lá 5 agus 6: an bealach abhaile", "An bóthar céanna, le hoíche in Clermont-Ferrand, nó in Narbonne más mian leat tamall a chaitheamh cois farraige."]
+      ],
+      "tips": [
+        "Tá crios astaíochtaí ísle in Barcelona, i bhfeidhm ón Luan go dtí an Aoine ó 7 r.n. go 8 i.n. Mura bhfuil do charr cláraithe sa Spáinn, ní mór duit é a chlárú ar líne sula dtiomáineann tú ann. Déan é timpeall trí seachtaine roimh an turas, ar shuíomh oifigiúil na cathrach.",
+        "Téann an A75 os cionn 1,000 m. Ón 1 Samhain go dtí an 31 Márta, tá boinn gheimhridh (marc 3PMSF) nó slabhraí éigeantach ar chuid den bhealach. Féach ar réamhaisnéis na haimsire freisin.",
+        "In Barcelona, ná fág aon rud le feiceáil sa charr agus roghnaigh carrchlós dúnta."
+      ],
+      "faq": [
+        ["Cé acu is fearr, dul trí Millau nó trí Lyon?", "Trí Millau, más fearr leat turas níos ciúine agus níos saoire. Trí Lyon, íocann tú dolaí beagnach an bealach ar fad, agus is minic a bhíonn an mótarbhealach an-ghnóthach sa samhradh."],
+        ["An féidir tiomáint ó Pháras go Barcelona in aon lá amháin?", "Is féidir le beirt tiománaithe, ach is ionann é agus beagnach 11 uair an chloig ag an roth gan sos. Tá sé níos sábháilte agus níos taitneamhaí oíche a chaitheamh ar an mbealach."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon",
+      "to": "Flórans",
+      "title": "Lyon – Flórans sa charr: dolaí, tollán Fréjus agus stadanna",
+      "intro": "Tógann sé timpeall 9 n-uaire an chloig tiomáint ó Lyon go Flórans, trasna na nAlp agus feadh chósta na Liogúire. Ní hé an breosla an costas is mó ach na dolaí, mar gheall ar thollán Fréjus, mar sin cuir san áireamh iad.",
+      "road": "Lyon – Chambéry – Modane – tollán Fréjus – Torino – Genova – La Spezia – Lucca – Flórans",
+      "tollNotes": [
+        "Lyon – Chambéry (A43): 13.40 €",
+        "Chambéry – Aiton: thart ar 4.20 €, ansin Aiton – Modane: 10.20 €",
+        "Tollán Fréjus: 55.50 € bealach amháin, 69.20 € ar thicéad fillte atá bailí ar feadh 7 lá",
+        "Bardonecchia – Torino (A32): thart ar 13 €",
+        "Torino – Flórans: thart ar 39.70 €"
+      ],
+      "stops": [
+        ["Lyon", "Ar an Satharn sa gheimhreadh, ná himigh idir 7 agus 11 r.n.: sin an uair a thugann gach duine aghaidh ar na hionaid sciála."],
+        ["Chambéry", "Scairdeán na nEilifintí agus an seanbhaile, le haghaidh caife roimh na sléibhte."],
+        ["Torino", "An Mole Antonelliana, an Músaem Éigipteach agus na caiféanna stairiúla. Áit an-mhaith don oíche."],
+        ["Genova", "An seanchalafort, an t-uisceadán agus pálais Strada Nuova. Blais an focaccia."],
+        ["Flórans", "An Duomo, an Uffizi, an Ponte Vecchio agus an radharc ó Piazzale Michelangelo."]
+      ],
+      "days": [
+        ["Lá 1: Lyon – Torino", "Imigh go déanach ar maidin, téigh trí thollán Fréjus agus bíodh aperitivo agat in Torino."],
+        ["Lá 2: Torino – Flórans", "Lón in Genova, siúlóid ar bhallaí cathrach Lucca, agus Flórans a bhaint amach go luath sa tráthnóna."],
+        ["Lá 3 agus 4: Flórans", "An Uffizi agus an Duomo an chéad lá, ansin ceantar Oltrarno nó turas go Chianti."],
+        ["Lá 5 agus 6: an bealach abhaile", "Feadh an chósta, le hoíche in Genova nó in Torino."]
+      ],
+      "tips": [
+        "Má tá tú ag filleadh laistigh de 7 lá, ceannaigh an ticéad fillte do thollán Fréjus láithreach: níl sé ach 13.70 € níos daoire ná ticéad singil.",
+        "Is crios tráchta srianta (ZTL) faoi cheamaraí é lár Fhlórans. Fág an carr lasmuigh de, nó iarr ar an óstán d’uimhirphláta a chlárú.",
+        "Dúntar tollán Fréjus oícheanta áirithe le haghaidh cothabhála. Féach ar an bhféilire ar sftrf.fr má tá tú le himeacht go déanach."
+      ],
+      "faq": [
+        ["Conas is féidir níos lú dolaí a íoc idir Lyon agus Flórans?", "Is é an ticéad fillte do thollán Fréjus an chéad choigilteas. Sa samhradh, is féidir an tollán a sheachaint saor in aisce trí mhám Mont Cenis, ach tógann sé timpeall uair an chloig níos mó. Bíonn an mám dúnta sa gheimhreadh, ó lár na Samhna go lár na Bealtaine de ghnáth."],
+        ["Fréjus nó Mont Blanc?", "Ó Lyon, tá tollán Fréjus níos dírí. Is fiú tollán Mont Blanc go príomha má tá tú ag imeacht ón nGinéiv nó ó Annecy."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Páras",
+      "to": "Saint-Malo",
+      "title": "Páras – Saint-Malo sa charr: dolaí, stadanna, Mont-Saint-Michel",
+      "intro": "Deireadh seachtaine fada gan stró: Chartres, Rennes, Mont-Saint-Michel agus ansin ballaí Saint-Malo. Tá dea-scéal ann faoi na dolaí: tá na mearbhealaí sa Bhriotáin saor in aisce.",
+      "road": "Páras – Chartres – Le Mans – Laval – Rennes – Saint-Malo, le cor bealaigh go Mont-Saint-Michel",
+      "tollNotes": [
+        "Páras – La Gravelle (A11/A81): 32.30 €",
+        "Ó La Gravelle go Rennes agus Saint-Malo: saor in aisce"
+      ],
+      "stops": [
+        ["Páras", "Ar an Aoine, imigh roimh 3 i.n. nó tar éis 8 i.n."],
+        ["Chartres", "An ardeaglais agus a cuid gloine daite, Láithreán Oidhreachta Domhanda, beagán le cois uair an chloig ó Pháras."],
+        ["Rennes", "Tithe leathadhmaid, Parlaimint na Briotáine agus, maidin Shathairn, margadh Marché des Lices."],
+        ["Mont-Saint-Michel", "Sa Normainn atá sé, ach an-ghar go deo. Tar go moch ar maidin nó go déanach sa lá, nuair a bhíonn na grúpaí imithe."],
+        ["Saint-Malo", "Siúlóid ar na ballaí, na tránna agus na rabhartaí, atá ar na cinn is airde san Eoraip."]
+      ],
+      "days": [
+        ["Lá 1: Páras – Rennes", "Tabhair cuairt ar ardeaglais Chartres, ith lón, agus caith an tráthnóna i lár Rennes."],
+        ["Lá 2: Mont-Saint-Michel agus Saint-Malo", "Mont-Saint-Michel ar maidin, oisrí don lón in Cancale, ansin ar aghaidh go Saint-Malo."],
+        ["Lá 3: an Cósta Smaragaide", "Na ballaí, Dinard, agus ansin Cap Fréhel nó baile meánaoiseach Dinan."],
+        ["Lá 4: an bealach abhaile", "Siúlóid dheireanach ar an trá, ansin díreach ar ais go Páras."]
+      ],
+      "tips": [
+        "Ag Mont-Saint-Michel, caithfidh tú íoc as an bpáirceáil agus tá na carrchlóis timpeall 2.5 km uaidh. Tá an bus tointeála go dtí an Mont saor in aisce.",
+        "Féach ar amanna na taoide sula dtéann tú ann: athraíonn an fharraige an tírdhreach ar fad, agus is í a shocraíonn cathain is féidir siúl go dtí Fort National agus Grand Bé.",
+        "Sa samhradh tá sé beagnach dodhéanta páirceáil laistigh de bhallaí Saint-Malo. Úsáid na carrchlóis lasmuigh."
+      ],
+      "faq": [
+        ["Cé mhéad atá ar an dola idir Páras agus Saint-Malo?", "32.30 € do charr, chomh fada le La Gravelle. As sin amach, tá an bóthar saor in aisce an bealach ar fad go Saint-Malo."],
+        ["An leor dhá oíche?", "Is leor, do Saint-Malo agus an ceantar máguaird. Má tá oíche nó dhó breise agat, lean ar aghaidh go dtí Cósta an Eibhir Bhándeirg."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "München",
+      "to": "An Veinéis",
+      "title": "München – An Veinéis sa charr: dolaí, breosla agus stadanna",
+      "intro": "Trí mhám Brenner, tógann sé timpeall sé huaire go leith an chloig tiomáint ó München go dtí an Veinéis. Má stopann tú in Bolzano agus má chaitheann tú oíche in Verona, is é an t-aistear céad lá na saoire.",
+      "road": "München – Kufstein – Innsbruck – Brenner – Bolzano – Trento – Verona – Padova – An Veinéis",
+      "tollNotes": [
+        "Mótarbhealach Brenner A13: 12.50 € an turas, sa bhreis ar an vinéad (praghas 2026)",
+        "Brenner – Verona (A22): 16.80 €",
+        "Verona – An Veinéis (A4): thart ar 8.70 €"
+      ],
+      "stops": [
+        ["München", "Ar dheireadh seachtaine saoire, déan iarracht imeacht roimh 6 r.n. Ar an Satharn is minic a thosaíonn na scuainí ag Brenner ar maidin."],
+        ["Innsbruck", "An Díon Órga agus an seanbhaile, áit dheas don dara bricfeasta."],
+        ["Bolzano", "Póirsí Via dei Portici, Piazza Walther agus Ötzi, an Fear Oighir, sa mhúsaem seandálaíochta."],
+        ["Verona", "An Arena, Piazza delle Erbe agus gloine Valpolicella tráthnóna. Áit iontach le hoíche a chaitheamh ar an mbealach."],
+        ["An Veinéis", "Cearnóg Naomh Marcas, Pálás an Doge agus Droichead Rialto, móide oileáin Murano agus Burano."]
+      ],
+      "days": [
+        ["Lá 1: München – Verona", "Lón in Bolzano, ar aghaidh go Verona san iarnóin, agus an tráthnóna sa seanbhaile."],
+        ["Lá 2: Verona – An Veinéis", "Verona ar maidin, stad in Padova ar an mbealach, agus an Veinéis a bhaint amach san iarnóin."],
+        ["Lá 3 agus 4: An Veinéis", "Cearnóg Naomh Marcas go moch ar maidin, ansin Dorsoduro agus Cannaregio. Na hoileáin an dara lá."],
+        ["Lá 5: an bealach abhaile", "Díreach ar ais trí Brenner. Má tá an t-am agat, fill trí na Dolaimítí agus Cortina d’Ampezzo."]
+      ],
+      "tips": [
+        "Níl aon charranna sa Veinéis. Páirceáil in Mestre agus faigh an traein nó an tram, nó fág an carr ag Tronchetto nó ag Piazzale Roma.",
+        "Laethanta áirithe, íocann cuairteoirí lae táille iontrála sa Veinéis. Má fhanann tú thar oíche sa Veinéis ní íocann tú, ach ní mór duit an díolúine a iarraidh ar líne. Tá na dátaí ar shuíomh oifigiúil na cathrach.",
+        "Tá droichead Lueg, díreach roimh Brenner, á atógáil, go dtí 2030 is dócha, agus is iomaí lá nach mbíonn ach lána amháin ar oscailt. Féach ar fhéilire tráchta ASFINAG sula n-imíonn tú.",
+        "Is criosanna tráchta srianta (ZTL) faoi cheamaraí iad go leor seanbhailte san Iodáil, Verona san áireamh. Ná tiomáin isteach gan chead."
+      ],
+      "faq": [
+        ["An bhfuil vinéad ag teastáil don turas München – An Veinéis?", "Tá, do na mótarbhealaí san Ostair. Tá dola ar leith ar mhótarbhealach Brenner sa bhreis air sin. San Iodáil íocann tú ag na stáisiúin dola de réir an fhaid a thaistealaíonn tú."],
+        ["An bhfuil bealach ann a sheachnaíonn Brenner?", "Tá, bóthar Felbertauern nó mótarbhealach Tauern. Tá dola orthu sin freisin, agus is fiú iad go príomha nuair a bhíonn plódú ag Brenner nó má tá tú ag imeacht ó áit soir ó München."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Beirlín",
+      "to": "Vín",
+      "via": "Prág",
+      "title": "Beirlín – Prág – Vín sa charr: vinéid, costais agus stadanna",
+      "intro": "Trí phríomhchathair ar aon bhealach amháin, agus Dresden agus Brno leo: tá Beirlín – Prág – Vín ar cheann de na turais chathrach is breátha i Lár na hEorpa. Seachas an dá vinéad, níl aon dola le híoc.",
+      "road": "Beirlín – Dresden – Ústí nad Labem – Prág – Brno – Mikulov – Vín",
+      "tollNotes": [
+        "An tSeicia agus an Ostair: an vinéad amháin, gan aon dola breise ar an mbealach seo"
+      ],
+      "stops": [
+        ["Beirlín", "Imigh roimh 7 r.n. agus beidh tú in Dresden in am don dara bricfeasta."],
+        ["Dresden", "Níl ach cúpla nóiméad siúil idir an Frauenkirche, an Zwinger agus Ardán Brühl."],
+        ["Prág", "Droichead Shéarlais go moch ar maidin, an caisleán, Malá Strana agus tráthnóna in Vinohrady. Is fiú dhá oíche a chaitheamh ann."],
+        ["Brno", "Villa Tugendhat (cuir in áirithe i bhfad roimh ré), Caisleán Špilberk agus neart caiféanna maithe."],
+        ["Vín", "Schönbrunn, Ardeaglais Naomh Stiofán, an Hofburg agus iarnóin i dteach caife."]
+      ],
+      "days": [
+        ["Lá 1: Beirlín – Prág", "Lón agus siúlóid sa seanbhaile in Dresden, agus Prág a bhaint amach tráthnóna."],
+        ["Lá 2: Prág", "Droichead Shéarlais agus an caisleán ar maidin, an Seanbhaile agus Josefov san iarnóin."],
+        ["Lá 3: Prág – Vín", "Lón in Brno, agus Vín a bhaint amach go déanach san iarnóin."],
+        ["Lá 4 agus 5: Vín", "Schönbrunn agus lár na cathrach, ansin músaeim, an Naschmarkt agus an Prater."],
+        ["Lá 6: an bealach abhaile", "Timpeall ocht n-uaire an chloig tiomána. Bíonn sé níos suaimhní má chaitheann tú oíche eile in Dresden."]
+      ],
+      "tips": [
+        "Níl vinéad na Seicia ar fáil ach go digiteach. Ceannaigh ar an suíomh oifigiúil edalnice.cz é; gearrann díoltóirí eile táille bhreise.",
+        "I bPrág, tá go leor sráideanna curtha in áirithe do chónaitheoirí (criosanna gorma). Úsáid carrchlós P+R in aice leis an meitreo.",
+        "I Vín, tá táille agus teorainn ama ar pháirceáil sráide i ngach ceantar. Is é P+R an rogha is saoire anseo freisin.",
+        "Is é nialas an teorainn alcóil do thiománaithe sa tSeicia."
+      ],
+      "faq": [
+        ["Cé na vinéid atá ag teastáil don turas Beirlín – Prág – Vín?", "Dhá cheann: ceann don tSeicia agus ceann don Ostair. Tá na mótarbhealaí sa Ghearmáin saor in aisce do charranna. Tá na praghsanna reatha sa tábla thuas."],
+        ["Cé mhéad lá ba cheart dom a chur ar leataobh?", "Cúig lá ar a laghad, ach b’fhearr sé nó seacht lá. Fágann sé sin dhá oíche i bPrág agus trí oíche i Vín."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt am Main",
+      "short": "Frankfurt",
+      "to": "Riva del Garda",
+      "toShort": "Loch Garda",
+      "title": "Frankfurt – Loch Garda sa charr: dolaí, breosla agus stadanna",
+      "intro": "Tá beagán le cois ocht n-uaire an chloig tiomána ó Frankfurt go Riva, ag an gceann thuaidh de Loch Garda. Má tá páistí leat, nó má imíonn tú san iarnóin, is compordaí oíche a chaitheamh sa Tioróil.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – mám Fern – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": [
+        "Mótarbhealach Brenner A13: 12.50 € an turas, sa bhreis ar an vinéad (praghas 2026)",
+        "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13.00 €",
+        "Ar aghaidh go Affi, don bhruach theas agus don bhruach thoir: 15.80 € in ionad 13.00 €"
+      ],
+      "stops": [
+        ["Frankfurt", "Seachain tráthnóna Aoine. Má imíonn tú roimh 5 r.n., is gnách go dtéann tú thar mhám Fern gan trioblóid."],
+        ["Ulm", "An Münster lena spuaic 161.5 méadar agus Ceathrú na nIascairí ar an Danóib."],
+        ["Innsbruck", "An seanbhaile agus an Díon Órga. Áit mhaith le hoíche a chaitheamh ar an mbealach."],
+        ["Bolzano", "Lón faoi na póirsí agus an chéad espresso den tsaoire."],
+        ["Riva del Garda", "An promanád cois locha, na tonnmharcaigh gaoithe amach ó Torbole agus seanbhóthar Ponale le radhairc ar an loch."]
+      ],
+      "days": [
+        ["Lá 1: Frankfurt – Innsbruck", "Sos in Ulm agus siúlóid tráthnóna trí sheanbhaile Innsbruck."],
+        ["Lá 2: Innsbruck – Riva", "Thar Brenner ar maidin, lón in Bolzano, agus ag an loch faoin iarnóin."],
+        ["Lá 3 go 6: Loch Garda", "Malcesine agus carr cábla Monte Baldo, Limone ar bhád, lá in Verona agus lá ar an trá."],
+        ["Lá 7: an bealach abhaile", "Imigh go luath, fad is atá Brenner fós ciúin. Tógfaidh sé timpeall deich n-uaire an chloig, sosanna san áireamh."]
+      ],
+      "tips": [
+        "Teastaíonn vinéad na hOstaire ón mótarbhealach in aice le Imst nó Innsbruck ar aghaidh. Tá dola Brenner le híoc sa bhreis air.",
+        "Do Riva, Torbole agus Limone tóg an slí amach Rovereto Sud; do Bardolino, Lazise agus Peschiera tóg an slí amach Affi.",
+        "Is minic a bhíonn plódú ar mhám Fern ar dheireadh seachtaine saoire. Tá an bealach trí München agus Kufstein beagán níos faide, ach is mótarbhealach é ar fad.",
+        "Tá droichead Lueg, díreach roimh Brenner, á atógáil, go dtí 2030 is dócha, agus is iomaí lá nach mbíonn ach lána amháin ar oscailt. Féach ar fhéilire tráchta ASFINAG sula n-imíonn tú.",
+        "Bíonn na bóithre cois locha gnóthach sa samhradh. Is suaimhní an bád de ghnáth má tá tú ag dul go Limone nó go Malcesine."
+      ],
+      "faq": [
+        ["Cé mhéad atá ar na dolaí ó Frankfurt go Loch Garda?", "Go Riva íocann tú 12.50 € ag Brenner agus 13.00 € ar an A22 i ngach treo. Cuir leis sin vinéad na hOstaire, atá bailí ar feadh 10 lá, rud is leor do shaoire seachtaine anonn agus anall."],
+        ["An féidir é a thiomáint in aon lá amháin?", "Is féidir, le beirt tiománaithe agus tús luath. Cuir deich nó aon uair déag an chloig san áireamh, idir shosanna agus thrácht."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Maidrid",
+      "to": "Liospóin",
+      "title": "Maidrid – Liospóin sa charr: dolaí, breosla agus stadanna",
+      "intro": "Tá timpeall seacht n-uaire an chloig tiomána ó Mhaidrid go Liospóin, agus is fiú an bóthar a thógáil: tá Trujillo, Mérida agus Évora beagnach ar an mbealach. Ní íocann tú aon rud sa Spáinn; tosaíonn na dolaí nuair a thrasnaíonn tú isteach sa Phortaingéil.",
+      "road": "Maidrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Liospóin",
+      "tollNotes": [
+        "A-5 ó Mhaidrid go Badajoz: saor in aisce",
+        "An teorainn – Liospóin (A6/A2 agus droichead 25 de Abril): 21.35 € ar an mbealach anonn",
+        "Ar an mbealach ar ais, 19.10 €: ní ghearrtar dola ar an droichead ach i dtreo Liospóin"
+      ],
+      "stops": [
+        ["Maidrid", "Ar an Aoine agus roimh laethanta saoire poiblí, imigh roimh 2 i.n. nó tar éis 9 i.n."],
+        ["Trujillo", "An Plaza Mayor, an caisleán agus bricfeasta le cáis ó Extremadura, ar nós Torta del Casar nó Ibores."],
+        ["Mérida", "An amharclann Rómhánach, an droichead Rómhánach agus Músaem Náisiúnta na hEalaíne Rómhánaí. Áit fhoirfe le hoíche a chaitheamh leath slí."],
+        ["Évora", "An teampall Rómhánach, Séipéal na gCnámh agus cócaireacht Alentejo."],
+        ["Liospóin", "Alfama, Belém, na hionaid radhairc agus iarnóin in Sintra nó in Cascais."]
+      ],
+      "days": [
+        ["Lá 1: Maidrid – Mérida", "Lón agus siúlóid in Trujillo. San iarnóin, an amharclann Rómhánach in Mérida."],
+        ["Lá 2: Mérida – Liospóin", "Maidin in Évora, lón in Alentejo agus Liospóin a bhaint amach san iarnóin."],
+        ["Lá 3 agus 4: Liospóin", "Lá amháin le haghaidh Alfama, Baixa agus Chiado; lá eile le haghaidh Belém agus Sintra."],
+        ["Lá 5: an bealach abhaile", "Díreach go Maidrid ar an A6 sa Phortaingéil agus ar an A-5 sa Spáinn, le lón in Elvas nó in Badajoz."]
+      ],
+      "tips": [
+        "Ar an A6 agus ar an A2 sa Phortaingéil tá stáisiúin dola ann inar féidir íoc le cárta nó le hairgead tirim. Ná húsáid na lánaí glasa Via Verde gan gléas comhoiriúnach.",
+        "Níl ach dolaí leictreonacha ar roinnt mótarbhealaí sa Phortaingéil. Má tá sé ar intinn agat an tír a thaisteal, faigh amach roimh ré conas íoc le huimhirphláta eachtrach.",
+        "Bíonn sé uair an chloig níos luaithe sa Phortaingéil ná ar mhórthír na Spáinne.",
+        "Tá na sráideanna i lár Liospóin cúng agus is deacair áit pháirceála a fháil. Fág an carr i gcarrchlós agus téigh thart ar an meitreo nó ar an tram."
+      ],
+      "faq": [
+        ["Cé mhéad atá ar na dolaí ó Mhaidrid go Liospóin?", "Timpeall 21 € ar an mbealach anonn agus 19 € ar an mbealach ar ais do charr, iad ar fad sa Phortaingéil. Tá an A-5 sa Spáinn saor in aisce."],
+        ["An féidir tiomáint go Liospóin gan dolaí a íoc?", "Is féidir, ach ní leor an N4 a thógáil ó Elvas trí Estremoz agus Montemor-o-Novo: gearrtar dola ar dhroichid 25 de Abril agus Vasco da Gama i dtreo Liospóin. Chun gan aon rud a íoc, téigh trasna an Tejo ar dhroichead Vila Franca de Xira, taobh ó thuaidh den chathair. Tógann sé i bhfad níos mó ama, ach tiomáineann tú trí shráidbhailte Alentejo."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona",
+      "to": "Nice",
+      "title": "Barcelona – Nice sa charr: dolaí, breosla agus stadanna",
+      "intro": "Seacht n-uaire an chloig tiomána cois na Meánmhara, ón Costa Brava go Riviéra na Fraince. Tá an mótarbhealach saor in aisce sa Chatalóin, ach sa Fhrainc tagann na dolaí go beagnach 60 € i ngach treo, mar sin cuir i do bhuiséad iad.",
+      "road": "Barcelona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nice",
+      "tollNotes": [
+        "AP-7 ó Barcelona go dtí an teorainn: saor in aisce ó Mheán Fómhair 2021",
+        "Le Perthus – Arles (A9/A54): 31.30 €",
+        "Arles – Aix: 5.20 €; Aix – Nice (A8): 21.20 €"
+      ],
+      "stops": [
+        ["Barcelona", "Imigh go luath: ar dheireadh seachtaine sa samhradh bíonn an AP-7 lán faoi lár na maidine."],
+        ["Girona", "An cheathrú Ghiúdach, an ardeaglais agus na tithe ildaite os cionn abhainn Onyar."],
+        ["Narbonne", "Ardeaglais Saint-Just agus margadh Les Halles, áit iontach le haghaidh lóin."],
+        ["Aix-en-Provence", "An Cours Mirabeau, na margaí agus stiúideo Cézanne. Rogha an-mhaith don oíche."],
+        ["Nice", "Promenade des Anglais, an seanbhaile agus an radharc ó Chnoc an Chaisleáin."]
+      ],
+      "days": [
+        ["Lá 1: Barcelona – Aix-en-Provence", "Caife in Girona, lón in Narbonne agus an oíche in Aix."],
+        ["Lá 2: Aix – Nice", "Maidin ag an margadh in Aix, agus Nice a bhaint amach san iarnóin."],
+        ["Lá 3 agus 4: Nice agus an Riviéra", "Lá amháin sa chathair agus lá eile idir Èze, Monacó agus Villefranche-sur-Mer, ar an traein más féidir."],
+        ["Lá 5: an bealach abhaile", "Timpeall seacht n-uaire an chloig tiomána. Más féidir leat, caith oíche in Arles nó in Montpellier."]
+      ],
+      "tips": [
+        "Is féidir íoc le cárta ag stáisiúin dola na Fraince. Seachain na lánaí nach bhfuil orthu ach an litir “t”: is do chlibeanna leictreonacha dola iad.",
+        "Is é 130 km/h an teorainn luais ar mhótarbhealaí na Fraince, agus 110 km/h nuair a bhíonn sé ag cur báistí.",
+        "Cuireann roinnt cathracha sa Fhrainc srian ar na carranna is mó a thruaillíonn. Féach ar an suíomh oifigiúil an bhfuil an greamán Crit'Air ag teastáil uait.",
+        "Tá páirceáil ar an Riviéra daor sa samhradh. Nascann traein an chósta Nice, Monacó agus Antibes."
+      ],
+      "faq": [
+        ["Cé mhéad atá ar na dolaí ó Barcelona go Nice?", "Timpeall 58 € i ngach treo do charr, é ar fad sa Fhrainc."],
+        ["An féidir é a thiomáint in aon lá amháin?", "Is féidir, tá sé timpeall seacht n-uaire an chloig gan sosanna. Ach bíonn an turas i bhfad níos fearr má chaitheann tú oíche in Aix-en-Provence nó in Arles."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Maidrid",
+      "to": "Granada",
+      "via": "Sevilla",
+      "title": "Maidrid – Sevilla – Granada sa charr: bealach 5 lá agus costais",
+      "intro": "Córdoba, Sevilla agus Granada in aon turas amháin, gan dola ar bith a íoc. Leanann an bealach an A-4 ó dheas, trasnaíonn sé an Andalúis ar an A-92 agus filleann sé ar Mhaidrid trí Jaén.",
+      "road": "Maidrid – Despeñaperros – Córdoba – Sevilla – Antequera – Granada, ar ais trí Jaén",
+      "tollNotes": [
+        "A-4, A-92 agus A-44: mótarbhealaí gan dola"
+      ],
+      "stops": [
+        ["Maidrid", "Imigh roimh 8 r.n. agus bainfidh tú Córdoba amach in am don lón."],
+        ["Córdoba", "An Mosc-Ardeaglais, an cheathrú Ghiúdach agus babhla salmorejo. Is leor trí nó ceithre huaire an chloig do na príomhrudaí."],
+        ["Sevilla", "An Real Alcázar, an Giralda, Triana agus Plaza de España. Dhá oíche ar a laghad."],
+        ["Granada", "An Alhambra, an Albaicín le luí na gréine agus na tapas a thagann le gach deoch."]
+      ],
+      "days": [
+        ["Lá 1: Maidrid – Córdoba – Sevilla", "Lón agus fámaireacht in Córdoba. Sevilla a bhaint amach go luath sa tráthnóna."],
+        ["Lá 2: Sevilla", "An Alcázar an chéad rud ar maidin, ansin an ardeaglais agus an Giralda. Triana tráthnóna."],
+        ["Lá 3: Sevilla – Granada", "Stad in Antequera chun na dolmainí nó El Torcal a fheiceáil. Deireadh na hiarnóna san Albaicín."],
+        ["Lá 4: Granada", "An Alhambra agus an Generalife. San iarnóin, na folcadáin Arabacha nó Sacromonte."],
+        ["Lá 5: Granada – Maidrid", "Timpeall ceithre huaire go leith an chloig tiomána. Má tá an t-am agat, tabhair cor bealaigh go Úbeda agus Baeza."]
+      ],
+      "tips": [
+        "Ceannaigh ticéid don Alhambra seachtainí roimh ré, agus ar an suíomh oifigiúil amháin: díoltar amach iad, go háirithe san earrach agus san fhómhar.",
+        "Tá sráideanna srianta faoi cheamaraí i lár Granada, Córdoba agus Sevilla. Fiafraigh den óstán conas é a bhaint amach sula dtiomáineann tú isteach.",
+        "Tá crios astaíochtaí ísle in Granada freisin, i bhfeidhm de lá is d’oíche. Féach ar shuíomh oifigiúil na cathrach an bhfuil cead isteach ag do charr, go háirithe mura bhfuil sé cláraithe sa Spáinn.",
+        "I mí Iúil agus i mí Lúnasa, is minic a théann an teocht in Córdoba agus in Sevilla os cionn 40 °C. Is iad na hamanna is fearr ná Márta go Bealtaine agus Deireadh Fómhair go Samhain."
+      ],
+      "faq": [
+        ["An bhfuil dolaí idir Maidrid, Sevilla agus Granada?", "Níl. Is ar mhótarbhealaí gan dola atá an bealach ar fad."],
+        ["Cé mhéad lá atá ag teastáil?", "I gcúig lá feicfidh tú na príomhradharcanna gan deifir. Le seacht lá, is féidir Ronda, Cádiz nó na sráidbhailte bána a chur leis."]
+      ]
+    }
+  }
+}

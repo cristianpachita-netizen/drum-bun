@@ -1,0 +1,383 @@
+{
+  "ui": {
+    "base": "trasy-samochodem",
+    "suffix": "-samochodem",
+    "locale": "pl-PL",
+    "og": "pl_PL",
+    "by": "samochodem",
+    "all": "Wszystkie trasy",
+    "plan": "Zaplanuj podróż",
+    "crumb": "Trasy samochodem",
+    "allLink": "Wszystkie trasy samochodem",
+    "heading": "Gotowe trasy samochodem",
+    "indexTitle": "Trasy samochodem po Europie: opłaty, koszt paliwa i postoje",
+    "indexH1": "Samochodem po Europie",
+    "indexDesc": "Gotowe trasy samochodem po Europie: odległość, paliwo, opłaty drogowe, winiety, polecane postoje i plan dzień po dniu. {list} i inne.",
+    "indexLead": "Odległość, paliwo, opłaty drogowe i winiety, dobre miejsca na postój i przykładowy plan podróży. Wybierz trasę albo",
+    "indexLead2": "zaplanuj własną",
+    "oneWay": "benzyna ~{n} € w jedną stronę",
+    "foot": "Drum bun to internetowy planer podróży.",
+    "home": "Strona główna",
+    "terms": "Regulamin i prywatność",
+    "distance": "Odległość",
+    "driving": "Czas jazdy",
+    "petrolOne": "Benzyna, w jedną stronę",
+    "roundTrip": "Razem, w obie strony",
+    "cta": "Przygotuj mój plan tej trasy →",
+    "map": "Mapa trasy",
+    "way": "Przebieg trasy:",
+    "gmaps": "Otwórz w Google Maps",
+    "costH": "Ile to kosztuje: paliwo, opłaty drogowe i winiety",
+    "th": ["Kraj", "km", "Benzyna", "Diesel", "Opłaty drogowe i winiety"],
+    "total": "Razem, w jedną stronę",
+    "vigTotal": "winiety ~{n} € na całą podróż",
+    "tollsH": "Opłaty drogowe odcinek po odcinku",
+    "method": "Wyliczenie dla samochodu, który spala {p} l benzyny lub {d} l oleju napędowego na 100 km, i podróży trwającej {days} dni.",
+    "week": "Średnie ceny na stacjach, tydzień od {w}:",
+    "via": "za pośrednictwem fuel-prices.eu",
+    "checked": "Ceny winiet: stan na {v}. Przed zakupem sprawdź je na oficjalnej stronie.",
+    "tollChecked": "Opłaty drogowe dla samochodów osobowych: stan na {d}. Niektóre zależą od dnia i godziny.",
+    "free": "bez opłat",
+    "barrier": "opłata zależna od odległości",
+    "days": "{n} dni",
+    "day": "1 dzień",
+    "year": "1 rok",
+    "toll": "opłaty drogowe ~{n} €",
+    "stops": "Polecane postoje",
+    "leg": "{km} km · ~{h} od poprzedniego postoju",
+    "start": "Start",
+    "program": "Przykładowy plan podróży",
+    "boxH": "Chcesz mieć plan godzina po godzinie dla swojej grupy?",
+    "boxP": "Podaj liczbę dorosłych i dzieci, budżet i samochód. Dostaniesz postoje, atrakcje z cenami, restauracje, mapę i plik PDF. Pierwszy plan jest darmowy po potwierdzeniu adresu e-mail.",
+    "boxB": "Zaplanuj trasę {a} – {b} →",
+    "tips": "Warto wiedzieć",
+    "faq": "Najczęstsze pytania",
+    "others": "Inne trasy samochodem",
+    "qKm": "Ile kilometrów ma trasa {a} – {b}?",
+    "aKm": "Około {km} km polecaną trasą, czyli mniej więcej {h} jazdy bez postojów i korków.",
+    "qCost": "Ile kosztuje przejazd samochodem na trasie {a} – {b}?",
+    "aCost": "W obie strony około {n} €{x} dla auta na benzynę, które spala {p} l na 100 km. Podstawą są oficjalne średnie ceny paliw z tygodnia od {w}.",
+    "xToll": " (z opłatami drogowymi)",
+    "xVig": " (z winietami)",
+    "xBoth": " (z winietami i opłatami drogowymi)",
+    "desc": "{a} – {b} samochodem: {km} km, około {h} jazdy. Koszt paliwa, opłat drogowych i winiet, polecane postoje i plan dzień po dniu."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Paryż",
+      "to": "Barcelona",
+      "title": "Paryż – Barcelona samochodem: opłaty, paliwo i postoje",
+      "intro": "Trasa z Paryża do Barcelony przez Clermont-Ferrand i autostradę A75 jest malownicza i tańsza niż droga doliną Rodanu: na A75 płaci się tylko za wiadukt Millau. Zaplanuj dwa dni z noclegiem w Owernii albo w departamencie Aveyron.",
+      "road": "Paryż – Orlean – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barcelona",
+      "tollNotes": [
+        "Paryż – Clermont-Ferrand (A10/A71): około 43,40 €",
+        "Wiadukt Millau (A75): 11,30 €, a od 15 czerwca do 15 września 13,80 €",
+        "Béziers – Le Perthus (A9): około 14,50 €",
+        "Hiszpania: AP-7 od granicy do Barcelony jest bezpłatna od września 2021"
+      ],
+      "stops": [
+        ["Paryż", "Wyjedź przed 7 rano albo poprzedniego dnia wieczorem, żeby nie utknąć w korkach na wylotówkach."],
+        ["Clermont-Ferrand", "Katedra z czarnego kamienia wulkanicznego, a pół godziny drogi dalej wulkan Puy de Dôme. Dobre miejsce na obiad."],
+        ["Millau", "Wiadukt sięga 343 m wysokości, a świetny widok na niego masz z parkingu Aire du Viaduc. Samo miasteczko, tuż obok wąwozu rzeki Tarn, dobrze nadaje się na nocleg."],
+        ["Perpignan", "Pałac Królów Majorki i uliczki starego miasta. Ostatni postój przed granicą."],
+        ["Barcelona", "Sagrada Família, Park Güell, Dzielnica Gotycka i plaża Barceloneta. Bilety do obiektów Gaudíego zarezerwuj z wyprzedzeniem."]
+      ],
+      "days": [
+        ["Dzień 1: Paryż – Millau", "Obiad w Clermont-Ferrand, potem autostradą A75 przez Masyw Centralny. Wieczór i nocleg w Millau."],
+        ["Dzień 2: Millau – Barcelona", "Postój w Perpignan albo w Collioure, po południu przyjazd do Barcelony."],
+        ["Dni 3 i 4: Barcelona", "Jeden dzień na Gaudíego, drugi na Dzielnicę Gotycką, targ La Boqueria i wzgórze Montjuïc."],
+        ["Dni 5 i 6: powrót", "Tą samą drogą, z noclegiem w Clermont-Ferrand albo w Narbonne, jeśli chcesz jeszcze pobyć nad morzem."]
+      ],
+      "tips": [
+        "W Barcelonie od poniedziałku do piątku w godzinach 7:00–20:00 obowiązuje strefa niskiej emisji. Auta na zagranicznych numerach trzeba zarejestrować online, zanim się do niej wjedzie. Zrób to około trzech tygodni przed wyjazdem na oficjalnej stronie miasta.",
+        "Autostrada A75 wspina się powyżej 1000 m n.p.m. Od 1 listopada do 31 marca na części trasy obowiązkowe są opony zimowe (symbol 3PMSF) lub łańcuchy. Sprawdź też prognozę pogody.",
+        "W Barcelonie nie zostawiaj niczego na widoku w aucie i wybierz zamknięty parking."
+      ],
+      "faq": [
+        ["Lepiej jechać przez Millau czy przez Lyon?", "Przez Millau, jeśli wolisz spokojniejszą i tańszą drogę. Przez Lyon płaci się prawie na całej trasie, a latem autostrada bywa bardzo zatłoczona."],
+        ["Czy da się przejechać z Paryża do Barcelony w jeden dzień?", "Przy dwóch kierowcach tak, ale to prawie 11 godzin za kółkiem bez postojów. Nocleg po drodze jest bezpieczniejszy i przyjemniejszy."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon",
+      "to": "Florencja",
+      "title": "Lyon – Florencja samochodem: opłaty, tunel Fréjus i postoje",
+      "intro": "Z Lyonu do Florencji jedzie się około 9 godzin, przez Alpy i wzdłuż wybrzeża Ligurii. Najwięcej kosztuje tu nie paliwo, lecz opłaty drogowe, bo w grę wchodzi tunel Fréjus. Uwzględnij je w budżecie.",
+      "road": "Lyon – Chambéry – Modane – tunel Fréjus – Turyn – Genua – La Spezia – Lukka – Florencja",
+      "tollNotes": [
+        "Lyon – Chambéry (A43): 13,40 €",
+        "Chambéry – Aiton: około 4,20 €, potem Aiton – Modane: 10,20 €",
+        "Tunel Fréjus: 55,50 € w jedną stronę, 69,20 € za bilet powrotny ważny 7 dni",
+        "Bardonecchia – Turyn (A32): około 13 €",
+        "Turyn – Florencja: około 39,70 €"
+      ],
+      "stops": [
+        ["Lyon", "W zimowe soboty nie wyjeżdżaj między 7 a 11 rano: wtedy wszyscy ruszają na narty."],
+        ["Chambéry", "Fontanna Słoni i stare miasto. W sam raz na kawę przed wjazdem w góry."],
+        ["Turyn", "Mole Antonelliana, Muzeum Egipskie i zabytkowe kawiarnie. Bardzo dobre miejsce na nocleg."],
+        ["Genua", "Stary port, akwarium i pałace przy Strada Nuova. Koniecznie spróbuj focaccii."],
+        ["Florencja", "Katedra, Galeria Uffizi, Ponte Vecchio i panorama z Piazzale Michelangelo."]
+      ],
+      "days": [
+        ["Dzień 1: Lyon – Turyn", "Wyjazd późnym rankiem, przejazd tunelem Fréjus i aperitivo w Turynie."],
+        ["Dzień 2: Turyn – Florencja", "Obiad w Genui, spacer po murach miejskich Lukki i przyjazd wczesnym wieczorem."],
+        ["Dni 3 i 4: Florencja", "Pierwszego dnia Uffizi i katedra, drugiego dzielnica Oltrarno albo wypad do Chianti."],
+        ["Dni 5 i 6: powrót", "Wzdłuż wybrzeża, z noclegiem w Genui albo w Turynie."]
+      ],
+      "tips": [
+        "Jeśli wracasz w ciągu 7 dni, od razu kup bilet powrotny na tunel Fréjus: kosztuje tylko 13,70 € więcej niż przejazd w jedną stronę.",
+        "Centrum Florencji to strefa ograniczonego ruchu (ZTL) pilnowana przez kamery. Zostaw auto poza nią albo poproś hotel o zgłoszenie numeru rejestracyjnego.",
+        "W niektóre noce tunel Fréjus jest zamykany z powodu prac konserwacyjnych. Przed późnym wyjazdem sprawdź kalendarz na sftrf.fr."
+      ],
+      "faq": [
+        ["Jak obniżyć opłaty na trasie z Lyonu do Florencji?", "Najprościej zaoszczędzisz, kupując bilet powrotny na tunel Fréjus. Latem tunel można ominąć za darmo przez przełęcz Mont Cenis, co zajmuje około godziny dłużej. Zimą przełęcz jest zamknięta, zwykle od połowy listopada do połowy maja."],
+        ["Tunel Fréjus czy Mont Blanc?", "Z Lyonu bliżej jest przez Fréjus. Tunel pod Mont Blanc opłaca się głównie wtedy, gdy ruszasz z Genewy albo Annecy."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Paryż",
+      "to": "Saint-Malo",
+      "title": "Paryż – Saint-Malo samochodem: opłaty, postoje, Mont-Saint-Michel",
+      "intro": "Łatwa trasa na długi weekend: Chartres, Rennes, Mont-Saint-Michel, a na koniec mury obronne Saint-Malo. Dobra wiadomość dla portfela: drogi ekspresowe w Bretanii są bezpłatne.",
+      "road": "Paryż – Chartres – Le Mans – Laval – Rennes – Saint-Malo, ze zjazdem do Mont-Saint-Michel",
+      "tollNotes": [
+        "Paryż – La Gravelle (A11/A81): 32,30 €",
+        "Z La Gravelle do Rennes i Saint-Malo: bez opłat"
+      ],
+      "stops": [
+        ["Paryż", "W piątki wyjedź przed 15:00 albo po 20:00."],
+        ["Chartres", "Katedra ze słynnymi witrażami, wpisana na listę światowego dziedzictwa UNESCO, nieco ponad godzinę od Paryża."],
+        ["Rennes", "Domy z muru pruskiego, Parlament Bretanii, a w sobotnie przedpołudnia targ Marché des Lices."],
+        ["Mont-Saint-Michel", "Leży już w Normandii, ale bardzo blisko. Przyjedź wcześnie rano albo późnym popołudniem, gdy wycieczki już odjadą."],
+        ["Saint-Malo", "Spacer po murach, plaże i wielkie pływy syzygijne, jedne z najwyższych w Europie."]
+      ],
+      "days": [
+        ["Dzień 1: Paryż – Rennes", "Katedra w Chartres, obiad, a wieczorem centrum Rennes."],
+        ["Dzień 2: Mont-Saint-Michel i Saint-Malo", "Rano Mont-Saint-Michel, na obiad ostrygi w Cancale, potem dalej do Saint-Malo."],
+        ["Dzień 3: Szmaragdowe Wybrzeże", "Mury Saint-Malo, Dinard, a potem przylądek Fréhel albo średniowieczne miasteczko Dinan."],
+        ["Dzień 4: powrót", "Ostatni spacer po plaży i prosto do Paryża."]
+      ],
+      "tips": [
+        "Parking przy Mont-Saint-Michel jest płatny i oddalony o około 2,5 km. Autobus wahadłowy pod samo wzgórze jest darmowy.",
+        "Przed wyjazdem sprawdź godziny pływów: morze całkowicie zmienia krajobraz i to od niego zależy, kiedy dojdziesz pieszo do Fort National i na wyspę Grand Bé.",
+        "Latem znalezienie miejsca parkingowego w obrębie murów Saint-Malo jest prawie niemożliwe. Skorzystaj z parkingów na zewnątrz."
+      ],
+      "faq": [
+        ["Ile wynoszą opłaty za autostradę z Paryża do Saint-Malo?", "32,30 € za samochód osobowy na odcinku do La Gravelle. Dalej, aż do Saint-Malo, droga jest bezpłatna."],
+        ["Czy dwa noclegi wystarczą?", "Na Saint-Malo i okolice tak. Jeśli masz jeszcze jeden lub dwa noclegi, jedź dalej na Wybrzeże Różowego Granitu."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "Monachium",
+      "to": "Wenecja",
+      "title": "Monachium – Wenecja samochodem: opłaty, paliwo i postoje",
+      "intro": "Przez przełęcz Brenner jedzie się z Monachium do Wenecji około sześciu i pół godziny. Z postojem w Bolzano i noclegiem w Weronie już sama droga staje się pierwszym dniem urlopu.",
+      "road": "Monachium – Kufstein – Innsbruck – Brenner – Bolzano – Trydent – Werona – Padwa – Wenecja",
+      "tollNotes": [
+        "Autostrada Brenner A13: 12,50 € za przejazd, oprócz winiety (cena na 2026 rok)",
+        "Brenner – Werona (A22): 16,80 €",
+        "Werona – Wenecja (A4): około 8,70 €"
+      ],
+      "stops": [
+        ["Monachium", "W wakacyjne weekendy postaraj się wyjechać przed 6 rano. W soboty korki przed Brennerem często zaczynają się już przed południem."],
+        ["Innsbruck", "Złoty Dach i stare miasto. Dobre miejsce na drugie śniadanie."],
+        ["Bolzano", "Arkady przy Via dei Portici, Piazza Walther i Ötzi, człowiek lodu, w muzeum archeologicznym."],
+        ["Werona", "Arena, Piazza delle Erbe i wieczorem kieliszek Valpolicelli. Idealna na nocleg po drodze."],
+        ["Wenecja", "Plac św. Marka, Pałac Dożów i most Rialto, a do tego wyspy Murano i Burano."]
+      ],
+      "days": [
+        ["Dzień 1: Monachium – Werona", "Obiad w Bolzano, po południu dalej do Werony, wieczór na starym mieście."],
+        ["Dzień 2: Werona – Wenecja", "Przedpołudnie w Weronie, po drodze postój w Padwie, po południu przyjazd do Wenecji."],
+        ["Dni 3 i 4: Wenecja", "Wcześnie rano plac św. Marka, potem dzielnice Dorsoduro i Cannaregio. Drugiego dnia wyspy."],
+        ["Dzień 5: powrót", "Prosto przez Brenner. Jeśli masz czas, wróć przez Dolomity i Cortinę d'Ampezzo."]
+      ],
+      "tips": [
+        "Po Wenecji nie jeździ się samochodem. Zaparkuj w Mestre i dojedź pociągiem lub tramwajem albo zostaw auto na Tronchetto lub przy Piazzale Roma.",
+        "W wybrane dni turyści przyjeżdżający do Wenecji na jeden dzień płacą za wstęp do miasta. Jeśli nocujesz w Wenecji, nie płacisz, ale musisz zgłosić zwolnienie online. Daty znajdziesz na oficjalnej stronie miasta.",
+        "Most Lueg tuż przed przełęczą Brenner jest przebudowywany, prawdopodobnie do 2030 roku, i w wiele dni czynny jest tylko jeden pas ruchu. Przed wyjazdem sprawdź kalendarz ruchu ASFINAG.",
+        "Wiele włoskich starówek, także w Weronie, to strefy ograniczonego ruchu (ZTL) z kamerami. Nie wjeżdżaj tam bez zezwolenia."
+      ],
+      "faq": [
+        ["Czy na trasie Monachium – Wenecja potrzebna jest winieta?", "Tak, na autostrady w Austrii. Za autostradę Brenner płaci się osobno. We Włoszech płacisz na bramkach za przejechany odcinek."],
+        ["Czy można ominąć Brenner?", "Tak, drogą Felbertauern albo autostradą Tauern. Obie również są płatne i opłacają się głównie wtedy, gdy Brenner jest zakorkowany albo gdy startujesz na wschód od Monachium."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlin",
+      "to": "Wiedeń",
+      "via": "Praga",
+      "title": "Berlin – Praga – Wiedeń samochodem: winiety, koszty i postoje",
+      "intro": "Trzy stolice na jednej trasie, a do tego Drezno i Brno: Berlin – Praga – Wiedeń to jedna z najpiękniejszych miejskich podróży po Europie Środkowej. Poza dwiema winietami nie ma tu żadnych opłat drogowych.",
+      "road": "Berlin – Drezno – Uście nad Łabą – Praga – Brno – Mikulov – Wiedeń",
+      "tollNotes": [
+        "Czechy i Austria: tylko winieta, na tej trasie bez dodatkowych opłat"
+      ],
+      "stops": [
+        ["Berlin", "Wyjedź przed 7 rano, a na drugie śniadanie będziesz w Dreźnie."],
+        ["Drezno", "Frauenkirche, Zwinger i Tarasy Brühla dzieli zaledwie kilka minut spaceru."],
+        ["Praga", "Most Karola wczesnym rankiem, zamek na Hradczanach, Malá Strana i wieczór na Vinohradach. Warto zostać na dwie noce."],
+        ["Brno", "Willa Tugendhatów (rezerwuj z dużym wyprzedzeniem), zamek Špilberk i mnóstwo dobrych kawiarni."],
+        ["Wiedeń", "Schönbrunn, katedra św. Szczepana, Hofburg i popołudnie w wiedeńskiej kawiarni."]
+      ],
+      "days": [
+        ["Dzień 1: Berlin – Praga", "Obiad i spacer po starym mieście w Dreźnie, wieczorem przyjazd do Pragi."],
+        ["Dzień 2: Praga", "Rano most Karola i zamek, po południu Stare Miasto i Josefov."],
+        ["Dzień 3: Praga – Wiedeń", "Obiad w Brnie, późnym popołudniem przyjazd do Wiednia."],
+        ["Dni 4 i 5: Wiedeń", "Schönbrunn i centrum, potem muzea, targ Naschmarkt i Prater."],
+        ["Dzień 6: powrót", "Około ośmiu godzin jazdy. Z dodatkowym noclegiem w Dreźnie będzie spokojniej."]
+      ],
+      "tips": [
+        "Czeska winieta jest wyłącznie elektroniczna. Kup ją na oficjalnej stronie edalnice.cz, bo inni sprzedawcy doliczają prowizję.",
+        "W Pradze wiele ulic jest zarezerwowanych dla mieszkańców (strefy niebieskie). Skorzystaj z parkingu P+R przy stacji metra.",
+        "W Wiedniu parkowanie na ulicy jest płatne i ograniczone czasowo we wszystkich dzielnicach. Tu również taniej wychodzi P+R.",
+        "W Czechach kierowców obowiązuje zero promili."
+      ],
+      "faq": [
+        ["Jakie winiety są potrzebne na trasie Berlin – Praga – Wiedeń?", "Dwie: czeska i austriacka. W Niemczech autostrady są dla samochodów osobowych bezpłatne. Aktualne ceny znajdziesz w tabeli powyżej."],
+        ["Ile dni zaplanować?", "Co najmniej pięć, a najlepiej sześć lub siedem. Wtedy wystarczy czasu na dwie noce w Pradze i trzy w Wiedniu."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt nad Menem",
+      "short": "Frankfurt",
+      "to": "Riva del Garda",
+      "toShort": "jezioro Garda",
+      "title": "Frankfurt – jezioro Garda samochodem: opłaty, paliwo i postoje",
+      "intro": "Z Frankfurtu do Rivy na północnym brzegu jeziora Garda jedzie się nieco ponad osiem godzin. Jeśli podróżujesz z dziećmi albo ruszasz po południu, wygodniej będzie przenocować w Tyrolu.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – przełęcz Fern – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": [
+        "Autostrada Brenner A13: 12,50 € za przejazd, oprócz winiety (cena na 2026 rok)",
+        "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €",
+        "Dalej do Affi, na południowy i wschodni brzeg: 15,80 € zamiast 13,00 €"
+      ],
+      "stops": [
+        ["Frankfurt", "Unikaj piątkowych popołudni. Jeśli wyjedziesz przed 5 rano, przełęcz Fern zwykle pokonasz bez problemów."],
+        ["Ulm", "Kościół Ulmer Münster z wieżą o wysokości 161,5 m i Dzielnica Rybaków nad Dunajem."],
+        ["Innsbruck", "Stare miasto ze Złotym Dachem. Dobre miejsce na nocleg po drodze."],
+        ["Bolzano", "Obiad pod arkadami i pierwsze espresso na urlopie."],
+        ["Riva del Garda", "Promenada nad jeziorem, windsurferzy koło Torbole i dawna droga Ponale z widokami na jezioro."]
+      ],
+      "days": [
+        ["Dzień 1: Frankfurt – Innsbruck", "Postój w Ulm i wieczorny spacer po starym mieście w Innsbrucku."],
+        ["Dzień 2: Innsbruck – Riva", "Rano przez Brenner, obiad w Bolzano, po południu już nad jeziorem."],
+        ["Dni 3–6: jezioro Garda", "Malcesine i kolejka na Monte Baldo, rejs do Limone, dzień w Weronie i dzień na plaży."],
+        ["Dzień 7: powrót", "Wyjedź wcześnie, póki na Brennerze jest luźno. Z postojami licz około dziesięciu godzin."]
+      ],
+      "tips": [
+        "Austriacka winieta jest potrzebna od wjazdu na autostradę koło Imst albo Innsbrucka. Do tego dochodzi opłata za Brenner.",
+        "Do Rivy, Torbole i Limone zjedź na węźle Rovereto Sud, a do Bardolino, Lazise i Peschiery na węźle Affi.",
+        "W wakacyjne weekendy na przełęczy Fern często tworzą się korki. Trasa przez Monachium i Kufstein jest trochę dłuższa, ale cały czas prowadzi autostradą.",
+        "Most Lueg tuż przed przełęczą Brenner jest przebudowywany, prawdopodobnie do 2030 roku, i w wiele dni czynny jest tylko jeden pas ruchu. Przed wyjazdem sprawdź kalendarz ruchu ASFINAG.",
+        "Latem na drogach wokół jeziora panuje duży ruch. Do Limone czy Malcesine zwykle przyjemniej popłynąć statkiem."
+      ],
+      "faq": [
+        ["Ile wynoszą opłaty drogowe z Frankfurtu nad jezioro Garda?", "Do Rivy płacisz w każdą stronę 12,50 € za Brenner i 13,00 € za A22. Do tego dochodzi austriacka winieta ważna 10 dni, więc na tygodniowy urlop wystarczy jedna w obie strony."],
+        ["Czy da się przejechać tę trasę w jeden dzień?", "Tak, przy dwóch kierowcach i wczesnym wyjeździe. Z postojami i korkami licz od dziesięciu do jedenastu godzin."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madryt",
+      "to": "Lizbona",
+      "title": "Madryt – Lizbona samochodem: opłaty, paliwo i postoje",
+      "intro": "Z Madrytu do Lizbony jedzie się około siedmiu godzin i warto wybrać się tam autem: Trujillo, Mérida i Évora leżą prawie po drodze. W Hiszpanii nie płacisz nic, opłaty zaczynają się dopiero w Portugalii.",
+      "road": "Madryt – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lizbona",
+      "tollNotes": [
+        "A-5 z Madrytu do Badajoz: bez opłat",
+        "Granica – Lizbona (A6/A2 i most 25 de Abril): 21,35 € w tamtą stronę",
+        "W drodze powrotnej 19,10 €: za most płaci się tylko w kierunku Lizbony"
+      ],
+      "stops": [
+        ["Madryt", "W piątki i przed świętami wyjedź przed 14:00 albo po 21:00."],
+        ["Trujillo", "Plaza Mayor, zamek i śniadanie z serem z Estremadury, na przykład Torta del Casar albo Ibores."],
+        ["Mérida", "Teatr rzymski, most rzymski i Narodowe Muzeum Sztuki Rzymskiej. Idealna na nocleg w połowie drogi."],
+        ["Évora", "Rzymska świątynia, Kaplica Kości i kuchnia regionu Alentejo."],
+        ["Lizbona", "Alfama, Belém, punkty widokowe i popołudnie w Sintrze albo Cascais."]
+      ],
+      "days": [
+        ["Dzień 1: Madryt – Mérida", "Obiad i spacer w Trujillo. Po południu teatr rzymski w Méridzie."],
+        ["Dzień 2: Mérida – Lizbona", "Przedpołudnie w Évorze, obiad w Alentejo i po południu przyjazd do Lizbony."],
+        ["Dni 3 i 4: Lizbona", "Jeden dzień na Alfamę, Baixę i Chiado, drugi na Belém i Sintrę."],
+        ["Dzień 5: powrót", "Prosto do Madrytu portugalską A6 i hiszpańską A-5, z obiadem w Elvas albo Badajoz."]
+      ],
+      "tips": [
+        "Na portugalskich autostradach A6 i A2 są bramki, na których zapłacisz kartą lub gotówką. Nie wjeżdżaj na zielone pasy Via Verde bez odpowiedniego urządzenia w aucie.",
+        "Na niektórych portugalskich autostradach opłaty pobierane są wyłącznie elektronicznie. Jeśli chcesz pojeździć po kraju, sprawdź wcześniej, jak zapłacić za auto na zagranicznych numerach.",
+        "W Portugalii jest o godzinę wcześniej niż w kontynentalnej Hiszpanii.",
+        "Ulice w centrum Lizbony są wąskie i trudno tam zaparkować. Zostaw auto na parkingu i poruszaj się metrem albo tramwajem."
+      ],
+      "faq": [
+        ["Ile wynoszą opłaty drogowe z Madrytu do Lizbony?", "Około 21 € w tamtą stronę i 19 € z powrotem za samochód osobowy, w całości w Portugalii. Hiszpańska A-5 jest bezpłatna."],
+        ["Czy można dojechać do Lizbony bez opłat?", "Tak, ale nie wystarczy wybrać drogi N4 z Elvas przez Estremoz i Montemor-o-Novo: mosty 25 de Abril i Vasco da Gama są płatne w kierunku Lizbony. Żeby nie zapłacić nic, przejedź przez Tag mostem w Vila Franca de Xira, na północ od miasta. Trwa to dużo dłużej, ale po drodze zobaczysz miasteczka Alentejo."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona",
+      "to": "Nicea",
+      "title": "Barcelona – Nicea samochodem: opłaty, paliwo i postoje",
+      "intro": "Siedem godzin jazdy wzdłuż Morza Śródziemnego, z Costa Brava na Lazurowe Wybrzeże. W Katalonii autostrada jest bezpłatna, ale we Francji opłaty sięgają prawie 60 € w każdą stronę, więc uwzględnij je w budżecie.",
+      "road": "Barcelona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nicea",
+      "tollNotes": [
+        "AP-7 z Barcelony do granicy: bez opłat od września 2021",
+        "Le Perthus – Arles (A9/A54): 31,30 €",
+        "Arles – Aix: 5,20 €; Aix – Nicea (A8): 21,20 €"
+      ],
+      "stops": [
+        ["Barcelona", "Wyjedź wcześnie: w letnie weekendy AP-7 zapełnia się już przed południem."],
+        ["Girona", "Dzielnica żydowska, katedra i kolorowe domy nad rzeką Onyar."],
+        ["Narbonne", "Katedra Saint-Just i hala targowa Les Halles, idealna na obiad."],
+        ["Aix-en-Provence", "Cours Mirabeau, targi i pracownia Cézanne'a. Bardzo dobry wybór na nocleg."],
+        ["Nicea", "Promenada Anglików, stare miasto i widok ze Wzgórza Zamkowego."]
+      ],
+      "days": [
+        ["Dzień 1: Barcelona – Aix-en-Provence", "Kawa w Gironie, obiad w Narbonne i nocleg w Aix."],
+        ["Dzień 2: Aix – Nicea", "Przedpołudnie na targu w Aix, po południu przyjazd do Nicei."],
+        ["Dni 3 i 4: Nicea i Lazurowe Wybrzeże", "Jeden dzień w mieście, drugi na trasie Èze – Monako – Villefranche-sur-Mer, najlepiej pociągiem."],
+        ["Dzień 5: powrót", "Około siedmiu godzin jazdy. Jeśli możesz, przenocuj w Arles albo w Montpellier."]
+      ],
+      "tips": [
+        "Na francuskich bramkach zapłacisz kartą. Omijaj pasy oznaczone wyłącznie literą „t”: są przeznaczone dla aut z urządzeniem do opłat elektronicznych.",
+        "Na francuskich autostradach obowiązuje ograniczenie do 130 km/h, a w deszczu do 110 km/h.",
+        "Część francuskich miast ogranicza wjazd najbardziej zanieczyszczających aut. Sprawdź na oficjalnej stronie, czy potrzebujesz naklejki Crit'Air.",
+        "Latem parkowanie na Lazurowym Wybrzeżu jest drogie. Niceę, Monako i Antibes łączy pociąg kursujący wzdłuż wybrzeża."
+      ],
+      "faq": [
+        ["Ile wynoszą opłaty drogowe z Barcelony do Nicei?", "Około 58 € w każdą stronę za samochód osobowy, w całości we Francji."],
+        ["Czy da się przejechać tę trasę w jeden dzień?", "Tak, to około siedmiu godzin bez postojów. Z noclegiem w Aix-en-Provence albo w Arles podróż będzie jednak o wiele przyjemniejsza."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madryt",
+      "to": "Grenada",
+      "via": "Sewilla",
+      "title": "Madryt – Sewilla – Grenada samochodem: trasa na 5 dni i koszty",
+      "intro": "Kordoba, Sewilla i Grenada podczas jednej podróży, bez ani jednej opłaty za autostradę. Trasa prowadzi na południe drogą A-4, przecina Andaluzję drogą A-92 i wraca do Madrytu przez Jaén.",
+      "road": "Madryt – Despeñaperros – Kordoba – Sewilla – Antequera – Grenada, powrót przez Jaén",
+      "tollNotes": [
+        "A-4, A-92 i A-44: autostrady bez opłat"
+      ],
+      "stops": [
+        ["Madryt", "Wyjedź przed 8 rano, a zdążysz do Kordoby na obiad."],
+        ["Kordoba", "Mezquita, czyli meczet-katedra, dzielnica żydowska i miska salmorejo. Na najważniejsze miejsca wystarczą trzy lub cztery godziny."],
+        ["Sewilla", "Alkazar, Giralda, Triana i Plaza de España. Co najmniej dwie noce."],
+        ["Grenada", "Alhambra, Albaicín o zachodzie słońca i tapas podawane do każdego napoju."]
+      ],
+      "days": [
+        ["Dzień 1: Madryt – Kordoba – Sewilla", "Obiad i zwiedzanie Kordoby. Wczesnym wieczorem przyjazd do Sewilli."],
+        ["Dzień 2: Sewilla", "Z samego rana Alkazar, potem katedra i Giralda. Wieczorem Triana."],
+        ["Dzień 3: Sewilla – Grenada", "Postój w Antequerze: dolmeny albo skały El Torcal. Późnym popołudniem Albaicín."],
+        ["Dzień 4: Grenada", "Alhambra i Generalife. Po południu łaźnie arabskie albo Sacromonte."],
+        ["Dzień 5: Grenada – Madryt", "Około czterech i pół godziny jazdy. Jeśli masz czas, zbocz do Úbedy i Baezy."]
+      ],
+      "tips": [
+        "Bilety do Alhambry kup z kilkutygodniowym wyprzedzeniem i tylko na oficjalnej stronie: wyprzedają się, zwłaszcza wiosną i jesienią.",
+        "W centrach Grenady, Kordoby i Sewilli są ulice z ograniczonym wjazdem, pilnowane przez kamery. Zanim wjedziesz, zapytaj hotel, jak do niego dojechać.",
+        "W Grenadzie przez całą dobę obowiązuje też strefa niskiej emisji. Sprawdź na oficjalnej stronie miasta, czy możesz wjechać swoim autem, zwłaszcza jeśli jest zarejestrowane poza Hiszpanią.",
+        "W lipcu i sierpniu temperatura w Kordobie i Sewilli często przekracza 40 °C. Najlepiej jechać od marca do maja albo w październiku i listopadzie."
+      ],
+      "faq": [
+        ["Czy na trasie Madryt – Sewilla – Grenada są płatne autostrady?", "Nie. Cała trasa prowadzi bezpłatnymi autostradami."],
+        ["Ile dni potrzeba?", "W pięć dni zobaczysz najważniejsze miejsca bez pośpiechu. Mając siedem, możesz dodać Rondę, Kadyks albo białe miasteczka Andaluzji."]
+      ]
+    }
+  }
+}

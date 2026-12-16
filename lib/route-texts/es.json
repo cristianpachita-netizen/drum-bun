@@ -1,0 +1,689 @@
+{
+  "ui": {
+    "base": "rutas",
+    "suffix": "-en-coche",
+    "locale": "es-ES",
+    "og": "es_ES",
+    "by": "en coche",
+    "all": "Todas las rutas",
+    "plan": "Planificar un viaje",
+    "crumb": "Rutas en coche",
+    "allLink": "Todas las rutas en coche",
+    "heading": "Rutas en coche ya preparadas",
+    "indexTitle": "Rutas en coche por Europa: peajes, gasolina y paradas",
+    "indexH1": "Rutas en coche por Europa",
+    "indexDesc": "Rutas en coche ya preparadas: distancia, gasolina, peajes, paradas y programa por días. {list} y más.",
+    "indexLead": "La distancia, el precio de la gasolina y los peajes, buenas paradas y un ejemplo de programa. Elige una ruta o",
+    "indexLead2": "planifica la tuya",
+    "oneWay": "gasolina ~{n} € la ida",
+    "foot": "Drum bun es un planificador de viajes en línea.",
+    "home": "Página principal",
+    "terms": "Condiciones y privacidad",
+    "distance": "Distancia",
+    "driving": "Conducción",
+    "petrolOne": "Gasolina, solo ida",
+    "roundTrip": "Total, ida y vuelta",
+    "cta": "Crear mi plan para esta ruta →",
+    "map": "Mapa de la ruta",
+    "way": "Por dónde vas:",
+    "gmaps": "Abrir en Google Maps",
+    "costH": "Cuánto cuesta: gasolina, peajes y viñetas",
+    "th": [
+      "País",
+      "km",
+      "Gasolina",
+      "Diésel",
+      "Peajes y viñetas"
+    ],
+    "total": "Total, solo ida",
+    "vigTotal": "viñetas ~{n} € para todo el viaje",
+    "tollsH": "Los peajes, tramo a tramo",
+    "method": "Cálculo para un turismo que consume {p} l de gasolina o {d} l de diésel cada 100 km y un viaje de {days} días.",
+    "week": "Precios medios en las gasolineras, semana del {w}:",
+    "via": "a través de fuel-prices.eu",
+    "checked": "Viñetas comprobadas el {v}. Comprueba el precio en la web oficial antes de pagar.",
+    "tollChecked": "Peajes para turismos comprobados el {d}; algunos varían según el día y la hora.",
+    "free": "gratis",
+    "barrier": "peaje según la distancia",
+    "days": "{n} días",
+    "day": "1 día",
+    "year": "1 año",
+    "toll": "peajes ~{n} €",
+    "stops": "Paradas recomendadas",
+    "leg": "{km} km · ~{h} desde la parada anterior",
+    "start": "Salida",
+    "program": "Ejemplo de programa por días",
+    "boxH": "¿Quieres un programa hora a hora para tu grupo?",
+    "boxP": "Indica cuántos adultos y niños sois, el presupuesto y el coche. Recibirás paradas, visitas con precios, restaurantes, un mapa y un PDF. El primer plan es gratis en cuanto confirmes tu correo electrónico.",
+    "boxB": "Planificar {a} – {b} →",
+    "tips": "Conviene saber",
+    "faq": "Preguntas frecuentes",
+    "others": "Otras rutas en coche",
+    "qKm": "¿Cuántos kilómetros hay de {a} a {b} en coche?",
+    "aKm": "Unos {km} km por la ruta recomendada, es decir, alrededor de {h} de conducción sin contar paradas ni atascos.",
+    "qCost": "¿Cuánto cuesta ir de {a} a {b} en coche?",
+    "aCost": "Unos {n} € ida y vuelta para un coche de gasolina que consume {p} l cada 100 km{x}. El cálculo usa los precios medios oficiales de la semana del {w}.",
+    "desc": "{a} – {b} en coche: {km} km, unas {h} de conducción. Precio de la gasolina y los peajes, paradas recomendadas y programa por días.",
+    "xToll": ", peajes incluidos",
+    "xVig": ", viñetas incluidas",
+    "xBoth": ", viñetas y peajes incluidos"
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "París",
+      "to": "Barcelona",
+      "title": "París – Barcelona en coche: peajes, gasolina y paradas",
+      "intro": "Por Clermont-Ferrand y la A75, el viaje de París a Barcelona es bonito y sale más barato que por el valle del Ródano: la A75 es gratuita, salvo el viaducto de Millau. Cuenta con dos días y una noche en Auvernia o en Aveyron.",
+      "road": "París – Orleans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpiñán – Le Perthus – Girona – Barcelona",
+      "tollNotes": [
+        "París – Clermont-Ferrand (A10/A71): unos 43,40 €",
+        "Viaducto de Millau (A75): 11,30 €, o 13,80 € del 15 de junio al 15 de septiembre",
+        "Béziers – Le Perthus (A9): unos 14,50 €",
+        "España: la AP-7 es gratuita entre la frontera y Barcelona desde septiembre de 2021"
+      ],
+      "stops": [
+        [
+          "París",
+          "Sal antes de las 7 h, o la noche anterior, para evitar los atascos de salida."
+        ],
+        [
+          "Clermont-Ferrand",
+          "La catedral de piedra volcánica negra y, a media hora, el volcán Puy de Dôme. Buena parada para comer."
+        ],
+        [
+          "Millau",
+          "El viaducto alcanza los 343 m y se ve muy bien desde el mirador del área de descanso Aire du Viaduc. La ciudad es un buen sitio para dormir, al lado de las gargantas del Tarn."
+        ],
+        [
+          "Perpiñán",
+          "El palacio de los Reyes de Mallorca y las callejuelas del casco antiguo. La última pausa antes de la frontera."
+        ],
+        [
+          "Barcelona",
+          "La Sagrada Familia, el Park Güell, el Barrio Gótico y la playa de la Barceloneta. Reserva con antelación las visitas de Gaudí."
+        ]
+      ],
+      "days": [
+        [
+          "Día 1: París – Millau",
+          "Comida en Clermont-Ferrand y travesía del Macizo Central por la A75. Tarde y noche en Millau."
+        ],
+        [
+          "Día 2: Millau – Barcelona",
+          "Pausa en Perpiñán o en Colliure y llegada a Barcelona por la tarde."
+        ],
+        [
+          "Días 3 y 4: Barcelona",
+          "Un día para Gaudí; después, el Barrio Gótico, la Boqueria y Montjuïc."
+        ],
+        [
+          "Días 5 y 6: la vuelta",
+          "Por el mismo camino, con noche en Clermont-Ferrand, o en Narbona si te apetece un rato de mar."
+        ]
+      ],
+      "tips": [
+        "Barcelona tiene una zona de bajas emisiones, activa de lunes a viernes de 7 h a 20 h. Los coches con matrícula extranjera deben registrarse en línea antes de circular por ella. Haz el trámite unas tres semanas antes de salir, en la web oficial de la ciudad.",
+        "La A75 supera los 1000 m de altitud. Del 1 de noviembre al 31 de marzo, en parte del recorrido son obligatorios los neumáticos de invierno (marca 3PMSF) o las cadenas. Mira también el tiempo.",
+        "En Barcelona, no dejes nada a la vista en el coche y elige un aparcamiento cerrado."
+      ],
+      "faq": [
+        [
+          "¿Es mejor ir por Millau o por Lyon?",
+          "Por Millau, si buscas un viaje más tranquilo y barato. Por Lyon pagas peaje casi todo el camino, y en verano la autopista suele ir muy cargada."
+        ],
+        [
+          "¿Se puede ir de París a Barcelona en un solo día?",
+          "Es posible con dos conductores, pero son casi 11 horas al volante sin contar paradas. Hacer noche por el camino es más seguro y más agradable."
+        ]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon",
+      "to": "Florencia",
+      "title": "Lyon – Florencia en coche: peajes, túnel de Fréjus y paradas",
+      "intro": "De Lyon a Florencia hay unas 9 horas de conducción, cruzando los Alpes y siguiendo la costa de Liguria. El mayor gasto no es la gasolina, sino los peajes, por el túnel de Fréjus: tenlos en cuenta en el presupuesto.",
+      "road": "Lyon – Chambéry – Modane – túnel de Fréjus – Turín – Génova – La Spezia – Lucca – Florencia",
+      "tollNotes": [
+        "Lyon – Chambéry (A43): 13,40 €",
+        "Chambéry – Aiton: unos 4,20 €; después, Aiton – Modane: 10,20 €",
+        "Túnel de Fréjus: 55,50 € solo ida, 69,20 € el billete de ida y vuelta, válido 7 días",
+        "Bardonecchia – Turín (A32): unos 13 €",
+        "Turín – Florencia: unos 39,70 €"
+      ],
+      "stops": [
+        [
+          "Lyon",
+          "Los sábados de invierno, evita salir entre las 7 h y las 11 h: es cuando todo el mundo va hacia las estaciones de esquí."
+        ],
+        [
+          "Chambéry",
+          "La fuente de los Elefantes y el casco antiguo, para tomar un café antes de la montaña."
+        ],
+        [
+          "Turín",
+          "La Mole Antonelliana, el Museo Egipcio y los cafés históricos. Muy buen sitio para pasar la noche."
+        ],
+        [
+          "Génova",
+          "El puerto antiguo, el acuario y los palacios de la Strada Nuova. Prueba la focaccia."
+        ],
+        [
+          "Florencia",
+          "El Duomo, los Uffizi, el Ponte Vecchio y las vistas desde el Piazzale Michelangelo."
+        ]
+      ],
+      "days": [
+        [
+          "Día 1: Lyon – Turín",
+          "Salida a última hora de la mañana, paso por el túnel de Fréjus y aperitivo en Turín."
+        ],
+        [
+          "Día 2: Turín – Florencia",
+          "Comida en Génova, paseo por las murallas de Lucca y llegada al final de la tarde."
+        ],
+        [
+          "Días 3 y 4: Florencia",
+          "Los Uffizi y el Duomo el primer día; después, el barrio del Oltrarno o una escapada al Chianti."
+        ],
+        [
+          "Días 5 y 6: la vuelta",
+          "Por la costa, con noche en Génova o en Turín."
+        ]
+      ],
+      "tips": [
+        "Si vuelves en un plazo de 7 días, compra directamente el billete de ida y vuelta del túnel de Fréjus: cuesta solo 13,70 € más que el de ida.",
+        "El centro de Florencia es una zona de tráfico limitado (ZTL) vigilada con cámaras. Deja el coche fuera o pide a tu hotel que registre la matrícula.",
+        "El túnel de Fréjus cierra algunas noches por mantenimiento. Consulta el calendario en sftrf.fr si vas a salir tarde."
+      ],
+      "faq": [
+        [
+          "¿Cómo pagar menos peajes entre Lyon y Florencia?",
+          "El primer ahorro es el billete de ida y vuelta del túnel de Fréjus. En verano, el puerto de Mont Cenis permite evitar el túnel gratis, con alrededor de una hora más de viaje. En invierno está cerrado, por lo general de mediados de noviembre a mediados de mayo."
+        ],
+        [
+          "¿Fréjus o Mont Blanc?",
+          "Desde Lyon, el túnel de Fréjus es más directo. El del Mont Blanc interesa sobre todo si sales de Ginebra o de Annecy."
+        ]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "París",
+      "to": "Saint-Malo",
+      "title": "París – Saint-Malo en coche: peajes y Mont-Saint-Michel",
+      "intro": "Una escapada fácil para un fin de semana largo: Chartres, Rennes, el Mont-Saint-Michel y, al final, las murallas de Saint-Malo. La buena noticia es que las autovías de Bretaña son gratuitas.",
+      "road": "París – Chartres – Le Mans – Laval – Rennes – Saint-Malo, con desvío al Mont-Saint-Michel",
+      "tollNotes": [
+        "París – La Gravelle (A11/A81): 32,30 €",
+        "De La Gravelle a Rennes y Saint-Malo: gratis"
+      ],
+      "stops": [
+        [
+          "París",
+          "Los viernes, sal antes de las 15 h o después de las 20 h."
+        ],
+        [
+          "Chartres",
+          "La catedral y sus vidrieras, Patrimonio de la Humanidad, a poco más de una hora de París."
+        ],
+        [
+          "Rennes",
+          "Las casas de entramado de madera, el Parlamento de Bretaña y, los sábados por la mañana, el mercado de Les Lices."
+        ],
+        [
+          "Mont-Saint-Michel",
+          "Está en Normandía, pero muy cerca. Ve a primera hora o al final del día, cuando los grupos ya se han ido."
+        ],
+        [
+          "Saint-Malo",
+          "El paseo por las murallas, las playas y las mareas vivas, de las más altas de Europa."
+        ]
+      ],
+      "days": [
+        [
+          "Día 1: París – Rennes",
+          "Visita a la catedral de Chartres, comida y noche en el centro de Rennes."
+        ],
+        [
+          "Día 2: Mont-Saint-Michel y Saint-Malo",
+          "El Mont por la mañana, ostras para comer en Cancale y llegada a Saint-Malo."
+        ],
+        [
+          "Día 3: la Costa Esmeralda",
+          "Las murallas, Dinard y, después, el cabo Fréhel o la villa medieval de Dinan."
+        ],
+        [
+          "Día 4: la vuelta",
+          "Un último paseo por la playa y regreso directo a París."
+        ]
+      ],
+      "tips": [
+        "En el Mont-Saint-Michel, el aparcamiento es de pago y está a unos 2,5 km. La lanzadera hasta el Mont es gratuita.",
+        "Consulta el horario de las mareas antes de ir: el mar cambia por completo el paisaje y determina cuándo se puede llegar a pie al Fort National y al Grand Bé.",
+        "En verano es casi imposible aparcar dentro de las murallas de Saint-Malo. Usa los aparcamientos exteriores."
+      ],
+      "faq": [
+        [
+          "¿Cuánto cuesta el peaje entre París y Saint-Malo?",
+          "32,30 € para un turismo, hasta La Gravelle. A partir de ahí, la carretera es gratuita hasta Saint-Malo."
+        ],
+        [
+          "¿Bastan dos noches?",
+          "Sí, para Saint-Malo y sus alrededores. Con una o dos noches más, sigue hasta la Costa de Granito Rosa."
+        ]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "Múnich",
+      "to": "Venecia",
+      "title": "Múnich – Venecia en coche: peajes, gasolina y paradas",
+      "intro": "Por el paso del Brennero, de Múnich a Venecia hay unas seis horas y media de conducción. Con una parada en Bolzano y una noche en Verona, el trayecto se convierte en el primer día de vacaciones.",
+      "road": "Múnich – Kufstein – Innsbruck – Brennero – Bolzano – Trento – Verona – Padua – Venecia",
+      "tollNotes": [
+        "Autopista del Brennero A13: 12,50 € por trayecto, además de la viñeta (tarifa de 2026)",
+        "Brennero – Verona (A22): 16,80 €",
+        "Verona – Venecia (A4): unos 8,70 €"
+      ],
+      "stops": [
+        [
+          "Múnich",
+          "Los fines de semana de vacaciones, intenta salir antes de las 6 h. Los sábados, las colas del Brennero suelen empezar ya por la mañana."
+        ],
+        [
+          "Innsbruck",
+          "El Tejadillo de Oro y el casco antiguo, perfectos para un segundo desayuno."
+        ],
+        [
+          "Bolzano",
+          "Los soportales de Via dei Portici, la Piazza Walther y Ötzi, el hombre de hielo, en el museo arqueológico."
+        ],
+        [
+          "Verona",
+          "La Arena, la Piazza delle Erbe y una copa de Valpolicella por la noche. Ideal para dormir a mitad de camino."
+        ],
+        [
+          "Venecia",
+          "La plaza de San Marcos, el Palacio Ducal y el puente de Rialto, además de las islas de Murano y Burano."
+        ]
+      ],
+      "days": [
+        [
+          "Día 1: Múnich – Verona",
+          "Comida en Bolzano, camino de Verona por la tarde y noche en el casco antiguo."
+        ],
+        [
+          "Día 2: Verona – Venecia",
+          "Mañana en Verona, parada en Padua y llegada a Venecia por la tarde."
+        ],
+        [
+          "Días 3 y 4: Venecia",
+          "La plaza de San Marcos a primera hora; después, Dorsoduro y Cannaregio. El segundo día, las islas."
+        ],
+        [
+          "Día 5: la vuelta",
+          "Directo por el Brennero. Si tienes tiempo, vuelve por los Dolomitas, pasando por Cortina d’Ampezzo."
+        ]
+      ],
+      "tips": [
+        "Por Venecia no circulan coches. Aparca en Mestre y toma el tren o el tranvía, o deja el coche en el Tronchetto o en Piazzale Roma.",
+        "Algunos días, quienes visitan Venecia sin pasar la noche pagan una tasa de acceso. Si duermes en Venecia no pagas, pero tienes que solicitar la exención en línea. Las fechas están en la web oficial de la ciudad.",
+        "El puente de Lueg, justo antes del Brennero, está en reconstrucción, probablemente hasta 2030, y muchos días solo hay un carril abierto. Consulta el calendario de tráfico de ASFINAG antes de salir.",
+        "Muchos cascos antiguos italianos, también el de Verona, son zonas de tráfico limitado (ZTL) con cámaras. No entres sin permiso."
+      ],
+      "faq": [
+        [
+          "¿Hace falta viñeta para ir de Múnich a Venecia?",
+          "Sí, para las autopistas de Austria. La autopista del Brennero tiene además su propio peaje. En Italia se paga en las cabinas, según la distancia."
+        ],
+        [
+          "¿Hay alguna ruta que evite el Brennero?",
+          "Sí, la carretera del Felbertauern o la autopista de los Tauern. Las dos son también de pago y compensan sobre todo cuando hay atascos en el Brennero o si sales desde el este de Múnich."
+        ]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlín",
+      "to": "Viena",
+      "via": "Praga",
+      "title": "Berlín – Praga – Viena en coche: viñetas, coste y paradas",
+      "intro": "Tres capitales en una sola ruta, con Dresde y Brno por el camino: Berlín – Praga – Viena es uno de los mejores viajes urbanos por Europa Central. Aparte de las dos viñetas, no hay peajes.",
+      "road": "Berlín – Dresde – Ústí nad Labem – Praga – Brno – Mikulov – Viena",
+      "tollNotes": [
+        "Chequia y Austria: solo la viñeta, sin peajes adicionales en esta ruta"
+      ],
+      "stops": [
+        [
+          "Berlín",
+          "Sal antes de las 7 h y llegarás a Dresde para un segundo desayuno."
+        ],
+        [
+          "Dresde",
+          "La Frauenkirche, el Zwinger y la terraza de Brühl están a pocos minutos a pie entre sí."
+        ],
+        [
+          "Praga",
+          "El puente de Carlos a primera hora, el castillo, Malá Strana y una noche en Vinohrady. Merece dos noches."
+        ],
+        [
+          "Brno",
+          "La villa Tugendhat (reserva con mucha antelación), el castillo de Špilberk y un montón de buenas cafeterías."
+        ],
+        [
+          "Viena",
+          "Schönbrunn, la catedral de San Esteban, el Hofburg y una tarde en un café vienés."
+        ]
+      ],
+      "days": [
+        [
+          "Día 1: Berlín – Praga",
+          "Comida y paseo por el casco antiguo de Dresde; llegada a Praga por la noche."
+        ],
+        [
+          "Día 2: Praga",
+          "El puente de Carlos y el castillo por la mañana; la Ciudad Vieja y Josefov por la tarde."
+        ],
+        [
+          "Día 3: Praga – Viena",
+          "Comida en Brno y llegada a Viena a última hora de la tarde."
+        ],
+        [
+          "Días 4 y 5: Viena",
+          "Schönbrunn y el centro; después, los museos, el Naschmarkt y el Prater."
+        ],
+        [
+          "Día 6: la vuelta",
+          "Unas ocho horas de conducción. Con otra noche en Dresde, el regreso es más relajado."
+        ]
+      ],
+      "tips": [
+        "La viñeta checa es solo digital. Cómprala en la web oficial, edalnice.cz; otros vendedores cobran un recargo.",
+        "En Praga, muchas calles están reservadas a los residentes (zonas azules). Usa un aparcamiento P+R junto al metro.",
+        "En Viena, aparcar en la calle es de pago y con tiempo limitado en todos los distritos. También aquí el P+R sale más barato.",
+        "En Chequia, la tasa de alcohol permitida al volante es cero."
+      ],
+      "faq": [
+        [
+          "¿Qué viñetas necesito para Berlín – Praga – Viena?",
+          "Dos: una para Chequia y otra para Austria. En Alemania, las autopistas son gratuitas para los turismos. Los precios actuales están en la tabla de arriba."
+        ],
+        [
+          "¿Cuántos días hacen falta?",
+          "Cinco como mínimo; lo ideal son seis o siete. Así te quedan dos noches para Praga y tres para Viena."
+        ]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Fráncfort del Meno",
+      "short": "Fráncfort",
+      "to": "Riva del Garda",
+      "toShort": "Riva (lago de Garda)",
+      "title": "Fráncfort – lago de Garda en coche: peajes, gasolina y paradas",
+      "intro": "De Fráncfort a Riva, en el extremo norte del lago de Garda, hay algo más de ocho horas de conducción. Si viajas con niños o sales por la tarde, lo más cómodo es hacer noche en el Tirol.",
+      "road": "Fráncfort – Wurzburgo – Ulm – Füssen – puerto de Fern – Innsbruck – Brennero – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": [
+        "Autopista del Brennero A13: 12,50 € por trayecto, además de la viñeta (tarifa de 2026)",
+        "Brennero – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €",
+        "Hasta Affi, para las orillas sur y este: 15,80 € en lugar de 13,00 €"
+      ],
+      "stops": [
+        [
+          "Fráncfort",
+          "Evita los viernes por la tarde. Si sales antes de las 5 h, lo normal es pasar el puerto de Fern sin problemas."
+        ],
+        [
+          "Ulm",
+          "La catedral, con su torre de 161,5 metros, y el barrio de los Pescadores, a orillas del Danubio."
+        ],
+        [
+          "Innsbruck",
+          "El casco antiguo, con el Tejadillo de Oro. Buen sitio para dormir a mitad de camino."
+        ],
+        [
+          "Bolzano",
+          "Comida bajo los soportales y el primer espresso de las vacaciones."
+        ],
+        [
+          "Riva del Garda",
+          "El paseo junto al lago, los windsurfistas de Torbole y la antigua carretera del Ponale, con vistas al lago."
+        ]
+      ],
+      "days": [
+        [
+          "Día 1: Fráncfort – Innsbruck",
+          "Pausa en Ulm y, al caer la tarde, paseo por el casco antiguo de Innsbruck."
+        ],
+        [
+          "Día 2: Innsbruck – Riva",
+          "El Brennero por la mañana, comida en Bolzano y llegada al lago por la tarde."
+        ],
+        [
+          "Días 3 a 6: el lago de Garda",
+          "Malcesine y el teleférico del Monte Baldo, Limone en barco, un día en Verona y otro de playa."
+        ],
+        [
+          "Día 7: la vuelta",
+          "Sal temprano, cuando el Brennero todavía está despejado. Calcula unas diez horas con paradas."
+        ]
+      ],
+      "tips": [
+        "La viñeta austriaca hace falta en cuanto entras en la autopista, cerca de Imst o de Innsbruck. El peaje del Brennero se paga aparte.",
+        "Para Riva, Torbole y Limone, toma la salida Rovereto Sud; para Bardolino, Lazise y Peschiera, la salida Affi.",
+        "El puerto de Fern suele estar saturado los fines de semana de vacaciones. La ruta por Múnich y Kufstein es algo más larga, pero va toda por autopista.",
+        "El puente de Lueg, justo antes del Brennero, está en reconstrucción, probablemente hasta 2030, y muchos días solo hay un carril abierto. Consulta el calendario de tráfico de ASFINAG antes de salir.",
+        "En verano, las carreteras que bordean el lago van cargadas. Para ir a Limone o a Malcesine, el barco suele ser más relajado."
+      ],
+      "faq": [
+        [
+          "¿Cuánto cuestan los peajes de Fráncfort al lago de Garda?",
+          "Hasta Riva pagas 12,50 € en el Brennero y 13,00 € en la A22, en cada sentido. Súmale la viñeta austriaca, válida 10 días, suficiente para ir y volver en una semana de vacaciones."
+        ],
+        [
+          "¿Se puede hacer en un solo día?",
+          "Sí, con dos conductores y saliendo temprano. Calcula entre diez y once horas, con paradas y tráfico incluidos."
+        ]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid",
+      "to": "Lisboa",
+      "title": "Madrid – Lisboa en coche: peajes, gasolina y paradas",
+      "intro": "De Madrid a Lisboa hay unas siete horas de conducción, y el camino merece la pena: Trujillo, Mérida y Évora están casi en la ruta. En España no se paga nada; los peajes empiezan al cruzar a Portugal.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lisboa",
+      "tollNotes": [
+        "A-5 de Madrid a Badajoz: gratis",
+        "Frontera – Lisboa (A6/A2 y puente 25 de Abril): 21,35 € a la ida",
+        "A la vuelta, 19,10 €: el puente solo se paga en sentido Lisboa"
+      ],
+      "stops": [
+        [
+          "Madrid",
+          "Los viernes y en vísperas de puente, sal antes de las 14 h o después de las 21 h."
+        ],
+        [
+          "Trujillo",
+          "La plaza Mayor, el castillo y un desayuno con queso extremeño, como la torta del Casar o el de los Ibores."
+        ],
+        [
+          "Mérida",
+          "El teatro romano, el puente y el Museo Nacional de Arte Romano. Perfecta para dormir a mitad de camino."
+        ],
+        [
+          "Évora",
+          "El templo romano, la capilla de los Huesos y la cocina del Alentejo."
+        ],
+        [
+          "Lisboa",
+          "Alfama, Belém, los miradores y una tarde en Sintra o Cascais."
+        ]
+      ],
+      "days": [
+        [
+          "Día 1: Madrid – Mérida",
+          "Comida y paseo por Trujillo. Por la tarde, el teatro romano de Mérida."
+        ],
+        [
+          "Día 2: Mérida – Lisboa",
+          "Mañana en Évora, comida alentejana y llegada a Lisboa por la tarde."
+        ],
+        [
+          "Días 3 y 4: Lisboa",
+          "Un día para Alfama, la Baixa y el Chiado; otro para Belém y Sintra."
+        ],
+        [
+          "Día 5: la vuelta",
+          "Directo a Madrid por la A6 portuguesa y la A-5, con parada para comer en Elvas o Badajoz."
+        ]
+      ],
+      "tips": [
+        "En la A6 y la A2 portuguesas hay cabinas donde puedes pagar con tarjeta o en efectivo. No entres en los carriles verdes de Via Verde si no llevas un dispositivo compatible.",
+        "Algunas autopistas portuguesas solo tienen peaje electrónico. Si vas a moverte por el país, infórmate antes sobre cómo pagar con matrícula española.",
+        "En Portugal es una hora menos que en la España peninsular.",
+        "En el centro de Lisboa, las calles son estrechas y aparcar es difícil. Deja el coche en un aparcamiento y muévete en metro o tranvía."
+      ],
+      "faq": [
+        [
+          "¿Cuánto se paga de peaje de Madrid a Lisboa?",
+          "Unos 21 € a la ida y unos 19 € a la vuelta para un turismo, todo en Portugal. La A-5 española es gratuita."
+        ],
+        [
+          "¿Se puede ir a Lisboa sin pagar peajes?",
+          "Sí, pero no basta con tomar la N4 desde Elvas, por Estremoz y Montemor-o-Novo: los puentes 25 de Abril y Vasco da Gama son de pago en sentido Lisboa. Para no pagar nada hay que cruzar el Tajo por el puente de Vila Franca de Xira, al norte de la ciudad. Tardarás bastante más, pero atravesarás los pueblos del Alentejo."
+        ]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona",
+      "to": "Niza",
+      "title": "Barcelona – Niza en coche: peajes, gasolina y paradas",
+      "intro": "Siete horas de conducción por la costa mediterránea, de la Costa Brava a la Costa Azul. En Cataluña la autopista es gratuita, pero en Francia los peajes suman casi 60 € por trayecto: conviene incluirlos en el presupuesto.",
+      "road": "Barcelona – Girona – La Jonquera – Perpiñán – Narbona – Montpellier – Arlés – Aix-en-Provence – Niza",
+      "tollNotes": [
+        "AP-7 de Barcelona a la frontera: gratis desde septiembre de 2021",
+        "Le Perthus – Arlés (A9/A54): 31,30 €",
+        "Arlés – Aix: 5,20 €; Aix – Niza (A8): 21,20 €"
+      ],
+      "stops": [
+        [
+          "Barcelona",
+          "Sal temprano: los fines de semana de verano, la AP-7 se llena a media mañana."
+        ],
+        [
+          "Girona",
+          "La judería, la catedral y las casas de colores sobre el Onyar."
+        ],
+        [
+          "Narbona",
+          "La catedral de San Justo y el mercado de Les Halles, ideal para comer."
+        ],
+        [
+          "Aix-en-Provence",
+          "El Cours Mirabeau, los mercados y el taller de Cézanne. Muy buena opción para pasar la noche."
+        ],
+        [
+          "Niza",
+          "El Paseo de los Ingleses, el casco antiguo y las vistas desde la colina del Castillo."
+        ]
+      ],
+      "days": [
+        [
+          "Día 1: Barcelona – Aix-en-Provence",
+          "Café en Girona, comida en Narbona y noche en Aix."
+        ],
+        [
+          "Día 2: Aix – Niza",
+          "Mañana de mercado en Aix y llegada a Niza por la tarde."
+        ],
+        [
+          "Días 3 y 4: Niza y la Costa Azul",
+          "Un día en la ciudad y otro entre Èze, Mónaco y Villefranche-sur-Mer, mejor en tren."
+        ],
+        [
+          "Día 5: la vuelta",
+          "Unas siete horas de conducción. Si puedes, haz noche en Arlés o en Montpellier."
+        ]
+      ],
+      "tips": [
+        "En los peajes franceses puedes pagar con tarjeta. Evita los carriles reservados con la letra «t», que son para el telepeaje.",
+        "El límite en las autopistas francesas es de 130 km/h, y de 110 km/h cuando llueve.",
+        "Varias ciudades francesas limitan el acceso a los coches más contaminantes. Consulta en la web oficial si necesitas el distintivo Crit’Air.",
+        "En la Costa Azul, aparcar en verano es caro. El tren de la costa une Niza, Mónaco y Antibes."
+      ],
+      "faq": [
+        [
+          "¿Cuánto cuestan los peajes de Barcelona a Niza?",
+          "Unos 58 € por trayecto para un turismo, todos en Francia."
+        ],
+        [
+          "¿Se puede hacer en un solo día?",
+          "Sí, son unas siete horas sin paradas. Pero con una noche en Aix-en-Provence o Arlés, el viaje gana mucho."
+        ]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid",
+      "to": "Granada",
+      "via": "Sevilla",
+      "title": "Madrid – Sevilla – Granada en coche: ruta de 5 días y coste",
+      "intro": "Córdoba, Sevilla y Granada en un solo viaje, sin pagar ni un peaje. La ruta baja por la A-4, cruza Andalucía por la A-92 y vuelve a Madrid por Jaén.",
+      "road": "Madrid – Despeñaperros – Córdoba – Sevilla – Antequera – Granada, y vuelta por Jaén",
+      "tollNotes": [
+        "A-4, A-92 y A-44: autovías gratuitas"
+      ],
+      "stops": [
+        [
+          "Madrid",
+          "Sal antes de las 8 h y llegarás a Córdoba a la hora de comer."
+        ],
+        [
+          "Córdoba",
+          "La Mezquita-Catedral, la judería y un salmorejo. Tres o cuatro horas dan para lo esencial."
+        ],
+        [
+          "Sevilla",
+          "El Real Alcázar, la Giralda, Triana y la plaza de España. Dos noches como mínimo."
+        ],
+        [
+          "Granada",
+          "La Alhambra, el Albaicín al atardecer y las tapas con cada consumición."
+        ]
+      ],
+      "days": [
+        [
+          "Día 1: Madrid – Córdoba – Sevilla",
+          "Comida y visita en Córdoba. Llegada a Sevilla al final de la tarde."
+        ],
+        [
+          "Día 2: Sevilla",
+          "El Alcázar a primera hora, la catedral y la Giralda. Por la noche, Triana."
+        ],
+        [
+          "Día 3: Sevilla – Granada",
+          "Parada en Antequera para ver los dólmenes o El Torcal. Tarde en el Albaicín."
+        ],
+        [
+          "Día 4: Granada",
+          "La Alhambra y el Generalife. Por la tarde, baños árabes o Sacromonte."
+        ],
+        [
+          "Día 5: Granada – Madrid",
+          "Unas cuatro horas y media de conducción. Con tiempo, desvíate a Úbeda y Baeza."
+        ]
+      ],
+      "tips": [
+        "Compra las entradas de la Alhambra con semanas de antelación y solo en la web oficial: se agotan, sobre todo en primavera y otoño.",
+        "El centro de Granada, el de Córdoba y el de Sevilla tienen calles de acceso restringido con cámaras. Pregunta en el hotel cómo llegar antes de entrar.",
+        "Granada tiene además una zona de bajas emisiones activa las 24 horas: los coches sin etiqueta ambiental de la DGT matriculados fuera de la ciudad no pueden entrar, salvo excepciones.",
+        "En julio y agosto se superan a menudo los 40 °C en Córdoba y Sevilla. Las mejores épocas son de marzo a mayo y de octubre a noviembre."
+      ],
+      "faq": [
+        [
+          "¿Hay peajes entre Madrid, Sevilla y Granada?",
+          "No. Toda la ruta va por autovías gratuitas."
+        ],
+        [
+          "¿Cuántos días hacen falta?",
+          "Cinco días permiten ver lo principal sin prisas. Con siete puedes añadir Ronda, Cádiz o los pueblos blancos."
+        ]
+      ]
+    }
+  }
+}

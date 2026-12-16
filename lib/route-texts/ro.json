@@ -1,0 +1,343 @@
+{
+  "ui": {
+    "base": "trasee",
+    "suffix": "-cu-masina",
+    "locale": "ro-RO",
+    "og": "ro_RO",
+    "by": "cu mașina",
+    "all": "Toate traseele",
+    "plan": "Planifică o călătorie",
+    "crumb": "Trasee cu mașina",
+    "allLink": "Toate traseele cu mașina",
+    "heading": "Trasee cu mașina gata pregătite",
+    "indexTitle": "Trasee cu mașina în Europa: km, cost, taxe și opriri",
+    "indexH1": "Trasee cu mașina în Europa",
+    "indexDesc": "Trasee cu mașina gata pregătite: distanță, carburant, viniete și taxe, opriri și program pe zile. {list} și altele.",
+    "indexLead": "Distanța reală, costul cu carburant și viniete la zi, opriri bune și un exemplu de program. Alege un traseu sau",
+    "indexLead2": "planifică-l pe al tău",
+    "oneWay": "benzină ~{n} € un sens",
+    "foot": "Drum bun este un planificator de călătorii online.",
+    "home": "Pagina principală",
+    "terms": "Termeni și confidențialitate",
+    "distance": "Distanță",
+    "driving": "Condus",
+    "petrolOne": "Benzină, un sens",
+    "roundTrip": "Total dus-întors",
+    "cta": "Fă-mi planul pentru acest traseu →",
+    "map": "Harta traseului",
+    "way": "Pe unde mergi:",
+    "gmaps": "Deschide în Google Maps",
+    "costH": "Cât costă: carburant, viniete și taxe",
+    "th": [
+      "Țara",
+      "km",
+      "Benzină",
+      "Motorină",
+      "Vinietă sau taxă de drum"
+    ],
+    "total": "Total, un sens",
+    "vigTotal": "viniete ~{n} €, pentru tot drumul",
+    "tollsH": "Taxele de autostradă, pe bucăți",
+    "method": "Calcul pentru un autoturism cu consum de {p} l benzină sau {d} l motorină la 100 km și o călătorie de {days} zile.",
+    "week": "Prețuri medii la pompă din săptămâna {w}:",
+    "via": "prin fuel-prices.eu",
+    "checked": "Viniete verificate pe {v}; rovinieta este pentru o mașină Euro 6. Verifică prețul pe site-ul oficial înainte să plătești.",
+    "tollChecked": "Taxe pentru autoturisme verificate pe {d}; unele variază după zi și oră.",
+    "free": "fără taxă",
+    "barrier": "taxă la barieră, după distanță",
+    "days": "{n} zile",
+    "day": "1 zi",
+    "year": "1 an",
+    "toll": "taxe ~{n} €",
+    "stops": "Opriri recomandate",
+    "leg": "{km} km · ~{h} de la oprirea precedentă",
+    "start": "Plecare",
+    "program": "Exemplu de program pe zile",
+    "boxH": "Vrei programul pe ore, pentru grupul tău?",
+    "boxP": "Scrii câți adulți și copii sunteți, bugetul și mașina. Primești opriri, obiective cu prețuri, restaurante, hartă și PDF. Primul plan e gratuit, după ce îți confirmi adresa de email.",
+    "boxB": "Planifică {a} – {b} →",
+    "tips": "Bine de știut",
+    "faq": "Întrebări frecvente",
+    "others": "Alte trasee cu mașina",
+    "qKm": "Câți kilometri sunt între {a} și {b} cu mașina?",
+    "aKm": "Aproximativ {km} km pe traseul recomandat, adică în jur de {h} de condus, fără pauze și trafic.",
+    "qCost": "Cât costă drumul {a} – {b} cu mașina?",
+    "aCost": "Dus-întors, în jur de {n} € pentru o mașină pe benzină care consumă {p} l la 100 km{x}. Calculul folosește prețurile medii oficiale din săptămâna {w}.",
+    "desc": "{a} – {b} cu mașina: {km} km, circa {h} de condus. Cost cu carburant și viniete la zi, opriri recomandate și program pe zile.",
+    "xToll": ", cu taxe de autostradă incluse",
+    "xVig": ", cu viniete incluse",
+    "xBoth": ", cu viniete și taxe de autostradă incluse",
+    "xNone": ", cu viniete incluse, fără taxele plătite la barieră"
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Paris", "to": "Barcelona",
+      "title": "Paris – Barcelona cu mașina: taxe, carburant și opriri",
+      "intro": "Drumul de la Paris la Barcelona prin Clermont-Ferrand și pe A75 e mai frumos și mai ieftin decât cel de pe valea Ronului: pe A75 nu plătești decât viaductul Millau. Fă-l în două zile, cu o noapte în Auvergne sau în Aveyron.",
+      "road": "Paris – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barcelona",
+      "tollNotes": ["Paris – Clermont-Ferrand (A10/A71): în jur de 43,40 €", "Viaductul Millau (A75): 11,30 €, sau 13,80 € între 15 iunie și 15 septembrie", "Béziers – Le Perthus (A9): în jur de 14,50 €", "Spania: AP-7 e gratuită între graniță și Barcelona din septembrie 2021"],
+      "stops": [
+        ["Paris", "Pleacă înainte de ora 7 sau în seara dinainte, ca să scapi de cozile de la ieșirea din oraș."],
+        ["Clermont-Ferrand", "O catedrală din piatră neagră de lavă și, la jumătate de oră, vulcanul Puy de Dôme. Oprire bună pentru prânz."],
+        ["Millau", "Viaductul ajunge la 343 m înălțime și se vede foarte bine din parcarea Aire du Viaduc. Orașul e potrivit pentru noapte, chiar lângă cheile Tarnului."],
+        ["Perpignan", "Palatul Regilor din Mallorca și străduțele din centrul vechi. Ultima pauză înainte de graniță."],
+        ["Barcelona", "Sagrada Família, Parcul Güell, Cartierul Gotic și plaja Barceloneta. Rezervă din timp biletele la obiectivele lui Gaudí."]
+      ],
+      "days": [
+        ["Ziua 1: Paris – Millau", "Prânz la Clermont-Ferrand, apoi traversezi Masivul Central pe A75. Seara și noaptea la Millau."],
+        ["Ziua 2: Millau – Barcelona", "Pauză la Perpignan sau la Collioure, sosire la Barcelona după-amiaza."],
+        ["Zilele 3–4: Barcelona", "O zi pentru Gaudí, apoi Cartierul Gotic, piața Boqueria și Montjuïc."],
+        ["Zilele 5–6: întoarcerea", "Același drum, cu noaptea la Clermont-Ferrand sau la Narbonne, dacă vrei să stai puțin și la mare."]
+      ],
+      "tips": [
+        "Barcelona are o zonă cu emisii reduse, în vigoare de luni până vineri, între orele 7 și 20. Mașinile înmatriculate în străinătate, deci și cele din România, trebuie înregistrate online înainte să intre. Fă asta cu vreo trei săptămâni înainte de plecare, pe site-ul oficial al orașului.",
+        "A75 urcă la peste 1000 m. Între 1 noiembrie și 31 martie, pe o parte din traseu sunt obligatorii anvelopele de iarnă (marcaj 3PMSF) sau lanțurile. Uită-te și la prognoza meteo.",
+        "La Barcelona, nu lăsa nimic la vedere în mașină și alege o parcare închisă."
+      ],
+      "faq": [
+        ["E mai bine prin Millau sau prin Lyon?", "Prin Millau, dacă vrei un drum mai liniștit și mai ieftin. Prin Lyon plătești taxe aproape pe tot parcursul, iar vara autostrada e deseori foarte aglomerată."],
+        ["Se poate face Paris – Barcelona într-o singură zi?", "Se poate cu doi șoferi, dar înseamnă aproape 11 ore la volan, fără pauze. O noapte pe drum e mai sigură și mai plăcută."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon", "to": "Florența",
+      "title": "Lyon – Florența cu mașina: taxe, tunelul Fréjus și opriri",
+      "intro": "De la Lyon la Florența faci în jur de 9 ore de condus, peste Alpi și de-a lungul coastei Liguriei. Cel mai mult nu te costă carburantul, ci taxele de drum, din cauza tunelului Fréjus, așa că pune-le din start în buget.",
+      "road": "Lyon – Chambéry – Modane – tunelul Fréjus – Torino – Genova – La Spezia – Lucca – Florența",
+      "tollNotes": ["Lyon – Chambéry (A43): 13,40 €", "Chambéry – Aiton: în jur de 4,20 €, apoi Aiton – Modane: 10,20 €", "Tunelul Fréjus: 55,50 € un sens, 69,20 € dus-întors, cu bilet valabil 7 zile", "Bardonecchia – Torino (A32): în jur de 13 €", "Torino – Florența: în jur de 39,70 €"],
+      "stops": [
+        ["Lyon", "În sâmbetele de iarnă, evită plecarea între orele 7 și 11: atunci pornește toată lumea spre stațiunile de schi."],
+        ["Chambéry", "Fântâna Elefanților și centrul vechi, pentru o cafea înainte de munte."],
+        ["Torino", "Mole Antonelliana, Muzeul Egiptean și cafenelele istorice. Un loc foarte bun pentru noapte."],
+        ["Genova", "Portul vechi, acvariul și palatele de pe Strada Nuova. Gustă focaccia."],
+        ["Florența", "Domul, Galeria Uffizi, Ponte Vecchio și priveliștea din Piazzale Michelangelo."]
+      ],
+      "days": [
+        ["Ziua 1: Lyon – Torino", "Pleci spre prânz, treci prin tunelul Fréjus și te așteaptă un aperitivo la Torino."],
+        ["Ziua 2: Torino – Florența", "Prânz la Genova, plimbare pe zidurile orașului Lucca, sosire spre seară."],
+        ["Zilele 3–4: Florența", "Galeria Uffizi și Domul în prima zi, apoi cartierul Oltrarno sau o ieșire în Chianti."],
+        ["Zilele 5–6: întoarcerea", "Pe coastă, cu noaptea la Genova sau la Torino."]
+      ],
+      "tips": [
+        "Dacă te întorci în cel mult 7 zile, ia de la început bilet dus-întors pentru tunelul Fréjus: costă doar cu 13,70 € mai mult decât unul dus.",
+        "Centrul Florenței e zonă cu trafic limitat (ZTL), supravegheată cu camere. Lasă mașina în afara ei sau roagă hotelul să-ți înregistreze numărul de înmatriculare.",
+        "Tunelul Fréjus se închide în unele nopți pentru întreținere. Dacă pleci târziu, verifică înainte calendarul pe sftrf.fr."
+      ],
+      "faq": [
+        ["Cum plătești mai puține taxe între Lyon și Florența?", "În primul rând, cu biletul dus-întors pentru tunelul Fréjus. Vara poți ocoli tunelul gratis prin pasul Mont Cenis, cu aproximativ o oră în plus. Iarna e închis, de obicei de la mijlocul lui noiembrie până la mijlocul lui mai."],
+        ["Fréjus sau Mont Blanc?", "Din Lyon, tunelul Fréjus e mai direct. Tunelul Mont Blanc are sens mai ales dacă pleci din Geneva sau din Annecy."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Paris", "to": "Saint-Malo",
+      "title": "Paris – Saint-Malo cu mașina: taxe, opriri și Mont-Saint-Michel",
+      "intro": "Un weekend prelungit ușor de făcut: Chartres, Rennes, Mont-Saint-Michel și apoi zidurile din Saint-Malo. Vestea bună la capitolul taxe: drumurile expres din Bretania sunt gratuite.",
+      "road": "Paris – Chartres – Le Mans – Laval – Rennes – Saint-Malo, cu ocol pe la Mont-Saint-Michel",
+      "tollNotes": ["Paris – La Gravelle (A11/A81): 32,30 €", "De la La Gravelle la Rennes și Saint-Malo: gratuit"],
+      "stops": [
+        ["Paris", "Vinerea, pleacă înainte de ora 15 sau după ora 20."],
+        ["Chartres", "Catedrala și vitraliile ei, în patrimoniul mondial UNESCO, la puțin peste o oră de Paris."],
+        ["Rennes", "Case cu structura de lemn la vedere, Parlamentul Bretaniei și, sâmbătă dimineața, piața Marché des Lices."],
+        ["Mont-Saint-Michel", "E în Normandia, dar foarte aproape. Vino dimineața devreme sau spre seară, după ce pleacă grupurile."],
+        ["Saint-Malo", "Plimbare pe ziduri, plajele și mareele mari, printre cele mai înalte din Europa."]
+      ],
+      "days": [
+        ["Ziua 1: Paris – Rennes", "Vizitezi catedrala din Chartres, iei prânzul, iar seara o petreci în centrul orașului Rennes."],
+        ["Ziua 2: Mont-Saint-Michel și Saint-Malo", "Dimineața la Mont-Saint-Michel, stridii la prânz în Cancale, apoi spre Saint-Malo."],
+        ["Ziua 3: Coasta de Smarald", "Zidurile, Dinard, apoi Cap Fréhel sau orașul medieval Dinan."],
+        ["Ziua 4: întoarcerea", "O ultimă plimbare pe plajă, apoi direct la Paris."]
+      ],
+      "tips": [
+        "La Mont-Saint-Michel, parcarea e cu plată și se află la vreo 2,5 km. Autobuzul până la insulă e gratuit.",
+        "Verifică orele mareelor înainte să mergi: marea schimbă complet peisajul și de ea depinde când poți ajunge pe jos la Fort National și la Grand Bé.",
+        "Vara e aproape imposibil să parchezi între zidurile din Saint-Malo. Folosește parcările din afara lor."
+      ],
+      "faq": [
+        ["Cât e taxa de autostradă între Paris și Saint-Malo?", "32,30 € pentru un autoturism, până la La Gravelle. De acolo, drumul e gratuit până la Saint-Malo."],
+        ["Ajung două nopți?", "Da, pentru Saint-Malo și împrejurimi. Cu încă una sau două nopți, mergi mai departe pe Coasta de Granit Roz."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "München", "to": "Veneția",
+      "title": "München – Veneția cu mașina: taxe, carburant și opriri",
+      "intro": "Peste pasul Brenner, de la München la Veneția sunt în jur de șase ore și jumătate de condus. Cu o oprire la Bolzano și o noapte la Verona, drumul devine prima zi de vacanță.",
+      "road": "München – Kufstein – Innsbruck – Brenner – Bolzano – Trento – Verona – Padova – Veneția",
+      "tollNotes": ["Autostrada Brenner A13: 12,50 € pe trecere, pe lângă vinietă (preț din 2026)", "Brenner – Verona (A22): 16,80 €", "Verona – Veneția (A4): în jur de 8,70 €"],
+      "stops": [
+        ["München", "În weekendurile de vacanță, încearcă să pleci înainte de ora 6. Sâmbăta, la Brenner se face deseori coadă încă de dimineață."],
+        ["Innsbruck", "Acoperișul de Aur și centrul vechi, bune pentru al doilea mic dejun."],
+        ["Bolzano", "Arcadele de pe Via dei Portici, Piazza Walther și Ötzi, omul ghețurilor, la muzeul de arheologie."],
+        ["Verona", "Arena, Piazza delle Erbe și, seara, un pahar de Valpolicella. Ideală pentru o noapte pe drum."],
+        ["Veneția", "Piața San Marco, Palatul Dogilor și podul Rialto, plus insulele Murano și Burano."]
+      ],
+      "days": [
+        ["Ziua 1: München – Verona", "Prânz la Bolzano, după-amiaza drumul spre Verona, seara în centrul vechi."],
+        ["Ziua 2: Verona – Veneția", "Dimineața la Verona, oprire la Padova, sosire la Veneția după-amiaza."],
+        ["Zilele 3–4: Veneția", "Piața San Marco dimineața devreme, apoi Dorsoduro și Cannaregio, iar a doua zi insulele."],
+        ["Ziua 5: întoarcerea", "Direct peste Brenner. Dacă ai timp, întoarce-te prin Dolomiți, pe la Cortina d'Ampezzo."]
+      ],
+      "tips": [
+        "În Veneția nu se circulă cu mașina. Parchează la Mestre și ia trenul sau tramvaiul, ori lasă mașina la Tronchetto sau la Piazzale Roma.",
+        "În unele zile, vizitatorii de o zi plătesc o taxă de acces în Veneția. Dacă dormi în Veneția nu plătești, dar trebuie să ceri scutirea online. Zilele sunt anunțate pe site-ul oficial al orașului.",
+        "Podul Lueg, chiar înainte de Brenner, e în reconstrucție, probabil până în 2030, și în multe zile e deschisă o singură bandă. Verifică înainte de plecare calendarul de trafic ASFINAG.",
+        "Multe centre vechi din Italia, inclusiv cel din Verona, sunt zone cu trafic limitat (ZTL), cu camere. Nu intra fără permis de acces."
+      ],
+      "faq": [
+        ["Ai nevoie de vinietă pentru München – Veneția?", "Da, pentru autostrăzile din Austria. Pentru autostrada Brenner plătești separat încă o taxă. În Italia plătești la barieră, după distanță."],
+        ["Există un drum care ocolește Brennerul?", "Da, drumul Felbertauern sau autostrada Tauern. Și ele sunt cu taxă și merită mai ales când e aglomerat la Brenner sau dacă pleci din estul Münchenului."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlin", "to": "Viena", "via": "Praga",
+      "title": "Berlin – Praga – Viena cu mașina: viniete, cost și opriri",
+      "intro": "Trei capitale pe un singur traseu, plus Dresda și Brno: Berlin – Praga – Viena e unul dintre cele mai frumoase circuite de orașe din Europa Centrală. În afară de cele două viniete, nu ai alte taxe de drum.",
+      "road": "Berlin – Dresda – Ústí nad Labem – Praga – Brno – Mikulov – Viena",
+      "tollNotes": ["Cehia și Austria: doar vinieta, fără alte taxe pe acest traseu"],
+      "stops": [
+        ["Berlin", "Dacă pleci înainte de ora 7, ajungi la Dresda pentru al doilea mic dejun."],
+        ["Dresda", "Frauenkirche, palatul Zwinger și Terasa Brühl sunt la doar câteva minute de mers pe jos."],
+        ["Praga", "Podul Carol dimineața devreme, castelul, Malá Strana și o seară în Vinohrady. Merită două nopți."],
+        ["Brno", "Vila Tugendhat (rezervă cu mult timp înainte), castelul Špilberk și o mulțime de cafenele bune."],
+        ["Viena", "Schönbrunn, Domul Sf. Ștefan, Hofburg și o după-amiază într-o cafenea vieneză."]
+      ],
+      "days": [
+        ["Ziua 1: Berlin – Praga", "Prânz și plimbare prin centrul vechi din Dresda, sosire la Praga seara."],
+        ["Ziua 2: Praga", "Dimineața Podul Carol și castelul, după-amiaza Orașul Vechi și Josefov."],
+        ["Ziua 3: Praga – Viena", "Prânz la Brno, sosire la Viena spre seară."],
+        ["Zilele 4–5: Viena", "Schönbrunn și centrul, apoi muzee, Naschmarkt și Prater."],
+        ["Ziua 6: întoarcerea", "În jur de opt ore de condus. Cu încă o noapte la Dresda, drumul e mai relaxat."]
+      ],
+      "tips": [
+        "Vinieta cehă e doar digitală. Cumpăr-o de pe site-ul oficial edalnice.cz; alți vânzători cer bani în plus.",
+        "La Praga, multe străzi sunt rezervate riveranilor (zonele albastre). Folosește o parcare P+R de lângă metrou.",
+        "La Viena, parcarea pe stradă e cu plată și limitată ca timp în toate sectoarele. Și aici, P+R iese mai ieftin.",
+        "În Cehia, alcoolemia permisă la volan e zero."
+      ],
+      "faq": [
+        ["Ce viniete îți trebuie pentru Berlin – Praga – Viena?", "Două: una pentru Cehia și una pentru Austria. În Germania, autostrăzile sunt gratuite pentru autoturisme. Prețurile de azi sunt în tabelul de mai sus."],
+        ["Câte zile îți trebuie?", "Cel puțin cinci, ideal șase sau șapte. Așa îți rămân două nopți la Praga și trei la Viena."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt am Main", "short": "Frankfurt", "to": "Riva del Garda", "toShort": "Lacul Garda",
+      "title": "Frankfurt – Lacul Garda cu mașina: taxe, carburant și opriri",
+      "intro": "De la Frankfurt până la Riva, în capătul nordic al Lacului Garda, sunt puțin peste opt ore de condus. Cu copii sau dacă pleci după-amiaza, e mai comod să dormi o noapte în Tirol.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – pasul Fern – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": ["Autostrada Brenner A13: 12,50 € pe trecere, pe lângă vinietă (preț din 2026)", "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €", "Până la Affi, pentru malurile de sud și de est: 15,80 € în loc de 13,00 €"],
+      "stops": [
+        ["Frankfurt", "Evită vinerea după-amiaza. Dacă pleci înainte de ora 5, treci de obicei fără probleme de pasul Fern."],
+        ["Ulm", "Domul cu turla de 161,5 metri și Cartierul Pescarilor, pe malul Dunării."],
+        ["Innsbruck", "Centrul vechi, cu Acoperișul de Aur. Un loc bun pentru o noapte pe drum."],
+        ["Bolzano", "Prânz sub arcade și primul espresso din vacanță."],
+        ["Riva del Garda", "Promenada de pe malul lacului, windsurferii din dreptul localității Torbole și vechiul drum Ponale, cu priveliște spre lac."]
+      ],
+      "days": [
+        ["Ziua 1: Frankfurt – Innsbruck", "Pauză la Ulm, iar seara plimbare prin centrul vechi din Innsbruck."],
+        ["Ziua 2: Innsbruck – Riva", "Dimineața peste Brenner, prânz la Bolzano, după-amiaza ești la lac."],
+        ["Zilele 3–6: Lacul Garda", "Malcesine și telecabina de pe Monte Baldo, Limone cu vaporul, o zi la Verona și una la plajă."],
+        ["Ziua 7: întoarcerea", "Pleacă devreme, cât e încă liber la Brenner. Socotește vreo zece ore, cu tot cu pauze."]
+      ],
+      "tips": [
+        "Vinieta austriacă îți trebuie de când intri pe autostradă, lângă Imst sau Innsbruck. Taxa de la Brenner se plătește separat.",
+        "Pentru Riva, Torbole și Limone ieși la Rovereto Sud; pentru Bardolino, Lazise și Peschiera, la Affi.",
+        "Pasul Fern e deseori aglomerat în weekendurile de vacanță. Drumul prin München și Kufstein e puțin mai lung, dar numai pe autostradă.",
+        "Podul Lueg, chiar înainte de Brenner, e în reconstrucție, probabil până în 2030, și în multe zile e deschisă o singură bandă. Verifică înainte de plecare calendarul de trafic ASFINAG.",
+        "Vara, drumurile de pe malul lacului sunt aglomerate. Spre Limone sau Malcesine, cu vaporul e de obicei mai relaxant."
+      ],
+      "faq": [
+        ["Cât sunt taxele de la Frankfurt la Lacul Garda?", "Până la Riva plătești 12,50 € la Brenner și 13,00 € pe A22, pe fiecare sens. Se adaugă vinieta austriacă, valabilă 10 zile, suficient pentru o săptămână de vacanță, dus-întors."],
+        ["Se poate face într-o singură zi?", "Da, cu doi șoferi și plecare devreme. Socotește zece-unsprezece ore, cu pauze și trafic."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid", "to": "Lisabona",
+      "title": "Madrid – Lisabona cu mașina: taxe, carburant și opriri",
+      "intro": "De la Madrid la Lisabona sunt în jur de șapte ore de condus, iar drumul merită: Trujillo, Mérida și Évora îți ies aproape în cale. În Spania nu plătești nimic; taxele încep după ce intri în Portugalia.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lisabona",
+      "tollNotes": ["A-5 de la Madrid la Badajoz: gratuită", "Graniță – Lisabona (A6/A2 și podul 25 de Abril): 21,35 € la dus", "La întors, 19,10 €: podul se plătește doar spre Lisabona"],
+      "stops": [
+        ["Madrid", "Vinerea și în ajunul sărbătorilor legale, pleacă înainte de ora 14 sau după ora 21."],
+        ["Trujillo", "Plaza Mayor, castelul și un mic dejun cu brânză din Extremadura, de exemplu Torta del Casar sau Ibores."],
+        ["Mérida", "Teatrul roman, podul roman și Muzeul Național de Artă Romană. Perfectă pentru noapte, la jumătatea drumului."],
+        ["Évora", "Templul roman, Capela Oaselor și bucătăria din Alentejo."],
+        ["Lisabona", "Alfama, Belém, punctele de belvedere și o după-amiază la Sintra sau la Cascais."]
+      ],
+      "days": [
+        ["Ziua 1: Madrid – Mérida", "Prânz și plimbare la Trujillo. După-amiaza, teatrul roman din Mérida."],
+        ["Ziua 2: Mérida – Lisabona", "Dimineața la Évora, prânz în Alentejo, sosire la Lisabona după-amiaza."],
+        ["Zilele 3–4: Lisabona", "O zi pentru Alfama, Baixa și Chiado, alta pentru Belém și Sintra."],
+        ["Ziua 5: întoarcerea", "Direct la Madrid, pe A6 în Portugalia și pe A-5 în Spania, cu prânzul la Elvas sau la Badajoz."]
+      ],
+      "tips": [
+        "Pe autostrăzile portugheze A6 și A2 sunt bariere unde poți plăti cu cardul sau cu numerar. Nu intra pe benzile verzi Via Verde fără un dispozitiv compatibil.",
+        "Pe unele autostrăzi din Portugalia, taxa se ia doar electronic. Dacă vrei să te plimbi prin țară, află dinainte cum plătești cu numere străine.",
+        "În Portugalia e cu o oră mai devreme decât în Spania continentală.",
+        "În centrul Lisabonei, străzile sunt înguste și locurile de parcare, greu de găsit. Lasă mașina într-o parcare și mergi cu metroul sau cu tramvaiul."
+      ],
+      "faq": [
+        ["Cât sunt taxele de la Madrid la Lisabona?", "În jur de 21 € la dus și 19 € la întors pentru un autoturism, toate în Portugalia. În Spania, A-5 e gratuită."],
+        ["Poți ajunge la Lisabona fără să plătești taxe?", "Da, dar nu ajunge să mergi pe N4 din Elvas, prin Estremoz și Montemor-o-Novo: podurile 25 de Abril și Vasco da Gama sunt cu taxă spre Lisabona. Ca să nu plătești nimic, treci fluviul Tajo pe podul de la Vila Franca de Xira, la nord de oraș. Durează mult mai mult, dar mergi prin satele din Alentejo."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona", "to": "Nisa",
+      "title": "Barcelona – Nisa cu mașina: taxe, carburant și opriri",
+      "intro": "Șapte ore de condus de-a lungul Mediteranei, din Costa Brava până pe Coasta de Azur. În Catalonia autostrada e gratuită, dar în Franța taxele ajung la aproape 60 € pe sens, așa că pune-le în buget.",
+      "road": "Barcelona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nisa",
+      "tollNotes": ["AP-7 de la Barcelona la graniță: gratuită din septembrie 2021", "Le Perthus – Arles (A9/A54): 31,30 €", "Arles – Aix: 5,20 €; Aix – Nisa (A8): 21,20 €"],
+      "stops": [
+        ["Barcelona", "Pleacă devreme: în weekendurile de vară, AP-7 se aglomerează încă din cursul dimineții."],
+        ["Girona", "Cartierul evreiesc, catedrala și casele colorate de deasupra râului Onyar."],
+        ["Narbonne", "Catedrala Saint-Just și piața Les Halles, ideală pentru prânz."],
+        ["Aix-en-Provence", "Cours Mirabeau, piețele și atelierul lui Cézanne. O alegere foarte bună pentru noapte."],
+        ["Nisa", "Promenade des Anglais, orașul vechi și priveliștea de pe Dealul Castelului."]
+      ],
+      "days": [
+        ["Ziua 1: Barcelona – Aix-en-Provence", "Cafea la Girona, prânz la Narbonne și noaptea la Aix."],
+        ["Ziua 2: Aix – Nisa", "Dimineața în piața din Aix, sosire la Nisa după-amiaza."],
+        ["Zilele 3–4: Nisa și Coasta de Azur", "O zi în oraș și alta între Èze, Monaco și Villefranche-sur-Mer, cel mai bine cu trenul."],
+        ["Ziua 5: întoarcerea", "În jur de șapte ore de condus. Dacă poți, dormi o noapte la Arles sau la Montpellier."]
+      ],
+      "tips": [
+        "La barierele din Franța poți plăti cu cardul. Evită benzile marcate doar cu litera „t”: sunt pentru dispozitivele electronice de taxare.",
+        "Pe autostrăzile din Franța, limita e de 130 km/h, iar pe ploaie de 110 km/h.",
+        "Mai multe orașe din Franța restricționează accesul celor mai poluante mașini. Verifică pe site-ul oficial dacă ai nevoie de eticheta Crit'Air.",
+        "Pe Coasta de Azur, parcarea e scumpă vara. Trenul de pe litoral leagă Nisa, Monaco și Antibes."
+      ],
+      "faq": [
+        ["Cât sunt taxele de la Barcelona la Nisa?", "În jur de 58 € pe sens pentru un autoturism, toate în Franța."],
+        ["Se poate face într-o singură zi?", "Da, sunt în jur de șapte ore fără pauze. Dar cu o noapte la Aix-en-Provence sau la Arles, călătoria e mult mai frumoasă."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid", "to": "Granada", "via": "Sevilla",
+      "title": "Madrid – Sevilla – Granada cu mașina: traseu de 5 zile și cost",
+      "intro": "Córdoba, Sevilla și Granada într-o singură călătorie, fără nicio taxă de drum. Traseul coboară spre sud pe A-4, traversează Andaluzia pe A-92 și se întoarce la Madrid prin Jaén.",
+      "road": "Madrid – Despeñaperros – Córdoba – Sevilla – Antequera – Granada, cu întoarcere prin Jaén",
+      "tollNotes": ["A-4, A-92 și A-44: autostrăzi fără taxă"],
+      "stops": [
+        ["Madrid", "Dacă pleci înainte de ora 8, ajungi la Córdoba la timp pentru prânz."],
+        ["Córdoba", "Moscheea-Catedrală, cartierul evreiesc și un castron de salmorejo. În trei-patru ore vezi esențialul."],
+        ["Sevilla", "Real Alcázar, Giralda, Triana și Plaza de España. Cel puțin două nopți."],
+        ["Granada", "Alhambra, Albaicín la apus și tapas-urile care vin cu fiecare băutură."]
+      ],
+      "days": [
+        ["Ziua 1: Madrid – Córdoba – Sevilla", "Prânz și vizită la Córdoba. Sosire la Sevilla spre seară."],
+        ["Ziua 2: Sevilla", "Dimineața, mai întâi Alcázarul, apoi catedrala și Giralda. Seara, în Triana."],
+        ["Ziua 3: Sevilla – Granada", "Oprire la Antequera, pentru dolmene sau El Torcal. Spre seară, în Albaicín."],
+        ["Ziua 4: Granada", "Alhambra și Generalife. După-amiaza, băile arabe sau Sacromonte."],
+        ["Ziua 5: Granada – Madrid", "În jur de patru ore și jumătate de condus. Dacă ai timp, fă un ocol pe la Úbeda și Baeza."]
+      ],
+      "tips": [
+        "Cumpără biletele la Alhambra cu câteva săptămâni înainte și doar de pe site-ul oficial: se epuizează, mai ales primăvara și toamna.",
+        "În centrul orașelor Granada, Córdoba și Sevilla sunt străzi cu acces restricționat, supravegheate cu camere. Întreabă la hotel cum ajungi, înainte să intri cu mașina.",
+        "Granada are și o zonă cu emisii reduse, în vigoare non-stop. Verifică pe site-ul oficial al orașului dacă mașina ta are voie să intre, mai ales dacă e înmatriculată în străinătate.",
+        "În iulie și august, la Córdoba și Sevilla se trece des de 40 °C. Cele mai bune perioade sunt martie–mai și octombrie–noiembrie."
+      ],
+      "faq": [
+        ["Sunt taxe de drum între Madrid, Sevilla și Granada?", "Nu. Tot traseul e pe autostrăzi fără taxă."],
+        ["Câte zile îți trebuie?", "În cinci zile vezi principalele obiective fără grabă. Cu șapte poți adăuga Ronda, Cádiz sau satele albe."]
+      ]
+    }
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "ui": {
+    "base": "road-trips",
+    "suffix": "-by-car",
+    "locale": "en-GB",
+    "og": "en_GB",
+    "by": "by car",
+    "all": "All routes",
+    "plan": "Plan a trip",
+    "crumb": "Road trips",
+    "allLink": "All road trips by car",
+    "heading": "Ready-made road trips",
+    "indexTitle": "European road trips by car: tolls, fuel costs and stops",
+    "indexH1": "European road trips by car",
+    "indexDesc": "Ready-made European road trips by car: distance, fuel, tolls, vignettes, recommended stops and a day-by-day plan. {list} and more.",
+    "indexLead": "Distance, fuel, tolls and vignettes, good places to stop and a sample itinerary. Pick a route or",
+    "indexLead2": "plan your own",
+    "oneWay": "petrol ~{n} € one way",
+    "foot": "Drum bun is an online trip planner.",
+    "home": "Home",
+    "terms": "Terms and privacy",
+    "distance": "Distance",
+    "driving": "Driving time",
+    "petrolOne": "Petrol, one way",
+    "roundTrip": "Total, return trip",
+    "cta": "Create my plan for this route →",
+    "map": "Route map",
+    "way": "The route:",
+    "gmaps": "Open in Google Maps",
+    "costH": "What it costs: fuel, tolls and vignettes",
+    "th": ["Country", "km", "Petrol", "Diesel", "Tolls and vignettes"],
+    "total": "Total, one way",
+    "vigTotal": "vignettes ~{n} € for the whole trip",
+    "tollsH": "Tolls, section by section",
+    "method": "Calculated for a car using {p} l of petrol or {d} l of diesel per 100 km and a trip of {days} days.",
+    "week": "Average pump prices, week of {w}:",
+    "via": "via fuel-prices.eu",
+    "checked": "Vignette prices checked on {v}. Check the official website before you pay.",
+    "tollChecked": "Car tolls checked on {d}; some vary by date and time.",
+    "free": "free",
+    "barrier": "toll by distance",
+    "days": "{n} days",
+    "day": "1 day",
+    "year": "1 year",
+    "toll": "tolls ~{n} €",
+    "stops": "Recommended stops",
+    "leg": "{km} km · ~{h} from the previous stop",
+    "start": "Start",
+    "program": "Sample itinerary",
+    "boxH": "Want an hour-by-hour plan for your group?",
+    "boxP": "Tell us how many adults and children are travelling, your budget and your car. You get stops, sights with prices, restaurants, a map and a PDF. The first plan is free once you confirm your email address.",
+    "boxB": "Plan {a} – {b} →",
+    "tips": "Good to know",
+    "faq": "Frequently asked questions",
+    "others": "More road trips",
+    "qKm": "How many kilometres is the drive {a} – {b}?",
+    "aKm": "About {km} km on the recommended route, which is roughly {h} of driving without breaks or traffic.",
+    "qCost": "How much does it cost to drive {a} – {b}?",
+    "aCost": "About {n} € return for a petrol car using {p} l per 100 km{x}. The figure is based on official average prices for the week of {w}.",
+    "xToll": ", tolls included",
+    "xVig": ", vignettes included",
+    "xBoth": ", vignettes and tolls included",
+    "desc": "{a} – {b} by car: {km} km, about {h} of driving. Fuel, toll and vignette costs, recommended stops and a day-by-day plan."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Paris", "to": "Barcelona",
+      "title": "Paris – Barcelona by car: tolls, fuel and stops",
+      "intro": "The drive from Paris to Barcelona via Clermont-Ferrand and the A75 is scenic and cheaper than the Rhône valley: the A75 is free apart from the Millau Viaduct. Allow two days, with a night in Auvergne or Aveyron.",
+      "road": "Paris – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barcelona",
+      "tollNotes": ["Paris – Clermont-Ferrand (A10/A71): about 43.40 €", "Millau Viaduct (A75): 11.30 €, or 13.80 € from 15 June to 15 September", "Béziers – Le Perthus (A9): about 14.50 €", "Spain: the AP-7 has been free between the border and Barcelona since September 2021"],
+      "stops": [
+        ["Paris", "Leave before 7 a.m., or the evening before, to avoid the queues out of the city."],
+        ["Clermont-Ferrand", "A cathedral built of black lava stone and, half an hour away, the Puy de Dôme volcano. A good lunch stop."],
+        ["Millau", "The viaduct rises to 343 m, with a fine viewpoint at the Aire du Viaduc rest area. The town works well for the night, right next to the Tarn gorges."],
+        ["Perpignan", "The Palace of the Kings of Majorca and the lanes of the old town. The last break before the border."],
+        ["Barcelona", "The Sagrada Família, Park Güell, the Gothic Quarter and Barceloneta beach. Book the Gaudí sights in advance."]
+      ],
+      "days": [
+        ["Day 1: Paris – Millau", "Lunch in Clermont-Ferrand, then across the Massif Central on the A75. Evening and night in Millau."],
+        ["Day 2: Millau – Barcelona", "A break in Perpignan or Collioure, arriving in Barcelona in the afternoon."],
+        ["Days 3 and 4: Barcelona", "One day for Gaudí, then the Gothic Quarter, the Boqueria market and Montjuïc."],
+        ["Days 5 and 6: the way back", "The same road, with a night in Clermont-Ferrand, or in Narbonne if you want some time by the sea."]
+      ],
+      "tips": [
+        "Barcelona has a low-emission zone, in force Monday to Friday from 7 a.m. to 8 p.m. Cars registered abroad must be registered online before driving there. Do it about three weeks before you leave, on the city's official website.",
+        "The A75 climbs above 1,000 m. From 1 November to 31 March, winter tyres (3PMSF mark) or chains are compulsory on part of the route. Check the weather too.",
+        "In Barcelona, leave nothing visible in the car and choose a closed car park."
+      ],
+      "faq": [
+        ["Is it better to go via Millau or via Lyon?", "Via Millau if you want a quieter and cheaper drive. Via Lyon you pay tolls almost all the way, and the motorway is often very busy in summer."],
+        ["Can you drive from Paris to Barcelona in one day?", "It is possible with two drivers, but it means almost 11 hours at the wheel without breaks. A night on the way is safer and more pleasant."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon", "to": "Florence",
+      "title": "Lyon – Florence by car: tolls, Fréjus tunnel and stops",
+      "intro": "It takes about 9 hours to drive from Lyon to Florence, across the Alps and along the Ligurian coast. The biggest cost is not fuel but tolls, because of the Fréjus tunnel, so plan for them.",
+      "road": "Lyon – Chambéry – Modane – Fréjus tunnel – Turin – Genoa – La Spezia – Lucca – Florence",
+      "tollNotes": ["Lyon – Chambéry (A43): 13.40 €", "Chambéry – Aiton: about 4.20 €, then Aiton – Modane: 10.20 €", "Fréjus tunnel: 55.50 € one way, 69.20 € for a return ticket valid for 7 days", "Bardonecchia – Turin (A32): about 13 €", "Turin – Florence: about 39.70 €"],
+      "stops": [
+        ["Lyon", "On winter Saturdays, avoid leaving between 7 and 11 a.m.: that is when everyone heads for the ski resorts."],
+        ["Chambéry", "The Elephants Fountain and the old town, for a coffee before the mountains."],
+        ["Turin", "The Mole Antonelliana, the Egyptian Museum and the historic cafés. A very good place for the night."],
+        ["Genoa", "The old port, the aquarium and the palaces of Strada Nuova. Try the focaccia."],
+        ["Florence", "The Duomo, the Uffizi, the Ponte Vecchio and the view from Piazzale Michelangelo."]
+      ],
+      "days": [
+        ["Day 1: Lyon – Turin", "Leave late in the morning, go through the Fréjus tunnel and enjoy an aperitivo in Turin."],
+        ["Day 2: Turin – Florence", "Lunch in Genoa, a walk on the city walls of Lucca, arriving in the early evening."],
+        ["Days 3 and 4: Florence", "The Uffizi and the Duomo on the first day, then the Oltrarno district or a trip into Chianti."],
+        ["Days 5 and 6: the way back", "Along the coast, with a night in Genoa or Turin."]
+      ],
+      "tips": [
+        "Buy the return ticket for the Fréjus tunnel straight away if you are coming back within 7 days: it costs only 13.70 € more than a single.",
+        "The centre of Florence is a restricted traffic zone (ZTL) monitored by cameras. Leave the car outside it, or ask your hotel to register your number plate.",
+        "The Fréjus tunnel closes on some nights for maintenance. Check the calendar on sftrf.fr before a late departure."
+      ],
+      "faq": [
+        ["How can I pay less in tolls between Lyon and Florence?", "The return ticket for the Fréjus tunnel is the first saving. In summer, the Mont Cenis pass lets you avoid the tunnel for free, in about an hour more. It is closed in winter, usually from mid-November to mid-May."],
+        ["Fréjus or Mont Blanc?", "From Lyon, the Fréjus tunnel is more direct. The Mont Blanc tunnel mainly makes sense if you start from Geneva or Annecy."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Paris", "to": "Saint-Malo",
+      "title": "Paris – Saint-Malo by car: tolls, stops and Mont-Saint-Michel",
+      "intro": "An easy long weekend: Chartres, Rennes, Mont-Saint-Michel and then the ramparts of Saint-Malo. The good news about tolls is that the expressways in Brittany are free.",
+      "road": "Paris – Chartres – Le Mans – Laval – Rennes – Saint-Malo, with a detour to Mont-Saint-Michel",
+      "tollNotes": ["Paris – La Gravelle (A11/A81): 32.30 €", "From La Gravelle to Rennes and Saint-Malo: free"],
+      "stops": [
+        ["Paris", "On Fridays, leave before 3 p.m. or after 8 p.m."],
+        ["Chartres", "The cathedral and its stained glass, a World Heritage Site, just over an hour from Paris."],
+        ["Rennes", "Half-timbered houses, the Parliament of Brittany and, on Saturday mornings, the Marché des Lices market."],
+        ["Mont-Saint-Michel", "It is in Normandy, but very close. Come early in the morning or late in the day, once the groups have left."],
+        ["Saint-Malo", "A walk along the ramparts, the beaches and the spring tides, among the highest in Europe."]
+      ],
+      "days": [
+        ["Day 1: Paris – Rennes", "Visit Chartres cathedral, have lunch, then spend the evening in the centre of Rennes."],
+        ["Day 2: Mont-Saint-Michel and Saint-Malo", "The Mont in the morning, oysters for lunch in Cancale, then on to Saint-Malo."],
+        ["Day 3: the Emerald Coast", "The ramparts, Dinard, then Cap Fréhel or the medieval town of Dinan."],
+        ["Day 4: the way back", "A last walk on the beach, then straight back to Paris."]
+      ],
+      "tips": [
+        "At Mont-Saint-Michel, parking is paid and about 2.5 km away. The shuttle to the Mont is free.",
+        "Check the tide times before you go: the sea changes the landscape completely and decides when you can walk to the Fort National and Grand Bé.",
+        "In summer it is almost impossible to park inside the walls of Saint-Malo. Use the car parks outside."
+      ],
+      "faq": [
+        ["How much is the toll between Paris and Saint-Malo?", "32.30 € for a car, as far as La Gravelle. From there the road is free all the way to Saint-Malo."],
+        ["Are two nights enough?", "Yes, for Saint-Malo and the area around it. With one or two more nights, continue to the Pink Granite Coast."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "Munich", "to": "Venice",
+      "title": "Munich – Venice by car: tolls, fuel and stops",
+      "intro": "Over the Brenner Pass, it takes about six and a half hours to drive from Munich to Venice. With a stop in Bolzano and a night in Verona, the journey becomes the first day of the holiday.",
+      "road": "Munich – Kufstein – Innsbruck – Brenner – Bolzano – Trento – Verona – Padua – Venice",
+      "tollNotes": ["Brenner motorway A13: 12.50 € per trip, on top of the vignette (2026 price)", "Brenner – Verona (A22): 16.80 €", "Verona – Venice (A4): about 8.70 €"],
+      "stops": [
+        ["Munich", "On holiday weekends, try to leave before 6 a.m. On Saturdays the queues at the Brenner often start in the morning."],
+        ["Innsbruck", "The Golden Roof and the old town, good for a second breakfast."],
+        ["Bolzano", "The arcades of Via dei Portici, Piazza Walther and Ötzi the Iceman at the archaeology museum."],
+        ["Verona", "The Arena, Piazza delle Erbe and a glass of Valpolicella in the evening. Ideal for a night on the way."],
+        ["Venice", "St Mark's Square, the Doge's Palace and the Rialto Bridge, plus the islands of Murano and Burano."]
+      ],
+      "days": [
+        ["Day 1: Munich – Verona", "Lunch in Bolzano, on to Verona in the afternoon, evening in the old town."],
+        ["Day 2: Verona – Venice", "Verona in the morning, a stop in Padua on the way, arriving in Venice in the afternoon."],
+        ["Days 3 and 4: Venice", "St Mark's Square early in the morning, then Dorsoduro and Cannaregio. The islands on the second day."],
+        ["Day 5: the way back", "Straight back over the Brenner. If you have time, return through the Dolomites via Cortina d'Ampezzo."]
+      ],
+      "tips": [
+        "There are no cars in Venice. Park in Mestre and take the train or tram, or leave the car at Tronchetto or Piazzale Roma.",
+        "On certain days, day visitors to Venice pay an access fee. If you stay overnight in Venice you do not pay, but you must request the exemption online. The dates are on the city's official website.",
+        "The Lueg bridge just before the Brenner is being rebuilt, probably until 2030, and on many days only one lane is open. Check the ASFINAG traffic calendar before you leave.",
+        "Many Italian old towns, Verona included, are restricted traffic zones (ZTL) with cameras. Do not drive in without a permit."
+      ],
+      "faq": [
+        ["Do I need a vignette for Munich – Venice?", "Yes, for the motorways in Austria. The Brenner motorway has a separate toll on top. In Italy you pay at the toll booth according to distance."],
+        ["Is there a route that avoids the Brenner?", "Yes, the Felbertauern road or the Tauern motorway. Both also charge a toll and are mainly worth it when the Brenner is congested or if you start east of Munich."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlin", "to": "Vienna", "via": "Prague",
+      "title": "Berlin – Prague – Vienna by car: vignettes, costs and stops",
+      "intro": "Three capitals on one route, plus Dresden and Brno: Berlin – Prague – Vienna is one of the finest city trips in Central Europe. Apart from the two vignettes, there are no tolls.",
+      "road": "Berlin – Dresden – Ústí nad Labem – Prague – Brno – Mikulov – Vienna",
+      "tollNotes": ["Czechia and Austria: only the vignette, no extra tolls on this route"],
+      "stops": [
+        ["Berlin", "Leave before 7 a.m. and you will be in Dresden for a second breakfast."],
+        ["Dresden", "The Frauenkirche, the Zwinger and Brühl's Terrace are only a few minutes' walk apart."],
+        ["Prague", "Charles Bridge early in the morning, the castle, Malá Strana and an evening in Vinohrady. Worth two nights."],
+        ["Brno", "Villa Tugendhat (book well ahead), Špilberk Castle and plenty of good cafés."],
+        ["Vienna", "Schönbrunn, St Stephen's Cathedral, the Hofburg and an afternoon in a coffee house."]
+      ],
+      "days": [
+        ["Day 1: Berlin – Prague", "Lunch and a walk through the old town in Dresden, arriving in Prague in the evening."],
+        ["Day 2: Prague", "Charles Bridge and the castle in the morning, the Old Town and Josefov in the afternoon."],
+        ["Day 3: Prague – Vienna", "Lunch in Brno, arriving in Vienna in the late afternoon."],
+        ["Days 4 and 5: Vienna", "Schönbrunn and the city centre, then museums, the Naschmarkt and the Prater."],
+        ["Day 6: the way back", "About eight hours of driving. Another night in Dresden makes it more relaxed."]
+      ],
+      "tips": [
+        "The Czech vignette is digital only. Buy it on the official website edalnice.cz; other sellers charge extra.",
+        "In Prague, many streets are reserved for residents (blue zones). Use a P+R car park next to the metro.",
+        "In Vienna, street parking is paid and time-limited in every district. P+R is the cheaper option here too.",
+        "Czechia has a zero alcohol limit for drivers."
+      ],
+      "faq": [
+        ["Which vignettes do I need for Berlin – Prague – Vienna?", "Two: one for Czechia and one for Austria. Motorways in Germany are free for cars. Current prices are in the table above."],
+        ["How many days should I allow?", "At least five, ideally six or seven. That leaves two nights for Prague and three for Vienna."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt am Main", "short": "Frankfurt", "to": "Riva del Garda", "toShort": "Lake Garda",
+      "title": "Frankfurt – Lake Garda by car: tolls, fuel and stops",
+      "intro": "It is a little over eight hours of driving from Frankfurt to Riva, at the northern end of Lake Garda. With children, or if you leave in the afternoon, a night in Tyrol is the more comfortable choice.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – Fern Pass – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": ["Brenner motorway A13: 12.50 € per trip, on top of the vignette (2026 price)", "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13.00 €", "On to Affi, for the southern and eastern shores: 15.80 € instead of 13.00 €"],
+      "stops": [
+        ["Frankfurt", "Avoid Friday afternoons. If you leave before 5 a.m., you usually get over the Fern Pass without trouble."],
+        ["Ulm", "The Minster with its 161.5-metre spire and the Fishermen's Quarter on the Danube."],
+        ["Innsbruck", "The old town with the Golden Roof. A good place for a night on the way."],
+        ["Bolzano", "Lunch under the arcades and the first espresso of the holiday."],
+        ["Riva del Garda", "The lakeside promenade, windsurfers off Torbole and the old Ponale road with views over the lake."]
+      ],
+      "days": [
+        ["Day 1: Frankfurt – Innsbruck", "A break in Ulm and an evening walk through Innsbruck's old town."],
+        ["Day 2: Innsbruck – Riva", "Over the Brenner in the morning, lunch in Bolzano, at the lake by the afternoon."],
+        ["Days 3 to 6: Lake Garda", "Malcesine and the Monte Baldo cable car, Limone by boat, a day in Verona and a day on the beach."],
+        ["Day 7: the way back", "Leave early, while the Brenner is still clear. Allow about ten hours with breaks."]
+      ],
+      "tips": [
+        "You need the Austrian vignette from the motorway near Imst or Innsbruck onwards. The Brenner toll comes on top.",
+        "For Riva, Torbole and Limone take the Rovereto Sud exit; for Bardolino, Lazise and Peschiera take the Affi exit.",
+        "The Fern Pass is often congested on holiday weekends. The route via Munich and Kufstein is slightly longer but motorway all the way.",
+        "The Lueg bridge just before the Brenner is being rebuilt, probably until 2030, and on many days only one lane is open. Check the ASFINAG traffic calendar before you leave.",
+        "The lakeside roads are busy in summer. For trips to Limone or Malcesine, the boat is usually more relaxing."
+      ],
+      "faq": [
+        ["How much are the tolls from Frankfurt to Lake Garda?", "To Riva you pay 12.50 € at the Brenner and 13.00 € on the A22 in each direction. Add the Austrian vignette, which is valid for 10 days, enough for a week's holiday there and back."],
+        ["Can you drive it in one day?", "Yes, with two drivers and an early start. Allow ten to eleven hours including breaks and traffic."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid", "to": "Lisbon",
+      "title": "Madrid – Lisbon by car: tolls, fuel and stops",
+      "intro": "Madrid to Lisbon is about seven hours of driving, and the road is worth it: Trujillo, Mérida and Évora are almost on the way. You pay nothing in Spain; tolls begin once you cross into Portugal.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lisbon",
+      "tollNotes": ["A-5 from Madrid to Badajoz: free", "Border – Lisbon (A6/A2 and the 25 de Abril bridge): 21.35 € on the way there", "On the way back, 19.10 €: the bridge is charged only towards Lisbon"],
+      "stops": [
+        ["Madrid", "On Fridays and before public holidays, leave before 2 p.m. or after 9 p.m."],
+        ["Trujillo", "The Plaza Mayor, the castle and a breakfast with cheese from Extremadura, such as Torta del Casar or Ibores."],
+        ["Mérida", "The Roman theatre, the Roman bridge and the National Museum of Roman Art. Perfect for a night halfway."],
+        ["Évora", "The Roman temple, the Chapel of Bones and the cooking of the Alentejo."],
+        ["Lisbon", "Alfama, Belém, the viewpoints and an afternoon in Sintra or Cascais."]
+      ],
+      "days": [
+        ["Day 1: Madrid – Mérida", "Lunch and a walk in Trujillo. In the afternoon, the Roman theatre in Mérida."],
+        ["Day 2: Mérida – Lisbon", "A morning in Évora, lunch in the Alentejo and arrival in Lisbon in the afternoon."],
+        ["Days 3 and 4: Lisbon", "One day for Alfama, Baixa and Chiado; another for Belém and Sintra."],
+        ["Day 5: the way back", "Straight to Madrid on the Portuguese A6 and the Spanish A-5, with lunch in Elvas or Badajoz."]
+      ],
+      "tips": [
+        "On the Portuguese A6 and A2 there are toll booths where you can pay by card or in cash. Do not use the green Via Verde lanes without a compatible device.",
+        "Some Portuguese motorways have electronic tolls only. If you plan to travel around the country, find out beforehand how to pay with foreign number plates.",
+        "Portugal is one hour behind mainland Spain.",
+        "Streets in central Lisbon are narrow and parking is hard to find. Leave the car in a car park and get around by metro or tram."
+      ],
+      "faq": [
+        ["How much are the tolls from Madrid to Lisbon?", "About 21 € on the way there and 19 € on the way back for a car, all in Portugal. The Spanish A-5 is free."],
+        ["Can you drive to Lisbon without paying tolls?", "Yes, but taking the N4 from Elvas via Estremoz and Montemor-o-Novo is not enough: the 25 de Abril and Vasco da Gama bridges charge a toll towards Lisbon. To pay nothing, cross the Tagus on the Vila Franca de Xira bridge, north of the city. It takes much longer, but you drive through the villages of the Alentejo."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona", "to": "Nice",
+      "title": "Barcelona – Nice by car: tolls, fuel and stops",
+      "intro": "Seven hours of driving along the Mediterranean, from the Costa Brava to the French Riviera. The motorway is free in Catalonia, but in France the tolls add up to almost 60 € each way, so include them in your budget.",
+      "road": "Barcelona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nice",
+      "tollNotes": ["AP-7 from Barcelona to the border: free since September 2021", "Le Perthus – Arles (A9/A54): 31.30 €", "Arles – Aix: 5.20 €; Aix – Nice (A8): 21.20 €"],
+      "stops": [
+        ["Barcelona", "Leave early: on summer weekends the AP-7 fills up by mid-morning."],
+        ["Girona", "The Jewish quarter, the cathedral and the colourful houses above the Onyar river."],
+        ["Narbonne", "The cathedral of Saint-Just and the Les Halles market, ideal for lunch."],
+        ["Aix-en-Provence", "The Cours Mirabeau, the markets and Cézanne's studio. A very good choice for the night."],
+        ["Nice", "The Promenade des Anglais, the old town and the view from Castle Hill."]
+      ],
+      "days": [
+        ["Day 1: Barcelona – Aix-en-Provence", "Coffee in Girona, lunch in Narbonne and the night in Aix."],
+        ["Day 2: Aix – Nice", "A morning at the market in Aix, arriving in Nice in the afternoon."],
+        ["Days 3 and 4: Nice and the Riviera", "One day in the city and another between Èze, Monaco and Villefranche-sur-Mer, preferably by train."],
+        ["Day 5: the way back", "About seven hours of driving. If you can, spend a night in Arles or Montpellier."]
+      ],
+      "tips": [
+        "You can pay by card at French toll booths. Avoid the lanes marked only with the letter “t”: they are for electronic toll tags.",
+        "The limit on French motorways is 130 km/h, and 110 km/h in the rain.",
+        "Several French cities restrict access for the most polluting cars. Check on the official website whether you need the Crit'Air sticker.",
+        "Parking on the Riviera is expensive in summer. The coastal train links Nice, Monaco and Antibes."
+      ],
+      "faq": [
+        ["How much are the tolls from Barcelona to Nice?", "About 58 € each way for a car, all of it in France."],
+        ["Can you drive it in one day?", "Yes, it is about seven hours without breaks. But with a night in Aix-en-Provence or Arles the trip is far better."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid", "to": "Granada", "via": "Seville",
+      "title": "Madrid – Seville – Granada by car: 5-day route and costs",
+      "intro": "Córdoba, Seville and Granada in a single trip, without paying a single toll. The route follows the A-4 south, crosses Andalusia on the A-92 and returns to Madrid via Jaén.",
+      "road": "Madrid – Despeñaperros – Córdoba – Seville – Antequera – Granada, returning via Jaén",
+      "tollNotes": ["A-4, A-92 and A-44: toll-free motorways"],
+      "stops": [
+        ["Madrid", "Leave before 8 a.m. and you will reach Córdoba in time for lunch."],
+        ["Córdoba", "The Mosque-Cathedral, the Jewish quarter and a bowl of salmorejo. Three or four hours cover the essentials."],
+        ["Seville", "The Real Alcázar, the Giralda, Triana and Plaza de España. Two nights at least."],
+        ["Granada", "The Alhambra, the Albaicín at sunset and the tapas that come with every drink."]
+      ],
+      "days": [
+        ["Day 1: Madrid – Córdoba – Seville", "Lunch and sightseeing in Córdoba. Arrival in Seville in the early evening."],
+        ["Day 2: Seville", "The Alcázar first thing, then the cathedral and the Giralda. Triana in the evening."],
+        ["Day 3: Seville – Granada", "A stop in Antequera for the dolmens or El Torcal. Late afternoon in the Albaicín."],
+        ["Day 4: Granada", "The Alhambra and the Generalife. In the afternoon, the Arab baths or Sacromonte."],
+        ["Day 5: Granada – Madrid", "About four and a half hours of driving. If you have time, make a detour to Úbeda and Baeza."]
+      ],
+      "tips": [
+        "Buy Alhambra tickets weeks in advance and only on the official website: they sell out, especially in spring and autumn.",
+        "The centres of Granada, Córdoba and Seville have restricted streets monitored by cameras. Ask your hotel how to reach it before you drive in.",
+        "Granada also has a low-emission zone in force around the clock. Check on the city's official website whether your car may enter, especially if it is registered abroad.",
+        "In July and August, temperatures in Córdoba and Seville often exceed 40 °C. The best times are March to May and October to November."
+      ],
+      "faq": [
+        ["Are there tolls between Madrid, Seville and Granada?", "No. The whole route uses toll-free motorways."],
+        ["How many days do you need?", "Five days let you see the main sights without rushing. With seven you can add Ronda, Cádiz or the white villages."]
+      ]
+    }
+  }
+}

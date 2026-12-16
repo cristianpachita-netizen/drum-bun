@@ -1,0 +1,689 @@
+{
+  "ui": {
+    "base": "routen",
+    "suffix": "-mit-dem-auto",
+    "locale": "de-DE",
+    "og": "de_DE",
+    "by": "mit dem Auto",
+    "all": "Alle Routen",
+    "plan": "Reise planen",
+    "crumb": "Autoreisen",
+    "allLink": "Alle Routen mit dem Auto",
+    "heading": "Fertige Routen mit dem Auto",
+    "indexTitle": "Autoreisen in Europa: Maut, Spritkosten und Stopps",
+    "indexH1": "Autoreisen in Europa",
+    "indexDesc": "Fertige Routen mit dem Auto: Entfernung, Sprit, Maut, Vignetten, Stopps und Tagesprogramm. {list} und weitere.",
+    "indexLead": "Entfernung, Spritkosten, Maut und Vignetten, gute Stopps und ein Beispielprogramm. Wähle eine Route oder",
+    "indexLead2": "plane deine eigene",
+    "oneWay": "Benzin ~{n} € einfache Fahrt",
+    "foot": "Drum bun ist ein Online-Reiseplaner.",
+    "home": "Startseite",
+    "terms": "Nutzungsbedingungen und Datenschutz",
+    "distance": "Entfernung",
+    "driving": "Fahrzeit",
+    "petrolOne": "Benzin, einfache Fahrt",
+    "roundTrip": "Gesamt, hin und zurück",
+    "cta": "Meinen Plan für diese Route erstellen →",
+    "map": "Karte der Route",
+    "way": "Die Strecke:",
+    "gmaps": "In Google Maps öffnen",
+    "costH": "Was die Fahrt kostet: Sprit, Maut und Vignetten",
+    "th": [
+      "Land",
+      "km",
+      "Benzin",
+      "Diesel",
+      "Vignette und Maut"
+    ],
+    "total": "Gesamt, einfache Fahrt",
+    "vigTotal": "Vignetten ~{n} € für die ganze Reise",
+    "tollsH": "Die Maut im Einzelnen",
+    "method": "Berechnet für einen Pkw mit einem Verbrauch von {p} l Benzin oder {d} l Diesel auf 100 km und eine Reise von {days} Tagen.",
+    "week": "Durchschnittspreise an der Tankstelle, Woche vom {w}:",
+    "via": "über fuel-prices.eu",
+    "checked": "Vignettenpreise geprüft am {v}. Bitte vor dem Kauf auf der offiziellen Seite prüfen.",
+    "tollChecked": "Mautpreise für Pkw geprüft am {d}; einige schwanken je nach Tag und Uhrzeit.",
+    "free": "mautfrei",
+    "barrier": "Maut nach Strecke",
+    "days": "{n} Tage",
+    "day": "1 Tag",
+    "year": "1 Jahr",
+    "toll": "Maut ~{n} €",
+    "stops": "Empfohlene Stopps",
+    "leg": "{km} km · ~{h} ab dem letzten Stopp",
+    "start": "Start",
+    "program": "Beispielprogramm",
+    "boxH": "Möchtest du einen Plan mit Uhrzeiten für deine Gruppe?",
+    "boxP": "Gib an, wie viele Erwachsene und Kinder mitfahren, dazu Budget und Auto. Du bekommst Stopps, Sehenswürdigkeiten mit Preisen, Restaurants, eine Karte und ein PDF. Der erste Plan ist kostenlos, sobald du deine E-Mail-Adresse bestätigt hast.",
+    "boxB": "{a} – {b} planen →",
+    "tips": "Gut zu wissen",
+    "faq": "Häufige Fragen",
+    "others": "Weitere Routen mit dem Auto",
+    "qKm": "Wie viele Kilometer sind es auf der Strecke {a} – {b}?",
+    "aKm": "Rund {km} km auf der empfohlenen Strecke, das sind etwa {h} reine Fahrzeit ohne Pausen und Stau.",
+    "qCost": "Was kostet die Fahrt {a} – {b} mit dem Auto?",
+    "aCost": "Hin und zurück etwa {n} € für einen Benziner mit {p} l Verbrauch auf 100 km{x}. Grundlage sind die offiziellen Durchschnittspreise der Woche vom {w}.",
+    "desc": "{a} – {b} mit dem Auto: {km} km, rund {h} Fahrzeit. Kosten für Sprit, Maut und Vignetten, empfohlene Stopps und Tagesprogramm.",
+    "xToll": ", einschließlich Maut",
+    "xVig": ", einschließlich Vignetten",
+    "xBoth": ", einschließlich Vignetten und Maut"
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Paris",
+      "to": "Barcelona",
+      "title": "Paris – Barcelona mit dem Auto: Maut, Sprit und Stopps",
+      "intro": "Von Paris nach Barcelona fährt man über Clermont-Ferrand und die A75 landschaftlich schöner und günstiger als durchs Rhonetal: Die A75 ist bis auf das Viadukt von Millau mautfrei. Plane zwei Tage ein, mit einer Übernachtung in der Auvergne oder im Aveyron.",
+      "road": "Paris – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barcelona",
+      "tollNotes": [
+        "Paris – Clermont-Ferrand (A10/A71): rund 43,40 €",
+        "Viadukt von Millau (A75): 11,30 €, vom 15. Juni bis 15. September 13,80 €",
+        "Béziers – Le Perthus (A9): rund 14,50 €",
+        "Spanien: Die AP-7 ist zwischen der Grenze und Barcelona seit September 2021 mautfrei"
+      ],
+      "stops": [
+        [
+          "Paris",
+          "Am besten vor 7 Uhr oder schon am Vorabend losfahren, dann umgehst du den Stau stadtauswärts."
+        ],
+        [
+          "Clermont-Ferrand",
+          "Die Kathedrale aus schwarzem Lavastein und, eine halbe Stunde entfernt, der Vulkan Puy de Dôme. Gut für die Mittagspause."
+        ],
+        [
+          "Millau",
+          "Das Viadukt ragt 343 m in die Höhe, einen schönen Blick darauf hat man vom Rastplatz Aire du Viaduc. Die Stadt liegt direkt an den Tarnschluchten und eignet sich gut zum Übernachten."
+        ],
+        [
+          "Perpignan",
+          "Der Palast der Könige von Mallorca und die Gassen der Altstadt. Die letzte Pause vor der Grenze."
+        ],
+        [
+          "Barcelona",
+          "Sagrada Família, Park Güell, das Gotische Viertel und der Strand von Barceloneta. Tickets für die Gaudí-Bauten vorab buchen."
+        ]
+      ],
+      "days": [
+        [
+          "Tag 1: Paris – Millau",
+          "Mittagessen in Clermont-Ferrand, dann auf der A75 durch das Zentralmassiv. Abend und Übernachtung in Millau."
+        ],
+        [
+          "Tag 2: Millau – Barcelona",
+          "Pause in Perpignan oder Collioure, nachmittags Ankunft in Barcelona."
+        ],
+        [
+          "Tage 3 und 4: Barcelona",
+          "Ein Tag für Gaudí, dann das Gotische Viertel, der Boqueria-Markt und der Montjuïc."
+        ],
+        [
+          "Tage 5 und 6: Rückfahrt",
+          "Dieselbe Strecke, mit Übernachtung in Clermont-Ferrand oder, wenn du noch etwas Zeit am Meer möchtest, in Narbonne."
+        ]
+      ],
+      "tips": [
+        "In Barcelona gilt montags bis freitags von 7 bis 20 Uhr eine Umweltzone. Im Ausland zugelassene Autos müssen vor der ersten Fahrt online registriert werden. Erledige das etwa drei Wochen vor der Abreise auf der offiziellen Seite der Stadt.",
+        "Die A75 führt auf über 1.000 m Höhe. Vom 1. November bis 31. März sind auf einem Teil der Strecke Winterreifen (3PMSF-Symbol) oder Schneeketten Pflicht. Schau auch auf den Wetterbericht.",
+        "Lass in Barcelona nichts sichtbar im Auto liegen und nimm lieber ein geschlossenes Parkhaus."
+      ],
+      "faq": [
+        [
+          "Fährt man besser über Millau oder über Lyon?",
+          "Über Millau, wenn du ruhiger und günstiger fahren möchtest. Über Lyon zahlst du fast durchgehend Maut, und im Sommer ist die Autobahn oft sehr voll."
+        ],
+        [
+          "Kann man an einem Tag von Paris nach Barcelona fahren?",
+          "Mit zwei Fahrern ist es möglich, aber das sind fast 11 Stunden reine Fahrzeit ohne Pausen. Mit einer Zwischenübernachtung bist du sicherer und entspannter unterwegs."
+        ]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon",
+      "to": "Florenz",
+      "title": "Lyon – Florenz mit dem Auto: Maut, Fréjus-Tunnel und Stopps",
+      "intro": "Rund 9 Stunden dauert die Fahrt von Lyon nach Florenz, erst über die Alpen, dann an der ligurischen Küste entlang. Am meisten kostet nicht der Sprit, sondern wegen des Fréjus-Tunnels die Maut. Plane sie also mit ein.",
+      "road": "Lyon – Chambéry – Modane – Fréjus-Tunnel – Turin – Genua – La Spezia – Lucca – Florenz",
+      "tollNotes": [
+        "Lyon – Chambéry (A43): 13,40 €",
+        "Chambéry – Aiton: rund 4,20 €, dann Aiton – Modane: 10,20 €",
+        "Fréjus-Tunnel: einfache Fahrt 55,50 €, Hin- und Rückfahrt 69,20 € (7 Tage gültig)",
+        "Bardonecchia – Turin (A32): rund 13 €",
+        "Turin – Florenz: rund 39,70 €"
+      ],
+      "stops": [
+        [
+          "Lyon",
+          "An Wintersamstagen nicht zwischen 7 und 11 Uhr losfahren: Dann sind alle auf dem Weg in die Skigebiete."
+        ],
+        [
+          "Chambéry",
+          "Der Elefantenbrunnen und die Altstadt, gut für einen Kaffee vor den Bergen."
+        ],
+        [
+          "Turin",
+          "Die Mole Antonelliana, das Ägyptische Museum und die historischen Cafés. Sehr gut für eine Zwischenübernachtung."
+        ],
+        [
+          "Genua",
+          "Der alte Hafen, das Aquarium und die Paläste der Strada Nuova. Unbedingt die Focaccia probieren."
+        ],
+        [
+          "Florenz",
+          "Der Dom, die Uffizien, der Ponte Vecchio und der Blick vom Piazzale Michelangelo."
+        ]
+      ],
+      "days": [
+        [
+          "Tag 1: Lyon – Turin",
+          "Am späten Vormittag losfahren, durch den Fréjus-Tunnel und zum Aperitivo nach Turin."
+        ],
+        [
+          "Tag 2: Turin – Florenz",
+          "Mittagessen in Genua, ein Spaziergang auf der Stadtmauer von Lucca, Ankunft am frühen Abend."
+        ],
+        [
+          "Tage 3 und 4: Florenz",
+          "Am ersten Tag Uffizien und Dom, danach das Viertel Oltrarno oder ein Ausflug ins Chianti."
+        ],
+        [
+          "Tage 5 und 6: Rückfahrt",
+          "An der Küste entlang, mit Übernachtung in Genua oder Turin."
+        ]
+      ],
+      "tips": [
+        "Wenn du innerhalb von 7 Tagen zurückfährst, kauf für den Fréjus-Tunnel gleich das Ticket für Hin- und Rückfahrt: Es kostet nur 13,70 € mehr als die einfache Fahrt.",
+        "Das Zentrum von Florenz ist eine verkehrsbeschränkte Zone (ZTL) mit Kameras. Lass das Auto außerhalb stehen oder bitte dein Hotel, das Kennzeichen anzumelden.",
+        "Der Fréjus-Tunnel ist in manchen Nächten wegen Wartungsarbeiten gesperrt. Wenn du spät losfährst, schau vorher in den Kalender auf sftrf.fr."
+      ],
+      "faq": [
+        [
+          "Wie spart man zwischen Lyon und Florenz Maut?",
+          "Am einfachsten mit dem Hin- und Rückfahrtticket für den Fréjus-Tunnel. Im Sommer kannst du den Tunnel über den Pass Mont Cenis kostenlos umfahren, das dauert etwa eine Stunde länger. Im Winter ist der Pass gesperrt, meist von Mitte November bis Mitte Mai."
+        ],
+        [
+          "Fréjus oder Mont Blanc?",
+          "Ab Lyon ist der Fréjus-Tunnel der direktere Weg. Der Mont-Blanc-Tunnel lohnt sich vor allem, wenn du in Genf oder Annecy startest."
+        ]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Paris",
+      "to": "Saint-Malo",
+      "title": "Paris – Saint-Malo mit dem Auto: Maut und Mont-Saint-Michel",
+      "intro": "Ein entspanntes langes Wochenende: Chartres, Rennes, der Mont-Saint-Michel und zum Schluss die Stadtmauer von Saint-Malo. Das Gute bei der Maut: Die Schnellstraßen in der Bretagne sind kostenlos.",
+      "road": "Paris – Chartres – Le Mans – Laval – Rennes – Saint-Malo, mit Abstecher zum Mont-Saint-Michel",
+      "tollNotes": [
+        "Paris – La Gravelle (A11/A81): 32,30 €",
+        "Von La Gravelle nach Rennes und Saint-Malo: mautfrei"
+      ],
+      "stops": [
+        [
+          "Paris",
+          "Freitags vor 15 Uhr oder nach 20 Uhr losfahren."
+        ],
+        [
+          "Chartres",
+          "Die Kathedrale mit ihren Glasfenstern gehört zum Welterbe und liegt nur gut eine Stunde von Paris entfernt."
+        ],
+        [
+          "Rennes",
+          "Fachwerkhäuser, das Parlament der Bretagne und samstagvormittags der Markt auf der Place des Lices."
+        ],
+        [
+          "Mont-Saint-Michel",
+          "Er liegt schon in der Normandie, aber ganz in der Nähe. Komm früh am Morgen oder am späten Nachmittag, wenn die Reisegruppen weg sind."
+        ],
+        [
+          "Saint-Malo",
+          "Ein Rundgang auf der Stadtmauer, die Strände und die Springfluten, die zu den höchsten Europas zählen."
+        ]
+      ],
+      "days": [
+        [
+          "Tag 1: Paris – Rennes",
+          "Kathedrale von Chartres, Mittagessen, abends durch die Altstadt von Rennes."
+        ],
+        [
+          "Tag 2: Mont-Saint-Michel und Saint-Malo",
+          "Vormittags auf den Mont-Saint-Michel, mittags Austern in Cancale, danach weiter nach Saint-Malo."
+        ],
+        [
+          "Tag 3: Smaragdküste",
+          "Die Stadtmauer, Dinard, dann das Cap Fréhel oder das mittelalterliche Dinan."
+        ],
+        [
+          "Tag 4: Rückfahrt",
+          "Ein letzter Strandspaziergang, dann direkt zurück nach Paris."
+        ]
+      ],
+      "tips": [
+        "Am Mont-Saint-Michel ist der Parkplatz kostenpflichtig und etwa 2,5 km entfernt. Der Shuttlebus zum Mont ist kostenlos.",
+        "Schau vorher in den Gezeitenkalender: Ebbe und Flut verändern die Landschaft völlig und bestimmen, wann du zum Fort National und zur Insel Grand Bé hinüberlaufen kannst.",
+        "Im Sommer findet man innerhalb der Stadtmauer von Saint-Malo so gut wie keinen Parkplatz. Nutze die Parkplätze außerhalb."
+      ],
+      "faq": [
+        [
+          "Wie hoch ist die Maut zwischen Paris und Saint-Malo?",
+          "32,30 € für einen Pkw, bis La Gravelle. Ab dort ist die Strecke bis Saint-Malo mautfrei."
+        ],
+        [
+          "Reichen zwei Nächte?",
+          "Ja, für Saint-Malo und die Umgebung. Mit ein oder zwei Nächten mehr kannst du weiter an die Rosa Granitküste fahren."
+        ]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "München",
+      "to": "Venedig",
+      "title": "München – Venedig mit dem Auto: Maut, Sprit und Stopps",
+      "intro": "Über den Brenner sind es von München nach Venedig rund sechseinhalb Stunden Fahrt. Mit einem Stopp in Bozen und einer Nacht in Verona wird aus der Anreise schon der erste Urlaubstag.",
+      "road": "München – Kufstein – Innsbruck – Brenner – Bozen – Trient – Verona – Padua – Venedig",
+      "tollNotes": [
+        "Brennerautobahn A13: 12,50 € pro Fahrt, zusätzlich zur Vignette (Tarif 2026)",
+        "Brenner – Verona (A22): 16,80 €",
+        "Verona – Venedig (A4): rund 8,70 €"
+      ],
+      "stops": [
+        [
+          "München",
+          "An Ferienwochenenden am besten vor 6 Uhr starten. Samstags staut es sich am Brenner oft schon am Vormittag."
+        ],
+        [
+          "Innsbruck",
+          "Das Goldene Dachl und die Altstadt, gut für ein zweites Frühstück."
+        ],
+        [
+          "Bozen",
+          "Laubengasse, Waltherplatz und der Ötzi im Südtiroler Archäologiemuseum."
+        ],
+        [
+          "Verona",
+          "Die Arena, die Piazza delle Erbe und ein Glas Valpolicella am Abend. Ideal für eine Zwischenübernachtung."
+        ],
+        [
+          "Venedig",
+          "Markusplatz, Dogenpalast und Rialtobrücke, dazu die Inseln Murano und Burano."
+        ]
+      ],
+      "days": [
+        [
+          "Tag 1: München – Verona",
+          "Mittagessen in Bozen, am Nachmittag weiter nach Verona, Abend in der Altstadt."
+        ],
+        [
+          "Tag 2: Verona – Venedig",
+          "Vormittags Verona, unterwegs ein Halt in Padua, nachmittags Ankunft in Venedig."
+        ],
+        [
+          "Tage 3 und 4: Venedig",
+          "Früh am Morgen zum Markusplatz, danach Dorsoduro und Cannaregio. Am zweiten Tag die Inseln."
+        ],
+        [
+          "Tag 5: Rückfahrt",
+          "Direkt über den Brenner. Wer Zeit hat, fährt durch die Dolomiten über Cortina d’Ampezzo zurück."
+        ]
+      ],
+      "tips": [
+        "In Venedig fahren keine Autos. Park in Mestre und nimm den Zug oder die Tram, oder stell das Auto auf dem Tronchetto oder am Piazzale Roma ab.",
+        "An bestimmten Tagen zahlen Tagesgäste in Venedig eine Zugangsgebühr. Wer in Venedig übernachtet, zahlt nicht, muss die Befreiung aber online beantragen. Die Termine stehen auf der offiziellen Seite der Stadt.",
+        "Die Luegbrücke kurz vor dem Brenner wird voraussichtlich bis 2030 neu gebaut und ist an vielen Tagen nur einspurig befahrbar. Schau vor der Abfahrt in den Fahrkalender der ASFINAG.",
+        "Viele italienische Altstädte sind verkehrsbeschränkte Zonen (ZTL) mit Kameras, auch Verona. Ohne Genehmigung nicht hineinfahren."
+      ],
+      "faq": [
+        [
+          "Brauche ich eine Vignette für München – Venedig?",
+          "Ja, für die Autobahnen in Österreich. Für die Brennerautobahn kommt die Streckenmaut hinzu. In Italien zahlst du an der Mautstelle nach Strecke."
+        ],
+        [
+          "Gibt es eine Strecke ohne Brenner?",
+          "Ja, über die Felbertauernstraße oder die Tauernautobahn. Beide sind ebenfalls mautpflichtig und lohnen sich vor allem, wenn auf dem Brenner Stau ist oder du östlich von München startest."
+        ]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlin",
+      "to": "Wien",
+      "via": "Prag",
+      "title": "Berlin – Prag – Wien mit dem Auto: Vignetten, Kosten, Stopps",
+      "intro": "Drei Hauptstädte auf einer Strecke, dazu Dresden und Brünn: Berlin – Prag – Wien ist eine der schönsten Städtetouren in Mitteleuropa. Außer den beiden Vignetten fällt keine Maut an.",
+      "road": "Berlin – Dresden – Ústí nad Labem – Prag – Brünn – Mikulov – Wien",
+      "tollNotes": [
+        "Tschechien und Österreich: nur die Vignette, keine zusätzliche Maut auf dieser Strecke"
+      ],
+      "stops": [
+        [
+          "Berlin",
+          "Wer morgens vor 7 Uhr losfährt, ist zum zweiten Frühstück in Dresden."
+        ],
+        [
+          "Dresden",
+          "Frauenkirche, Zwinger und Brühlsche Terrasse liegen nur wenige Gehminuten auseinander."
+        ],
+        [
+          "Prag",
+          "Karlsbrücke am frühen Morgen, Burg, Kleinseite und ein Abend in Vinohrady. Zwei Nächte lohnen sich."
+        ],
+        [
+          "Brünn",
+          "Die Villa Tugendhat (unbedingt vorab reservieren), die Festung Spielberg (Špilberk) und viele gute Cafés."
+        ],
+        [
+          "Wien",
+          "Schönbrunn, Stephansdom, Hofburg und ein Nachmittag im Kaffeehaus."
+        ]
+      ],
+      "days": [
+        [
+          "Tag 1: Berlin – Prag",
+          "Mittagspause und Altstadtrundgang in Dresden, abends Ankunft in Prag."
+        ],
+        [
+          "Tag 2: Prag",
+          "Karlsbrücke und Burg am Vormittag, Altstadt und Josefstadt am Nachmittag."
+        ],
+        [
+          "Tag 3: Prag – Wien",
+          "Mittagessen in Brünn, Ankunft in Wien am späten Nachmittag."
+        ],
+        [
+          "Tage 4 und 5: Wien",
+          "Schönbrunn und die Innenstadt, danach Museen, Naschmarkt und Prater."
+        ],
+        [
+          "Tag 6: Rückfahrt",
+          "Rund acht Stunden reine Fahrzeit. Entspannter wird es mit einer weiteren Nacht in Dresden."
+        ]
+      ],
+      "tips": [
+        "Die tschechische Vignette gibt es nur digital. Kauf sie auf der offiziellen Seite edalnice.cz, andere Anbieter verlangen Aufschläge.",
+        "In Prag sind viele Straßen für Anwohner reserviert (blaue Zonen). Nutze ein P+R-Parkhaus an der Metro.",
+        "In Wien ist das Parken auf der Straße in allen Bezirken gebührenpflichtig und zeitlich begrenzt. Auch hier ist P+R die günstigere Lösung.",
+        "In Tschechien gilt die Null-Promille-Grenze am Steuer."
+      ],
+      "faq": [
+        [
+          "Welche Vignetten brauche ich für Berlin – Prag – Wien?",
+          "Zwei: eine für Tschechien und eine für Österreich. In Deutschland ist die Autobahn für Pkw kostenlos. Die aktuellen Preise stehen in der Tabelle oben."
+        ],
+        [
+          "Wie viele Tage sollte ich einplanen?",
+          "Mindestens fünf, besser sechs oder sieben. So bleiben zwei Nächte für Prag und drei für Wien."
+        ]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt am Main",
+      "short": "Frankfurt",
+      "to": "Riva del Garda",
+      "toShort": "Gardasee",
+      "title": "Frankfurt – Gardasee mit dem Auto: Maut, Sprit und Stopps",
+      "intro": "Gut acht Stunden reine Fahrzeit liegen zwischen Frankfurt und Riva am Nordufer des Gardasees. Mit Kindern oder bei Abfahrt am Nachmittag ist eine Übernachtung in Tirol die angenehmere Lösung.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – Fernpass – Innsbruck – Brenner – Bozen – Rovereto – Riva del Garda",
+      "tollNotes": [
+        "Brennerautobahn A13: 12,50 € pro Fahrt, zusätzlich zur Vignette (Tarif 2026)",
+        "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €",
+        "Weiter bis Affi, für das Süd- und Ostufer: 15,80 € statt 13,00 €"
+      ],
+      "stops": [
+        [
+          "Frankfurt",
+          "Freitagnachmittag meiden. Wer vor 5 Uhr startet, kommt meist gut über den Fernpass."
+        ],
+        [
+          "Ulm",
+          "Das Münster mit seinem 161,5 Meter hohen Turm und das Fischerviertel an der Donau."
+        ],
+        [
+          "Innsbruck",
+          "Die Altstadt mit dem Goldenen Dachl. Ein guter Ort für eine Zwischenübernachtung."
+        ],
+        [
+          "Bozen",
+          "Mittagspause unter den Lauben und der erste Espresso des Urlaubs."
+        ],
+        [
+          "Riva del Garda",
+          "Seepromenade, Surfer bei Torbole und die alte Ponalestraße mit Blick über den See."
+        ]
+      ],
+      "days": [
+        [
+          "Tag 1: Frankfurt – Innsbruck",
+          "Pause in Ulm, abends Spaziergang durch die Innsbrucker Altstadt."
+        ],
+        [
+          "Tag 2: Innsbruck – Riva",
+          "Vormittags über den Brenner, Mittagessen in Bozen, nachmittags am See."
+        ],
+        [
+          "Tage 3 bis 6: Gardasee",
+          "Malcesine und die Seilbahn auf den Monte Baldo, Limone mit dem Schiff, ein Tag in Verona und ein Tag am Strand."
+        ],
+        [
+          "Tag 7: Rückfahrt",
+          "Früh starten, dann ist der Brenner noch frei. Plane mit Pausen rund zehn Stunden ein."
+        ]
+      ],
+      "tips": [
+        "Die österreichische Vignette brauchst du ab der Autobahn bei Imst oder Innsbruck. Für den Brenner kommt die Streckenmaut hinzu.",
+        "Für Riva, Torbole und Limone nimmst du die Ausfahrt Rovereto Sud, für Bardolino, Lazise und Peschiera die Ausfahrt Affi.",
+        "Der Fernpass ist an Ferienwochenenden oft überlastet. Die Strecke über München und Kufstein ist etwas länger, aber durchgehend Autobahn.",
+        "Die Luegbrücke kurz vor dem Brenner wird voraussichtlich bis 2030 neu gebaut und ist an vielen Tagen nur einspurig befahrbar. Schau vor der Abfahrt in den Fahrkalender der ASFINAG.",
+        "Die Uferstraßen sind im Sommer voll. Für Ausflüge nach Limone oder Malcesine ist das Schiff meist entspannter."
+      ],
+      "faq": [
+        [
+          "Was kostet die Maut von Frankfurt an den Gardasee?",
+          "Bis Riva zahlst du pro Richtung 12,50 € am Brenner und 13,00 € auf der A22. Dazu kommt die österreichische Vignette, die 10 Tage gilt und damit für eine Woche Urlaub hin und zurück reicht."
+        ],
+        [
+          "Kann man in einem Tag durchfahren?",
+          "Ja, mit zwei Fahrern und frühem Start. Plane einschließlich Pausen und Verkehr zehn bis elf Stunden ein."
+        ]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid",
+      "to": "Lissabon",
+      "title": "Madrid – Lissabon mit dem Auto: Maut, Sprit und Stopps",
+      "intro": "Von Madrid nach Lissabon sind es rund sieben Stunden Fahrt, und der Weg lohnt sich: Trujillo, Mérida und Évora liegen fast an der Strecke. In Spanien zahlst du nichts, die Maut beginnt erst hinter der portugiesischen Grenze.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lissabon",
+      "tollNotes": [
+        "A-5 von Madrid bis Badajoz: mautfrei",
+        "Grenze – Lissabon (A6/A2 und die Brücke des 25. April): 21,35 € auf der Hinfahrt",
+        "Auf der Rückfahrt 19,10 €: Die Brücke kostet nur in Richtung Lissabon"
+      ],
+      "stops": [
+        [
+          "Madrid",
+          "Freitags und vor Feiertagen vor 14 Uhr oder nach 21 Uhr losfahren."
+        ],
+        [
+          "Trujillo",
+          "Die Plaza Mayor, die Burg und ein Frühstück mit Käse aus der Extremadura, etwa Torta del Casar oder Ibores."
+        ],
+        [
+          "Mérida",
+          "Das römische Theater, die Römerbrücke und das Nationalmuseum für römische Kunst. Ideal für eine Übernachtung auf halber Strecke."
+        ],
+        [
+          "Évora",
+          "Der römische Tempel, die Knochenkapelle und die Küche des Alentejo."
+        ],
+        [
+          "Lissabon",
+          "Alfama, Belém, die Aussichtspunkte und ein Nachmittag in Sintra oder Cascais."
+        ]
+      ],
+      "days": [
+        [
+          "Tag 1: Madrid – Mérida",
+          "Mittagessen und Rundgang in Trujillo. Am Nachmittag das römische Theater in Mérida."
+        ],
+        [
+          "Tag 2: Mérida – Lissabon",
+          "Vormittags Évora, Mittagessen im Alentejo, nachmittags Ankunft in Lissabon."
+        ],
+        [
+          "Tage 3 und 4: Lissabon",
+          "Ein Tag für Alfama, Baixa und Chiado, ein weiterer für Belém und Sintra."
+        ],
+        [
+          "Tag 5: Rückfahrt",
+          "Auf der portugiesischen A6 und der spanischen A-5 direkt nach Madrid, mit Mittagspause in Elvas oder Badajoz."
+        ]
+      ],
+      "tips": [
+        "Auf den portugiesischen Autobahnen A6 und A2 gibt es Mautstellen, an denen du mit Karte oder bar zahlen kannst. Die grünen Via-Verde-Spuren darfst du nur mit einem passenden Gerät benutzen.",
+        "Auf einigen portugiesischen Autobahnen wird die Maut ausschließlich elektronisch erhoben. Wenn du im Land herumfahren möchtest, informier dich vorher, wie du mit ausländischem Kennzeichen bezahlst.",
+        "In Portugal ist es eine Stunde früher als auf dem spanischen Festland.",
+        "Im Zentrum von Lissabon sind die Straßen eng und Parkplätze knapp. Stell das Auto ins Parkhaus und fahr mit Metro und Straßenbahn."
+      ],
+      "faq": [
+        [
+          "Was kostet die Maut von Madrid nach Lissabon?",
+          "Für einen Pkw rund 21 € auf der Hinfahrt und 19 € auf der Rückfahrt, alles in Portugal. Die spanische A-5 ist mautfrei."
+        ],
+        [
+          "Kommt man ohne Maut nach Lissabon?",
+          "Ja, aber es reicht nicht, ab Elvas die N4 über Estremoz und Montemor-o-Novo zu nehmen: Die Brücke des 25. April und die Vasco-da-Gama-Brücke sind in Richtung Lissabon mautpflichtig. Wer gar nichts zahlen will, überquert den Tejo nördlich der Stadt auf der Brücke von Vila Franca de Xira. Das dauert deutlich länger, führt dafür aber durch die Dörfer des Alentejo."
+        ]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona",
+      "to": "Nizza",
+      "title": "Barcelona – Nizza mit dem Auto: Maut, Sprit und Stopps",
+      "intro": "Sieben Stunden Fahrt am Mittelmeer entlang, von der Costa Brava an die Côte d’Azur. In Katalonien ist die Autobahn mautfrei, in Frankreich kommen dagegen pro Richtung fast 60 € Maut zusammen. Rechne das ins Budget ein.",
+      "road": "Barcelona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nizza",
+      "tollNotes": [
+        "AP-7 von Barcelona bis zur Grenze: seit September 2021 mautfrei",
+        "Le Perthus – Arles (A9/A54): 31,30 €",
+        "Arles – Aix: 5,20 €; Aix – Nizza (A8): 21,20 €"
+      ],
+      "stops": [
+        [
+          "Barcelona",
+          "Früh losfahren: An Sommerwochenenden ist die AP-7 schon am späteren Vormittag voll."
+        ],
+        [
+          "Girona",
+          "Das jüdische Viertel, die Kathedrale und die bunten Häuser am Fluss Onyar."
+        ],
+        [
+          "Narbonne",
+          "Die Kathedrale Saint-Just und die Markthalle Les Halles, ideal zum Mittagessen."
+        ],
+        [
+          "Aix-en-Provence",
+          "Der Cours Mirabeau, die Märkte und das Atelier von Cézanne. Sehr gut für eine Zwischenübernachtung."
+        ],
+        [
+          "Nizza",
+          "Die Promenade des Anglais, die Altstadt und der Blick vom Schlossberg."
+        ]
+      ],
+      "days": [
+        [
+          "Tag 1: Barcelona – Aix-en-Provence",
+          "Kaffee in Girona, Mittagessen in Narbonne, Übernachtung in Aix."
+        ],
+        [
+          "Tag 2: Aix – Nizza",
+          "Vormittags auf den Markt in Aix, nachmittags Ankunft in Nizza."
+        ],
+        [
+          "Tage 3 und 4: Nizza und die Côte d’Azur",
+          "Ein Tag in der Stadt, ein weiterer in Èze, Monaco und Villefranche-sur-Mer, am besten mit dem Zug."
+        ],
+        [
+          "Tag 5: Rückfahrt",
+          "Rund sieben Stunden reine Fahrzeit. Wenn es passt, übernachte in Arles oder Montpellier."
+        ]
+      ],
+      "tips": [
+        "An den französischen Mautstellen kannst du mit Karte zahlen. Meide Spuren, die nur mit dem Buchstaben „t“ gekennzeichnet sind, denn die sind für elektronische Mautgeräte reserviert.",
+        "Auf französischen Autobahnen gilt Tempo 130, bei Regen Tempo 110.",
+        "Mehrere französische Städte schränken die Einfahrt für Autos mit hohem Schadstoffausstoß ein. Prüf auf der offiziellen Seite, ob du die Crit’Air-Plakette brauchst.",
+        "Parken ist an der Côte d’Azur im Sommer teuer. Der Zug an der Küste verbindet Nizza, Monaco und Antibes."
+      ],
+      "faq": [
+        [
+          "Was kostet die Maut von Barcelona nach Nizza?",
+          "Rund 58 € pro Richtung für einen Pkw, komplett in Frankreich."
+        ],
+        [
+          "Kann man in einem Tag durchfahren?",
+          "Ja, es sind rund sieben Stunden ohne Pausen. Viel schöner wird die Reise aber mit einer Übernachtung in Aix-en-Provence oder Arles."
+        ]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid",
+      "to": "Granada",
+      "via": "Sevilla",
+      "title": "Madrid – Sevilla – Granada mit dem Auto: 5-Tage-Route, Kosten",
+      "intro": "Córdoba, Sevilla und Granada auf einer Reise, und das ganz ohne Maut. Die Route führt auf der A-4 nach Süden, auf der A-92 quer durch Andalusien und über Jaén zurück nach Madrid.",
+      "road": "Madrid – Despeñaperros – Córdoba – Sevilla – Antequera – Granada, zurück über Jaén",
+      "tollNotes": [
+        "A-4, A-92 und A-44: mautfreie Autobahnen"
+      ],
+      "stops": [
+        [
+          "Madrid",
+          "Wer vor 8 Uhr losfährt, ist zum Mittagessen in Córdoba."
+        ],
+        [
+          "Córdoba",
+          "Die Mezquita-Catedral, das jüdische Viertel und eine Schale Salmorejo. Für das Wichtigste reichen drei bis vier Stunden."
+        ],
+        [
+          "Sevilla",
+          "Der Real Alcázar, die Giralda, Triana und die Plaza de España. Mindestens zwei Nächte."
+        ],
+        [
+          "Granada",
+          "Die Alhambra, der Albaicín bei Sonnenuntergang und die Tapas, die es zu jedem Getränk dazugibt."
+        ]
+      ],
+      "days": [
+        [
+          "Tag 1: Madrid – Córdoba – Sevilla",
+          "Mittagessen und Besichtigung in Córdoba. Ankunft in Sevilla am frühen Abend."
+        ],
+        [
+          "Tag 2: Sevilla",
+          "Gleich morgens in den Alcázar, danach Kathedrale und Giralda. Abends nach Triana."
+        ],
+        [
+          "Tag 3: Sevilla – Granada",
+          "Halt in Antequera für die Dolmen oder El Torcal. Am späten Nachmittag in den Albaicín."
+        ],
+        [
+          "Tag 4: Granada",
+          "Alhambra und Generalife. Nachmittags die arabischen Bäder oder der Sacromonte."
+        ],
+        [
+          "Tag 5: Granada – Madrid",
+          "Rund viereinhalb Stunden Fahrt. Wer Zeit hat, macht einen Abstecher nach Úbeda und Baeza."
+        ]
+      ],
+      "tips": [
+        "Kauf die Tickets für die Alhambra Wochen im Voraus und nur auf der offiziellen Seite, denn sie sind schnell ausverkauft, vor allem im Frühjahr und Herbst.",
+        "In den Zentren von Granada, Córdoba und Sevilla gibt es Straßen mit Zufahrtsbeschränkung und Kameras. Frag dein Hotel nach der Anfahrt, bevor du hineinfährst.",
+        "In Granada gilt außerdem rund um die Uhr eine Umweltzone. Prüf auf der offiziellen Seite der Stadt, ob dein Auto hineindarf, vor allem wenn es im Ausland zugelassen ist.",
+        "Im Juli und August wird es in Córdoba und Sevilla oft über 40 °C heiß. Die beste Reisezeit ist von März bis Mai und von Oktober bis November."
+      ],
+      "faq": [
+        [
+          "Gibt es zwischen Madrid, Sevilla und Granada Maut?",
+          "Nein. Die gesamte Strecke führt über mautfreie Autobahnen."
+        ],
+        [
+          "Wie viele Tage braucht man?",
+          "In fünf Tagen siehst du das Wichtigste ohne Hektik. Mit sieben Tagen passen auch Ronda, Cádiz oder die weißen Dörfer hinein."
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "ui": {
+    "base": "putovanja-autom",
+    "suffix": "-autom",
+    "locale": "hr-HR",
+    "og": "hr_HR",
+    "by": "autom",
+    "all": "Sve rute",
+    "plan": "Isplaniraj putovanje",
+    "crumb": "Putovanja autom",
+    "allLink": "Sve rute za putovanje autom",
+    "heading": "Gotove rute za putovanje autom",
+    "indexTitle": "Putovanja autom po Europi: cestarine, gorivo i stanke",
+    "indexH1": "Putovanja autom po Europi",
+    "indexDesc": "Gotove rute za putovanje autom po Europi: udaljenost, gorivo, cestarine, vinjete, preporučene stanke i program po danima. {list} i druge rute.",
+    "indexLead": "Udaljenost, gorivo, cestarine i vinjete, dobra mjesta za stanku i primjer programa. Odaberi rutu ili",
+    "indexLead2": "isplaniraj svoju",
+    "oneWay": "benzin ~{n} € u jednom smjeru",
+    "foot": "Drum bun je internetski planer putovanja.",
+    "home": "Početna",
+    "terms": "Uvjeti korištenja i privatnost",
+    "distance": "Udaljenost",
+    "driving": "Trajanje vožnje",
+    "petrolOne": "Benzin, u jednom smjeru",
+    "roundTrip": "Ukupno, u oba smjera",
+    "cta": "Izradi moj plan za ovu rutu →",
+    "map": "Karta rute",
+    "way": "Ruta:",
+    "gmaps": "Otvori u Google kartama",
+    "costH": "Koliko košta put: gorivo, cestarine i vinjete",
+    "th": ["Država", "km", "Benzin", "Dizel", "Cestarine i vinjete"],
+    "total": "Ukupno, u jednom smjeru",
+    "vigTotal": "vinjete ~{n} € za cijelo putovanje",
+    "tollsH": "Cestarine po dionicama",
+    "method": "Izračunato za automobil koji troši {p} l benzina ili {d} l dizela na 100 km i za putovanje od {days} dana.",
+    "week": "Prosječne cijene na benzinskim postajama, tjedan od {w}:",
+    "via": "putem fuel-prices.eu",
+    "checked": "Cijene vinjeta provjerene su {v} godine. Prije plaćanja pogledaj i službenu stranicu.",
+    "tollChecked": "Cestarine za osobne automobile provjerene su {d} godine; neke ovise o datumu i dobu dana.",
+    "free": "besplatno",
+    "barrier": "cestarina prema udaljenosti",
+    "days": "{n} dana",
+    "day": "1 dan",
+    "year": "1 godina",
+    "toll": "cestarine ~{n} €",
+    "stops": "Preporučene stanke",
+    "leg": "{km} km · ~{h} od prethodne stanke",
+    "start": "Polazak",
+    "program": "Primjer programa",
+    "boxH": "Želiš plan iz sata u sat za svoju ekipu?",
+    "boxP": "Upiši koliko odraslih i djece putuje, koliki je proračun i kakav auto voziš. Dobit ćeš stanke, znamenitosti s cijenama, restorane, kartu i PDF. Prvi plan je besplatan nakon potvrde e-pošte.",
+    "boxB": "Isplaniraj {a} – {b} →",
+    "tips": "Dobro je znati",
+    "faq": "Česta pitanja",
+    "others": "Još ruta za putovanje autom",
+    "qKm": "Koliko ima kilometara na relaciji {a} – {b}?",
+    "aKm": "Oko {km} km preporučenom rutom, što je otprilike {h} vožnje bez stanki i gužvi.",
+    "qCost": "Koliko košta put autom na relaciji {a} – {b}?",
+    "aCost": "Prema službenim prosječnim cijenama goriva za tjedan od {w} put u oba smjera benzincem koji troši {p} l na 100 km stoji oko {n} €{x}.",
+    "xToll": ", uključujući cestarine",
+    "xVig": ", uključujući vinjete",
+    "xBoth": ", uključujući vinjete i cestarine",
+    "desc": "{a} – {b} autom: {km} km, oko {h} vožnje. Cijena goriva, cestarina i vinjeta, preporučene stanke i program po danima."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Pariz", "to": "Barcelona",
+      "title": "Pariz – Barcelona autom: cestarine, gorivo i stanke",
+      "intro": "Put od Pariza do Barcelone preko Clermont-Ferranda i autocestom A75 slikovitiji je i jeftiniji od onoga dolinom Rhône: A75 je besplatna, osim vijadukta Millau. Računaj na dva dana, s noćenjem u pokrajini Auvergne ili u Aveyronu.",
+      "road": "Pariz – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barcelona",
+      "tollNotes": ["Pariz – Clermont-Ferrand (A10/A71): oko 43,40 €", "Vijadukt Millau (A75): 11,30 €, a od 15. lipnja do 15. rujna 13,80 €", "Béziers – Le Perthus (A9): oko 14,50 €", "Španjolska: AP-7 je od rujna 2021. besplatna od granice do Barcelone"],
+      "stops": [
+        ["Pariz", "Kreni prije 7 sati ujutro ili već večer prije pa ćeš izbjeći kolone na izlazu iz grada."],
+        ["Clermont-Ferrand", "Katedrala od crnog vulkanskog kamena, a pola sata dalje vulkan Puy de Dôme. Dobro mjesto za ručak."],
+        ["Millau", "Vijadukt se diže do 343 m, a lijep pogled na njega pruža se s odmorišta Aire du Viaduc. Grad je dobar izbor za noćenje, tik do klanaca rijeke Tarn."],
+        ["Perpignan", "Palača kraljeva Mallorce i uličice staroga grada. Posljednja stanka prije granice."],
+        ["Barcelona", "Sagrada Família, park Güell, Gotička četvrt i plaža Barceloneta. Ulaznice za Gaudíjeve građevine rezerviraj unaprijed."]
+      ],
+      "days": [
+        ["1. dan: Pariz – Millau", "Ručak u Clermont-Ferrandu, a zatim autocestom A75 preko Središnjeg masiva. Večer i noćenje u Millauu."],
+        ["2. dan: Millau – Barcelona", "Stanka u Perpignanu ili Collioureu, dolazak u Barcelonu poslijepodne."],
+        ["3. i 4. dan: Barcelona", "Jedan dan za Gaudíja, a drugi za Gotičku četvrt, tržnicu Boqueria i Montjuïc."],
+        ["5. i 6. dan: povratak", "Istim putem, s noćenjem u Clermont-Ferrandu ili, ako želiš malo mora, u Narbonneu."]
+      ],
+      "tips": [
+        "U Barceloni vrijedi zona niskih emisija, od ponedjeljka do petka od 7 do 20 sati. Automobil registriran u inozemstvu moraš prijaviti na internetu prije ulaska u zonu. Učini to oko tri tjedna prije polaska, na službenoj stranici grada.",
+        "A75 se penje iznad 1000 m. Od 1. studenoga do 31. ožujka na dijelu rute obvezne su zimske gume (oznaka 3PMSF) ili lanci. Provjeri i vremensku prognozu.",
+        "U Barceloni ne ostavljaj ništa na vidljivome mjestu u autu i odaberi zatvoreno parkiralište ili garažu."
+      ],
+      "faq": [
+        ["Je li bolje ići preko Millaua ili preko Lyona?", "Preko Millaua ako želiš mirniju i jeftiniju vožnju. Preko Lyona cestarinu plaćaš gotovo cijelim putem, a autocesta je ljeti često vrlo prometna."],
+        ["Može li se od Pariza do Barcelone u jednom danu?", "Može, ako se izmjenjuju dva vozača, ali to je gotovo 11 sati za volanom bez stanki. Noćenje na putu sigurnije je i ugodnije."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon", "to": "Firenca",
+      "title": "Lyon – Firenca autom: cestarine, tunel Fréjus i stanke",
+      "intro": "Od Lyona do Firence vozi se oko 9 sati, preko Alpa pa uz ligursku obalu. Najveći trošak nije gorivo, nego cestarine, i to zbog tunela Fréjus, pa ih uračunaj u proračun.",
+      "road": "Lyon – Chambéry – Modane – tunel Fréjus – Torino – Genova – La Spezia – Lucca – Firenca",
+      "tollNotes": ["Lyon – Chambéry (A43): 13,40 €", "Chambéry – Aiton: oko 4,20 €, zatim Aiton – Modane: 10,20 €", "Tunel Fréjus: 55,50 € u jednom smjeru, 69,20 € za povratnu kartu koja vrijedi 7 dana", "Bardonecchia – Torino (A32): oko 13 €", "Torino – Firenca: oko 39,70 €"],
+      "stops": [
+        ["Lyon", "Zimi subotom nemoj kretati između 7 i 11 sati: tada svi voze prema skijalištima."],
+        ["Chambéry", "Fontana slonova i stari grad, taman za kavu prije planina."],
+        ["Torino", "Mole Antonelliana, Egipatski muzej i povijesne kavane. Odlično mjesto za noćenje."],
+        ["Genova", "Stara luka, akvarij i palače u ulici Strada Nuova. Obvezno probaj focacciu."],
+        ["Firenca", "Katedrala, galerija Uffizi, Ponte Vecchio i pogled s trga Piazzale Michelangelo."]
+      ],
+      "days": [
+        ["1. dan: Lyon – Torino", "Polazak kasno prijepodne, vožnja kroz tunel Fréjus i aperitiv u Torinu."],
+        ["2. dan: Torino – Firenca", "Ručak u Genovi, šetnja zidinama Lucce i dolazak predvečer."],
+        ["3. i 4. dan: Firenca", "Prvi dan Uffizi i katedrala, a drugi četvrt Oltrarno ili izlet u Chianti."],
+        ["5. i 6. dan: povratak", "Uz obalu, s noćenjem u Genovi ili Torinu."]
+      ],
+      "tips": [
+        "Ako se vraćaš u roku od 7 dana, odmah kupi povratnu kartu za tunel Fréjus: samo je 13,70 € skuplja od karte u jednom smjeru.",
+        "Središte Firence zona je ograničenog prometa (ZTL) pod nadzorom kamera. Ostavi auto izvan nje ili zamoli hotel da prijavi tvoju registraciju.",
+        "Tunel Fréjus nekih je noći zatvoren zbog održavanja. Ako krećeš kasno, prije polaska provjeri kalendar na sftrf.fr."
+      ],
+      "faq": [
+        ["Kako uštedjeti na cestarinama između Lyona i Firence?", "Prvo uštedi na povratnoj karti za tunel Fréjus. Ljeti tunel možeš besplatno zaobići preko prijevoja Mont Cenis, uz otprilike sat vremena duži put. Zimi je prijevoj zatvoren, obično od sredine studenoga do sredine svibnja."],
+        ["Fréjus ili Mont Blanc?", "Iz Lyona je izravniji put kroz tunel Fréjus. Tunel Mont Blanc isplati se uglavnom ako krećeš iz Ženeve ili Annecyja."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Pariz", "to": "Saint-Malo",
+      "title": "Pariz – Saint-Malo autom: cestarine, stanke i Mont-Saint-Michel",
+      "intro": "Lagan produženi vikend: Chartres, Rennes, Mont-Saint-Michel i na kraju zidine Saint-Maloa. Dobra vijest kad je riječ o cestarinama: brze ceste u Bretanji su besplatne.",
+      "road": "Pariz – Chartres – Le Mans – Laval – Rennes – Saint-Malo, s izletom do Mont-Saint-Michela",
+      "tollNotes": ["Pariz – La Gravelle (A11/A81): 32,30 €", "Od La Gravellea do Rennesa i Saint-Maloa: besplatno"],
+      "stops": [
+        ["Pariz", "Petkom kreni prije 15 ili nakon 20 sati."],
+        ["Chartres", "Katedrala s čuvenim vitrajima, pod zaštitom UNESCO-a, nešto više od sat vremena od Pariza."],
+        ["Rennes", "Stare kuće s vidljivim drvenim gredama, zgrada Parlamenta Bretanje i, subotom ujutro, tržnica Marché des Lices."],
+        ["Mont-Saint-Michel", "Nalazi se u Normandiji, ali je vrlo blizu. Dođi rano ujutro ili pred kraj dana, kad grupe već odu."],
+        ["Saint-Malo", "Šetnja zidinama, plaže i velike plime, među najvišima u Europi."]
+      ],
+      "days": [
+        ["1. dan: Pariz – Rennes", "Razgledaj katedralu u Chartresu, ručaj pa provedi večer u središtu Rennesa."],
+        ["2. dan: Mont-Saint-Michel i Saint-Malo", "Ujutro Mont-Saint-Michel, za ručak kamenice u Cancaleu, a zatim dalje u Saint-Malo."],
+        ["3. dan: Smaragdna obala", "Zidine, Dinard pa rt Fréhel ili srednjovjekovni gradić Dinan."],
+        ["4. dan: povratak", "Još jedna šetnja plažom pa ravno u Pariz."]
+      ],
+      "tips": [
+        "Parkiralište za Mont-Saint-Michel plaća se i udaljeno je oko 2,5 km. Autobus do otoka je besplatan.",
+        "Prije polaska provjeri vrijeme plime i oseke: more potpuno mijenja krajolik i o njemu ovisi kad se pješice može do utvrde Fort National i otočića Grand Bé.",
+        "Ljeti je unutar zidina Saint-Maloa gotovo nemoguće naći parkirno mjesto. Parkiraj izvan njih."
+      ],
+      "faq": [
+        ["Kolika je cestarina od Pariza do Saint-Maloa?", "32,30 € za osobni automobil, i to do La Gravellea. Odande je cesta besplatna sve do Saint-Maloa."],
+        ["Jesu li dva noćenja dovoljna?", "Jesu, za Saint-Malo i okolicu. Imaš li noć ili dvije više, nastavi do Obale ružičastog granita."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "München", "to": "Venecija",
+      "title": "München – Venecija autom: cestarine, gorivo i stanke",
+      "intro": "Preko Brennera se od Münchena do Venecije vozi oko šest i pol sati. Uz stanku u Bolzanu i noćenje u Veroni već je i sam put prvi dan odmora.",
+      "road": "München – Kufstein – Innsbruck – Brenner – Bolzano – Trento – Verona – Padova – Venecija",
+      "tollNotes": ["Brennerska autocesta A13: 12,50 € po vožnji, uz vinjetu (cijena za 2026.)", "Brenner – Verona (A22): 16,80 €", "Verona – Venecija (A4): oko 8,70 €"],
+      "stops": [
+        ["München", "Za blagdanskih vikenda pokušaj krenuti prije 6 sati. Subotom se kolone na Brenneru često stvaraju već ujutro."],
+        ["Innsbruck", "Zlatni krović i stari grad, zgodno za drugi doručak."],
+        ["Bolzano", "Arkade u ulici Via dei Portici, trg Piazza Walther i ledeni čovjek Ötzi u arheološkome muzeju."],
+        ["Verona", "Arena, Piazza delle Erbe i navečer čaša valpolicelle. Idealno za noćenje na putu."],
+        ["Venecija", "Trg sv. Marka, Duždeva palača i most Rialto, a zatim otoci Murano i Burano."]
+      ],
+      "days": [
+        ["1. dan: München – Verona", "Ručak u Bolzanu, poslijepodne dalje do Verone, večer u starome gradu."],
+        ["2. dan: Verona – Venecija", "Jutro u Veroni, usput stanka u Padovi, dolazak u Veneciju poslijepodne."],
+        ["3. i 4. dan: Venecija", "Rano ujutro Trg sv. Marka, zatim četvrti Dorsoduro i Cannaregio. Drugi dan otoci."],
+        ["5. dan: povratak", "Izravno preko Brennera. Ako imaš vremena, vrati se kroz Dolomite, preko Cortine d'Ampezzo."]
+      ],
+      "tips": [
+        "U Veneciju se ne može autom. Parkiraj u Mestreu i nastavi vlakom ili tramvajem ili ostavi auto na Tronchettu ili na trgu Piazzale Roma.",
+        "Jednodnevni posjetitelji Venecije određenih dana plaćaju ulaz u grad. Ako u Veneciji noćiš, ne plaćaš, ali oslobođenje moraš zatražiti na internetu. Datumi su na službenoj stranici grada.",
+        "Most Lueg neposredno prije Brennera gradi se iznova, vjerojatno do 2030., pa je mnogih dana otvoren samo jedan prometni trak. Prije polaska pogledaj ASFINAG-ov prometni kalendar.",
+        "Stare jezgre mnogih talijanskih gradova, pa i Verone, zone su ograničenog prometa (ZTL) s kamerama. Ne ulazi u njih autom bez dozvole."
+      ],
+      "faq": [
+        ["Treba li mi vinjeta za rutu München – Venecija?", "Da, za autoceste u Austriji. Brennerska autocesta naplaćuje se dodatno. U Italiji cestarinu plaćaš na naplatnim postajama, prema prijeđenoj udaljenosti."],
+        ["Može li se izbjeći Brenner?", "Može, cestom Felbertauern ili autocestom Tauern. I one se naplaćuju, a isplate se uglavnom kad je na Brenneru gužva ili ako krećeš istočno od Münchena."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlin", "to": "Beč", "via": "Prag",
+      "title": "Berlin – Prag – Beč autom: vinjete, troškovi i stanke",
+      "intro": "Tri glavna grada na jednoj ruti, a uz njih Dresden i Brno: Berlin – Prag – Beč jedno je od najljepših putovanja po gradovima srednje Europe. Osim dviju vinjeta, cestarina nema.",
+      "road": "Berlin – Dresden – Ústí nad Labem – Prag – Brno – Mikulov – Beč",
+      "tollNotes": ["Češka i Austrija: samo vinjeta, bez dodatnih cestarina na ovoj ruti"],
+      "stops": [
+        ["Berlin", "Kreni prije 7 sati i u Dresden stižeš na drugi doručak."],
+        ["Dresden", "Frauenkirche, Zwinger i Brühlova terasa udaljeni su samo nekoliko minuta hoda."],
+        ["Prag", "Karlov most rano ujutro, dvorac, Mala Strana i večer u četvrti Vinohrady. Zaslužuje dvije noći."],
+        ["Brno", "Vila Tugendhat (rezerviraj znatno ranije), dvorac Špilberk i mnogo dobrih kafića."],
+        ["Beč", "Schönbrunn, katedrala sv. Stjepana, Hofburg i poslijepodne u bečkoj kavani."]
+      ],
+      "days": [
+        ["1. dan: Berlin – Prag", "Ručak i šetnja starim gradom u Dresdenu, dolazak u Prag navečer."],
+        ["2. dan: Prag", "Prijepodne Karlov most i dvorac, poslijepodne Stari grad i Josefov."],
+        ["3. dan: Prag – Beč", "Ručak u Brnu, dolazak u Beč u kasno poslijepodne."],
+        ["4. i 5. dan: Beč", "Schönbrunn i središte grada, a zatim muzeji, Naschmarkt i Prater."],
+        ["6. dan: povratak", "Oko osam sati vožnje. Ako ti se ne žuri, prenoći još jednom u Dresdenu."]
+      ],
+      "tips": [
+        "Češka vinjeta postoji samo u digitalnom obliku. Kupi je na službenoj stranici edalnice.cz; drugi prodavači naplaćuju proviziju.",
+        "U Pragu su mnoge ulice rezervirane za stanare (plave zone). Parkiraj na P+R parkiralištu uz metro.",
+        "U Beču se ulično parkiranje plaća i vremenski je ograničeno u svim okruzima. I ovdje je P+R povoljniji.",
+        "U Češkoj za vozače vrijedi nulta tolerancija na alkohol."
+      ],
+      "faq": [
+        ["Koje vinjete trebam za rutu Berlin – Prag – Beč?", "Dvije: jednu za Češku i jednu za Austriju. Autoceste u Njemačkoj besplatne su za osobne automobile. Trenutačne cijene su u tablici iznad."],
+        ["Koliko dana predvidjeti?", "Najmanje pet, a najbolje šest ili sedam. Tako ostaju dvije noći za Prag i tri za Beč."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt na Majni", "short": "Frankfurt", "to": "Riva del Garda", "toShort": "Gardsko jezero",
+      "title": "Frankfurt – Gardsko jezero autom: cestarine, gorivo i stanke",
+      "intro": "Od Frankfurta do Rive, na sjevernom kraju Gardskog jezera, vozi se nešto više od osam sati. Ako putuješ s djecom ili krećeš poslijepodne, ugodnije je prenoćiti u Tirolu.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – prijevoj Fernpass – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": ["Brennerska autocesta A13: 12,50 € po vožnji, uz vinjetu (cijena za 2026.)", "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €", "Dalje do izlaza Affi, za južnu i istočnu obalu: 15,80 € umjesto 13,00 €"],
+      "stops": [
+        ["Frankfurt", "Izbjegavaj petak poslijepodne. Kreneš li prije 5 sati, preko Fernpassa najčešće prolaziš bez problema."],
+        ["Ulm", "Katedrala s tornjem od 161,5 metara i Ribarska četvrt na Dunavu."],
+        ["Innsbruck", "Stari grad sa Zlatnim krovićem. Dobro mjesto za noćenje na putu."],
+        ["Bolzano", "Ručak pod arkadama i prvi espresso na odmoru."],
+        ["Riva del Garda", "Šetnica uz jezero, jedriličari na dasci kod Torbolea i stara cesta Ponale s pogledom na jezero."]
+      ],
+      "days": [
+        ["1. dan: Frankfurt – Innsbruck", "Stanka u Ulmu i večernja šetnja starim gradom u Innsbrucku."],
+        ["2. dan: Innsbruck – Riva", "Ujutro preko Brennera, ručak u Bolzanu, a poslijepodne već na jezeru."],
+        ["3.–6. dan: Gardsko jezero", "Malcesine i žičara na Monte Baldo, brodom do Limonea, dan u Veroni i dan na plaži."],
+        ["7. dan: povratak", "Kreni rano, dok na Brenneru još nema gužve. Računaj na desetak sati zajedno sa stankama."]
+      ],
+      "tips": [
+        "Austrijska vinjeta potrebna ti je od ulaska na autocestu kod Imsta ili Innsbrucka. Cestarina za Brenner plaća se povrh toga.",
+        "Za Rivu, Torbole i Limone siđi na izlazu Rovereto Sud, a za Bardolino, Lazise i Peschieru na izlazu Affi.",
+        "Na Fernpassu su za blagdanskih vikenda česte gužve. Put preko Münchena i Kufsteina malo je dulji, ali cijelo vrijeme vodi autocestom.",
+        "Most Lueg neposredno prije Brennera gradi se iznova, vjerojatno do 2030., pa je mnogih dana otvoren samo jedan prometni trak. Prije polaska pogledaj ASFINAG-ov prometni kalendar.",
+        "Ceste uz jezero ljeti su pune. Za izlet u Limone ili Malcesine brod je obično opuštenija varijanta."
+      ],
+      "faq": [
+        ["Kolike su cestarine od Frankfurta do Gardskog jezera?", "Do Rive plaćaš 12,50 € na Brenneru i 13,00 € na A22 u svakom smjeru. Tomu dodaj austrijsku vinjetu koja vrijedi 10 dana, dovoljno za tjedan dana odmora s dolaskom i povratkom."],
+        ["Može li se taj put prijeći u jednom danu?", "Može, uz dva vozača i rani polazak. Računaj na deset do jedanaest sati sa stankama i gužvama."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid", "to": "Lisabon",
+      "title": "Madrid – Lisabon autom: cestarine, gorivo i stanke",
+      "intro": "Od Madrida do Lisabona vozi se oko sedam sati, a put se isplati i zbog usputnih mjesta: Trujillo, Mérida i Évora gotovo su na samoj ruti. U Španjolskoj ne plaćaš ništa, cestarine počinju tek u Portugalu.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lisabon",
+      "tollNotes": ["A-5 od Madrida do Badajoza: besplatno", "Granica – Lisabon (A6/A2 i most 25 de Abril): 21,35 € u odlasku", "U povratku 19,10 €: most se naplaćuje samo u smjeru Lisabona"],
+      "stops": [
+        ["Madrid", "Petkom i uoči praznika kreni prije 14 ili nakon 21 sata."],
+        ["Trujillo", "Plaza Mayor, dvorac i doručak uz sireve iz Extremadure, kao što su Torta del Casar ili Ibores."],
+        ["Mérida", "Rimsko kazalište, rimski most i Nacionalni muzej rimske umjetnosti. Savršeno za noćenje na pola puta."],
+        ["Évora", "Rimski hram, Kapela kostiju i kuhinja pokrajine Alentejo."],
+        ["Lisabon", "Alfama, Belém, vidikovci i poslijepodne u Sintri ili Cascaisu."]
+      ],
+      "days": [
+        ["1. dan: Madrid – Mérida", "Ručak i šetnja u Trujillu. Poslijepodne rimsko kazalište u Méridi."],
+        ["2. dan: Mérida – Lisabon", "Jutro u Évori, ručak u Alenteju i dolazak u Lisabon poslijepodne."],
+        ["3. i 4. dan: Lisabon", "Jedan dan za četvrti Alfama, Baixa i Chiado, drugi za Belém i Sintru."],
+        ["5. dan: povratak", "Ravno u Madrid portugalskom autocestom A6 i španjolskom A-5, s ručkom u Elvasu ili Badajozu."]
+      ],
+      "tips": [
+        "Na portugalskim autocestama A6 i A2 postoje naplatne kućice na kojima možeš platiti karticom ili gotovinom. Ne ulazi u zelene trake Via Verde bez odgovarajućeg uređaja.",
+        "Na nekim portugalskim autocestama cestarina se naplaćuje samo elektronički. Ako planiraš obići zemlju, unaprijed se raspitaj kako se plaća sa stranim registracijskim oznakama.",
+        "U Portugalu je sat vremena manje nego u kontinentalnoj Španjolskoj.",
+        "Ulice u središtu Lisabona su uske, a parkirno mjesto teško je naći. Ostavi auto na parkiralištu i kreći se metroom ili tramvajem."
+      ],
+      "faq": [
+        ["Kolike su cestarine od Madrida do Lisabona?", "Oko 21 € u odlasku i 19 € u povratku za osobni automobil, sve u Portugalu. Španjolska A-5 je besplatna."],
+        ["Može li se do Lisabona bez plaćanja cestarine?", "Može, ali nije dovoljno od Elvasa voziti cestom N4 preko Estremoza i Montemor-o-Nova: mostovi 25 de Abril i Vasco da Gama naplaćuju se u smjeru Lisabona. Ako ne želiš platiti ništa, prijeđi Tejo mostom u mjestu Vila Franca de Xira, sjeverno od grada. Traje mnogo dulje, ali prolaziš kroz sela Alenteja."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona", "to": "Nica",
+      "title": "Barcelona – Nica autom: cestarine, gorivo i stanke",
+      "intro": "Sedam sati vožnje uz Sredozemlje, od Coste Brave do Azurne obale. Autocesta je u Kataloniji besplatna, ali u Francuskoj cestarine iznose gotovo 60 € u svakom smjeru, pa ih uračunaj u proračun.",
+      "road": "Barcelona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nica",
+      "tollNotes": ["AP-7 od Barcelone do granice: besplatno od rujna 2021.", "Le Perthus – Arles (A9/A54): 31,30 €", "Arles – Aix: 5,20 €; Aix – Nica (A8): 21,20 €"],
+      "stops": [
+        ["Barcelona", "Kreni rano: za ljetnih vikenda AP-7 se napuni već do sredine prijepodneva."],
+        ["Girona", "Židovska četvrt, katedrala i šarene kuće nad rijekom Onyar."],
+        ["Narbonne", "Katedrala Saint-Just i tržnica Les Halles, idealna za ručak."],
+        ["Aix-en-Provence", "Avenija Cours Mirabeau, tržnice i Cézanneov atelijer. Vrlo dobar izbor za noćenje."],
+        ["Nica", "Promenade des Anglais, stari grad i pogled s brda Colline du Château."]
+      ],
+      "days": [
+        ["1. dan: Barcelona – Aix-en-Provence", "Kava u Gironi, ručak u Narbonneu i noćenje u Aixu."],
+        ["2. dan: Aix – Nica", "Jutro na tržnici u Aixu, dolazak u Nicu poslijepodne."],
+        ["3. i 4. dan: Nica i Azurna obala", "Jedan dan u gradu, a drugi za Èze, Monako i Villefranche-sur-Mer, najbolje vlakom."],
+        ["5. dan: povratak", "Oko sedam sati vožnje. Ako možeš, prenoći u Arlesu ili Montpellieru."]
+      ],
+      "tips": [
+        "Na francuskim naplatnim postajama možeš platiti karticom. Izbjegavaj trake označene samo slovom „t”: one su za vozila s uređajem za elektroničku naplatu.",
+        "Ograničenje na francuskim autocestama je 130 km/h, a po kiši 110 km/h.",
+        "Nekoliko francuskih gradova ograničava promet vozilima koja najviše onečišćuju zrak. Na službenoj stranici provjeri trebaš li naljepnicu Crit'Air.",
+        "Parkiranje na Azurnoj obali ljeti je skupo. Nicu, Monako i Antibes povezuje vlak uz obalu."
+      ],
+      "faq": [
+        ["Kolike su cestarine od Barcelone do Nice?", "Oko 58 € u svakom smjeru za osobni automobil, sve u Francuskoj."],
+        ["Može li se taj put prijeći u jednom danu?", "Može, vozi se oko sedam sati bez stanki. No s noćenjem u Aix-en-Provenceu ili Arlesu putovanje je mnogo ljepše."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid", "to": "Granada", "via": "Sevilla",
+      "title": "Madrid – Sevilla – Granada autom: ruta za 5 dana i troškovi",
+      "intro": "Córdoba, Sevilla i Granada u jednom putovanju, bez ijedne cestarine. Ruta vodi na jug autocestom A-4, prelazi Andaluziju autocestom A-92 i vraća se u Madrid preko Jaéna.",
+      "road": "Madrid – Despeñaperros – Córdoba – Sevilla – Antequera – Granada, povratak preko Jaéna",
+      "tollNotes": ["A-4, A-92 i A-44: autoceste bez cestarine"],
+      "stops": [
+        ["Madrid", "Kreni prije 8 sati i u Córdobu stižeš na vrijeme za ručak."],
+        ["Córdoba", "Mezquita (džamija-katedrala), židovska četvrt i zdjelica salmoreja. Za najvažnije su dovoljna tri-četiri sata."],
+        ["Sevilla", "Kraljevski Alcázar, Giralda, Triana i Plaza de España. Ostani barem dvije noći."],
+        ["Granada", "Alhambra, četvrt Albaicín u suton i tapas koji stižu uz svako piće."]
+      ],
+      "days": [
+        ["1. dan: Madrid – Córdoba – Sevilla", "Ručak i razgledavanje Córdobe. Dolazak u Sevillu predvečer."],
+        ["2. dan: Sevilla", "Odmah ujutro Alcázar, zatim katedrala i Giralda. Navečer Triana."],
+        ["3. dan: Sevilla – Granada", "Stanka u Antequeri zbog dolmena ili prirodnog parka El Torcal. Kasno poslijepodne u Albaicínu."],
+        ["4. dan: Granada", "Alhambra i Generalife. Poslijepodne arapske kupelji ili Sacromonte."],
+        ["5. dan: Granada – Madrid", "Oko četiri i pol sata vožnje. Ako imaš vremena, skreni do Úbede i Baeze."]
+      ],
+      "tips": [
+        "Ulaznice za Alhambru kupi tjednima unaprijed i samo na službenoj stranici: rasprodaju se, osobito u proljeće i jesen.",
+        "U središtima Granade, Córdobe i Seville ima ulica s ograničenim prometom pod nadzorom kamera. Prije nego što uđeš u grad, pitaj hotel kako doći do njega.",
+        "Granada ima i zonu niskih emisija koja vrijedi od 0 do 24 sata. Na službenoj stranici grada provjeri smije li tvoj automobil u nju, osobito ako je registriran u inozemstvu.",
+        "U srpnju i kolovozu temperature u Córdobi i Sevilli često prelaze 40 °C. Najbolje je putovati od ožujka do svibnja te u listopadu i studenome."
+      ],
+      "faq": [
+        ["Ima li cestarina između Madrida, Seville i Granade?", "Nema. Cijela ruta vodi autocestama bez cestarine."],
+        ["Koliko je dana potrebno?", "U pet dana bez žurbe vidiš glavne znamenitosti. Uz sedam možeš dodati Rondu, Cádiz ili bijela sela."]
+      ]
+    }
+  }
+}

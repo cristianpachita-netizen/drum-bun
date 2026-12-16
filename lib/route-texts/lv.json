@@ -1,0 +1,336 @@
+{
+  "ui": {
+    "base": "celojumi-ar-auto",
+    "suffix": "-ar-auto",
+    "locale": "lv-LV",
+    "og": "lv_LV",
+    "by": "ar auto",
+    "all": "Visi maršruti",
+    "plan": "Plānot ceļojumu",
+    "crumb": "Ceļojumi ar auto",
+    "allLink": "Visi ceļojumi ar auto",
+    "heading": "Gatavi maršruti ceļojumam ar auto",
+    "indexTitle": "Ceļojumi ar auto pa Eiropu: ceļu nodevas, degviela, pieturas",
+    "indexH1": "Ceļojumi ar auto pa Eiropu",
+    "indexDesc": "Gatavi maršruti ceļojumam ar auto pa Eiropu: attālums, degviela, ceļu nodevas, vinjetes, ieteicamās pieturas un dienas programma. {list} un citi.",
+    "indexLead": "Attālums, degviela, ceļu nodevas un vinjetes, labas pieturvietas un programmas paraugs. Izvēlies maršrutu vai",
+    "indexLead2": "izplāno savu",
+    "oneWay": "benzīns ~{n} € vienā virzienā",
+    "foot": "Drum bun ir tiešsaistes ceļojumu plānotājs.",
+    "home": "Sākumlapa",
+    "terms": "Noteikumi un privātums",
+    "distance": "Attālums",
+    "driving": "Braukšanas laiks",
+    "petrolOne": "Benzīns, vienā virzienā",
+    "roundTrip": "Kopā, turp un atpakaļ",
+    "cta": "Izveidot manu plānu šim maršrutam →",
+    "map": "Maršruta karte",
+    "way": "Maršruts:",
+    "gmaps": "Atvērt Google Maps",
+    "costH": "Cik tas maksā: degviela, ceļu nodevas un vinjetes",
+    "th": ["Valsts", "km", "Benzīns", "Dīzeļdegviela", "Ceļu nodevas un vinjetes"],
+    "total": "Kopā, vienā virzienā",
+    "vigTotal": "vinjetes ~{n} € visam ceļojumam",
+    "tollsH": "Ceļu nodevas pa posmiem",
+    "method": "Aprēķināts auto, kas uz 100 km patērē {p} l benzīna vai {d} l dīzeļdegvielas, un {days} dienu ceļojumam.",
+    "week": "Vidējās cenas degvielas uzpildes stacijās, nedēļa – {w}:",
+    "via": "ar fuel-prices.eu starpniecību",
+    "checked": "Vinješu cenas pārbaudītas: {v}. Pirms maksāšanas pārbaudi cenu oficiālajā vietnē.",
+    "tollChecked": "Ceļu nodevas vieglajiem auto pārbaudītas: {d}. Dažas no tām atšķiras atkarībā no datuma un laika.",
+    "free": "bez maksas",
+    "barrier": "maksa par nobraukto attālumu",
+    "days": "{n} dienas",
+    "day": "1 diena",
+    "year": "1 gads",
+    "toll": "ceļu nodevas ~{n} €",
+    "stops": "Ieteicamās pieturas",
+    "leg": "{km} km · ~{h} no iepriekšējās pieturas",
+    "start": "Sākums",
+    "program": "Programmas paraugs",
+    "boxH": "Vēlies savai kompānijai plānu pa stundām?",
+    "boxP": "Norādi, cik pieaugušo un bērnu brauks, kāds ir budžets un ar kādu auto dosieties ceļā. Saņemsi pieturas, apskates vietas ar cenām, restorānus, karti un PDF. Pirmais plāns ir bez maksas, tiklīdz apstiprināsi savu e-pasta adresi.",
+    "boxB": "Plānot {a} – {b} →",
+    "tips": "Noderīgi zināt",
+    "faq": "Biežāk uzdotie jautājumi",
+    "others": "Citi ceļojumi ar auto",
+    "qKm": "Cik kilometru garš ir brauciens {a} – {b}?",
+    "aKm": "Pa ieteikto maršrutu apmēram {km} km jeb aptuveni {h} pie stūres, neskaitot pauzes un sastrēgumus.",
+    "qCost": "Cik maksā brauciens ar auto {a} – {b}?",
+    "aCost": "Ar benzīna auto, kas patērē {p} l uz 100 km, turp un atpakaļ apmēram {n} €{x}. Aprēķinā izmantotas oficiālās vidējās cenas, nedēļa: {w}.",
+    "xToll": ", ieskaitot ceļu nodevas",
+    "xVig": ", ieskaitot vinjetes",
+    "xBoth": ", ieskaitot vinjetes un ceļu nodevas",
+    "desc": "{a} – {b} ar auto: {km} km, apmēram {h} pie stūres. Degvielas, ceļu nodevu un vinješu izmaksas, ieteicamās pieturas un dienas programma."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Parīze", "to": "Barselona",
+      "title": "Parīze – Barselona ar auto: ceļu nodevas, degviela un pieturas",
+      "intro": "Brauciens no Parīzes uz Barselonu caur Klermonferānu un pa A75 ir gleznains un lētāks nekā pa Ronas ieleju: A75 ir bez maksas, izņemot Mijo viaduktu. Rēķinies ar divām dienām un nakšņošanu Overņā vai Averonā.",
+      "road": "Parīze – Orleāna – Burža – Klermonferāna – Mijo (Millau) – Bezjē – Perpiņāna – Le Perthus – Žirona – Barselona",
+      "tollNotes": ["Parīze – Klermonferāna (A10/A71): apmēram 43,40 €", "Mijo viadukts (A75): 11,30 €, no 15. jūnija līdz 15. septembrim 13,80 €", "Bezjē – Le Perthus (A9): apmēram 14,50 €", "Spānija: AP-7 no robežas līdz Barselonai ir bez maksas kopš 2021. gada septembra"],
+      "stops": [
+        ["Parīze", "Izbrauc pirms pulksten 7 rītā vai jau iepriekšējā vakarā, lai izvairītos no sastrēgumiem, izbraucot no pilsētas."],
+        ["Klermonferāna", "Katedrāle no melna lavas akmens un pusstundas attālumā Pidedoma (Puy de Dôme) vulkāns. Laba vieta pusdienām."],
+        ["Mijo", "Viadukts slejas 343 m augstumā, un no atpūtas vietas Aire du Viaduc uz to paveras lielisks skats. Pilsēta ir piemērota nakšņošanai, jo tepat blakus ir Tarnas kanjoni."],
+        ["Perpiņāna", "Maljorkas karaļu pils un vecpilsētas ieliņas. Pēdējā pauze pirms robežas."],
+        ["Barselona", "Sagrada Família, Gueljas parks, Gotiskais kvartāls un Barselonetas pludmale. Biļetes uz Gaudi darbiem rezervē laikus."]
+      ],
+      "days": [
+        ["1. diena: Parīze – Mijo", "Pusdienas Klermonferānā, tad pa A75 pāri Centrālajam masīvam. Vakars un nakts Mijo."],
+        ["2. diena: Mijo – Barselona", "Pauze Perpiņānā vai Koljūrā, pēcpusdienā ierašanās Barselonā."],
+        ["3. un 4. diena: Barselona", "Viena diena Gaudi, otra Gotiskajam kvartālam, Bokerijas tirgum un Monžuikam."],
+        ["5. un 6. diena: atpakaļceļš", "Pa to pašu ceļu, nakšņojot Klermonferānā vai Narbonnā, ja gribas vēl pabūt pie jūras."]
+      ],
+      "tips": [
+        "Barselonā no pirmdienas līdz piektdienai no plkst. 7 līdz 20 ir spēkā zemo emisiju zona. Ārvalstīs, tātad arī Latvijā, reģistrēts auto pirms iebraukšanas jāpiesaka internetā. Izdari to apmēram trīs nedēļas pirms brauciena pilsētas oficiālajā vietnē.",
+        "A75 ved augstāk par 1000 m. No 1. novembra līdz 31. martam daļā maršruta obligātas ir ziemas riepas (ar 3PMSF marķējumu) vai ķēdes. Pārbaudi arī laika prognozi.",
+        "Barselonā neatstāj auto neko redzamā vietā un izvēlies slēgtu autostāvvietu."
+      ],
+      "faq": [
+        ["Vai labāk braukt caur Mijo vai caur Lionu?", "Caur Mijo, ja vēlies mierīgāku un lētāku braucienu. Caur Lionu par ceļu jāmaksā gandrīz visā garumā, un vasarā automaģistrāle bieži ir ļoti noslogota."],
+        ["Vai no Parīzes līdz Barselonai var aizbraukt vienā dienā?", "Ar diviem vadītājiem tas ir iespējams, taču tās ir gandrīz 11 stundas pie stūres bez pauzēm. Drošāk un patīkamāk ir pa ceļam pārnakšņot."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Liona", "to": "Florence",
+      "title": "Liona – Florence ar auto: ceļu nodevas, Frežisa tunelis, pieturas",
+      "intro": "Brauciens no Lionas uz Florenci pāri Alpiem un gar Ligūrijas piekrasti ilgst apmēram 9 stundas. Visdārgāk izmaksā nevis degviela, bet ceļu nodevas, jo jāmaksā par Frežisa tuneli, tāpēc ieplāno tās budžetā.",
+      "road": "Liona – Šamberī – Modāna – Frežisa (Fréjus) tunelis – Turīna – Dženova – Laspecija – Luka – Florence",
+      "tollNotes": ["Liona – Šamberī (A43): 13,40 €", "Šamberī – Aiton: apmēram 4,20 €, tālāk Aiton – Modāna: 10,20 €", "Frežisa tunelis: 55,50 € vienā virzienā, 69,20 € par turp un atpakaļ biļeti, kas derīga 7 dienas", "Bardonekja – Turīna (A32): apmēram 13 €", "Turīna – Florence: apmēram 39,70 €"],
+      "stops": [
+        ["Liona", "Ziemas sestdienās neizbrauc no plkst. 7 līdz 11, jo tad visi dodas uz slēpošanas kūrortiem."],
+        ["Šamberī", "Ziloņu strūklaka un vecpilsēta, kur iedzert kafiju pirms kalniem."],
+        ["Turīna", "Mole Antonelliana, Ēģiptes muzejs un vēsturiskās kafejnīcas. Ļoti laba vieta nakšņošanai."],
+        ["Dženova", "Vecā osta, akvārijs un Strada Nuova pilis. Nogaršo fokaču."],
+        ["Florence", "Katedrāle, Ufici galerija, Ponte Vecchio un skats no Mikelandželo laukuma."]
+      ],
+      "days": [
+        ["1. diena: Liona – Turīna", "Izbrauc vēlāk no rīta, šķērso Frežisa tuneli un vakarā izbaudi aperitīvu Turīnā."],
+        ["2. diena: Turīna – Florence", "Pusdienas Dženovā, pastaiga pa Lukas pilsētas mūriem un agrā vakarā ierašanās galamērķī."],
+        ["3. un 4. diena: Florence", "Pirmajā dienā Ufici un katedrāle, otrajā Oltrarno rajons vai izbrauciens uz Kjanti."],
+        ["5. un 6. diena: atpakaļceļš", "Gar piekrasti, nakšņojot Dženovā vai Turīnā."]
+      ],
+      "tips": [
+        "Ja atgriezies 7 dienu laikā, uzreiz pērc turp un atpakaļ biļeti Frežisa tunelim: tā maksā tikai par 13,70 € vairāk nekā biļete vienā virzienā.",
+        "Florences centrs ir ierobežotas satiksmes zona (ZTL), ko uzrauga kameras. Atstāj auto ārpus tās vai palūdz viesnīcai reģistrēt tava auto numuru.",
+        "Dažās naktīs Frežisa tunelis ir slēgts apkopes dēļ. Ja brauc vēlu, pārbaudi kalendāru vietnē sftrf.fr."
+      ],
+      "faq": [
+        ["Kā mazāk maksāt par ceļu starp Lionu un Florenci?", "Vispirms ietaupīsi ar turp un atpakaļ biļeti Frežisa tunelim. Vasarā tuneļa vietā vari braukt bez maksas pāri Monsenī (Mont Cenis) pārejai, tikai ceļš būs apmēram par stundu ilgāks. Ziemā pāreja ir slēgta, parasti no novembra vidus līdz maija vidum."],
+        ["Frežisa vai Monblāna tunelis?", "No Lionas taisnākais ceļš ved caur Frežisa tuneli. Monblāna tunelis ir izdevīgs galvenokārt tad, ja izbrauc no Ženēvas vai Ansī."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Parīze", "to": "Senmalo",
+      "title": "Parīze – Senmalo ar auto: ceļu nodevas un Monsenmišela",
+      "intro": "Viegls brauciens garajām brīvdienām: Šartra, Renna, Monsenmišela un beigās Senmalo pilsētas mūri. Labā ziņa par ceļu nodevām: Bretaņas ātrgaitas ceļi ir bez maksas.",
+      "road": "Parīze – Šartra – Lemāna – Lavāla – Renna – Senmalo (Saint-Malo), ar līkumu uz Monsenmišelu (Mont-Saint-Michel)",
+      "tollNotes": ["Parīze – La Gravelle (A11/A81): 32,30 €", "No La Gravelle līdz Rennai un Senmalo: bez maksas"],
+      "stops": [
+        ["Parīze", "Piektdienās izbrauc pirms plkst. 15 vai pēc plkst. 20."],
+        ["Šartra", "Katedrāle ar vitrāžām, kas iekļauta Pasaules mantojuma sarakstā, nedaudz vairāk nekā stundas brauciena attālumā no Parīzes."],
+        ["Renna", "Pildrežģu nami, Bretaņas parlamenta ēka un sestdienu rītos Marché des Lices tirgus."],
+        ["Monsenmišela", "Tā atrodas Normandijā, bet pavisam tuvu. Brauc agri no rīta vai dienas beigās, kad tūristu grupas jau prom."],
+        ["Senmalo", "Pastaiga pa pilsētas mūriem, pludmales un sizigijas paisumi, kas ir vieni no augstākajiem Eiropā."]
+      ],
+      "days": [
+        ["1. diena: Parīze – Renna", "Apskati Šartras katedrāli, papusdieno un vakaru pavadi Rennas centrā."],
+        ["2. diena: Monsenmišela un Senmalo", "No rīta Monsenmišela, pusdienās austeres Kankālā, pēc tam ceļš uz Senmalo."],
+        ["3. diena: Smaragda krasts", "Pilsētas mūri, Dināra un tad Cap Fréhel zemesrags vai viduslaiku pilsēta Dināna."],
+        ["4. diena: atpakaļceļš", "Pēdējā pastaiga pludmalē un taisnā ceļā atpakaļ uz Parīzi."]
+      ],
+      "tips": [
+        "Pie Monsenmišelas stāvvieta ir par maksu un atrodas apmēram 2,5 km attālumā. Autobuss no stāvvietas līdz salai ir bez maksas.",
+        "Pirms brauciena pārbaudi paisuma un bēguma laikus: jūra pilnībā pārvērš ainavu un nosaka, kad kājām var aiziet līdz Fort National cietoksnim un Grand Bé salai.",
+        "Vasarā Senmalo mūru iekšpusē novietot auto ir gandrīz neiespējami. Izmanto stāvvietas ārpus mūriem."
+      ],
+      "faq": [
+        ["Cik jāmaksā par ceļu no Parīzes līdz Senmalo?", "Vieglajam auto 32,30 € līdz La Gravelle. No turienes līdz pat Senmalo ceļš ir bez maksas."],
+        ["Vai pietiek ar divām naktīm?", "Jā, Senmalo un tās apkārtnei pietiek. Ja ir vēl viena vai divas naktis, dodies tālāk uz Rozā granīta krastu."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "Minhene", "to": "Venēcija",
+      "title": "Minhene – Venēcija ar auto: ceļu nodevas, degviela un pieturas",
+      "intro": "Pāri Brennera pārejai brauciens no Minhenes uz Venēciju ilgst apmēram sešarpus stundas. Ar pieturu Bolcāno un nakti Veronā ceļš kļūst par pirmo atvaļinājuma dienu.",
+      "road": "Minhene – Kufšteina – Insbruka – Brenners – Bolcāno – Trento – Verona – Padova – Venēcija",
+      "tollNotes": ["Brennera automaģistrāle A13: 12,50 € par braucienu papildus vinjetei (2026. gada cena)", "Brenners – Verona (A22): 16,80 €", "Verona – Venēcija (A4): apmēram 8,70 €"],
+      "stops": [
+        ["Minhene", "Svētku un brīvlaika nedēļas nogalēs centies izbraukt pirms plkst. 6. Sestdienās sastrēgumi pie Brennera bieži sākas jau no rīta."],
+        ["Insbruka", "Zelta jumtiņš un vecpilsēta, laba vieta otrajām brokastīm."],
+        ["Bolcāno", "Via dei Portici arkādes, Valtera laukums un ledus cilvēks Eci arheoloģijas muzejā."],
+        ["Verona", "Arēna, Piazza delle Erbe un vakarā glāze Valpoličellas vīna. Ideāli piemērota nakšņošanai pa ceļam."],
+        ["Venēcija", "Svētā Marka laukums, Dodžu pils un Rialto tilts, kā arī Murāno un Burāno sala."]
+      ],
+      "days": [
+        ["1. diena: Minhene – Verona", "Pusdienas Bolcāno, pēcpusdienā tālāk uz Veronu, vakars vecpilsētā."],
+        ["2. diena: Verona – Venēcija", "Rīts Veronā, pa ceļam pietura Padovā, pēcpusdienā ierašanās Venēcijā."],
+        ["3. un 4. diena: Venēcija", "Agri no rīta Svētā Marka laukums, pēc tam Dorsoduro un Kanaredžo. Salas otrajā dienā."],
+        ["5. diena: atpakaļceļš", "Taisnā ceļā pāri Brenneram. Ja ir laiks, atgriezies caur Dolomītiem un Kortīnu d'Ampeco."]
+      ],
+      "tips": [
+        "Venēcijā auto nebrauc. Atstāj auto Mestrē un tālāk dodies ar vilcienu vai tramvaju vai arī novieto to Tronchetto vai Piazzale Roma stāvvietā.",
+        "Noteiktās dienās vienas dienas apmeklētāji Venēcijā maksā ieejas maksu. Ja nakšņo Venēcijā, nav jāmaksā, taču atbrīvojums jāpieprasa internetā. Datumi norādīti pilsētas oficiālajā vietnē.",
+        "Luega tiltu tieši pirms Brennera pārbūvē, visticamāk, līdz 2030. gadam, un daudzās dienās ir atvērta tikai viena josla. Pirms izbraukšanas pārbaudi ASFINAG satiksmes kalendāru.",
+        "Daudzās Itālijas pilsētās, arī Veronā, vecpilsēta ir ierobežotas satiksmes zona (ZTL) ar kamerām. Bez atļaujas tajā nebrauc."
+      ],
+      "faq": [
+        ["Vai braucienam Minhene – Venēcija vajag vinjeti?", "Jā, Austrijas automaģistrālēm. Par Brennera automaģistrāli papildus ir atsevišķa maksa. Itālijā par nobraukto attālumu maksā nodevu iekasēšanas punktā."],
+        ["Vai ir maršruts, kas apiet Brenneru?", "Jā, Felbertauerna ceļš vai Tauerna automaģistrāle. Arī tie ir maksas ceļi un atmaksājas galvenokārt tad, kad pie Brennera ir sastrēgums vai ja sāc ceļu uz austrumiem no Minhenes."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlīne", "to": "Vīne", "via": "Prāga",
+      "title": "Berlīne – Prāga – Vīne ar auto: vinjetes, izmaksas un pieturas",
+      "intro": "Trīs galvaspilsētas vienā maršrutā un vēl Drēzdene un Brno: Berlīne – Prāga – Vīne ir viens no skaistākajiem pilsētu ceļojumiem Centrāleiropā. Izņemot divas vinjetes, citu ceļu nodevu nav.",
+      "road": "Berlīne – Drēzdene – Ūstī pie Labas – Prāga – Brno – Mikulova – Vīne",
+      "tollNotes": ["Čehija un Austrija: tikai vinjete, citu ceļu nodevu šajā maršrutā nav"],
+      "stops": [
+        ["Berlīne", "Izbrauc pirms plkst. 7, un Drēzdenē būsi uz otrajām brokastīm."],
+        ["Drēzdene", "Frauenkirche, Cvingers un Brīla terase atrodas tikai dažu minūšu gājienā cits no cita."],
+        ["Prāga", "Kārļa tilts agri no rīta, pils, Mala Strana un vakars Vinohradi rajonā. Te vērts palikt divas naktis."],
+        ["Brno", "Tugendhatu villa (biļetes rezervē krietni iepriekš), Špilberka pils un daudz labu kafejnīcu."],
+        ["Vīne", "Šēnbrunna, Svētā Stefana katedrāle, Hofburga un pēcpusdiena kādā no kafejnīcām."]
+      ],
+      "days": [
+        ["1. diena: Berlīne – Prāga", "Pusdienas un pastaiga pa Drēzdenes vecpilsētu, vakarā ierašanās Prāgā."],
+        ["2. diena: Prāga", "No rīta Kārļa tilts un pils, pēcpusdienā vecpilsēta un Jozefova."],
+        ["3. diena: Prāga – Vīne", "Pusdienas Brno, vēlā pēcpusdienā ierašanās Vīnē."],
+        ["4. un 5. diena: Vīne", "Šēnbrunna un pilsētas centrs, pēc tam muzeji, Našmarkta tirgus un Prāters."],
+        ["6. diena: atpakaļceļš", "Apmēram astoņas stundas pie stūres. Ar vēl vienu nakti Drēzdenē ceļš būs mierīgāks."]
+      ],
+      "tips": [
+        "Čehijas vinjete ir tikai digitāla. Pērc to oficiālajā vietnē edalnice.cz, citi pārdevēji prasa piemaksu.",
+        "Prāgā daudzas ielas paredzētas tikai iedzīvotājiem (zilās zonas). Izmanto P+R stāvvietu pie metro.",
+        "Vīnē stāvvietas uz ielas visos rajonos ir par maksu un ar laika ierobežojumu. Arī šeit P+R iznāk lētāk.",
+        "Čehijā autovadītājiem ir nulles tolerance pret alkoholu: atļautas 0 promiles."
+      ],
+      "faq": [
+        ["Kādas vinjetes vajag maršrutam Berlīne – Prāga – Vīne?", "Divas: vienu Čehijai un vienu Austrijai. Vācijas automaģistrāles vieglajiem auto ir bez maksas. Aktuālās cenas atradīsi tabulā augstāk."],
+        ["Cik dienu ieplānot?", "Vismaz piecas, vislabāk sešas vai septiņas. Tad Prāgai paliek divas naktis un Vīnei trīs."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurte pie Mainas", "short": "Frankfurte", "to": "Riva del Garda", "toShort": "Gardas ezers",
+      "title": "Frankfurte – Gardas ezers ar auto: ceļu nodevas un pieturas",
+      "intro": "No Frankfurtes līdz Rivai, kas atrodas Gardas ezera ziemeļu galā, ir nedaudz vairāk par astoņām stundām pie stūres. Ja brauc ar bērniem vai izbrauc pēcpusdienā, ērtāk ir pārnakšņot Tirolē.",
+      "road": "Frankfurte – Vircburga – Ulma – Fisene – Ferna pāreja – Insbruka – Brenners – Bolcāno – Rovereto – Riva del Garda",
+      "tollNotes": ["Brennera automaģistrāle A13: 12,50 € par braucienu papildus vinjetei (2026. gada cena)", "Brenners – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €", "Tālāk līdz Affi, ja brauc uz dienvidu vai austrumu krastu: 15,80 €, nevis 13,00 €"],
+      "stops": [
+        ["Frankfurte", "Izvairies no piektdienas pēcpusdienas. Ja izbrauksi pirms plkst. 5 rītā, Ferna pāreju parasti šķērsosi bez problēmām."],
+        ["Ulma", "Katedrāle ar 161,5 metrus augstu torni un zvejnieku kvartāls pie Donavas."],
+        ["Insbruka", "Vecpilsēta ar Zelta jumtiņu. Laba vieta nakšņošanai pa ceļam."],
+        ["Bolcāno", "Pusdienas zem arkādēm un pirmais atvaļinājuma espreso."],
+        ["Riva del Garda", "Ezermalas promenāde, vindsērferi pie Torboles un vecais Ponales ceļš ar skatu uz ezeru."]
+      ],
+      "days": [
+        ["1. diena: Frankfurte – Insbruka", "Pauze Ulmā un vakara pastaiga pa Insbrukas vecpilsētu."],
+        ["2. diena: Insbruka – Riva", "No rīta pāri Brenneram, pusdienas Bolcāno, un pēcpusdienā jau esi pie ezera."],
+        ["3.–6. diena: Gardas ezers", "Malčezine un Monte Baldo gaisa trošu ceļš, ar kuģīti uz Limoni, diena Veronā un diena pludmalē."],
+        ["7. diena: atpakaļceļš", "Izbrauc agri, kamēr pie Brennera vēl ir brīvs. Ar pauzēm rēķinies ar apmēram desmit stundām."]
+      ],
+      "tips": [
+        "Austrijas vinjete vajadzīga, sākot no automaģistrāles pie Imstas vai Insbrukas. Brennera nodeva jāmaksā papildus.",
+        "Uz Rivu, Torboli un Limoni izmanto nobrauktuvi Rovereto Sud, bet uz Bardolīno, Lacīzi un Peskjēru nobrauktuvi Affi.",
+        "Svētku un brīvlaika nedēļas nogalēs pie Ferna pārejas bieži ir sastrēgumi. Maršruts caur Minheni un Kufšteinu ir nedaudz garāks, toties visu laiku ved pa automaģistrāli.",
+        "Luega tiltu tieši pirms Brennera pārbūvē, visticamāk, līdz 2030. gadam, un daudzās dienās ir atvērta tikai viena josla. Pirms izbraukšanas pārbaudi ASFINAG satiksmes kalendāru.",
+        "Vasarā uz ezermalas ceļiem ir blīva satiksme. Uz Limoni vai Malčezini parasti mierīgāk ir doties ar kuģīti."
+      ],
+      "faq": [
+        ["Cik jāmaksā par ceļu no Frankfurtes līdz Gardas ezeram?", "Līdz Rivai katrā virzienā maksā 12,50 € par Brenneru un 13,00 € par A22. Klāt nāk Austrijas vinjete, kas derīga 10 dienas, un ar to pietiek nedēļas atvaļinājumam kopā ar ceļu turp un atpakaļ."],
+        ["Vai to var nobraukt vienā dienā?", "Jā, ja ir divi vadītāji un izbraucat agri. Ar pauzēm un sastrēgumiem rēķinies ar desmit līdz vienpadsmit stundām."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madride", "to": "Lisabona",
+      "title": "Madride – Lisabona ar auto: ceļu nodevas, degviela un pieturas",
+      "intro": "No Madrides līdz Lisabonai ir apmēram septiņas stundas pie stūres, un ceļš ir to vērts: Truhiljo, Merida un Evora ir gandrīz pa ceļam. Spānijā nav jāmaksā nekas, ceļu nodevas sākas, kad iebrauc Portugālē.",
+      "road": "Madride – Talavera de la Reina – Truhiljo (Trujillo) – Merida – Badahosa (Badajoz) – Elvaša (Elvas) – Evora – Lisabona",
+      "tollNotes": ["A-5 no Madrides līdz Badahosai: bez maksas", "Robeža – Lisabona (A6/A2 un 25 de Abril tilts): 21,35 € turpceļā", "Atpakaļceļā 19,10 €: par tiltu maksā tikai Lisabonas virzienā"],
+      "stops": [
+        ["Madride", "Piektdienās un pirms svētku dienām izbrauc pirms plkst. 14 vai pēc plkst. 21."],
+        ["Truhiljo", "Plaza Mayor, pils un brokastis ar Estremaduras sieru, piemēram, Torta del Casar vai Ibores."],
+        ["Merida", "Romiešu teātris, romiešu tilts un Nacionālais romiešu mākslas muzejs. Lieliska vieta, kur pārnakšņot pusceļā."],
+        ["Evora", "Romiešu templis, Kaulu kapela un Alentežu virtuve."],
+        ["Lisabona", "Alfama, Belena, skatu laukumi un pēcpusdiena Sintrā vai Kaškaišā."]
+      ],
+      "days": [
+        ["1. diena: Madride – Merida", "Pusdienas un pastaiga Truhiljo. Pēcpusdienā romiešu teātris Meridā."],
+        ["2. diena: Merida – Lisabona", "Rīts Evorā, pusdienas Alentežu reģionā un pēcpusdienā ierašanās Lisabonā."],
+        ["3. un 4. diena: Lisabona", "Viena diena Alfamai, Baišai un Šiadu, otra Belenai un Sintrai."],
+        ["5. diena: atpakaļceļš", "Taisnā ceļā uz Madridi pa Portugāles A6 un Spānijas A-5, ar pusdienām Elvašā vai Badahosā."]
+      ],
+      "tips": [
+        "Uz Portugāles A6 un A2 ir nodevu iekasēšanas punkti, kur var maksāt ar karti vai skaidrā naudā. Zaļajās Via Verde joslās bez piemērotas ierīces nebrauc.",
+        "Uz dažām Portugāles automaģistrālēm nodevas iekasē tikai elektroniski. Ja plāno apceļot valsti, jau iepriekš noskaidro, kā samaksāt, braucot ar ārvalstu numurzīmi.",
+        "Portugālē pulkstenis ir par stundu atpakaļ, salīdzinot ar kontinentālo Spāniju.",
+        "Lisabonas centra ielas ir šauras, un atrast vietu auto ir grūti. Atstāj to autostāvvietā un pārvietojies ar metro vai tramvaju."
+      ],
+      "faq": [
+        ["Cik jāmaksā par ceļu no Madrides līdz Lisabonai?", "Vieglajam auto apmēram 21 € turpceļā un 19 € atpakaļceļā, viss Portugālē. Spānijas A-5 ir bez maksas."],
+        ["Vai uz Lisabonu var aizbraukt bez ceļu nodevām?", "Jā, bet nepietiek ar to vien, ka no Elvašas brauc pa N4 caur Estremozu un Montemor-o-Novo: 25 de Abril un Vasko da Gamas tilts Lisabonas virzienā ir par maksu. Lai nemaksātu neko, šķērso Težu pa Vila Franca de Xira tiltu uz ziemeļiem no pilsētas. Tas prasa daudz vairāk laika, toties ceļš ved cauri Alentežu ciematiem."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barselona", "to": "Nica",
+      "title": "Barselona – Nica ar auto: ceļu nodevas, degviela un pieturas",
+      "intro": "Septiņas stundas pie stūres gar Vidusjūru, no Kostabravas līdz Francijas Rivjērai. Katalonijā automaģistrāle ir bez maksas, bet Francijā ceļu nodevas kopā ir gandrīz 60 € katrā virzienā, tāpēc iekļauj tās budžetā.",
+      "road": "Barselona – Žirona – La Jonquera – Perpiņāna – Narbonna – Monpeljē – Arla – Eksanprovansa (Aix-en-Provence) – Nica",
+      "tollNotes": ["AP-7 no Barselonas līdz robežai: bez maksas kopš 2021. gada septembra", "Le Perthus – Arla (A9/A54): 31,30 €", "Arla – Eksanprovansa: 5,20 €; Eksanprovansa – Nica (A8): 21,20 €"],
+      "stops": [
+        ["Barselona", "Izbrauc agri: vasaras nedēļas nogalēs uz AP-7 jau ap rīta vidu ir blīva satiksme."],
+        ["Žirona", "Ebreju kvartāls, katedrāle un krāsainās mājas virs Onjaras upes."],
+        ["Narbonna", "Senžista katedrāle un Les Halles tirgus, kas ir ideāls pusdienām."],
+        ["Eksanprovansa", "Mirabo bulvāris, tirgi un Sezana darbnīca. Ļoti laba izvēle nakšņošanai."],
+        ["Nica", "Angļu promenāde, vecpilsēta un skats no Pils kalna."]
+      ],
+      "days": [
+        ["1. diena: Barselona – Eksanprovansa", "Kafija Žironā, pusdienas Narbonnā un nakts Eksanprovansā."],
+        ["2. diena: Eksanprovansa – Nica", "Rīts Eksanprovansas tirgū, pēcpusdienā ierašanās Nicā."],
+        ["3. un 4. diena: Nica un Rivjēra", "Viena diena pilsētā, otra Ezā, Monako un Villefranche-sur-Mer, vislabāk ar vilcienu."],
+        ["5. diena: atpakaļceļš", "Apmēram septiņas stundas pie stūres. Ja vari, pārnakšņo Arlā vai Monpeljē."]
+      ],
+      "tips": [
+        "Francijā nodevu iekasēšanas punktos var maksāt ar karti. Izvairies no joslām, kas apzīmētas tikai ar burtu „t”: tās paredzētas auto ar elektronisko maksāšanas ierīci.",
+        "Uz Francijas automaģistrālēm atļauts braukt ar ātrumu līdz 130 km/h, bet lietus laikā līdz 110 km/h.",
+        "Vairākas Francijas pilsētas ierobežo iebraukšanu vispiesārņojošākajiem auto. Oficiālajā vietnē pārbaudi, vai tev vajag Crit'Air uzlīmi.",
+        "Vasarā autostāvvietas Rivjērā ir dārgas. Nicu, Monako un Antību savieno piekrastes vilciens."
+      ],
+      "faq": [
+        ["Cik jāmaksā par ceļu no Barselonas līdz Nicai?", "Vieglajam auto apmēram 58 € katrā virzienā, viss Francijā."],
+        ["Vai to var nobraukt vienā dienā?", "Jā, bez pauzēm tās ir apmēram septiņas stundas. Tomēr ar nakšņošanu Eksanprovansā vai Arlā ceļojums būs daudz jaukāks."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madride", "to": "Granada", "via": "Sevilja",
+      "title": "Madride – Sevilja – Granada ar auto: maršruts 5 dienām, izmaksas",
+      "intro": "Kordova, Sevilja un Granada vienā ceļojumā, ne reizi nemaksājot par ceļu. Maršruts ved pa A-4 uz dienvidiem, šķērso Andalūziju pa A-92 un caur Haenu atgriežas Madridē.",
+      "road": "Madride – Despeñaperros – Kordova – Sevilja – Antekera – Granada, atpakaļ caur Haenu (Jaén)",
+      "tollNotes": ["A-4, A-92 un A-44: automaģistrāles bez maksas"],
+      "stops": [
+        ["Madride", "Izbrauc pirms plkst. 8, un Kordovā būsi uz pusdienām."],
+        ["Kordova", "Mošeja-katedrāle, ebreju kvartāls un bļodiņa salmorejo zupas. Trijās četrās stundās var apskatīt pašu svarīgāko."],
+        ["Sevilja", "Karaliskā pils Alkasara, Hiralda, Triana un Spānijas laukums. Vismaz divas naktis."],
+        ["Granada", "Alambra, Albaisina saulrietā un tapas, ko pasniedz pie katra dzēriena."]
+      ],
+      "days": [
+        ["1. diena: Madride – Kordova – Sevilja", "Pusdienas un pilsētas apskate Kordovā. Agrā vakarā ierašanās Seviljā."],
+        ["2. diena: Sevilja", "Uzreiz no rīta Alkasara, pēc tam katedrāle un Hiralda. Vakars Trianā."],
+        ["3. diena: Sevilja – Granada", "Pietura Antekerā, lai apskatītu dolmenus vai El Torcal. Vēla pēcpusdiena Albaisinā."],
+        ["4. diena: Granada", "Alambra un Heneralife. Pēcpusdienā arābu pirtis vai Sakromonte."],
+        ["5. diena: Granada – Madride", "Apmēram četrarpus stundas pie stūres. Ja ir laiks, iegriezies Ubedā un Baesā."]
+      ],
+      "tips": [
+        "Biļetes uz Alambru pērc vairākas nedēļas iepriekš un tikai oficiālajā vietnē: tās izpērk, īpaši pavasarī un rudenī.",
+        "Granadas, Kordovas un Seviljas centrā ir ielas ar ierobežotu satiksmi, ko uzrauga kameras. Pirms iebraukšanas pajautā viesnīcai, kā līdz tai nokļūt.",
+        "Granadā visu diennakti ir spēkā arī zemo emisiju zona. Pilsētas oficiālajā vietnē pārbaudi, vai tavs auto drīkst tajā iebraukt, it īpaši, ja tas reģistrēts ārvalstīs, piemēram, Latvijā.",
+        "Jūlijā un augustā temperatūra Kordovā un Seviljā bieži pārsniedz 40 °C. Vislabākais laiks ir no marta līdz maijam un no oktobra līdz novembrim."
+      ],
+      "faq": [
+        ["Vai starp Madridi, Sevilju un Granadu ir maksas ceļi?", "Nē. Viss maršruts ved pa bezmaksas automaģistrālēm."],
+        ["Cik dienu vajag?", "Piecās dienās bez steigas var apskatīt galveno. Ja ir septiņas, vari pievienot Rondu, Kadisu vai baltos ciematus."]
+      ]
+    }
+  }
+}

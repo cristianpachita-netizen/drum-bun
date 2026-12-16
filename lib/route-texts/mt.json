@@ -1,0 +1,336 @@
+{
+  "ui": {
+    "base": "vjaggi-bil-karozza",
+    "suffix": "-bil-karozza",
+    "locale": "mt-MT",
+    "og": "mt_MT",
+    "by": "bil-karozza",
+    "all": "Ir-rotot kollha",
+    "plan": "Ippjana vjaġġ",
+    "crumb": "Vjaġġi bil-karozza",
+    "allLink": "Il-vjaġġi kollha bil-karozza",
+    "heading": "Vjaġġi bil-karozza lesti għalik",
+    "indexTitle": "Vjaġġi bil-karozza fl-Ewropa: tolls, fjuwil u waqfiet",
+    "indexH1": "Vjaġġi bil-karozza fl-Ewropa",
+    "indexDesc": "Vjaġġi bil-karozza fl-Ewropa lesti għalik: distanza, fjuwil, tolls, vinjetti, waqfiet irrakkomandati u programm jum b’jum. {list} u oħrajn.",
+    "indexLead": "Distanza, fjuwil, tolls u vinjetti, postijiet tajbin fejn tieqaf u eżempju ta’ programm. Agħżel rotta jew",
+    "indexLead2": "ippjana tiegħek",
+    "oneWay": "petrol ~{n} € ’l hemm biss",
+    "foot": "Drum bun huwa pjanifikatur tal-ivvjaġġar online.",
+    "home": "Paġna ewlenija",
+    "terms": "Termini u privatezza",
+    "distance": "Distanza",
+    "driving": "Ħin tas-sewqan",
+    "petrolOne": "Petrol, ’l hemm biss",
+    "roundTrip": "Total, bir-ritorn",
+    "cta": "Oħloq il-pjan tiegħi għal din ir-rotta →",
+    "map": "Mappa tar-rotta",
+    "way": "Ir-rotta:",
+    "gmaps": "Iftaħ f’Google Maps",
+    "costH": "Kemm tiswa: fjuwil, tolls u vinjetti",
+    "th": ["Pajjiż", "km", "Petrol", "Diżil", "Tolls u vinjetti"],
+    "total": "Total, ’l hemm biss",
+    "vigTotal": "vinjetti ~{n} € għall-vjaġġ kollu",
+    "tollsH": "It-tolls, parti b’parti",
+    "method": "Ikkalkulat għal karozza li tikkonsma {p} l petrol jew {d} l diżil kull 100 km u għal vjaġġ ta’ {days} ijiem.",
+    "week": "Prezzijiet medji fil-pompi, ġimgħa ta’ {w}:",
+    "via": "permezz ta’ fuel-prices.eu",
+    "checked": "Prezzijiet tal-vinjetti vverifikati: {v}. Iċċekkja s-sit uffiċjali qabel tħallas.",
+    "tollChecked": "Tolls għall-karozzi vverifikati: {d}; xi wħud jinbidlu skont id-data u l-ħin.",
+    "free": "b’xejn",
+    "barrier": "toll skont id-distanza",
+    "days": "{n} ijiem",
+    "day": "jum wieħed",
+    "year": "sena",
+    "toll": "tolls ~{n} €",
+    "stops": "Waqfiet irrakkomandati",
+    "leg": "{km} km · ~{h} mill-waqfa ta’ qabel",
+    "start": "Tluq",
+    "program": "Eżempju ta’ programm",
+    "boxH": "Trid programm siegħa b’siegħa għall-grupp tiegħek?",
+    "boxP": "Għidilna kemm se tkunu adulti u tfal, x’baġit għandkom u b’liema karozza se ssuqu. Tirċievi waqfiet, postijiet x’tara bil-prezzijiet, ristoranti, mappa u PDF. L-ewwel pjan huwa b’xejn wara li tikkonferma l-email tiegħek.",
+    "boxB": "Ippjana {a} – {b} →",
+    "tips": "Tajjeb tkun taf",
+    "faq": "Mistoqsijiet frekwenti",
+    "others": "Vjaġġi oħra bil-karozza",
+    "qKm": "Kemm-il kilometru hemm fil-vjaġġ {a} – {b}?",
+    "aKm": "Madwar {km} km fuq ir-rotta rrakkomandata, jiġifieri bejn wieħed u ieħor {h} sewqan, mingħajr waqfiet jew traffiku.",
+    "qCost": "Kemm jiswa l-vjaġġ {a} – {b} bil-karozza?",
+    "aCost": "Madwar {n} € bir-ritorn għal karozza tal-petrol li tikkonsma {p} l kull 100 km{x}. Il-kalkolu huwa bbażat fuq il-prezzijiet medji uffiċjali tal-ġimgħa ta’ {w}.",
+    "xToll": ", bit-tolls inklużi",
+    "xVig": ", bil-vinjetti inklużi",
+    "xBoth": ", bil-vinjetti u t-tolls inklużi",
+    "desc": "{a} – {b} bil-karozza: {km} km, madwar {h} sewqan. Spejjeż tal-fjuwil, tat-tolls u tal-vinjetti, waqfiet irrakkomandati u programm jum b’jum."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Pariġi", "to": "Barċellona",
+      "title": "Pariġi – Barċellona bil-karozza: tolls, fjuwil u waqfiet",
+      "intro": "It-triq minn Pariġi għal Barċellona li tgħaddi minn Clermont-Ferrand u l-A75 hija sabiħa u tiswa inqas minn dik tul il-wied tar-Rhône: l-A75 hija b’xejn, ħlief għall-Vjadott ta’ Millau. Ħalli jumejn għaliha, b’lejl fl-Auvergne jew fl-Aveyron.",
+      "road": "Pariġi – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barċellona",
+      "tollNotes": ["Pariġi – Clermont-Ferrand (A10/A71): madwar 43.40 €", "Vjadott ta’ Millau (A75): 11.30 €, jew 13.80 € mill-15 ta’ Ġunju sal-15 ta’ Settembru", "Béziers – Le Perthus (A9): madwar 14.50 €", "Spanja: l-AP-7 ilha b’xejn bejn il-fruntiera u Barċellona minn Settembru 2021"],
+      "stops": [
+        ["Pariġi", "Itlaq qabel is-7 ta’ filgħodu, jew il-lejl ta’ qabel, biex tevita l-kjuwijiet ’il barra mill-belt."],
+        ["Clermont-Ferrand", "Katidral mibni b’ġebla sewda tal-lava u, nofs siegħa ’l bogħod, il-vulkan Puy de Dôme. Waqfa tajba għall-ikla ta’ nofsinhar."],
+        ["Millau", "Il-vjadott jilħaq għoli ta’ 343 m, u miż-żona tas-serħan Aire du Viaduc għandek veduta mill-isbaħ. Il-belt hija post tajjeb fejn torqod, eżatt ħdejn il-gorġi tat-Tarn."],
+        ["Perpignan", "Il-Palazz tar-Rejiet ta’ Majorca u t-toroq dojoq tal-belt il-qadima. L-aħħar waqfa qabel il-fruntiera."],
+        ["Barċellona", "Is-Sagrada Família, il-Park Güell, il-Kwartier Gotiku u l-bajja ta’ Barceloneta. Ibbukkja x-xogħlijiet ta’ Gaudí minn qabel."]
+      ],
+      "days": [
+        ["Jum 1: Pariġi – Millau", "Ikla f’Clermont-Ferrand, imbagħad taqsam il-Massif Central fuq l-A75. Tqatta’ s-serata u l-lejl f’Millau."],
+        ["Jum 2: Millau – Barċellona", "Waqfa f’Perpignan jew f’Collioure, u tasal Barċellona wara nofsinhar."],
+        ["Jiem 3 u 4: Barċellona", "Jum għal Gaudí, imbagħad il-Kwartier Gotiku, is-suq tal-Boqueria u Montjuïc."],
+        ["Jiem 5 u 6: it-triq lura", "L-istess triq, b’lejl f’Clermont-Ferrand, jew f’Narbonne jekk trid tgawdi ftit il-baħar."]
+      ],
+      "tips": [
+        "Barċellona għandha żona b’emissjonijiet baxxi, fis-seħħ mit-Tnejn sal-Ġimgħa mis-7 ta’ filgħodu sat-8 ta’ filgħaxija. Karozzi rreġistrati barra minn Spanja, inklużi dawk Maltin, iridu jiġu rreġistrati online qabel jidħlu fiha. Agħmel dan madwar tliet ġimgħat qabel titlaq, fis-sit uffiċjali tal-belt.",
+        "L-A75 titla’ ’l fuq minn 1,000 m. Mill-1 ta’ Novembru sal-31 ta’ Marzu, it-tajers tax-xitwa (bil-marka 3PMSF) jew il-ktajjen huma obbligatorji fuq parti mir-rotta. Iċċekkja wkoll it-temp.",
+        "F’Barċellona, tħalli xejn jidher fil-karozza u agħżel parkeġġ magħluq."
+      ],
+      "faq": [
+        ["Aħjar tgħaddi minn Millau jew minn Lyon?", "Minn Millau jekk trid vjaġġ iktar kwiet u irħas. Minn Lyon tħallas it-toll kważi t-triq kollha, u fis-sajf l-awtostrada spiss tkun iffullata."],
+        ["Tista’ ssuq minn Pariġi sa Barċellona f’jum wieħed?", "Tista’, jekk ikun hemm żewġ sewwieqa, imma tfisser kważi 11-il siegħa sewqan mingħajr waqfiet. Lejl fit-triq huwa iktar sikur u iktar pjaċevoli."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon", "to": "Firenze",
+      "title": "Lyon – Firenze bil-karozza: tolls, il-mina tal-Fréjus u waqfiet",
+      "intro": "Minn Lyon sa Firenze hemm madwar 9 sigħat sewqan, minn ġol-Alpi u tul il-kosta tal-Ligurja. L-akbar spiża mhijiex il-fjuwil iżda t-tolls, minħabba l-mina tal-Fréjus, għalhekk qishom fil-baġit.",
+      "road": "Lyon – Chambéry – Modane – mina tal-Fréjus – Torino – Ġenova – La Spezia – Lucca – Firenze",
+      "tollNotes": ["Lyon – Chambéry (A43): 13.40 €", "Chambéry – Aiton: madwar 4.20 €, imbagħad Aiton – Modane: 10.20 €", "Mina tal-Fréjus: 55.50 € ’l hemm biss, 69.20 € għal biljett bir-ritorn li jiswa għal 7 ijiem", "Bardonecchia – Torino (A32): madwar 13 €", "Torino – Firenze: madwar 39.70 €"],
+      "stops": [
+        ["Lyon", "Is-Sibtijiet tax-xitwa, evita li titlaq bejn is-7 u l-11 ta’ filgħodu: dak il-ħin kulħadd ikun sejjer lejn ir-resorts tal-iski."],
+        ["Chambéry", "Il-Funtana tal-Iljunfanti u l-belt il-qadima, għal kafè qabel il-muntanji."],
+        ["Torino", "Il-Mole Antonelliana, il-Mużew Eġizzju u l-kafetteriji storiċi. Post mill-aħjar fejn tqatta’ l-lejl."],
+        ["Ġenova", "Il-port il-qadim, l-akkwarju u l-palazzi ta’ Strada Nuova. Duq il-focaccia."],
+        ["Firenze", "Id-Duomo, l-Uffizi, il-Ponte Vecchio u l-veduta minn Piazzale Michelangelo."]
+      ],
+      "days": [
+        ["Jum 1: Lyon – Torino", "Titlaq tard filgħodu, tgħaddi mill-mina tal-Fréjus u tgawdi aperitivo f’Torino."],
+        ["Jum 2: Torino – Firenze", "Ikla f’Ġenova, mixja fuq is-swar ta’ Lucca, u tasal kmieni filgħaxija."],
+        ["Jiem 3 u 4: Firenze", "L-Uffizi u d-Duomo fl-ewwel jum, imbagħad l-inħawi ta’ Oltrarno jew dawra sal-Chianti."],
+        ["Jiem 5 u 6: it-triq lura", "Tul il-kosta, b’lejl f’Ġenova jew f’Torino."]
+      ],
+      "tips": [
+        "Jekk se terġa’ lura fi żmien 7 ijiem, ixtri mill-ewwel il-biljett bir-ritorn għall-mina tal-Fréjus: jiswa biss 13.70 € iktar minn dak ’l hemm biss.",
+        "Iċ-ċentru ta’ Firenze huwa żona bi traffiku ristrett (ZTL) issorveljata bil-kameras. Ħalli l-karozza barra minnha, jew itlob lil-lukanda tirreġistra n-numru tal-pjanċa tiegħek.",
+        "F’xi ljieli, il-mina tal-Fréjus tingħalaq għall-manutenzjoni. Jekk se titlaq tard, iċċekkja l-kalendarju fuq sftrf.fr."
+      ],
+      "faq": [
+        ["Kif tista’ tħallas inqas tolls bejn Lyon u Firenze?", "L-ewwel mod biex tiffranka huwa l-biljett bir-ritorn għall-mina tal-Fréjus. Fis-sajf, tista’ tevita l-mina b’xejn billi tgħaddi mill-passaġġ ta’ Mont Cenis, b’madwar siegħa iktar. Fix-xitwa jkun magħluq, ġeneralment minn nofs Novembru sa nofs Mejju."],
+        ["Fréjus jew Mont Blanc?", "Minn Lyon, il-mina tal-Fréjus hija iktar diretta. Dik ta’ Mont Blanc taqbel l-iktar jekk titlaq minn Ġinevra jew minn Annecy."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Pariġi", "to": "Saint-Malo",
+      "title": "Pariġi – Saint-Malo bil-karozza: tolls, waqfiet u Mont-Saint-Michel",
+      "intro": "Tmiem il-ġimgħa twil u faċli: Chartres, Rennes, Mont-Saint-Michel u mbagħad is-swar ta’ Saint-Malo. L-aħbar tajba dwar it-tolls hija li t-toroq veloċi tal-Bretanja huma b’xejn.",
+      "road": "Pariġi – Chartres – Le Mans – Laval – Rennes – Saint-Malo, b’devjazzjoni lejn Mont-Saint-Michel",
+      "tollNotes": ["Pariġi – La Gravelle (A11/A81): 32.30 €", "Minn La Gravelle sa Rennes u Saint-Malo: b’xejn"],
+      "stops": [
+        ["Pariġi", "Il-Ġimgħa, itlaq qabel it-3 ta’ wara nofsinhar jew wara t-8 ta’ filgħaxija."],
+        ["Chartres", "Il-katidral bil-ħġieġ ikkulurit tiegħu, Sit ta’ Wirt Dinji, ftit iktar minn siegħa minn Pariġi."],
+        ["Rennes", "Djar bl-injam jidher fil-faċċata, il-Parlament tal-Bretanja u, is-Sibt filgħodu, is-suq Marché des Lices."],
+        ["Mont-Saint-Michel", "Jinsab fin-Normandija, imma qrib ħafna. Mur kmieni filgħodu jew lejn tmiem il-jum, meta l-gruppi jkunu telqu."],
+        ["Saint-Malo", "Mixja fuq is-swar, il-bajjiet u l-mareat kbar, fost l-ogħla fl-Ewropa."]
+      ],
+      "days": [
+        ["Jum 1: Pariġi – Rennes", "Żur il-katidral ta’ Chartres, kul hemmhekk f’nofsinhar, imbagħad gawdi s-serata fiċ-ċentru ta’ Rennes."],
+        ["Jum 2: Mont-Saint-Michel u Saint-Malo", "Il-Mont filgħodu, gajdri għall-ikla f’Cancale, imbagħad kompli lejn Saint-Malo."],
+        ["Jum 3: il-Kosta taż-Żmerald", "Is-swar, Dinard, imbagħad Cap Fréhel jew il-belt medjevali ta’ Dinan."],
+        ["Jum 4: it-triq lura", "L-aħħar mixja fuq il-bajja, imbagħad dritt lura lejn Pariġi."]
+      ],
+      "tips": [
+        "F’Mont-Saint-Michel, il-parkeġġ bi ħlas u jinsab madwar 2.5 km ’il bogħod. Ix-shuttle sal-Mont huwa b’xejn.",
+        "Iċċekkja l-ħinijiet tal-marea qabel tmur: il-baħar ibiddel il-pajsaġġ għalkollox u jiddeċiedi meta tista’ timxi sal-Fort National u sa Grand Bé.",
+        "Fis-sajf huwa kważi impossibbli ssib parkeġġ ġewwa s-swar ta’ Saint-Malo. Uża l-parkeġġi ta’ barra."
+      ],
+      "faq": [
+        ["Kemm hu t-toll bejn Pariġi u Saint-Malo?", "32.30 € għal karozza, sa La Gravelle. Minn hemm ’il quddiem it-triq hija b’xejn sa Saint-Malo."],
+        ["Żewġt iljieli huma biżżejjed?", "Iva, għal Saint-Malo u l-inħawi. B’lejl jew tnejn iktar, kompli sal-Kosta tal-Granit Roża."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "Munich", "to": "Venezja",
+      "title": "Munich – Venezja bil-karozza: tolls, fjuwil u waqfiet",
+      "intro": "Mill-Passaġġ tal-Brenner, minn Munich sa Venezja hemm madwar sitt sigħat u nofs sewqan. B’waqfa f’Bolzano u lejl f’Verona, it-triq issir l-ewwel jum tal-vaganza.",
+      "road": "Munich – Kufstein – Innsbruck – Brenner – Bolzano – Trento – Verona – Padova – Venezja",
+      "tollNotes": ["Awtostrada tal-Brenner A13: 12.50 € kull vjaġġ, minbarra l-vinjetta (prezz tal-2026)", "Brenner – Verona (A22): 16.80 €", "Verona – Venezja (A4): madwar 8.70 €"],
+      "stops": [
+        ["Munich", "Fi tmiem il-ġimgħa ta’ żmien il-vaganzi, ipprova itlaq qabel is-6 ta’ filgħodu. Is-Sibt, il-kjuwijiet fil-Brenner spiss jibdew minn filgħodu."],
+        ["Innsbruck", "Is-Saqaf tad-Deheb u l-belt il-qadima, tajbin għat-tieni kolazzjon."],
+        ["Bolzano", "L-arkati ta’ Via dei Portici, Piazza Walther u Ötzi, ir-raġel tas-silġ, fil-mużew tal-arkeoloġija."],
+        ["Verona", "L-Arena, Piazza delle Erbe u tazza Valpolicella filgħaxija. Ideali biex torqod lejl fit-triq."],
+        ["Venezja", "Pjazza San Mark, il-Palazz tad-Doġi u l-Pont ta’ Rialto, kif ukoll il-gżejjer ta’ Murano u Burano."]
+      ],
+      "days": [
+        ["Jum 1: Munich – Verona", "Ikla f’Bolzano, tkompli lejn Verona wara nofsinhar, u serata fil-belt il-qadima."],
+        ["Jum 2: Verona – Venezja", "Verona filgħodu, waqfa f’Padova fit-triq, u tasal Venezja wara nofsinhar."],
+        ["Jiem 3 u 4: Venezja", "Pjazza San Mark kmieni filgħodu, imbagħad Dorsoduro u Cannaregio. Il-gżejjer fit-tieni jum."],
+        ["Jum 5: it-triq lura", "Dritt lura mill-Brenner. Jekk għandek il-ħin, erġa’ lura minn ġod-Dolomiti, minn Cortina d’Ampezzo."]
+      ],
+      "tips": [
+        "F’Venezja ma jidħlux karozzi. Ipparkja f’Mestre u aqbad il-ferrovija jew it-tram, jew ħalli l-karozza fi Tronchetto jew f’Piazzale Roma.",
+        "F’ċerti jiem, min iżur Venezja għal ġurnata jħallas tariffa tad-dħul. Jekk torqod Venezja ma tħallasx, imma trid titlob l-eżenzjoni online. Id-dati jinsabu fis-sit uffiċjali tal-belt.",
+        "Il-pont Lueg, eżatt qabel il-Brenner, qed jinbena mill-ġdid, probabbilment sal-2030, u f’ħafna jiem tkun miftuħa korsija waħda biss. Iċċekkja l-kalendarju tat-traffiku tal-ASFINAG qabel titlaq.",
+        "Ħafna ċentri storiċi Taljani, inkluż dak ta’ Verona, huma żoni bi traffiku ristrett (ZTL) bil-kameras. Tidħolx bil-karozza mingħajr permess."
+      ],
+      "faq": [
+        ["Għandi bżonn vinjetta għal Munich – Venezja?", "Iva, għall-awtostradi fl-Awstrija. Għall-awtostrada tal-Brenner hemm toll separat fuqha. Fl-Italja tħallas fil-kabina tat-toll, skont id-distanza."],
+        ["Hemm rotta li tevita l-Brenner?", "Iva, it-triq tal-Felbertauern jew l-awtostrada tat-Tauern. It-tnejn għandhom it-toll ukoll, u jaqblu l-iktar meta l-Brenner ikun iffullat jew jekk titlaq mil-lvant ta’ Munich."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlin", "to": "Vjenna", "via": "Praga",
+      "title": "Berlin – Praga – Vjenna bil-karozza: vinjetti, spejjeż u waqfiet",
+      "intro": "Tliet kapitali f’rotta waħda, flimkien ma’ Dresden u Brno: Berlin – Praga – Vjenna huwa wieħed mill-isbaħ vjaġġi bejn l-ibliet tal-Ewropa Ċentrali. Minbarra ż-żewġ vinjetti, m’hemmx tolls.",
+      "road": "Berlin – Dresden – Ústí nad Labem – Praga – Brno – Mikulov – Vjenna",
+      "tollNotes": ["Iċ-Ċekja u l-Awstrija: il-vinjetta biss, bla tolls oħra fuq din ir-rotta"],
+      "stops": [
+        ["Berlin", "Itlaq qabel is-7 ta’ filgħodu u tkun Dresden fil-ħin għat-tieni kolazzjon."],
+        ["Dresden", "Il-Frauenkirche, iż-Zwinger u t-Terrazza ta’ Brühl jinsabu ftit minuti mixi minn xulxin."],
+        ["Praga", "Il-Pont ta’ Karlu kmieni filgħodu, il-kastell, Malá Strana u serata f’Vinohrady. Jistħoqqilha żewġt iljieli."],
+        ["Brno", "Il-Villa Tugendhat (ibbukkja ħafna minn qabel), il-kastell ta’ Špilberk u ħafna kafetteriji sbieħ."],
+        ["Vjenna", "Schönbrunn, il-Katidral ta’ San Stiefnu, il-Hofburg u wara nofsinhar f’kafetterija tradizzjonali."]
+      ],
+      "days": [
+        ["Jum 1: Berlin – Praga", "Ikla u mixja fil-belt il-qadima ta’ Dresden, u tasal Praga filgħaxija."],
+        ["Jum 2: Praga", "Il-Pont ta’ Karlu u l-kastell filgħodu, il-Belt il-Qadima u Josefov wara nofsinhar."],
+        ["Jum 3: Praga – Vjenna", "Ikla fi Brno, u tasal Vjenna tard wara nofsinhar."],
+        ["Jiem 4 u 5: Vjenna", "Schönbrunn u ċ-ċentru tal-belt, imbagħad il-mużewijiet, in-Naschmarkt u l-Prater."],
+        ["Jum 6: it-triq lura", "Madwar tmien sigħat sewqan. B’lejl ieħor fi Dresden, tagħmilha b’iktar kalma."]
+      ],
+      "tips": [
+        "Il-vinjetta Ċeka hija diġitali biss. Ixtriha mis-sit uffiċjali edalnice.cz; bejjiegħa oħra jżidu l-ħlas tagħhom.",
+        "Fi Praga, ħafna toroq huma riżervati għar-residenti (żoni blu). Uża parkeġġ P+R ħdejn il-metro.",
+        "Fi Vjenna, il-parkeġġ fit-triq huwa bi ħlas u għal ħin limitat fid-distretti kollha. Hawn ukoll, il-P+R jiġi orħos.",
+        "Fiċ-Ċekja, min isuq ma jista’ jkollu ebda alkoħol fid-demm."
+      ],
+      "faq": [
+        ["Liema vinjetti għandi bżonn għal Berlin – Praga – Vjenna?", "Tnejn: waħda għaċ-Ċekja u waħda għall-Awstrija. Fil-Ġermanja l-awtostradi huma b’xejn għall-karozzi. Il-prezzijiet attwali jinsabu fit-tabella ta’ hawn fuq."],
+        ["Kemm-il jum għandi nħalli?", "Mill-inqas ħamest ijiem, idealment sitta jew sebgħa. Hekk ikollok żewġt iljieli għal Praga u tlieta għal Vjenna."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt am Main", "short": "Frankfurt", "to": "Riva del Garda", "toShort": "Lag ta’ Garda",
+      "title": "Frankfurt – Lag ta’ Garda bil-karozza: tolls, fjuwil u waqfiet",
+      "intro": "Minn Frankfurt sa Riva, fit-tarf tat-tramuntana tal-Lag ta’ Garda, hemm ftit iktar minn tmien sigħat sewqan. Bit-tfal, jew jekk titlaq wara nofsinhar, ikun iktar komdu li torqod lejl fit-Tirol.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – Passaġġ ta’ Fern – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": ["Awtostrada tal-Brenner A13: 12.50 € kull vjaġġ, minbarra l-vinjetta (prezz tal-2026)", "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13.00 €", "Sa Affi, għax-xtut tan-nofsinhar u tal-lvant: 15.80 € minflok 13.00 €"],
+      "stops": [
+        ["Frankfurt", "Evita l-Ġimgħa wara nofsinhar. Jekk titlaq qabel il-5 ta’ filgħodu, ġeneralment taqsam il-Passaġġ ta’ Fern bla problemi."],
+        ["Ulm", "Il-katidral bil-kampnar ta’ 161.5 m u l-Kwartier tas-Sajjieda fuq id-Danubju."],
+        ["Innsbruck", "Il-belt il-qadima bis-Saqaf tad-Deheb. Post tajjeb biex torqod lejl fit-triq."],
+        ["Bolzano", "Ikla taħt l-arkati u l-ewwel espresso tal-vaganza."],
+        ["Riva del Garda", "Il-passiġġata ħdejn il-lag, il-windsurfers ’il barra minn Torbole u t-triq il-qadima ta’ Ponale b’vedute fuq il-lag."]
+      ],
+      "days": [
+        ["Jum 1: Frankfurt – Innsbruck", "Waqfa f’Ulm u mixja filgħaxija fil-belt il-qadima ta’ Innsbruck."],
+        ["Jum 2: Innsbruck – Riva", "Taqsam il-Brenner filgħodu, tiekol f’Bolzano f’nofsinhar, u wara nofsinhar tkun ħdejn il-lag."],
+        ["Jiem 3 sa 6: il-Lag ta’ Garda", "Malcesine u l-cable car ta’ Monte Baldo, Limone bid-dgħajsa, jum f’Verona u jum fuq il-bajja."],
+        ["Jum 7: it-triq lura", "Itlaq kmieni, sakemm il-Brenner ikun għadu ħieles. Aħseb għal madwar għaxar sigħat bil-waqfiet."]
+      ],
+      "tips": [
+        "Il-vinjetta Awstrijaka għandek bżonnha minn meta tidħol fl-awtostrada ħdejn Imst jew Innsbruck. It-toll tal-Brenner jitħallas għalih.",
+        "Għal Riva, Torbole u Limone ħu l-ħruġ ta’ Rovereto Sud; għal Bardolino, Lazise u Peschiera ħu l-ħruġ ta’ Affi.",
+        "Il-Passaġġ ta’ Fern spiss ikun iffullat fi tmiem il-ġimgħa ta’ żmien il-vaganzi. Ir-rotta minn Munich u Kufstein hija ftit itwal, imma kollha fuq l-awtostrada.",
+        "Il-pont Lueg, eżatt qabel il-Brenner, qed jinbena mill-ġdid, probabbilment sal-2030, u f’ħafna jiem tkun miftuħa korsija waħda biss. Iċċekkja l-kalendarju tat-traffiku tal-ASFINAG qabel titlaq.",
+        "Fis-sajf ikun hemm ħafna traffiku fit-toroq ta’ madwar il-lag. Għal Limone jew Malcesine, id-dgħajsa s-soltu tkun iktar rilassanti."
+      ],
+      "faq": [
+        ["Kemm huma t-tolls minn Frankfurt sal-Lag ta’ Garda?", "Sa Riva tħallas 12.50 € fil-Brenner u 13.00 € fuq l-A22 f’kull direzzjoni. Żid il-vinjetta Awstrijaka, li tiswa għal 10 ijiem, biżżejjed għal vaganza ta’ ġimgħa bir-ritorn."],
+        ["Tista’ tagħmilha f’jum wieħed?", "Iva, b’żewġ sewwieqa u jekk titlaq kmieni. Aħseb għal bejn għaxar u ħdax-il siegħa, inklużi l-waqfiet u t-traffiku."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid", "to": "Lisbona",
+      "title": "Madrid – Lisbona bil-karozza: tolls, fjuwil u waqfiet",
+      "intro": "Minn Madrid sa Lisbona hemm madwar seba’ sigħat sewqan, u t-triq tistħoqqilha: Trujillo, Mérida u Évora jinsabu kważi fit-triq tiegħek. Fi Spanja ma tħallas xejn; it-tolls jibdew wara li tidħol fil-Portugall.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lisbona",
+      "tollNotes": ["A-5 minn Madrid sa Badajoz: b’xejn", "Fruntiera – Lisbona (A6/A2 u l-pont 25 de Abril): 21.35 € ’l hemm", "Lura, 19.10 €: fuq il-pont tħallas biss lejn Lisbona"],
+      "stops": [
+        ["Madrid", "Il-Ġimgħa u lejliet il-festi pubbliċi, itlaq qabel is-2 ta’ wara nofsinhar jew wara d-9 ta’ filgħaxija."],
+        ["Trujillo", "Il-Plaza Mayor, il-kastell u kolazzjon bil-ġobon tal-Extremadura, bħat-Torta del Casar jew l-Ibores."],
+        ["Mérida", "It-teatru Ruman, il-pont Ruman u l-Mużew Nazzjonali tal-Arti Rumana. Perfetta biex torqod f’nofs it-triq."],
+        ["Évora", "It-tempju Ruman, il-Kappella tal-Għadam u l-kċina tal-Alentejo."],
+        ["Lisbona", "Alfama, Belém, il-postijiet bil-veduti panoramiċi u wara nofsinhar f’Sintra jew f’Cascais."]
+      ],
+      "days": [
+        ["Jum 1: Madrid – Mérida", "Ikla u mixja fi Trujillo. Wara nofsinhar, it-teatru Ruman ta’ Mérida."],
+        ["Jum 2: Mérida – Lisbona", "Filgħodu f’Évora, ikla fl-Alentejo, u tasal Lisbona wara nofsinhar."],
+        ["Jiem 3 u 4: Lisbona", "Jum għal Alfama, Baixa u Chiado; ieħor għal Belém u Sintra."],
+        ["Jum 5: it-triq lura", "Dritt lejn Madrid fuq l-A6 Portugiża u l-A-5 Spanjola, b’ikla f’Elvas jew f’Badajoz."]
+      ],
+      "tips": [
+        "Fuq l-A6 u l-A2 Portugiżi hemm kabini tat-toll fejn tista’ tħallas bil-kard jew bi flus kontanti. Tużax il-korsiji ħodor Via Verde mingħajr apparat kompatibbli.",
+        "Xi awtostradi Portugiżi għandhom biss tolls elettroniċi. Jekk biħsiebek iddur il-pajjiż, sir af minn qabel kif tħallas b’karozza b’pjanċi barranin.",
+        "Il-Portugall huwa siegħa lura minn Spanja kontinentali.",
+        "It-toroq fiċ-ċentru ta’ Lisbona huma dojoq u l-parkeġġ diffiċli ssibu. Ħalli l-karozza f’parkeġġ u dur bil-metro jew bit-tram."
+      ],
+      "faq": [
+        ["Kemm huma t-tolls minn Madrid sa Lisbona?", "Madwar 21 € ’l hemm u 19 € lura għal karozza, kollha fil-Portugall. L-A-5 Spanjola hija b’xejn."],
+        ["Tista’ tasal Lisbona mingħajr ma tħallas tolls?", "Iva, imma mhux biżżejjed li taqbad l-N4 minn Elvas u tgħaddi minn Estremoz u Montemor-o-Novo: fuq il-pontijiet 25 de Abril u Vasco da Gama tħallas it-toll lejn Lisbona. Biex ma tħallas xejn, aqsam ix-xmara Tejo mill-pont ta’ Vila Franca de Xira, fit-tramuntana tal-belt. Iddum ħafna iktar, imma tgħaddi mill-irħula tal-Alentejo."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barċellona", "to": "Nizza",
+      "title": "Barċellona – Nizza bil-karozza: tolls, fjuwil u waqfiet",
+      "intro": "Seba’ sigħat sewqan tul il-Mediterran, mill-Costa Brava sar-Riviera Franċiża. L-awtostrada hija b’xejn fil-Katalonja, imma fi Franza t-tolls jitilgħu għal kważi 60 € f’kull direzzjoni, għalhekk daħħalhom fil-baġit.",
+      "road": "Barċellona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nizza",
+      "tollNotes": ["AP-7 minn Barċellona sal-fruntiera: b’xejn minn Settembru 2021", "Le Perthus – Arles (A9/A54): 31.30 €", "Arles – Aix: 5.20 €; Aix – Nizza (A8): 21.20 €"],
+      "stops": [
+        ["Barċellona", "Itlaq kmieni: fi tmiem il-ġimgħa tas-sajf, l-AP-7 timtela sa nofs filgħodu."],
+        ["Girona", "Il-kwartier Lhudi, il-katidral u d-djar ikkuluriti fuq ix-xmara Onyar."],
+        ["Narbonne", "Il-katidral ta’ Saint-Just u s-suq Les Halles, ideali għall-ikla ta’ nofsinhar."],
+        ["Aix-en-Provence", "Il-Cours Mirabeau, is-swieq u l-istudjo ta’ Cézanne. Għażla tajba ħafna fejn tqatta’ l-lejl."],
+        ["Nizza", "Il-Promenade des Anglais, il-belt il-qadima u l-veduta mill-Għolja tal-Kastell."]
+      ],
+      "days": [
+        ["Jum 1: Barċellona – Aix-en-Provence", "Kafè f’Girona, ikla f’Narbonne u l-lejl f’Aix."],
+        ["Jum 2: Aix – Nizza", "Filgħodu fis-suq ta’ Aix, u tasal Nizza wara nofsinhar."],
+        ["Jiem 3 u 4: Nizza u r-Riviera", "Jum fil-belt u ieħor bejn Èze, Monaco u Villefranche-sur-Mer, preferibbilment bil-ferrovija."],
+        ["Jum 5: it-triq lura", "Madwar seba’ sigħat sewqan. Jekk tista’, orqod lejl f’Arles jew f’Montpellier."]
+      ],
+      "tips": [
+        "Fil-kabini tat-toll Franċiżi tista’ tħallas bil-kard. Evita l-korsiji mmarkati biss bl-ittra “t”: huma għal min għandu apparat elettroniku tat-toll.",
+        "Il-limitu fuq l-awtostradi Franċiżi huwa 130 km/h, u 110 km/h meta tkun ix-xita.",
+        "Bosta bliet Franċiżi jillimitaw id-dħul tal-karozzi li jniġġsu l-iktar. Iċċekkja fis-sit uffiċjali jekk għandekx bżonn l-istiker Crit'Air.",
+        "Fis-sajf, il-parkeġġ fuq ir-Riviera jiswa ħafna. Il-ferrovija tal-kosta tgħaqqad lil Nizza, Monaco u Antibes."
+      ],
+      "faq": [
+        ["Kemm huma t-tolls minn Barċellona sa Nizza?", "Madwar 58 € f’kull direzzjoni għal karozza, kollha fi Franza."],
+        ["Tista’ tagħmilha f’jum wieħed?", "Iva, huma madwar seba’ sigħat mingħajr waqfiet. Imma b’lejl f’Aix-en-Provence jew f’Arles, il-vjaġġ ikun ferm isbaħ."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid", "to": "Granada", "via": "Sivilja",
+      "title": "Madrid – Sivilja – Granada bil-karozza: rotta ta’ 5 ijiem u spejjeż",
+      "intro": "Córdoba, Sivilja u Granada fi vjaġġ wieħed, mingħajr ma tħallas l-ebda toll. Ir-rotta tinżel lejn in-nofsinhar fuq l-A-4, taqsam l-Andalusija fuq l-A-92 u terġa’ lura lejn Madrid minn Jaén.",
+      "road": "Madrid – Despeñaperros – Córdoba – Sivilja – Antequera – Granada, u lura minn Jaén",
+      "tollNotes": ["A-4, A-92 u A-44: awtostradi mingħajr toll"],
+      "stops": [
+        ["Madrid", "Itlaq qabel it-8 ta’ filgħodu u tasal Córdoba fil-ħin għall-ikla ta’ nofsinhar."],
+        ["Córdoba", "Il-Moskea-Katidral, il-kwartier Lhudi u skutella salmorejo. Fi tliet jew erba’ sigħat tara l-essenzjal."],
+        ["Sivilja", "Ir-Real Alcázar, il-Giralda, Triana u Plaza de España. Mill-inqas żewġt iljieli."],
+        ["Granada", "L-Alhambra, l-Albaicín ma’ nżul ix-xemx u t-tapas li jiġu ma’ kull xarba."]
+      ],
+      "days": [
+        ["Jum 1: Madrid – Córdoba – Sivilja", "Ikla u dawra f’Córdoba. Tasal Sivilja kmieni filgħaxija."],
+        ["Jum 2: Sivilja", "L-Alcázar l-ewwel ħaġa filgħodu, imbagħad il-katidral u l-Giralda. Triana filgħaxija."],
+        ["Jum 3: Sivilja – Granada", "Waqfa f’Antequera għad-dolmens jew għal El Torcal. Tard wara nofsinhar, l-Albaicín."],
+        ["Jum 4: Granada", "L-Alhambra u l-Generalife. Wara nofsinhar, il-banjijiet Għarab jew Sacromonte."],
+        ["Jum 5: Granada – Madrid", "Madwar erba’ sigħat u nofs sewqan. Jekk għandek il-ħin, agħmel devjazzjoni lejn Úbeda u Baeza."]
+      ],
+      "tips": [
+        "Ixtri l-biljetti tal-Alhambra ġimgħat minn qabel u mis-sit uffiċjali biss: jinbiegħu kollha, speċjalment fir-rebbiegħa u fil-ħarifa.",
+        "Fiċ-ċentri ta’ Granada, Córdoba u Sivilja hemm toroq b’aċċess ristrett issorveljati bil-kameras. Qabel tidħol bil-karozza, staqsi lil-lukanda kif tasal.",
+        "Granada għandha wkoll żona b’emissjonijiet baxxi, fis-seħħ il-ħin kollu, lejl u nhar. Iċċekkja fis-sit uffiċjali tal-belt jekk il-karozza tiegħek tistax tidħol, speċjalment jekk hija rreġistrata barra minn Spanja.",
+        "F’Lulju u f’Awwissu, it-temperaturi f’Córdoba u f’Sivilja spiss jaqbżu l-40 °C. L-aħjar żminijiet huma minn Marzu sa Mejju u minn Ottubru sa Novembru."
+      ],
+      "faq": [
+        ["Hemm tolls bejn Madrid, Sivilja u Granada?", "Le. Ir-rotta kollha hija fuq awtostradi mingħajr toll."],
+        ["Kemm-il jum għandek bżonn?", "F’ħamest ijiem tara l-postijiet ewlenin bla għaġla. B’sebgħa tista’ żżid Ronda, Cádiz jew l-irħula l-bojod."]
+      ]
+    }
+  }
+}

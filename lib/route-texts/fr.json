@@ -1,0 +1,689 @@
+{
+  "ui": {
+    "base": "itineraires",
+    "suffix": "-en-voiture",
+    "locale": "fr-FR",
+    "og": "fr_FR",
+    "by": "en voiture",
+    "all": "Tous les itinéraires",
+    "plan": "Planifier un voyage",
+    "crumb": "Itinéraires en voiture",
+    "allLink": "Tous les itinéraires en voiture",
+    "heading": "Itinéraires en voiture prêts à l’emploi",
+    "indexTitle": "Itinéraires en voiture en Europe : péages, coût et étapes",
+    "indexH1": "Itinéraires en voiture en Europe",
+    "indexDesc": "Itinéraires en voiture prêts à l’emploi : distance, carburant, péages, étapes et programme jour par jour. {list} et d’autres.",
+    "indexLead": "La distance, le prix du carburant et des péages, les bonnes étapes et un exemple de programme. Choisissez un itinéraire ou",
+    "indexLead2": "planifiez le vôtre",
+    "oneWay": "essence ~{n} € l’aller",
+    "foot": "Drum bun est un planificateur de voyage en ligne.",
+    "home": "Accueil",
+    "terms": "Conditions et confidentialité",
+    "distance": "Distance",
+    "driving": "Conduite",
+    "petrolOne": "Essence, aller simple",
+    "roundTrip": "Total aller-retour",
+    "cta": "Créer mon programme pour ce trajet →",
+    "map": "Carte de l’itinéraire",
+    "way": "L’itinéraire :",
+    "gmaps": "Ouvrir dans Google Maps",
+    "costH": "Combien ça coûte : carburant, péages et vignettes",
+    "th": [
+      "Pays",
+      "km",
+      "Essence",
+      "Diesel",
+      "Péages et vignettes"
+    ],
+    "total": "Total, aller simple",
+    "vigTotal": "vignettes ~{n} € pour tout le voyage",
+    "tollsH": "Le détail des péages",
+    "method": "Calcul pour une voiture qui consomme {p} l d’essence ou {d} l de diesel aux 100 km, pour un voyage de {days} jours.",
+    "week": "Prix moyens à la pompe, semaine du {w} :",
+    "via": "via fuel-prices.eu",
+    "checked": "Vignettes vérifiées le {v}. Vérifiez le prix sur le site officiel avant de payer.",
+    "tollChecked": "Péages voiture (classe 1) vérifiés le {d} ; certains tarifs varient selon la date et l’heure.",
+    "free": "gratuit",
+    "barrier": "péage selon la distance",
+    "days": "{n} jours",
+    "day": "1 jour",
+    "year": "1 an",
+    "toll": "péages ~{n} €",
+    "stops": "Les étapes conseillées",
+    "leg": "{km} km · ~{h} depuis l’étape précédente",
+    "start": "Départ",
+    "program": "Exemple de programme",
+    "boxH": "Envie d’un programme heure par heure, pour votre groupe ?",
+    "boxP": "Indiquez le nombre d’adultes et d’enfants, votre budget et votre voiture. Vous recevez les étapes, les visites avec leurs prix, des restaurants, une carte et un PDF. Le premier plan est gratuit, une fois votre adresse e-mail confirmée.",
+    "boxB": "Planifier {a} – {b} →",
+    "tips": "Bon à savoir",
+    "faq": "Questions fréquentes",
+    "others": "Autres itinéraires en voiture",
+    "qKm": "Quelle est la distance entre {a} et {b} en voiture ?",
+    "aKm": "Environ {km} km par l’itinéraire conseillé, soit à peu près {h} de conduite, sans les pauses ni les bouchons.",
+    "qCost": "Combien coûte le trajet {a} – {b} en voiture ?",
+    "aCost": "Environ {n} € aller-retour pour une voiture essence qui consomme {p} l aux 100 km{x}. Le calcul utilise les prix moyens officiels de la semaine du {w}.",
+    "desc": "{a} – {b} en voiture : {km} km, environ {h} de conduite. Prix des péages et du carburant, étapes conseillées et programme jour par jour.",
+    "xToll": ", péages compris",
+    "xVig": ", vignettes comprises",
+    "xBoth": ", vignettes et péages compris"
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Paris",
+      "to": "Barcelone",
+      "title": "Paris – Barcelone en voiture : péages, carburant et étapes",
+      "intro": "Par Clermont-Ferrand et l’A75, la route de Paris à Barcelone est belle et moins chère que par la vallée du Rhône : l’A75 est gratuite, à l’exception du viaduc de Millau. Comptez deux jours, avec une nuit en Aveyron ou en Auvergne.",
+      "road": "Paris – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Gérone – Barcelone",
+      "tollNotes": [
+        "Paris – Clermont-Ferrand (A10/A71) : environ 43,40 €",
+        "Viaduc de Millau (A75) : 11,30 €, ou 13,80 € du 15 juin au 15 septembre",
+        "Béziers – Le Perthus (A9) : environ 14,50 €",
+        "Espagne : l’AP-7 est gratuite entre la frontière et Barcelone depuis septembre 2021"
+      ],
+      "stops": [
+        [
+          "Paris",
+          "Partez avant 7 h, ou la veille au soir, pour éviter les bouchons à la sortie de la ville."
+        ],
+        [
+          "Clermont-Ferrand",
+          "La cathédrale en pierre de lave et, à une demi-heure, le puy de Dôme. Une bonne pause déjeuner."
+        ],
+        [
+          "Millau",
+          "Le viaduc culmine à 343 m. L’aire du Viaduc offre un beau point de vue. La ville convient bien pour la nuit, à deux pas des gorges du Tarn."
+        ],
+        [
+          "Perpignan",
+          "Le palais des rois de Majorque et les ruelles du centre. Dernière pause avant la frontière."
+        ],
+        [
+          "Barcelone",
+          "La Sagrada Família, le parc Güell, le quartier gothique et la plage de la Barceloneta. Réservez les visites de Gaudí à l’avance."
+        ]
+      ],
+      "days": [
+        [
+          "Jour 1 : Paris – Millau",
+          "Déjeuner à Clermont-Ferrand, traversée du Massif central par l’A75, soirée et nuit à Millau."
+        ],
+        [
+          "Jour 2 : Millau – Barcelone",
+          "Pause à Perpignan ou à Collioure, arrivée à Barcelone dans l’après-midi."
+        ],
+        [
+          "Jours 3 et 4 : Barcelone",
+          "Une journée Gaudí, puis le quartier gothique, la Boqueria et Montjuïc."
+        ],
+        [
+          "Jours 5 et 6 : le retour",
+          "Par le même chemin, avec une nuit à Clermont-Ferrand, ou à Narbonne si vous voulez profiter de la mer."
+        ]
+      ],
+      "tips": [
+        "Barcelone a une zone à faibles émissions, active du lundi au vendredi de 7 h à 20 h. Une voiture immatriculée en France doit être enregistrée en ligne avant d’y circuler : la vignette Crit’Air ne suffit pas. Faites la démarche environ trois semaines avant le départ, sur le site officiel de la ville.",
+        "L’A75 passe à plus de 1 000 m d’altitude. Du 1er novembre au 31 mars, des pneus hiver (marquage 3PMSF) ou des chaînes sont obligatoires sur une partie du parcours. Regardez aussi la météo.",
+        "À Barcelone, ne laissez rien de visible dans la voiture et préférez un parking fermé."
+      ],
+      "faq": [
+        [
+          "Vaut-il mieux passer par Millau ou par Lyon ?",
+          "Par Millau si vous partez de l’ouest ou du centre de Paris et que vous cherchez un trajet calme et moins cher. Par Lyon, l’autoroute est payante presque partout et souvent très chargée en été."
+        ],
+        [
+          "Peut-on faire Paris – Barcelone en une journée ?",
+          "C’est possible à deux conducteurs, mais il faut compter près de 11 heures de conduite sans les pauses. Une nuit en route est plus sûre et plus agréable."
+        ]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon",
+      "to": "Florence",
+      "title": "Lyon – Florence en voiture : péages, tunnel du Fréjus et étapes",
+      "intro": "Environ 9 heures de route séparent Lyon de Florence, par les Alpes et la côte ligure. Le plus gros poste de dépense n’est pas le carburant mais les péages, à cause du tunnel du Fréjus : mieux vaut les prévoir.",
+      "road": "Lyon – Chambéry – Modane – tunnel du Fréjus – Turin – Gênes – La Spezia – Lucques – Florence",
+      "tollNotes": [
+        "Lyon – Chambéry (A43) : 13,40 €",
+        "Chambéry – Aiton : environ 4,20 €, puis Aiton – Modane : 10,20 €",
+        "Tunnel du Fréjus : 55,50 € l’aller simple, 69,20 € l’aller-retour valable 7 jours",
+        "Bardonnèche – Turin (A32) : environ 13 €",
+        "Turin – Florence : environ 39,70 €"
+      ],
+      "stops": [
+        [
+          "Lyon",
+          "En hiver, le samedi, évitez les départs de 7 h à 11 h : c’est l’heure des départs vers les stations de ski."
+        ],
+        [
+          "Chambéry",
+          "La fontaine des Éléphants et le vieux centre, pour un café avant la montagne."
+        ],
+        [
+          "Turin",
+          "La Mole Antonelliana, le Musée égyptien et les cafés historiques. Une très bonne étape pour la nuit."
+        ],
+        [
+          "Gênes",
+          "Le vieux port, l’aquarium et les palais de la Strada Nuova. Goûtez la focaccia."
+        ],
+        [
+          "Florence",
+          "Le Duomo, les Offices, le Ponte Vecchio et la vue depuis le Piazzale Michelangelo."
+        ]
+      ],
+      "days": [
+        [
+          "Jour 1 : Lyon – Turin",
+          "Départ en fin de matinée, passage du Fréjus, soirée et apéritif à Turin."
+        ],
+        [
+          "Jour 2 : Turin – Florence",
+          "Déjeuner à Gênes, pause à Lucques sur les remparts, arrivée en fin de journée."
+        ],
+        [
+          "Jours 3 et 4 : Florence",
+          "Les Offices et le Duomo le premier jour, puis l’Oltrarno ou une escapade dans le Chianti."
+        ],
+        [
+          "Jours 5 et 6 : le retour",
+          "Par la côte, avec une nuit à Gênes ou à Turin."
+        ]
+      ],
+      "tips": [
+        "Prenez tout de suite l’aller-retour au tunnel du Fréjus si vous rentrez dans les 7 jours : il ne coûte que 13,70 € de plus que l’aller simple.",
+        "Le centre de Florence est une zone à trafic limité (ZTL), surveillée par caméras. Laissez la voiture à l’extérieur ou demandez à votre hôtel de déclarer la plaque.",
+        "Le tunnel du Fréjus ferme certaines nuits pour travaux. Vérifiez le calendrier sur sftrf.fr avant un départ tardif."
+      ],
+      "faq": [
+        [
+          "Comment payer moins de péage entre Lyon et Florence ?",
+          "L’aller-retour au Fréjus est la première économie. L’été, le col du Mont-Cenis permet d’éviter le tunnel gratuitement, pour environ une heure de plus. Il est fermé l’hiver, en général de mi-novembre à mi-mai."
+        ],
+        [
+          "Fréjus ou Mont-Blanc ?",
+          "Depuis Lyon, le Fréjus est plus direct. Le Mont-Blanc a surtout un intérêt si vous partez de Genève ou d’Annecy."
+        ]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Paris",
+      "to": "Saint-Malo",
+      "title": "Paris – Saint-Malo en voiture : péage, étapes et week-end",
+      "intro": "Un long week-end facile à organiser : Chartres, Rennes, le Mont-Saint-Michel, puis les remparts de Saint-Malo. Côté péage, la bonne nouvelle est que les voies rapides sont gratuites en Bretagne.",
+      "road": "Paris – Chartres – Le Mans – Laval – Rennes – Saint-Malo, avec un détour par le Mont-Saint-Michel",
+      "tollNotes": [
+        "Paris – La Gravelle (A11/A81) : 32,30 €",
+        "De La Gravelle à Rennes et Saint-Malo : gratuit"
+      ],
+      "stops": [
+        [
+          "Paris",
+          "Le vendredi, partez avant 15 h ou après 20 h."
+        ],
+        [
+          "Chartres",
+          "La cathédrale et ses vitraux, classés au patrimoine mondial, à un peu plus d’une heure de Paris."
+        ],
+        [
+          "Rennes",
+          "Les maisons à pans de bois, le Parlement de Bretagne et, le samedi matin, le marché des Lices."
+        ],
+        [
+          "Mont-Saint-Michel",
+          "Côté Normandie, mais tout près. Venez tôt le matin ou en fin de journée, quand les groupes sont repartis."
+        ],
+        [
+          "Saint-Malo",
+          "Le tour des remparts, les plages et les grandes marées, parmi les plus fortes d’Europe."
+        ]
+      ],
+      "days": [
+        [
+          "Jour 1 : Paris – Rennes",
+          "Visite de la cathédrale de Chartres, déjeuner, puis soirée dans le centre de Rennes."
+        ],
+        [
+          "Jour 2 : Mont-Saint-Michel et Saint-Malo",
+          "Le Mont le matin, déjeuner d’huîtres à Cancale, arrivée à Saint-Malo."
+        ],
+        [
+          "Jour 3 : la Côte d’Émeraude",
+          "Les remparts, Dinard, puis le cap Fréhel ou la cité médiévale de Dinan."
+        ],
+        [
+          "Jour 4 : le retour",
+          "Dernière promenade sur la plage et route directe vers Paris."
+        ]
+      ],
+      "tips": [
+        "Au Mont-Saint-Michel, le parking est payant et se trouve à environ 2,5 km. La navette jusqu’au Mont est gratuite.",
+        "Consultez les horaires des marées avant de partir : la mer change complètement le paysage et commande l’accès au Fort National et au Grand Bé.",
+        "En été, il est presque impossible de se garer intra-muros à Saint-Malo. Utilisez les parkings extérieurs."
+      ],
+      "faq": [
+        [
+          "Combien coûte le péage entre Paris et Saint-Malo ?",
+          "32,30 € pour une voiture, payés à La Gravelle. Ensuite, la route est gratuite jusqu’à Saint-Malo."
+        ],
+        [
+          "Deux nuits suffisent-elles ?",
+          "Oui pour Saint-Malo et ses environs. Avec une ou deux nuits de plus, continuez vers la Côte de Granit rose."
+        ]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "Munich",
+      "to": "Venise",
+      "title": "Munich – Venise en voiture : péages, carburant et étapes",
+      "intro": "Par le col du Brenner, il faut environ six heures et demie de route pour aller de Munich à Venise. Avec une pause à Bolzano et une nuit à Vérone, le trajet devient le premier jour des vacances.",
+      "road": "Munich – Kufstein – Innsbruck – Brenner – Bolzano – Trente – Vérone – Padoue – Venise",
+      "tollNotes": [
+        "Autoroute du Brenner A13 : 12,50 € par passage, en plus de la vignette (tarif 2026)",
+        "Brenner – Vérone (A22) : 16,80 €",
+        "Vérone – Venise (A4) : environ 8,70 €"
+      ],
+      "stops": [
+        [
+          "Munich",
+          "Les week-ends de vacances, partez si possible avant 6 h. Le samedi, les bouchons du Brenner commencent souvent dès le matin."
+        ],
+        [
+          "Innsbruck",
+          "Le Petit Toit d’or et la vieille ville, parfaits pour un deuxième petit-déjeuner."
+        ],
+        [
+          "Bolzano",
+          "Les arcades de la Via dei Portici, la Piazza Walther et Ötzi, l’homme des glaces, au musée archéologique."
+        ],
+        [
+          "Vérone",
+          "Les arènes, la Piazza delle Erbe et un verre de valpolicella le soir. Idéal pour couper le trajet par une nuit."
+        ],
+        [
+          "Venise",
+          "La place Saint-Marc, le palais des Doges et le pont du Rialto, sans oublier les îles de Murano et de Burano."
+        ]
+      ],
+      "days": [
+        [
+          "Jour 1 : Munich – Vérone",
+          "Déjeuner à Bolzano, route vers Vérone l’après-midi, soirée dans la vieille ville."
+        ],
+        [
+          "Jour 2 : Vérone – Venise",
+          "Matinée à Vérone, halte à Padoue en chemin, arrivée à Venise dans l’après-midi."
+        ],
+        [
+          "Jours 3 et 4 : Venise",
+          "La place Saint-Marc tôt le matin, puis Dorsoduro et Cannaregio. Les îles le deuxième jour."
+        ],
+        [
+          "Jour 5 : le retour",
+          "Route directe par le Brenner. Si vous avez le temps, rentrez par les Dolomites et Cortina d’Ampezzo."
+        ]
+      ],
+      "tips": [
+        "On ne circule pas en voiture dans Venise. Garez-vous à Mestre et prenez le train ou le tram, ou laissez la voiture au Tronchetto ou au Piazzale Roma.",
+        "Certains jours, les visiteurs à la journée paient un droit d’accès à Venise. Si vous dormez à Venise, vous ne payez pas, mais vous devez demander l’exemption en ligne. Les dates sont sur le site officiel de la ville.",
+        "Le pont de Lueg, juste avant le Brenner, est en reconstruction, sans doute jusqu’en 2030, et la circulation s’y fait souvent sur une seule voie. Consultez le calendrier de trafic de l’ASFINAG avant de partir.",
+        "Beaucoup de centres anciens italiens, dont celui de Vérone, sont des zones à trafic limité (ZTL) surveillées par caméras. N’y entrez pas sans autorisation."
+      ],
+      "faq": [
+        [
+          "Faut-il une vignette pour aller de Munich à Venise ?",
+          "Oui, pour les autoroutes autrichiennes. L’autoroute du Brenner est payante en plus. En Italie, vous payez au péage, selon la distance."
+        ],
+        [
+          "Existe-t-il un itinéraire qui évite le Brenner ?",
+          "Oui, par la route du Felbertauern ou par l’autoroute des Tauern. Les deux sont aussi payantes et ont surtout un intérêt quand le Brenner est saturé ou si vous partez de l’est de Munich."
+        ]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlin",
+      "to": "Vienne",
+      "via": "Prague",
+      "title": "Berlin – Prague – Vienne en voiture : vignettes, coût et étapes",
+      "intro": "Trois capitales en un seul voyage, avec Dresde et Brno en chemin : Berlin – Prague – Vienne est l’un des plus beaux circuits urbains d’Europe centrale. À part les deux vignettes, il n’y a aucun péage.",
+      "road": "Berlin – Dresde – Ústí nad Labem – Prague – Brno – Mikulov – Vienne",
+      "tollNotes": [
+        "Tchéquie et Autriche : seulement la vignette, aucun péage supplémentaire sur cet itinéraire"
+      ],
+      "stops": [
+        [
+          "Berlin",
+          "Partez avant 7 h et vous serez à Dresde pour un deuxième petit-déjeuner."
+        ],
+        [
+          "Dresde",
+          "La Frauenkirche, le Zwinger et la terrasse de Brühl sont à quelques minutes à pied les uns des autres."
+        ],
+        [
+          "Prague",
+          "Le pont Charles au petit matin, le château, Malá Strana et une soirée à Vinohrady. La ville mérite deux nuits."
+        ],
+        [
+          "Brno",
+          "La villa Tugendhat (à réserver longtemps à l’avance), le château du Špilberk et beaucoup de bons cafés."
+        ],
+        [
+          "Vienne",
+          "Schönbrunn, la cathédrale Saint-Étienne, la Hofburg et un après-midi dans un café viennois."
+        ]
+      ],
+      "days": [
+        [
+          "Jour 1 : Berlin – Prague",
+          "Déjeuner et promenade dans la vieille ville de Dresde, arrivée à Prague le soir."
+        ],
+        [
+          "Jour 2 : Prague",
+          "Le pont Charles et le château le matin, la Vieille Ville et Josefov l’après-midi."
+        ],
+        [
+          "Jour 3 : Prague – Vienne",
+          "Déjeuner à Brno, arrivée à Vienne en fin d’après-midi."
+        ],
+        [
+          "Jours 4 et 5 : Vienne",
+          "Schönbrunn et le centre-ville, puis les musées, le Naschmarkt et le Prater."
+        ],
+        [
+          "Jour 6 : le retour",
+          "Environ huit heures de conduite. Une nuit de plus à Dresde rend le trajet plus reposant."
+        ]
+      ],
+      "tips": [
+        "La vignette tchèque existe uniquement en version numérique. Achetez-la sur le site officiel edalnice.cz ; les autres vendeurs ajoutent des frais.",
+        "À Prague, beaucoup de rues sont réservées aux résidents (zones bleues). Utilisez un parking relais P+R près du métro.",
+        "À Vienne, le stationnement dans la rue est payant et limité dans le temps dans tous les arrondissements. Là aussi, le P+R revient moins cher.",
+        "En Tchéquie, c’est zéro alcool au volant."
+      ],
+      "faq": [
+        [
+          "Quelles vignettes faut-il pour Berlin – Prague – Vienne ?",
+          "Deux : une pour la Tchéquie et une pour l’Autriche. En Allemagne, les autoroutes sont gratuites pour les voitures. Les prix actuels sont dans le tableau ci-dessus."
+        ],
+        [
+          "Combien de jours faut-il prévoir ?",
+          "Au moins cinq, et plutôt six ou sept. Vous aurez ainsi deux nuits à Prague et trois à Vienne."
+        ]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Francfort-sur-le-Main",
+      "short": "Francfort",
+      "to": "Riva del Garda",
+      "toShort": "Riva (lac de Garde)",
+      "title": "Francfort – lac de Garde en voiture : péages, carburant, étapes",
+      "intro": "Il faut un peu plus de huit heures de conduite entre Francfort et Riva, à la pointe nord du lac de Garde. Avec des enfants, ou si vous partez l’après-midi, une nuit au Tyrol est la solution la plus confortable.",
+      "road": "Francfort – Wurtzbourg – Ulm – Füssen – col du Fern – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": [
+        "Autoroute du Brenner A13 : 12,50 € par passage, en plus de la vignette (tarif 2026)",
+        "Brenner – Rovereto Sud / Lago di Garda Nord (A22) : 13,00 €",
+        "Jusqu’à Affi, pour les rives sud et est : 15,80 € au lieu de 13,00 €"
+      ],
+      "stops": [
+        [
+          "Francfort",
+          "Évitez le vendredi après-midi. En partant avant 5 h, on passe en général le col du Fern sans difficulté."
+        ],
+        [
+          "Ulm",
+          "La cathédrale et sa flèche de 161,5 m, puis le quartier des pêcheurs au bord du Danube."
+        ],
+        [
+          "Innsbruck",
+          "La vieille ville et son Petit Toit d’or. Une bonne étape pour la nuit."
+        ],
+        [
+          "Bolzano",
+          "Déjeuner sous les arcades et premier espresso des vacances."
+        ],
+        [
+          "Riva del Garda",
+          "La promenade au bord du lac, les véliplanchistes de Torbole et l’ancienne route du Ponale, avec vue sur le lac."
+        ]
+      ],
+      "days": [
+        [
+          "Jour 1 : Francfort – Innsbruck",
+          "Pause à Ulm, puis promenade du soir dans la vieille ville d’Innsbruck."
+        ],
+        [
+          "Jour 2 : Innsbruck – Riva",
+          "Passage du Brenner le matin, déjeuner à Bolzano, arrivée au lac dans l’après-midi."
+        ],
+        [
+          "Jours 3 à 6 : le lac de Garde",
+          "Malcesine et le téléphérique du Monte Baldo, Limone en bateau, une journée à Vérone et une journée à la plage."
+        ],
+        [
+          "Jour 7 : le retour",
+          "Partez tôt, tant que le Brenner est encore dégagé. Comptez environ dix heures avec les pauses."
+        ]
+      ],
+      "tips": [
+        "La vignette autrichienne est nécessaire dès que vous prenez l’autoroute, près d’Imst ou d’Innsbruck. Le péage du Brenner s’y ajoute.",
+        "Pour Riva, Torbole et Limone, prenez la sortie Rovereto Sud ; pour Bardolino, Lazise et Peschiera, la sortie Affi.",
+        "Le col du Fern est souvent saturé les week-ends de vacances. Par Munich et Kufstein, c’est un peu plus long, mais vous restez sur l’autoroute de bout en bout.",
+        "Le pont de Lueg, juste avant le Brenner, est en reconstruction, sans doute jusqu’en 2030, et la circulation s’y fait souvent sur une seule voie. Consultez le calendrier de trafic de l’ASFINAG avant de partir.",
+        "Les routes du bord du lac sont chargées en été. Pour aller à Limone ou à Malcesine, le bateau est souvent plus reposant."
+      ],
+      "faq": [
+        [
+          "Combien coûtent les péages de Francfort au lac de Garde ?",
+          "Jusqu’à Riva, vous payez 12,50 € au Brenner et 13,00 € sur l’A22, dans chaque sens. Ajoutez la vignette autrichienne, valable 10 jours, ce qui suffit pour une semaine de vacances aller-retour."
+        ],
+        [
+          "Peut-on faire la route en une journée ?",
+          "Oui, à deux conducteurs et en partant tôt. Comptez dix à onze heures avec les pauses et la circulation."
+        ]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid",
+      "to": "Lisbonne",
+      "title": "Madrid – Lisbonne en voiture : péages, carburant et étapes",
+      "intro": "De Madrid à Lisbonne, il y a environ sept heures de conduite, et la route vaut le voyage : Trujillo, Mérida et Évora sont presque sur le chemin. En Espagne, vous ne payez rien ; les péages commencent une fois la frontière portugaise passée.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lisbonne",
+      "tollNotes": [
+        "A-5 de Madrid à Badajoz : gratuit",
+        "Frontière – Lisbonne (A6/A2 et pont 25 de Abril) : 21,35 € à l’aller",
+        "Au retour, 19,10 € : le pont n’est payant qu’en direction de Lisbonne"
+      ],
+      "stops": [
+        [
+          "Madrid",
+          "Le vendredi et les veilles de jours fériés, partez avant 14 h ou après 21 h."
+        ],
+        [
+          "Trujillo",
+          "La Plaza Mayor, le château et un petit-déjeuner au fromage d’Estrémadure, par exemple une torta del Casar ou un ibores."
+        ],
+        [
+          "Mérida",
+          "Le théâtre romain, le pont romain et le Musée national d’art romain. Parfait pour une nuit à mi-chemin."
+        ],
+        [
+          "Évora",
+          "Le temple romain, la chapelle des Os et la cuisine de l’Alentejo."
+        ],
+        [
+          "Lisbonne",
+          "L’Alfama, Belém, les belvédères et un après-midi à Sintra ou à Cascais."
+        ]
+      ],
+      "days": [
+        [
+          "Jour 1 : Madrid – Mérida",
+          "Déjeuner et promenade à Trujillo. L’après-midi, le théâtre romain de Mérida."
+        ],
+        [
+          "Jour 2 : Mérida – Lisbonne",
+          "Matinée à Évora, déjeuner dans l’Alentejo et arrivée à Lisbonne dans l’après-midi."
+        ],
+        [
+          "Jours 3 et 4 : Lisbonne",
+          "Une journée pour l’Alfama, la Baixa et le Chiado, une autre pour Belém et Sintra."
+        ],
+        [
+          "Jour 5 : le retour",
+          "Route directe vers Madrid par l’A6 portugaise et l’A-5 espagnole, avec un déjeuner à Elvas ou à Badajoz."
+        ]
+      ],
+      "tips": [
+        "Sur l’A6 et l’A2 portugaises, les gares de péage acceptent la carte et les espèces. N’empruntez pas les voies vertes Via Verde sans badge compatible.",
+        "Certaines autoroutes portugaises n’ont qu’un péage électronique. Si vous comptez circuler dans le pays, renseignez-vous avant le départ sur la façon de payer avec une plaque étrangère.",
+        "Au Portugal, il est une heure de moins qu’en Espagne continentale.",
+        "Dans le centre de Lisbonne, les rues sont étroites et les places rares. Laissez la voiture dans un parking et déplacez-vous en métro ou en tram."
+      ],
+      "faq": [
+        [
+          "Combien coûtent les péages de Madrid à Lisbonne ?",
+          "Environ 21 € à l’aller et 19 € au retour pour une voiture, le tout au Portugal. L’A-5 espagnole est gratuite."
+        ],
+        [
+          "Peut-on aller à Lisbonne sans payer de péage ?",
+          "Oui, mais prendre la N4 depuis Elvas, par Estremoz et Montemor-o-Novo, ne suffit pas : les ponts 25 de Abril et Vasco da Gama sont payants en direction de Lisbonne. Pour ne rien payer, traversez le Tage par le pont de Vila Franca de Xira, au nord de la ville. C’est beaucoup plus long, mais vous traversez les villages de l’Alentejo."
+        ]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelone",
+      "to": "Nice",
+      "title": "Barcelone – Nice en voiture : péages, carburant et étapes",
+      "intro": "Sept heures de conduite le long de la Méditerranée, de la Costa Brava à la Côte d’Azur. L’autoroute est gratuite en Catalogne, mais en France les péages atteignent presque 60 € par trajet : pensez à les inclure dans votre budget.",
+      "road": "Barcelone – Gérone – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nice",
+      "tollNotes": [
+        "AP-7 de Barcelone à la frontière : gratuit depuis septembre 2021",
+        "Le Perthus – Arles (A9/A54) : 31,30 €",
+        "Arles – Aix : 5,20 € ; Aix – Nice (A8) : 21,20 €"
+      ],
+      "stops": [
+        [
+          "Barcelone",
+          "Partez tôt : les week-ends d’été, l’AP-7 se remplit dès le milieu de la matinée."
+        ],
+        [
+          "Gérone",
+          "Le quartier juif, la cathédrale et les maisons colorées au bord de l’Onyar."
+        ],
+        [
+          "Narbonne",
+          "La cathédrale Saint-Just et les Halles, idéales pour déjeuner."
+        ],
+        [
+          "Aix-en-Provence",
+          "Le cours Mirabeau, les marchés et l’atelier de Cézanne. Une très bonne étape pour la nuit."
+        ],
+        [
+          "Nice",
+          "La promenade des Anglais, le Vieux-Nice et la vue depuis la colline du Château."
+        ]
+      ],
+      "days": [
+        [
+          "Jour 1 : Barcelone – Aix-en-Provence",
+          "Café à Gérone, déjeuner à Narbonne et nuit à Aix."
+        ],
+        [
+          "Jour 2 : Aix – Nice",
+          "Matinée au marché d’Aix, arrivée à Nice dans l’après-midi."
+        ],
+        [
+          "Jours 3 et 4 : Nice et la Côte d’Azur",
+          "Une journée en ville, une autre entre Èze, Monaco et Villefranche-sur-Mer, de préférence en train."
+        ],
+        [
+          "Jour 5 : le retour",
+          "Environ sept heures de conduite. Si vous le pouvez, passez une nuit à Arles ou à Montpellier."
+        ]
+      ],
+      "tips": [
+        "Aux péages français, vous pouvez payer par carte. Évitez les voies signalées uniquement par un « t » : elles sont réservées au télépéage.",
+        "Sur les autoroutes françaises, la vitesse est limitée à 130 km/h, et à 110 km/h par temps de pluie.",
+        "Plusieurs villes françaises limitent l’accès des voitures les plus polluantes. Vérifiez sur le site officiel si vous avez besoin de la vignette Crit’Air.",
+        "Sur la Côte d’Azur, le stationnement coûte cher en été. Le train du littoral relie Nice, Monaco et Antibes."
+      ],
+      "faq": [
+        [
+          "Combien coûtent les péages de Barcelone à Nice ?",
+          "Environ 58 € par trajet pour une voiture, entièrement en France."
+        ],
+        [
+          "Peut-on faire la route en une journée ?",
+          "Oui, il faut environ sept heures sans les pauses. Mais avec une nuit à Aix-en-Provence ou à Arles, le voyage est bien plus agréable."
+        ]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid",
+      "to": "Grenade",
+      "via": "Séville",
+      "title": "Madrid – Séville – Grenade en voiture : 5 jours, étapes et coût",
+      "intro": "Cordoue, Séville et Grenade en un seul voyage, sans payer un seul péage. L’itinéraire descend par l’A-4, traverse l’Andalousie par l’A-92 et revient à Madrid par Jaén.",
+      "road": "Madrid – Despeñaperros – Cordoue – Séville – Antequera – Grenade, retour par Jaén",
+      "tollNotes": [
+        "A-4, A-92 et A-44 : autoroutes gratuites"
+      ],
+      "stops": [
+        [
+          "Madrid",
+          "Partez avant 8 h et vous serez à Cordoue à l’heure du déjeuner."
+        ],
+        [
+          "Cordoue",
+          "La mosquée-cathédrale, le quartier juif et un bol de salmorejo. Trois ou quatre heures suffisent pour l’essentiel."
+        ],
+        [
+          "Séville",
+          "Le Real Alcázar, la Giralda, Triana et la Plaza de España. Deux nuits au minimum."
+        ],
+        [
+          "Grenade",
+          "L’Alhambra, l’Albaicín au coucher du soleil et les tapas servies avec chaque verre."
+        ]
+      ],
+      "days": [
+        [
+          "Jour 1 : Madrid – Cordoue – Séville",
+          "Déjeuner et visite à Cordoue. Arrivée à Séville en début de soirée."
+        ],
+        [
+          "Jour 2 : Séville",
+          "L’Alcázar dès l’ouverture, puis la cathédrale et la Giralda. Le soir, Triana."
+        ],
+        [
+          "Jour 3 : Séville – Grenade",
+          "Halte à Antequera pour les dolmens ou El Torcal. Fin d’après-midi dans l’Albaicín."
+        ],
+        [
+          "Jour 4 : Grenade",
+          "L’Alhambra et le Generalife. L’après-midi, les bains arabes ou le Sacromonte."
+        ],
+        [
+          "Jour 5 : Grenade – Madrid",
+          "Environ quatre heures et demie de conduite. Si vous avez le temps, faites un détour par Úbeda et Baeza."
+        ]
+      ],
+      "tips": [
+        "Achetez les billets de l’Alhambra plusieurs semaines à l’avance et uniquement sur le site officiel : ils s’épuisent vite, surtout au printemps et en automne.",
+        "Les centres de Grenade, de Cordoue et de Séville ont des rues à accès restreint, surveillées par caméras. Demandez à votre hôtel comment y accéder avant d’entrer en ville.",
+        "Grenade a aussi une zone à faibles émissions, active 24 h sur 24. Vérifiez sur le site officiel de la ville si votre voiture peut y entrer, surtout si elle est immatriculée à l’étranger.",
+        "En juillet et en août, il fait souvent plus de 40 °C à Cordoue et à Séville. Les meilleures périodes vont de mars à mai et d’octobre à novembre."
+      ],
+      "faq": [
+        [
+          "Y a-t-il des péages entre Madrid, Séville et Grenade ?",
+          "Non. Tout l’itinéraire emprunte des autoroutes gratuites."
+        ],
+        [
+          "Combien de jours faut-il ?",
+          "Cinq jours permettent de voir l’essentiel sans courir. Avec sept jours, vous pouvez ajouter Ronda, Cadix ou les villages blancs."
+        ]
+      ]
+    }
+  }
+}

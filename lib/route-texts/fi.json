@@ -1,0 +1,336 @@
+{
+  "ui": {
+    "base": "automatkat",
+    "suffix": "-autolla",
+    "locale": "fi-FI",
+    "og": "fi_FI",
+    "by": "autolla",
+    "all": "Kaikki reitit",
+    "plan": "Suunnittele matka",
+    "crumb": "Automatkat",
+    "allLink": "Kaikki automatkareitit",
+    "heading": "Valmiita reittejä automatkalle",
+    "indexTitle": "Automatkat Euroopassa: tietullit, polttoaine ja pysähdykset",
+    "indexH1": "Automatkat Euroopassa",
+    "indexDesc": "Valmiita automatkareittejä Euroopassa: välimatkat, polttoaine, tietullit, vinjetit, suositellut pysähdykset ja päiväohjelma. {list} ja muita.",
+    "indexLead": "Välimatkat, polttoaine, tietullit ja vinjetit, hyvät pysähdyspaikat ja esimerkkiohjelma. Valitse reitti tai",
+    "indexLead2": "suunnittele omasi",
+    "oneWay": "bensiini ~{n} € yhteen suuntaan",
+    "foot": "Drum bun on verkossa toimiva matkasuunnittelija.",
+    "home": "Etusivu",
+    "terms": "Käyttöehdot ja tietosuoja",
+    "distance": "Matkan pituus",
+    "driving": "Ajoaika",
+    "petrolOne": "Bensiini, yhteen suuntaan",
+    "roundTrip": "Yhteensä, meno-paluu",
+    "cta": "Tee suunnitelma tälle reitille →",
+    "map": "Reittikartta",
+    "way": "Reitti:",
+    "gmaps": "Avaa Google Mapsissa",
+    "costH": "Mitä matka maksaa: polttoaine, tietullit ja vinjetit",
+    "th": ["Maa", "km", "Bensiini", "Diesel", "Tietullit ja vinjetit"],
+    "total": "Yhteensä, yhteen suuntaan",
+    "vigTotal": "vinjetit ~{n} € koko matkalta",
+    "tollsH": "Tietullit osuuksittain",
+    "method": "Laskettu autolle, joka kuluttaa {p} l bensiiniä tai {d} l dieseliä sadalla kilometrillä, kun matka kestää {days} päivää.",
+    "week": "Keskihinnat huoltoasemilla {w} alkaneella viikolla:",
+    "via": "fuel-prices.eu-sivuston kautta",
+    "checked": "Vinjettien hinnat tarkistettu {v}. Katso hinta viralliselta sivustolta ennen kuin maksat.",
+    "tollChecked": "Henkilöauton tietullit tarkistettu {d}; osa vaihtelee päivän ja kellonajan mukaan.",
+    "free": "maksuton",
+    "barrier": "tietulli matkan mukaan",
+    "days": "{n} päivää",
+    "day": "1 päivä",
+    "year": "1 vuosi",
+    "toll": "tietullit ~{n} €",
+    "stops": "Suositellut pysähdykset",
+    "leg": "{km} km · ~{h} edellisestä pysähdyksestä",
+    "start": "Lähtö",
+    "program": "Esimerkkiohjelma",
+    "boxH": "Haluatko tunti tunnilta etenevän suunnitelman omalle porukallesi?",
+    "boxP": "Kerro, montako aikuista ja lasta on lähdössä, mikä on budjettinne ja millä autolla ajatte. Saat pysähdykset, nähtävyydet hintoineen, ravintolat, kartan ja PDF-tiedoston. Ensimmäinen suunnitelma on ilmainen, kun vahvistat sähköpostiosoitteesi.",
+    "boxB": "Suunnittele {a} – {b} →",
+    "tips": "Hyvä tietää",
+    "faq": "Usein kysyttyä",
+    "others": "Lisää automatkoja",
+    "qKm": "Kuinka monta kilometriä on ajomatka {a} – {b}?",
+    "aKm": "Suositeltua reittiä noin {km} km. Ajoaikaa kertyy suunnilleen {h} ilman taukoja ja ruuhkia.",
+    "qCost": "Paljonko maksaa ajomatka {a} – {b}?",
+    "aCost": "Meno-paluu maksaa noin {n} € bensiiniautolla, jonka kulutus on {p} l/100 km{x}. Summa perustuu virallisiin keskihintoihin {w} alkaneella viikolla.",
+    "xToll": ", tietullit mukaan lukien",
+    "xVig": ", vinjetit mukaan lukien",
+    "xBoth": ", vinjetit ja tietullit mukaan lukien",
+    "desc": "{a} – {b} autolla: {km} km, ajoaika noin {h}. Polttoaineen, tietullien ja vinjettien hinnat, suositellut pysähdykset ja päiväohjelma."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Pariisi", "to": "Barcelona",
+      "title": "Pariisi – Barcelona autolla: tietullit, polttoaine, pysähdykset",
+      "intro": "Ajomatka Pariisista Barcelonaan Clermont-Ferrandin ja A75-tien kautta on maisemiltaan hieno ja halvempi kuin Rhônen laakson reitti: A75 on maksuton Millaun maasiltaa lukuun ottamatta. Varaa matkaan kaksi päivää ja yövy Auvergnessa tai Aveyronissa.",
+      "road": "Pariisi – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barcelona",
+      "tollNotes": ["Pariisi – Clermont-Ferrand (A10/A71): noin 43,40 €", "Millaun maasilta (A75): 11,30 €, mutta 15. kesäkuuta – 15. syyskuuta 13,80 €", "Béziers – Le Perthus (A9): noin 14,50 €", "Espanja: AP-7 on ollut maksuton rajalta Barcelonaan syyskuusta 2021 lähtien"],
+      "stops": [
+        ["Pariisi", "Lähde ennen aamuseitsemää tai jo edellisenä iltana, niin vältät ulosmenoteiden ruuhkat."],
+        ["Clermont-Ferrand", "Mustasta laavakivestä rakennettu katedraali ja puolen tunnin päässä Puy de Dômen tulivuori. Hyvä lounaspaikka."],
+        ["Millau", "Maasilta kohoaa 343 metriin, ja Aire du Viaducin levähdysalueelta on siihen upea näkymä. Kaupunki on aivan Tarnin rotkojen vieressä ja sopii hyvin yöpymiseen."],
+        ["Perpignan", "Mallorcan kuninkaiden palatsi ja vanhankaupungin kujat. Viimeinen tauko ennen rajaa."],
+        ["Barcelona", "Sagrada Família, Park Güell, goottilainen kortteli ja Barcelonetan ranta. Varaa liput Gaudín kohteisiin etukäteen."]
+      ],
+      "days": [
+        ["Päivä 1: Pariisi – Millau", "Lounas Clermont-Ferrandissa ja sitten A75-tietä Ranskan keskiylängön yli. Ilta ja yö Millaussa."],
+        ["Päivä 2: Millau – Barcelona", "Tauko Perpignanissa tai Colliouressa, perillä Barcelonassa iltapäivällä."],
+        ["Päivät 3 ja 4: Barcelona", "Yksi päivä Gaudílle, sitten goottilainen kortteli, Boquerian kauppahalli ja Montjuïc."],
+        ["Päivät 5 ja 6: paluumatka", "Samaa tietä takaisin. Yövy Clermont-Ferrandissa, tai Narbonnessa, jos haluat viettää hetken meren äärellä."]
+      ],
+      "tips": [
+        "Barcelonassa on vähäpäästöinen alue, joka on voimassa maanantaista perjantaihin klo 7–20. Ulkomailla rekisteröidyt autot on rekisteröitävä verkossa ennen alueelle ajamista. Hoida asia noin kolme viikkoa ennen lähtöä kaupungin virallisella sivustolla.",
+        "A75 nousee yli 1 000 metrin korkeuteen. Marraskuun 1. päivästä maaliskuun 31. päivään talvirenkaat (3PMSF-merkintä) tai lumiketjut ovat pakolliset osalla reittiä. Tarkista myös sää.",
+        "Älä jätä Barcelonassa mitään näkyville autoon, ja valitse suljettu pysäköintihalli."
+      ],
+      "faq": [
+        ["Kannattaako ajaa Millaun vai Lyonin kautta?", "Millaun kautta, jos haluat ajaa rauhallisemmin ja halvemmalla. Lyonin kautta maksat tietulleja lähes koko matkan, ja moottoritie on kesällä usein hyvin ruuhkainen."],
+        ["Voiko Pariisista ajaa Barcelonaan yhdessä päivässä?", "Kahdella kuljettajalla se onnistuu, mutta ratissa kuluu lähes 11 tuntia ilman taukoja. Yöpyminen matkalla on turvallisempaa ja mukavampaa."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon", "to": "Firenze",
+      "title": "Lyon – Firenze autolla: tietullit, Fréjus-tunneli ja pysähdykset",
+      "intro": "Lyonista Firenzeen ajaa noin 9 tuntia Alppien yli ja Ligurian rannikkoa pitkin. Suurin menoerä ei ole polttoaine vaan tietullit, sillä reitti kulkee Fréjus-tunnelin kautta. Ota ne huomioon budjetissa.",
+      "road": "Lyon – Chambéry – Modane – Fréjus-tunneli – Torino – Genova – La Spezia – Lucca – Firenze",
+      "tollNotes": ["Lyon – Chambéry (A43): 13,40 €", "Chambéry – Aiton: noin 4,20 €, sitten Aiton – Modane: 10,20 €", "Fréjus-tunneli: 55,50 € yhteen suuntaan, 69,20 € menopaluulippu, joka on voimassa 7 päivää", "Bardonecchia – Torino (A32): noin 13 €", "Torino – Firenze: noin 39,70 €"],
+      "stops": [
+        ["Lyon", "Vältä talvilauantaisin lähtöä klo 7–11: silloin kaikki ovat matkalla hiihtokeskuksiin."],
+        ["Chambéry", "Norsusuihkulähde ja vanhakaupunki, sopiva paikka kahville ennen vuoria."],
+        ["Torino", "Mole Antonelliana, Egyptiläinen museo ja historialliset kahvilat. Erinomainen yöpymispaikka."],
+        ["Genova", "Vanha satama, akvaario ja Strada Nuovan palatsit. Maista focacciaa."],
+        ["Firenze", "Tuomiokirkko, Uffizi, Ponte Vecchio ja näköala Piazzale Michelangelolta."]
+      ],
+      "days": [
+        ["Päivä 1: Lyon – Torino", "Lähde myöhään aamupäivällä, aja Fréjus-tunnelin läpi ja nauti aperitivo Torinossa."],
+        ["Päivä 2: Torino – Firenze", "Lounas Genovassa, kävely Luccan kaupunginmuurilla, perillä alkuillasta."],
+        ["Päivät 3 ja 4: Firenze", "Ensimmäisenä päivänä Uffizi ja tuomiokirkko, sitten Oltrarnon kaupunginosa tai retki Chiantiin."],
+        ["Päivät 5 ja 6: paluumatka", "Rannikkoa pitkin, yöpyminen Genovassa tai Torinossa."]
+      ],
+      "tips": [
+        "Osta Fréjus-tunneliin heti menopaluulippu, jos palaat 7 päivän kuluessa: se maksaa vain 13,70 € enemmän kuin yhdensuuntainen.",
+        "Firenzen keskusta on kameroin valvottu rajoitetun liikenteen alue (ZTL). Jätä auto sen ulkopuolelle tai pyydä hotellia ilmoittamaan rekisterinumerosi.",
+        "Fréjus-tunneli on joinakin öinä suljettu huoltotöiden vuoksi. Katso kalenteri osoitteesta sftrf.fr, jos lähdet myöhään."
+      ],
+      "faq": [
+        ["Miten tietulleissa voi säästää välillä Lyon – Firenze?", "Ensimmäinen säästö on Fréjus-tunnelin menopaluulippu. Kesällä tunnelin voi kiertää maksutta Mont Cenis -solan kautta, mutta matka kestää noin tunnin kauemmin. Sola on suljettu talvella, yleensä marraskuun puolivälistä toukokuun puoliväliin."],
+        ["Fréjus vai Mont Blanc?", "Lyonista Fréjus-tunneli on suorempi reitti. Mont Blancin tunneli on järkevä lähinnä silloin, kun lähdet Genevestä tai Annecysta."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Pariisi", "to": "Saint-Malo",
+      "title": "Pariisi – Saint-Malo autolla: tietullit ja Mont-Saint-Michel",
+      "intro": "Helppo pitkä viikonloppu: Chartres, Rennes, Mont-Saint-Michel ja lopuksi Saint-Malon muurit. Tietullien osalta on hyviä uutisia: Bretagnen pikatiet ovat maksuttomia.",
+      "road": "Pariisi – Chartres – Le Mans – Laval – Rennes – Saint-Malo, poikkeama Mont-Saint-Micheliin",
+      "tollNotes": ["Pariisi – La Gravelle (A11/A81): 32,30 €", "La Gravellesta Rennesiin ja Saint-Maloon: maksuton"],
+      "stops": [
+        ["Pariisi", "Lähde perjantaisin ennen klo 15:tä tai klo 20:n jälkeen."],
+        ["Chartres", "Katedraali lasimaalauksineen on maailmanperintökohde, ja Pariisista sinne on vain reilun tunnin matka."],
+        ["Rennes", "Ristikkotaloja, Bretagnen parlamenttitalo ja lauantaiaamuisin Marché des Lices -tori."],
+        ["Mont-Saint-Michel", "Se on Normandian puolella mutta aivan lähellä. Tule aikaisin aamulla tai vasta illansuussa, kun ryhmät ovat lähteneet."],
+        ["Saint-Malo", "Kävely muureilla, rannat ja tulvavuoksi, joka on Euroopan korkeimpia."]
+      ],
+      "days": [
+        ["Päivä 1: Pariisi – Rennes", "Käy Chartresin katedraalissa, syö lounas ja vietä ilta Rennesin keskustassa."],
+        ["Päivä 2: Mont-Saint-Michel ja Saint-Malo", "Aamupäivä luostarisaarella, lounaaksi ostereita Cancalessa ja sitten Saint-Maloon."],
+        ["Päivä 3: Smaragdirannikko", "Muurit, Dinard ja sitten Cap Fréhel tai keskiaikainen Dinanin kaupunki."],
+        ["Päivä 4: paluumatka", "Viimeinen rantakävely ja suorinta tietä takaisin Pariisiin."]
+      ],
+      "tips": [
+        "Mont-Saint-Michelin pysäköinti on maksullinen, ja alue on noin 2,5 km:n päässä. Bussikuljetus saarelle on ilmainen.",
+        "Tarkista vuorovesiajat ennen lähtöä: meri muuttaa maiseman täysin ja ratkaisee, milloin Fort Nationaliin ja Grand Bén saarelle pääsee kävellen.",
+        "Kesällä Saint-Malon muurien sisäpuolelta on lähes mahdotonta löytää parkkipaikkaa. Käytä muurien ulkopuolisia pysäköintialueita."
+      ],
+      "faq": [
+        ["Paljonko on tietulli Pariisin ja Saint-Malon välillä?", "Henkilöautolta 32,30 € La Gravelleen asti. Siitä eteenpäin tie on maksuton Saint-Maloon saakka."],
+        ["Riittääkö kaksi yötä?", "Kyllä, Saint-Maloon ja sen lähiseutuun. Jos aikaa on yksi tai kaksi yötä enemmän, jatka vaaleanpunaiselle graniittirannikolle."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "München", "to": "Venetsia",
+      "title": "München – Venetsia autolla: tietullit, polttoaine, pysähdykset",
+      "intro": "Brennerin solan kautta Münchenistä ajaa Venetsiaan noin kuusi ja puoli tuntia. Kun pysähdyt Bolzanossa ja yövyt Veronassa, ajomatkasta tulee ensimmäinen lomapäivä.",
+      "road": "München – Kufstein – Innsbruck – Brenner – Bolzano – Trento – Verona – Padova – Venetsia",
+      "tollNotes": ["Brennerin moottoritie A13: 12,50 € ajokerralta vinjetin lisäksi (vuoden 2026 hinta)", "Brenner – Verona (A22): 16,80 €", "Verona – Venetsia (A4): noin 8,70 €"],
+      "stops": [
+        ["München", "Yritä päästä lomaviikonloppuina matkaan ennen aamukuutta. Lauantaisin Brennerin jonot alkavat usein jo aamulla."],
+        ["Innsbruck", "Kultainen katto ja vanhakaupunki, sopiva paikka toiselle aamiaiselle."],
+        ["Bolzano", "Via dei Porticin kaarikäytävät, Piazza Walther ja jäämies Ötzi arkeologisessa museossa."],
+        ["Verona", "Areena, Piazza delle Erbe ja illalla lasillinen Valpolicellaa. Ihanteellinen yöpymispaikka matkan varrella."],
+        ["Venetsia", "Pyhän Markuksen tori, dogien palatsi ja Rialton silta sekä Muranon ja Buranon saaret."]
+      ],
+      "days": [
+        ["Päivä 1: München – Verona", "Lounas Bolzanossa, iltapäivällä Veronaan ja ilta vanhassakaupungissa."],
+        ["Päivä 2: Verona – Venetsia", "Aamupäivä Veronassa, matkalla pysähdys Padovassa, perillä Venetsiassa iltapäivällä."],
+        ["Päivät 3 ja 4: Venetsia", "Pyhän Markuksen tori varhain aamulla, sitten Dorsoduro ja Cannaregio. Toisena päivänä saaret."],
+        ["Päivä 5: paluumatka", "Suoraan takaisin Brennerin yli. Jos aikaa on, palaa Dolomiittien läpi Cortina d'Ampezzon kautta."]
+      ],
+      "tips": [
+        "Venetsiassa ei ajeta autolla. Pysäköi Mestreen ja jatka junalla tai raitiovaunulla, tai jätä auto Tronchettoon tai Piazzale Romalle.",
+        "Tiettyinä päivinä Venetsian päiväkävijöiltä peritään pääsymaksu. Jos yövyt Venetsiassa, et maksa, mutta vapautus on haettava verkossa. Päivämäärät löytyvät kaupungin viralliselta sivustolta.",
+        "Juuri ennen Brenneriä olevaa Luegin siltaa rakennetaan uudelleen todennäköisesti vuoteen 2030 asti, ja monina päivinä vain yksi kaista on auki. Katso ASFINAGin liikennekalenteri ennen lähtöä.",
+        "Monet Italian vanhatkaupungit, myös Veronan, ovat kameroin valvottuja rajoitetun liikenteen alueita (ZTL). Älä aja alueelle ilman lupaa."
+      ],
+      "faq": [
+        ["Tarvitsenko vinjetin reitille München – Venetsia?", "Kyllä, Itävallan moottoriteitä varten. Brennerin moottoritiestä maksetaan lisäksi erillinen tietulli. Italiassa maksat tulliasemalla ajetun matkan mukaan."],
+        ["Onko olemassa reittiä, joka kiertää Brennerin?", "On, Felbertauernin tie tai Tauernin moottoritie. Nekin ovat maksullisia, ja niitä kannattaa harkita lähinnä silloin, kun Brenner on ruuhkautunut tai lähdet Münchenin itäpuolelta."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berliini", "to": "Wien", "via": "Praha",
+      "title": "Berliini – Praha – Wien autolla: vinjetit, kulut ja pysähdykset",
+      "intro": "Kolme pääkaupunkia samalla reitillä, ja lisäksi Dresden ja Brno: Berliini – Praha – Wien on yksi Keski-Euroopan hienoimmista kaupunkimatkoista. Kahden vinjetin lisäksi tietulleja ei ole.",
+      "road": "Berliini – Dresden – Ústí nad Labem – Praha – Brno – Mikulov – Wien",
+      "tollNotes": ["Tšekki ja Itävalta: pelkkä vinjetti, ei muita tietulleja tällä reitillä"],
+      "stops": [
+        ["Berliini", "Kun lähdet ennen aamuseitsemää, ehdit Dresdeniin toiselle aamiaiselle."],
+        ["Dresden", "Frauenkirche, Zwinger ja Brühlin terassi ovat vain muutaman minuutin kävelymatkan päässä toisistaan."],
+        ["Praha", "Kaarlensilta varhain aamulla, linna, Malá Strana ja ilta Vinohradyssa. Kahden yön arvoinen kaupunki."],
+        ["Brno", "Villa Tugendhat (varaa hyvissä ajoin), Špilberkin linna ja paljon hyviä kahviloita."],
+        ["Wien", "Schönbrunn, Stephansdom, Hofburg ja iltapäivä perinteisessä wieniläiskahvilassa."]
+      ],
+      "days": [
+        ["Päivä 1: Berliini – Praha", "Lounas ja kävely Dresdenin vanhassakaupungissa, perillä Prahassa illalla."],
+        ["Päivä 2: Praha", "Aamupäivällä Kaarlensilta ja linna, iltapäivällä vanhakaupunki ja Josefov."],
+        ["Päivä 3: Praha – Wien", "Lounas Brnossa, perillä Wienissä myöhään iltapäivällä."],
+        ["Päivät 4 ja 5: Wien", "Schönbrunn ja keskusta, sitten museoita, Naschmarkt ja Prater."],
+        ["Päivä 6: paluumatka", "Noin kahdeksan tuntia ajoa. Matka sujuu leppoisammin, kun yövyt vielä kerran Dresdenissä."]
+      ],
+      "tips": [
+        "Tšekin vinjetti on vain sähköinen. Osta se viralliselta sivustolta edalnice.cz; muut myyjät perivät lisämaksun.",
+        "Prahassa monet kadut on varattu asukkaille (siniset vyöhykkeet). Käytä metroaseman vieressä olevaa P+R-pysäköintiä.",
+        "Wienissä kadunvarsipysäköinti on maksullista ja aikarajoitettua kaikissa kaupunginosissa. P+R on täälläkin halvempi vaihtoehto.",
+        "Tšekissä kuljettajan alkoholiraja on nolla."
+      ],
+      "faq": [
+        ["Mitä vinjettejä tarvitsen reitille Berliini – Praha – Wien?", "Kaksi: yhden Tšekkiin ja yhden Itävaltaan. Saksan moottoritiet ovat henkilöautoille maksuttomia. Ajantasaiset hinnat ovat yllä olevassa taulukossa."],
+        ["Montako päivää matkaan kannattaa varata?", "Vähintään viisi, mieluiten kuusi tai seitsemän. Silloin Prahaan jää kaksi yötä ja Wieniin kolme."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt am Main", "short": "Frankfurt", "to": "Riva del Garda", "toShort": "Gardajärvi",
+      "title": "Frankfurt – Gardajärvi autolla: tietullit, kulut ja pysähdykset",
+      "intro": "Frankfurtista ajaa reilut kahdeksan tuntia Rivaan, Gardajärven pohjoispäähän. Jos mukana on lapsia tai lähdet vasta iltapäivällä, on mukavampaa yöpyä Tirolissa.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – Fernpass – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": ["Brennerin moottoritie A13: 12,50 € ajokerralta vinjetin lisäksi (vuoden 2026 hinta)", "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €", "Affiin asti, jos kohde on etelä- tai itärannalla: 13,00 €:n sijaan 15,80 €"],
+      "stops": [
+        ["Frankfurt", "Vältä perjantai-iltapäiviä. Jos lähdet ennen aamuviittä, pääset Fernpassin solan yli yleensä vaivatta."],
+        ["Ulm", "Ulmin Münster-kirkko, jonka torni on 161,5 metriä korkea, ja kalastajakortteli Tonavan rannalla."],
+        ["Innsbruck", "Vanhakaupunki ja Kultainen katto. Hyvä yöpymispaikka matkan varrella."],
+        ["Bolzano", "Lounas kaarikäytävien alla ja loman ensimmäinen espresso."],
+        ["Riva del Garda", "Rantapromenadi, purjelautailijat Torbolen edustalla ja vanha Ponalen tie järvinäkymineen."]
+      ],
+      "days": [
+        ["Päivä 1: Frankfurt – Innsbruck", "Tauko Ulmissa ja iltakävely Innsbruckin vanhassakaupungissa."],
+        ["Päivä 2: Innsbruck – Riva", "Aamupäivällä Brennerin yli, lounas Bolzanossa, iltapäivällä järven rannalla."],
+        ["Päivät 3–6: Gardajärvi", "Malcesine ja Monte Baldon köysirata, Limone laivalla, päivä Veronassa ja päivä rannalla."],
+        ["Päivä 7: paluumatka", "Lähde aikaisin, kun Brennerillä ei vielä ole ruuhkaa. Varaa matkaan taukoineen noin kymmenen tuntia."]
+      ],
+      "tips": [
+        "Itävallan vinjetin tarvitset moottoritieltä Imstin tai Innsbruckin kohdalta alkaen. Brennerin tietulli maksetaan sen lisäksi.",
+        "Rivaan, Torboleen ja Limoneen ajetaan Rovereto Sudin liittymästä, Bardolinoon, Laziseen ja Peschieraan Affin liittymästä.",
+        "Fernpass on lomaviikonloppuina usein ruuhkainen. Reitti Münchenin ja Kufsteinin kautta on hieman pidempi mutta koko matkan moottoritietä.",
+        "Juuri ennen Brenneriä olevaa Luegin siltaa rakennetaan uudelleen todennäköisesti vuoteen 2030 asti, ja monina päivinä vain yksi kaista on auki. Katso ASFINAGin liikennekalenteri ennen lähtöä.",
+        "Järven rantatiet ovat kesällä ruuhkaisia. Limoneen tai Malcesineen pääsee yleensä leppoisammin laivalla."
+      ],
+      "faq": [
+        ["Paljonko tietullit maksavat Frankfurtista Gardajärvelle?", "Rivaan ajettaessa maksat Brennerillä 12,50 € ja A22-tiellä 13,00 € suuntaansa. Lisäksi tarvitset Itävallan vinjetin, joka on voimassa 10 päivää eli riittää viikon lomaan meno- ja paluumatkoineen."],
+        ["Voiko matkan ajaa yhdessä päivässä?", "Kyllä, jos kuljettajia on kaksi ja lähdette aikaisin. Varaa aikaa 10–11 tuntia taukoineen ja ruuhkineen."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid", "to": "Lissabon",
+      "title": "Madrid – Lissabon autolla: tietullit, polttoaine ja pysähdykset",
+      "intro": "Madridista ajaa Lissaboniin noin seitsemän tuntia, ja matka on vaivan arvoinen: Trujillo, Mérida ja Évora ovat lähes reitin varrella. Espanjassa et maksa mitään, vaan tietullit alkavat vasta Portugalin puolella.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lissabon",
+      "tollNotes": ["A-5 Madridista Badajoziin: maksuton", "Raja – Lissabon (A6/A2 ja 25 de Abril -silta): menomatkalla 21,35 €", "Paluumatkalla 19,10 €: sillasta maksetaan vain Lissabonin suuntaan"],
+      "stops": [
+        ["Madrid", "Lähde perjantaisin ja pyhien aattona ennen klo 14:ää tai klo 21:n jälkeen."],
+        ["Trujillo", "Plaza Mayor, linna ja aamiainen, jolla maistellaan Extremaduran juustoja, kuten Torta del Casaria tai Iboresia."],
+        ["Mérida", "Roomalainen teatteri, roomalainen silta ja roomalaisen taiteen kansallismuseo. Täydellinen yöpymispaikka puolimatkassa."],
+        ["Évora", "Roomalainen temppeli, luukappeli ja Alentejon keittiö."],
+        ["Lissabon", "Alfama, Belém, näköalapaikat ja iltapäivä Sintrassa tai Cascaisissa."]
+      ],
+      "days": [
+        ["Päivä 1: Madrid – Mérida", "Lounas ja kävely Trujillossa. Iltapäivällä Méridan roomalainen teatteri."],
+        ["Päivä 2: Mérida – Lissabon", "Aamupäivä Évorassa, lounas Alentejossa ja perillä Lissabonissa iltapäivällä."],
+        ["Päivät 3 ja 4: Lissabon", "Yksi päivä Alfamalle, Baixalle ja Chiadolle, toinen Belémille ja Sintralle."],
+        ["Päivä 5: paluumatka", "Suoraan Madridiin Portugalin A6- ja Espanjan A-5-tietä, lounas Elvasissa tai Badajozissa."]
+      ],
+      "tips": [
+        "Portugalin A6- ja A2-teillä on tulliasemia, joilla voi maksaa kortilla tai käteisellä. Älä käytä vihreitä Via Verde -kaistoja ilman yhteensopivaa maksulaitetta.",
+        "Joillakin Portugalin moottoriteillä tietulli peritään vain sähköisesti. Jos aiot kierrellä maata, selvitä etukäteen, miten maksu hoidetaan ulkomaisilla rekisterikilvillä.",
+        "Portugalissa kello on tunnin vähemmän kuin Manner-Espanjassa.",
+        "Lissabonin keskustan kadut ovat kapeita, ja parkkipaikkaa on vaikea löytää. Jätä auto pysäköintihalliin ja liiku metrolla tai raitiovaunulla."
+      ],
+      "faq": [
+        ["Paljonko tietullit maksavat Madridista Lissaboniin?", "Henkilöautolta noin 21 € mennessä ja 19 € palatessa, kaikki Portugalissa. Espanjan A-5 on maksuton."],
+        ["Voiko Lissaboniin ajaa maksamatta tietulleja?", "Kyllä, mutta pelkkä N4-tie Elvasista Estremozin ja Montemor-o-Novon kautta ei riitä: 25 de Abril- ja Vasco da Gama -silloista maksetaan Lissabonin suuntaan. Jos et halua maksaa mitään, ylitä Tejo Vila Franca de Xiran siltaa pitkin kaupungin pohjoispuolella. Matka kestää paljon kauemmin, mutta pääset ajamaan Alentejon kylien läpi."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona", "to": "Nizza",
+      "title": "Barcelona – Nizza autolla: tietullit, polttoaine ja pysähdykset",
+      "intro": "Seitsemän tuntia ajoa Välimeren rantaa Costa Bravalta Ranskan Rivieralle. Kataloniassa moottoritie on maksuton, mutta Ranskassa tietulleja kertyy lähes 60 € suuntaansa, joten varaa niihin rahaa.",
+      "road": "Barcelona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nizza",
+      "tollNotes": ["AP-7 Barcelonasta rajalle: maksuton syyskuusta 2021 lähtien", "Le Perthus – Arles (A9/A54): 31,30 €", "Arles – Aix: 5,20 €; Aix – Nizza (A8): 21,20 €"],
+      "stops": [
+        ["Barcelona", "Lähde aikaisin: kesäviikonloppuisin AP-7 ruuhkautuu jo aamupäivällä."],
+        ["Girona", "Juutalaiskortteli, katedraali ja värikkäät talot Onyarjoen varrella."],
+        ["Narbonne", "Saint-Justin katedraali ja Les Halles -kauppahalli, joka on mainio lounaspaikka."],
+        ["Aix-en-Provence", "Cours Mirabeau, torit ja Cézannen ateljee. Erittäin hyvä valinta yöpymiseen."],
+        ["Nizza", "Promenade des Anglais, vanhakaupunki ja näköala linnavuorelta."]
+      ],
+      "days": [
+        ["Päivä 1: Barcelona – Aix-en-Provence", "Kahvit Gironassa, lounas Narbonnessa ja yö Aixissa."],
+        ["Päivä 2: Aix – Nizza", "Aamupäivä Aixin torilla, perillä Nizzassa iltapäivällä."],
+        ["Päivät 3 ja 4: Nizza ja Riviera", "Yksi päivä kaupungissa ja toinen Èzessä, Monacossa ja Villefranche-sur-Merissä, mieluiten junalla."],
+        ["Päivä 5: paluumatka", "Noin seitsemän tuntia ajoa. Jos voit, yövy matkalla Arlesissa tai Montpellierissä."]
+      ],
+      "tips": [
+        "Ranskan tulliasemilla voi maksaa kortilla. Vältä kaistoja, joilla on pelkkä t-kirjain: ne on tarkoitettu autoille, joissa on sähköinen maksulaite.",
+        "Ranskan moottoriteillä nopeusrajoitus on 130 km/h ja sateella 110 km/h.",
+        "Useat Ranskan kaupungit rajoittavat eniten saastuttavien autojen pääsyä. Tarkista viralliselta sivustolta, tarvitsetko Crit'Air-tarran.",
+        "Pysäköinti on Rivieralla kesällä kallista. Rannikkojuna kulkee Nizzan, Monacon ja Antibesin välillä."
+      ],
+      "faq": [
+        ["Paljonko tietullit maksavat Barcelonasta Nizzaan?", "Henkilöautolta noin 58 € suuntaansa, kaikki Ranskassa."],
+        ["Voiko matkan ajaa yhdessä päivässä?", "Kyllä, ajoaikaa on noin seitsemän tuntia ilman taukoja. Matkasta tulee kuitenkin paljon parempi, kun yövyt Aix-en-Provencessa tai Arlesissa."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid", "to": "Granada", "via": "Sevilla",
+      "title": "Madrid – Sevilla – Granada autolla: 5 päivän reitti ja kulut",
+      "intro": "Córdoba, Sevilla ja Granada samalla matkalla ilman ainuttakaan tietullia. Reitti kulkee A-4-tietä etelään, halkoo Andalusian A-92-tietä pitkin ja palaa Madridiin Jaénin kautta.",
+      "road": "Madrid – Despeñaperros – Córdoba – Sevilla – Antequera – Granada, paluu Jaénin kautta",
+      "tollNotes": ["A-4, A-92 ja A-44: maksuttomia moottoriteitä"],
+      "stops": [
+        ["Madrid", "Kun lähdet ennen aamukahdeksaa, ehdit Córdobaan lounaalle."],
+        ["Córdoba", "Moskeijakatedraali, juutalaiskortteli ja kulhollinen salmorejo-keittoa. Tärkeimmät nähtävyydet ehtii katsoa kolmessa tai neljässä tunnissa."],
+        ["Sevilla", "Real Alcázar, Giralda, Triana ja Plaza de España. Vähintään kaksi yötä."],
+        ["Granada", "Alhambra, Albaicín auringon laskiessa ja tapakset, jotka tarjotaan jokaisen juoman kanssa."]
+      ],
+      "days": [
+        ["Päivä 1: Madrid – Córdoba – Sevilla", "Lounas ja nähtävyyksiä Córdobassa. Perillä Sevillassa alkuillasta."],
+        ["Päivä 2: Sevilla", "Heti aamusta Alcázar, sitten katedraali ja Giralda. Illalla Triana."],
+        ["Päivä 3: Sevilla – Granada", "Pysähdys Antequerassa: dolmenit tai El Torcal. Loppuiltapäivä Albaicínissa."],
+        ["Päivä 4: Granada", "Alhambra ja Generalife. Iltapäivällä arabialainen kylpylä tai Sacromonte."],
+        ["Päivä 5: Granada – Madrid", "Noin neljä ja puoli tuntia ajoa. Jos aikaa on, poikkea Úbedassa ja Baezassa."]
+      ],
+      "tips": [
+        "Osta Alhambran liput viikkoja etukäteen ja vain viralliselta sivustolta: ne myydään loppuun, varsinkin keväällä ja syksyllä.",
+        "Granadan, Córdoban ja Sevillan keskustoissa on kameroin valvottuja katuja, joilla ajoa on rajoitettu. Kysy hotellilta ajo-ohjeet ennen kuin ajat keskustaan.",
+        "Granadassa on lisäksi vähäpäästöinen alue, joka on voimassa ympäri vuorokauden. Tarkista kaupungin viralliselta sivustolta, saako autollasi ajaa alueelle, varsinkin jos se on rekisteröity ulkomailla.",
+        "Heinä- ja elokuussa lämpötila nousee Córdobassa ja Sevillassa usein yli 40 °C:n. Parasta aikaa ovat maaliskuusta toukokuuhun sekä loka- ja marraskuu."
+      ],
+      "faq": [
+        ["Onko Madridin, Sevillan ja Granadan välillä tietulleja?", "Ei. Koko reitti kulkee maksuttomia moottoriteitä pitkin."],
+        ["Montako päivää matkaan tarvitaan?", "Viidessä päivässä ehdit nähdä tärkeimmät kohteet kiirehtimättä. Seitsemässä päivässä mukaan mahtuvat myös Ronda, Cádiz tai valkoiset kylät."]
+      ]
+    }
+  }
+}

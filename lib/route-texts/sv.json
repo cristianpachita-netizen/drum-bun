@@ -1,0 +1,336 @@
+{
+  "ui": {
+    "base": "bilresor",
+    "suffix": "-med-bil",
+    "locale": "sv-SE",
+    "og": "sv_SE",
+    "by": "med bil",
+    "all": "Alla rutter",
+    "plan": "Planera en resa",
+    "crumb": "Bilresor",
+    "allLink": "Alla rutter med bil",
+    "heading": "Färdiga rutter för bilsemestern",
+    "indexTitle": "Bilresor i Europa: vägavgifter, bränslekostnad och stopp",
+    "indexH1": "Bilresor i Europa",
+    "indexDesc": "Färdiga rutter för bilsemestern i Europa: avstånd, bränsle, vägavgifter, vinjetter, stopp längs vägen och program dag för dag. {list} med flera.",
+    "indexLead": "Avstånd, bränsle, vägavgifter och vinjetter, bra ställen att stanna på och ett förslag till program. Välj en rutt eller",
+    "indexLead2": "planera din egen",
+    "oneWay": "bensin ~{n} € enkel resa",
+    "foot": "Drum bun är en reseplanerare på nätet.",
+    "home": "Startsida",
+    "terms": "Villkor och integritet",
+    "distance": "Avstånd",
+    "driving": "Körtid",
+    "petrolOne": "Bensin, enkel resa",
+    "roundTrip": "Totalt, tur och retur",
+    "cta": "Skapa min plan för rutten →",
+    "map": "Karta över rutten",
+    "way": "Rutten:",
+    "gmaps": "Öppna i Google Maps",
+    "costH": "Vad kostar resan? Bränsle, vägavgifter och vinjetter",
+    "th": ["Land", "km", "Bensin", "Diesel", "Vägavgifter och vinjetter"],
+    "total": "Totalt, enkel resa",
+    "vigTotal": "vinjetter ~{n} € för hela resan",
+    "tollsH": "Vägavgifter sträcka för sträcka",
+    "method": "Beräknat för en bil som drar {p} l bensin eller {d} l diesel per 100 km och en resa på {days} dagar.",
+    "week": "Genomsnittspriser vid pump, veckan från den {w}:",
+    "via": "via fuel-prices.eu",
+    "checked": "Vinjettpriserna kontrollerades den {v}. Titta på den officiella webbplatsen innan du betalar.",
+    "tollChecked": "Vägavgifterna för personbil kontrollerades den {d}; vissa varierar med datum och tid.",
+    "free": "avgiftsfritt",
+    "barrier": "avgift efter sträcka",
+    "days": "{n} dagar",
+    "day": "1 dag",
+    "year": "1 år",
+    "toll": "vägavgifter ~{n} €",
+    "stops": "Rekommenderade stopp",
+    "leg": "{km} km · ~{h} från förra stoppet",
+    "start": "Start",
+    "program": "Förslag till program",
+    "boxH": "Vill du ha en plan timme för timme för ditt sällskap?",
+    "boxP": "Berätta hur många vuxna och barn som ska med, vilken budget ni har och vilken bil ni kör. Du får stopp, sevärdheter med priser, restauranger, karta och en PDF. Den första planen är gratis när du har bekräftat din e-postadress.",
+    "boxB": "Planera {a} – {b} →",
+    "tips": "Bra att veta",
+    "faq": "Vanliga frågor",
+    "others": "Fler rutter med bil",
+    "qKm": "Hur många kilometer är bilresan {a} – {b}?",
+    "aKm": "Ungefär {km} km längs den rekommenderade rutten. Det motsvarar omkring {h} bakom ratten, utan pauser och köer.",
+    "qCost": "Vad kostar bilresan {a} – {b}?",
+    "aCost": "Ungefär {n} € tur och retur med en bensinbil som drar {p} l per 100 km{x}. Summan bygger på de officiella genomsnittspriserna för veckan från den {w}.",
+    "xToll": ", inklusive vägavgifter",
+    "xVig": ", inklusive vinjetter",
+    "xBoth": ", inklusive vinjetter och vägavgifter",
+    "desc": "{a} – {b} med bil: {km} km, ungefär {h} bakom ratten. Kostnader för bränsle, vägavgifter och vinjetter, rekommenderade stopp och program dag för dag."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Paris", "to": "Barcelona",
+      "title": "Paris – Barcelona med bil: vägavgifter, bränsle och stopp",
+      "intro": "Vägen från Paris till Barcelona via Clermont-Ferrand och A75 är vacker och billigare än den genom Rhônedalen: A75 är avgiftsfri bortsett från Millaubron. Räkna med två dagar och övernatta i Auvergne eller Aveyron.",
+      "road": "Paris – Orléans – Bourges – Clermont-Ferrand – Millau – Béziers – Perpignan – Le Perthus – Girona – Barcelona",
+      "tollNotes": ["Paris – Clermont-Ferrand (A10/A71): ca 43,40 €", "Millaubron (A75): 11,30 €, men 13,80 € från 15 juni till 15 september", "Béziers – Le Perthus (A9): ca 14,50 €", "Spanien: AP-7 är avgiftsfri mellan gränsen och Barcelona sedan september 2021"],
+      "stops": [
+        ["Paris", "Kör före klockan 7 eller redan kvällen innan, så slipper du köerna ut ur staden."],
+        ["Clermont-Ferrand", "En katedral i svart lavasten och, en halvtimme bort, vulkanen Puy de Dôme. Ett bra lunchstopp."],
+        ["Millau", "Bron når 343 meter upp i luften, och från rastplatsen Aire du Viaduc har du fin utsikt över den. Staden ligger precis intill Tarnravinerna och passar bra för övernattning."],
+        ["Perpignan", "Mallorcakungarnas palats och gränderna i gamla stan. Sista pausen före gränsen."],
+        ["Barcelona", "Sagrada Família, Park Güell, gotiska kvarteren och stranden Barceloneta. Boka biljetter till Gaudís verk i förväg."]
+      ],
+      "days": [
+        ["Dag 1: Paris – Millau", "Lunch i Clermont-Ferrand och sedan över Centralmassivet på A75. Kväll och övernattning i Millau."],
+        ["Dag 2: Millau – Barcelona", "Paus i Perpignan eller Collioure och framme i Barcelona på eftermiddagen."],
+        ["Dag 3 och 4: Barcelona", "En dag för Gaudí, sedan gotiska kvarteren, Boqueria-marknaden och Montjuïc."],
+        ["Dag 5 och 6: hemresan", "Samma väg tillbaka med en natt i Clermont-Ferrand, eller i Narbonne om du vill hinna med lite tid vid havet."]
+      ],
+      "tips": [
+        "Barcelona har en miljözon som gäller måndag till fredag klockan 7–20. Utlandsregistrerade bilar måste registreras på nätet innan de kör in. Gör det ungefär tre veckor före avresan, på stadens officiella webbplats.",
+        "A75 går upp på över 1 000 meters höjd. Från 1 november till 31 mars är vinterdäck (märkta 3PMSF) eller snökedjor obligatoriska på en del av sträckan. Kolla även väderprognosen.",
+        "Lämna inget synligt i bilen i Barcelona och välj ett stängt garage."
+      ],
+      "faq": [
+        ["Är det bäst att köra via Millau eller via Lyon?", "Via Millau om du vill ha en lugnare och billigare resa. Via Lyon betalar du vägavgift nästan hela vägen, och på sommaren är det ofta mycket trafik på motorvägen."],
+        ["Kan man köra från Paris till Barcelona på en dag?", "Det går om ni är två som kör, men det blir nästan 11 timmar bakom ratten utan pauser. Det är både säkrare och trevligare att övernatta på vägen."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lyon", "to": "Florens",
+      "title": "Lyon – Florens med bil: vägavgifter, Fréjustunneln och stopp",
+      "intro": "Det tar ungefär 9 timmar att köra från Lyon till Florens, över Alperna och längs den liguriska kusten. Den största utgiften är inte bränslet utan vägavgifterna, på grund av Fréjustunneln. Ta med dem i budgeten.",
+      "road": "Lyon – Chambéry – Modane – Fréjustunneln – Turin – Genua – La Spezia – Lucca – Florens",
+      "tollNotes": ["Lyon – Chambéry (A43): 13,40 €", "Chambéry – Aiton: ca 4,20 €, sedan Aiton – Modane: 10,20 €", "Fréjustunneln: 55,50 € för enkel resa, 69,20 € för en returbiljett som gäller i 7 dagar", "Bardonecchia – Turin (A32): ca 13 €", "Turin – Florens: ca 39,70 €"],
+      "stops": [
+        ["Lyon", "Undvik att köra mellan klockan 7 och 11 på vinterlördagar: det är då alla ska till skidorterna."],
+        ["Chambéry", "Elefantfontänen och gamla stan, för en kopp kaffe före bergen."],
+        ["Turin", "Mole Antonelliana, Egyptiska museet och de historiska kaféerna. En mycket bra stad att övernatta i."],
+        ["Genua", "Gamla hamnen, akvariet och palatsen längs Strada Nuova. Passa på att äta focaccia."],
+        ["Florens", "Domkyrkan, Uffizierna, Ponte Vecchio och utsikten från Piazzale Michelangelo."]
+      ],
+      "days": [
+        ["Dag 1: Lyon – Turin", "Kör sent på förmiddagen, ta Fréjustunneln och njut av en aperitivo i Turin."],
+        ["Dag 2: Turin – Florens", "Lunch i Genua, en promenad på stadsmuren i Lucca och framme tidigt på kvällen."],
+        ["Dag 3 och 4: Florens", "Uffizierna och domkyrkan första dagen, sedan stadsdelen Oltrarno eller en utflykt till Chianti."],
+        ["Dag 5 och 6: hemresan", "Längs kusten, med en natt i Genua eller Turin."]
+      ],
+      "tips": [
+        "Köp returbiljett till Fréjustunneln direkt om du ska tillbaka inom 7 dagar: den kostar bara 13,70 € mer än en enkelbiljett.",
+        "Florens centrum är en zon med begränsad trafik (ZTL) som övervakas med kameror. Ställ bilen utanför zonen eller be hotellet anmäla ditt registreringsnummer.",
+        "Fréjustunneln är stängd vissa nätter för underhåll. Titta i kalendern på sftrf.fr om du ska köra sent."
+      ],
+      "faq": [
+        ["Hur kommer jag billigare undan med vägavgifterna mellan Lyon och Florens?", "Börja med att köpa returbiljett till Fréjustunneln. På sommaren kan du slippa tunneln och köra gratis över Mont Cenis-passet, vilket tar ungefär en timme längre. Passet är stängt på vintern, oftast från mitten av november till mitten av maj."],
+        ["Fréjus eller Mont Blanc?", "Från Lyon är Fréjustunneln den rakaste vägen. Mont Blanc-tunneln är främst aktuell om du startar i Genève eller Annecy."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Paris", "to": "Saint-Malo",
+      "title": "Paris – Saint-Malo med bil: vägavgifter och Mont-Saint-Michel",
+      "intro": "En enkel långhelg: Chartres, Rennes, Mont-Saint-Michel och sedan ringmuren i Saint-Malo. Den goda nyheten om vägavgifterna är att motortrafiklederna i Bretagne är gratis.",
+      "road": "Paris – Chartres – Le Mans – Laval – Rennes – Saint-Malo, med en avstickare till Mont-Saint-Michel",
+      "tollNotes": ["Paris – La Gravelle (A11/A81): 32,30 €", "Från La Gravelle till Rennes och Saint-Malo: avgiftsfritt"],
+      "stops": [
+        ["Paris", "På fredagar bör du köra före klockan 15 eller efter klockan 20."],
+        ["Chartres", "Katedralen med sina glasmålningar är ett världsarv och ligger en dryg timme från Paris."],
+        ["Rennes", "Korsvirkeshus, Bretagnes parlament och, på lördagsförmiddagar, marknaden Marché des Lices."],
+        ["Mont-Saint-Michel", "Ligger i Normandie, men alldeles i närheten. Kom tidigt på morgonen eller sent på dagen, när grupperna har åkt."],
+        ["Saint-Malo", "En promenad på ringmuren, stränderna och springfloden, som hör till de högsta i Europa."]
+      ],
+      "days": [
+        ["Dag 1: Paris – Rennes", "Besök katedralen i Chartres, ät lunch och tillbringa kvällen i centrala Rennes."],
+        ["Dag 2: Mont-Saint-Michel och Saint-Malo", "Klosterön på förmiddagen, ostron till lunch i Cancale och sedan vidare till Saint-Malo."],
+        ["Dag 3: Smaragdkusten", "Ringmuren, Dinard och sedan Cap Fréhel eller medeltidsstaden Dinan."],
+        ["Dag 4: hemresan", "En sista promenad på stranden och sedan raka vägen tillbaka till Paris."]
+      ],
+      "tips": [
+        "Vid Mont-Saint-Michel kostar parkeringen pengar och ligger ungefär 2,5 km bort. Bussen därifrån ut till ön är gratis.",
+        "Kolla tidvattentabellen innan du åker: havet förändrar landskapet helt och avgör när du kan promenera ut till Fort National och Grand Bé.",
+        "På sommaren är det nästan omöjligt att parkera innanför murarna i Saint-Malo. Använd parkeringarna utanför."
+      ],
+      "faq": [
+        ["Vad kostar vägavgiften mellan Paris och Saint-Malo?", "32,30 € för en personbil, fram till La Gravelle. Därifrån är vägen gratis ända till Saint-Malo."],
+        ["Räcker det med två nätter?", "Ja, för Saint-Malo med omnejd. Har du en eller två nätter till kan du fortsätta till den rosa granitkusten."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "München", "to": "Venedig",
+      "title": "München – Venedig med bil: vägavgifter, bränsle och stopp",
+      "intro": "Över Brennerpasset tar det ungefär sex och en halv timme att köra från München till Venedig. Med ett stopp i Bolzano och en natt i Verona blir resan en första semesterdag.",
+      "road": "München – Kufstein – Innsbruck – Brenner – Bolzano – Trento – Verona – Padua – Venedig",
+      "tollNotes": ["Brennermotorvägen A13: 12,50 € per resa, utöver vinjetten (2026 års pris)", "Brenner – Verona (A22): 16,80 €", "Verona – Venedig (A4): ca 8,70 €"],
+      "stops": [
+        ["München", "Försök komma i väg före klockan 6 under semesterhelger. På lördagar börjar köerna vid Brenner ofta redan på morgonen."],
+        ["Innsbruck", "Gyllene taket och gamla stan, perfekt för en andra frukost."],
+        ["Bolzano", "Arkaderna på Via dei Portici, Piazza Walther och ismannen Ötzi på arkeologiska museet."],
+        ["Verona", "Arenan, Piazza delle Erbe och ett glas Valpolicella på kvällen. Idealiskt för en natt på vägen."],
+        ["Venedig", "Markusplatsen, Dogepalatset och Rialtobron, plus öarna Murano och Burano."]
+      ],
+      "days": [
+        ["Dag 1: München – Verona", "Lunch i Bolzano, vidare till Verona på eftermiddagen och kväll i gamla stan."],
+        ["Dag 2: Verona – Venedig", "Förmiddag i Verona, ett stopp i Padua på vägen och framme i Venedig på eftermiddagen."],
+        ["Dag 3 och 4: Venedig", "Markusplatsen tidigt på morgonen, sedan Dorsoduro och Cannaregio. Öarna den andra dagen."],
+        ["Dag 5: hemresan", "Raka vägen tillbaka över Brenner. Har du tid kan du köra hem genom Dolomiterna via Cortina d'Ampezzo."]
+      ],
+      "tips": [
+        "Venedig är bilfritt. Parkera i Mestre och ta tåget eller spårvagnen, eller ställ bilen på Tronchetto eller vid Piazzale Roma.",
+        "Vissa dagar måste dagsbesökare betala inträde till Venedig. Övernattar du i staden slipper du avgiften, men du måste ansöka om undantaget på nätet. Datumen finns på stadens officiella webbplats.",
+        "Luegbron strax före Brenner byggs om, troligen till 2030, och många dagar är bara ett körfält öppet. Titta i ASFINAG:s trafikkalender innan du kör.",
+        "Många gamla stadskärnor i Italien, även Veronas, är zoner med begränsad trafik (ZTL) och kameraövervakning. Kör inte in utan tillstånd."
+      ],
+      "faq": [
+        ["Behöver jag vinjett för München – Venedig?", "Ja, för motorvägarna i Österrike. För Brennermotorvägen betalar du dessutom en separat avgift. I Italien betalar du efter sträcka vid betalstationerna."],
+        ["Finns det någon väg som undviker Brenner?", "Ja, Felbertauernvägen eller Tauernmotorvägen. Båda är också avgiftsbelagda och lönar sig främst när det är kö vid Brenner eller om du startar öster om München."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlin", "to": "Wien", "via": "Prag",
+      "title": "Berlin – Prag – Wien med bil: vinjetter, kostnader och stopp",
+      "intro": "Tre huvudstäder på en och samma rutt, plus Dresden och Brno: Berlin – Prag – Wien är en av de finaste storstadsresorna i Centraleuropa. Utöver de två vinjetterna tillkommer inga vägavgifter.",
+      "road": "Berlin – Dresden – Ústí nad Labem – Prag – Brno – Mikulov – Wien",
+      "tollNotes": ["Tjeckien och Österrike: bara vinjett, inga extra vägavgifter på den här rutten"],
+      "stops": [
+        ["Berlin", "Kör du före klockan 7 är du i Dresden lagom till en andra frukost."],
+        ["Dresden", "Frauenkirche, Zwinger och Brühlska terrassen ligger bara några minuters promenad från varandra."],
+        ["Prag", "Karlsbron tidigt på morgonen, borgen, Malá Strana och en kväll i Vinohrady. Värt två nätter."],
+        ["Brno", "Villa Tugendhat (boka i god tid), borgen Špilberk och gott om bra kaféer."],
+        ["Wien", "Schönbrunn, Stefansdomen, Hofburg och en eftermiddag på ett av stadens kaffehus."]
+      ],
+      "days": [
+        ["Dag 1: Berlin – Prag", "Lunch och en promenad genom gamla stan i Dresden, framme i Prag på kvällen."],
+        ["Dag 2: Prag", "Karlsbron och borgen på förmiddagen, Gamla stan och Josefov på eftermiddagen."],
+        ["Dag 3: Prag – Wien", "Lunch i Brno och framme i Wien sent på eftermiddagen."],
+        ["Dag 4 och 5: Wien", "Schönbrunn och centrum, sedan museer, Naschmarkt och Pratern."],
+        ["Dag 6: hemresan", "Ungefär åtta timmars körning. Med en natt till i Dresden blir det lugnare."]
+      ],
+      "tips": [
+        "Den tjeckiska vinjetten finns bara digitalt. Köp den på den officiella webbplatsen edalnice.cz; andra säljare tar ut en extra avgift.",
+        "I Prag är många gator reserverade för boende (blå zoner). Använd en P+R-parkering vid tunnelbanan.",
+        "I Wien är gatuparkeringen avgiftsbelagd och tidsbegränsad i alla stadsdelar. Även här är P+R det billigare alternativet.",
+        "Tjeckien har nollgräns för alkohol bakom ratten."
+      ],
+      "faq": [
+        ["Vilka vinjetter behöver jag för Berlin – Prag – Wien?", "Två: en för Tjeckien och en för Österrike. Motorvägarna i Tyskland är gratis för personbilar. Aktuella priser finns i tabellen ovan."],
+        ["Hur många dagar bör jag räkna med?", "Minst fem, helst sex eller sju. Då blir det två nätter i Prag och tre i Wien."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurt am Main", "short": "Frankfurt", "to": "Riva del Garda", "toShort": "Gardasjön",
+      "title": "Frankfurt – Gardasjön med bil: vägavgifter, bränsle och stopp",
+      "intro": "Det är drygt åtta timmars körning från Frankfurt till Riva vid Gardasjöns norra ände. Med barn i bilen, eller om du startar på eftermiddagen, är det bekvämare att övernatta i Tyrolen.",
+      "road": "Frankfurt – Würzburg – Ulm – Füssen – Fernpasset – Innsbruck – Brenner – Bolzano – Rovereto – Riva del Garda",
+      "tollNotes": ["Brennermotorvägen A13: 12,50 € per resa, utöver vinjetten (2026 års pris)", "Brenner – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €", "Vidare till Affi, för södra och östra stranden: 15,80 € i stället för 13,00 €"],
+      "stops": [
+        ["Frankfurt", "Undvik fredagseftermiddagar. Kör du före klockan 5 på morgonen kommer du oftast smidigt över Fernpasset."],
+        ["Ulm", "Ulmer Münster med sin 161,5 meter höga spira och fiskarkvarteret vid Donau."],
+        ["Innsbruck", "Gamla stan med Gyllene taket. Ett bra ställe för en natt på vägen."],
+        ["Bolzano", "Lunch under arkaderna och semesterns första espresso."],
+        ["Riva del Garda", "Strandpromenaden, vindsurfarna utanför Torbole och den gamla Ponalevägen med utsikt över sjön."]
+      ],
+      "days": [
+        ["Dag 1: Frankfurt – Innsbruck", "Paus i Ulm och en kvällspromenad i gamla stan i Innsbruck."],
+        ["Dag 2: Innsbruck – Riva", "Över Brenner på förmiddagen, lunch i Bolzano och framme vid sjön på eftermiddagen."],
+        ["Dag 3 till 6: Gardasjön", "Malcesine och linbanan upp till Monte Baldo, Limone med båt, en dag i Verona och en dag på stranden."],
+        ["Dag 7: hemresan", "Kör tidigt, medan trafiken fortfarande flyter över Brenner. Räkna med ungefär tio timmar med pauser."]
+      ],
+      "tips": [
+        "Du behöver den österrikiska vinjetten från motorvägen vid Imst eller Innsbruck. Avgiften för Brenner tillkommer.",
+        "Ska du till Riva, Torbole eller Limone tar du avfarten Rovereto Sud; till Bardolino, Lazise och Peschiera tar du avfarten Affi.",
+        "Det är ofta kö över Fernpasset under semesterhelger. Vägen via München och Kufstein är något längre, men det är motorväg hela vägen.",
+        "Luegbron strax före Brenner byggs om, troligen till 2030, och många dagar är bara ett körfält öppet. Titta i ASFINAG:s trafikkalender innan du kör.",
+        "På sommaren är det mycket trafik på vägarna runt sjön. För utflykter till Limone eller Malcesine är båten oftast skönare."
+      ],
+      "faq": [
+        ["Vad kostar vägavgifterna från Frankfurt till Gardasjön?", "Till Riva betalar du 12,50 € vid Brenner och 13,00 € på A22 i vardera riktningen. Till det kommer den österrikiska vinjetten, som gäller i 10 dagar och alltså räcker för en veckas semester, fram och tillbaka."],
+        ["Kan man köra sträckan på en dag?", "Ja, om ni är två som kör och startar tidigt. Räkna med tio till elva timmar med pauser och trafik."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madrid", "to": "Lissabon",
+      "title": "Madrid – Lissabon med bil: vägavgifter, bränsle och stopp",
+      "intro": "Från Madrid till Lissabon är det ungefär sju timmars körning, och vägen är värd det: Trujillo, Mérida och Évora ligger nästan längs rutten. I Spanien betalar du ingenting; vägavgifterna börjar först när du har kommit in i Portugal.",
+      "road": "Madrid – Talavera de la Reina – Trujillo – Mérida – Badajoz – Elvas – Évora – Lissabon",
+      "tollNotes": ["A-5 från Madrid till Badajoz: avgiftsfri", "Gränsen – Lissabon (A6/A2 och bron 25 de Abril): 21,35 € på ditvägen", "På hemvägen 19,10 €: bron kostar bara i riktning mot Lissabon"],
+      "stops": [
+        ["Madrid", "På fredagar och före helgdagar bör du köra före klockan 14 eller efter klockan 21."],
+        ["Trujillo", "Plaza Mayor, borgen och en frukost med ost från Extremadura, till exempel Torta del Casar eller Ibores."],
+        ["Mérida", "Den romerska teatern, den romerska bron och nationalmuseet för romersk konst. Perfekt för en natt på halva vägen."],
+        ["Évora", "Det romerska templet, Benkapellet och maten från Alentejo."],
+        ["Lissabon", "Alfama, Belém, utsiktsplatserna och en eftermiddag i Sintra eller Cascais."]
+      ],
+      "days": [
+        ["Dag 1: Madrid – Mérida", "Lunch och en promenad i Trujillo. På eftermiddagen den romerska teatern i Mérida."],
+        ["Dag 2: Mérida – Lissabon", "Förmiddag i Évora, lunch i Alentejo och framme i Lissabon på eftermiddagen."],
+        ["Dag 3 och 4: Lissabon", "En dag för Alfama, Baixa och Chiado, en annan för Belém och Sintra."],
+        ["Dag 5: hemresan", "Raka vägen till Madrid på portugisiska A6 och spanska A-5, med lunch i Elvas eller Badajoz."]
+      ],
+      "tips": [
+        "På de portugisiska motorvägarna A6 och A2 finns betalstationer där du kan betala med kort eller kontanter. Använd inte de gröna Via Verde-filerna om du inte har en transponder som fungerar där.",
+        "Vissa portugisiska motorvägar har bara elektronisk betalning. Tänker du resa runt i landet bör du ta reda på i förväg hur man betalar med utländska registreringsskyltar.",
+        "Klockan i Portugal är en timme efter den på det spanska fastlandet.",
+        "Gatorna i centrala Lissabon är smala och det är svårt att hitta parkering. Ställ bilen i ett parkeringshus och ta tunnelbanan eller spårvagnen."
+      ],
+      "faq": [
+        ["Vad kostar vägavgifterna från Madrid till Lissabon?", "Ungefär 21 € dit och 19 € hem för en personbil, allt i Portugal. Spanska A-5 är avgiftsfri."],
+        ["Kan man köra till Lissabon utan att betala vägavgift?", "Ja, men det räcker inte att ta N4 från Elvas via Estremoz och Montemor-o-Novo: broarna 25 de Abril och Vasco da Gama är avgiftsbelagda i riktning mot Lissabon. Vill du slippa betala helt får du korsa Tejo på bron vid Vila Franca de Xira, norr om staden. Det tar mycket längre tid, men du kör genom byarna i Alentejo."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barcelona", "to": "Nice",
+      "title": "Barcelona – Nice med bil: vägavgifter, bränsle och stopp",
+      "intro": "Sju timmars körning längs Medelhavet, från Costa Brava till Franska rivieran. Motorvägen är gratis i Katalonien, men i Frankrike blir vägavgifterna nästan 60 € i vardera riktningen, så ta med dem i budgeten.",
+      "road": "Barcelona – Girona – La Jonquera – Perpignan – Narbonne – Montpellier – Arles – Aix-en-Provence – Nice",
+      "tollNotes": ["AP-7 från Barcelona till gränsen: avgiftsfri sedan september 2021", "Le Perthus – Arles (A9/A54): 31,30 €", "Arles – Aix: 5,20 €; Aix – Nice (A8): 21,20 €"],
+      "stops": [
+        ["Barcelona", "Kör tidigt: på sommarhelger fylls AP-7 redan mitt på förmiddagen."],
+        ["Girona", "De judiska kvarteren, katedralen och de färgglada husen längs floden Onyar."],
+        ["Narbonne", "Katedralen Saint-Just och saluhallen Les Halles, som är perfekt för lunch."],
+        ["Aix-en-Provence", "Cours Mirabeau, marknaderna och Cézannes ateljé. Ett mycket bra val för övernattningen."],
+        ["Nice", "Promenade des Anglais, gamla stan och utsikten från slottskullen."]
+      ],
+      "days": [
+        ["Dag 1: Barcelona – Aix-en-Provence", "Kaffe i Girona, lunch i Narbonne och natt i Aix."],
+        ["Dag 2: Aix – Nice", "Förmiddag på marknaden i Aix och framme i Nice på eftermiddagen."],
+        ["Dag 3 och 4: Nice och Rivieran", "En dag i staden och en i Èze, Monaco och Villefranche-sur-Mer, helst med tåg."],
+        ["Dag 5: hemresan", "Ungefär sju timmars körning. Övernatta gärna i Arles eller Montpellier om du hinner."]
+      ],
+      "tips": [
+        "Du kan betala med kort vid de franska betalstationerna. Undvik filer som bara är märkta med bokstaven ”t”: de är avsedda för bilar med transponder.",
+        "Hastighetsgränsen på franska motorvägar är 130 km/h, och 110 km/h när det regnar.",
+        "Flera franska städer begränsar trafiken för de bilar som släpper ut mest. Kontrollera på den officiella webbplatsen om du behöver Crit'Air-dekalen.",
+        "Det är dyrt att parkera på Rivieran på sommaren. Tåget längs kusten går mellan Nice, Monaco och Antibes."
+      ],
+      "faq": [
+        ["Vad kostar vägavgifterna från Barcelona till Nice?", "Ungefär 58 € i vardera riktningen för en personbil, allt i Frankrike."],
+        ["Kan man köra sträckan på en dag?", "Ja, det tar ungefär sju timmar utan pauser. Men resan blir mycket bättre med en natt i Aix-en-Provence eller Arles."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madrid", "to": "Granada", "via": "Sevilla",
+      "title": "Madrid – Sevilla – Granada med bil: 5-dagarsrutt och kostnader",
+      "intro": "Córdoba, Sevilla och Granada på en och samma resa, helt utan vägavgifter. Rutten följer A-4 söderut, korsar Andalusien på A-92 och går tillbaka till Madrid via Jaén.",
+      "road": "Madrid – Despeñaperros – Córdoba – Sevilla – Antequera – Granada, tillbaka via Jaén",
+      "tollNotes": ["A-4, A-92 och A-44: avgiftsfria motorvägar"],
+      "stops": [
+        ["Madrid", "Kör du före klockan 8 är du framme i Córdoba till lunch."],
+        ["Córdoba", "Moskékatedralen, de judiska kvarteren och en skål salmorejo. På tre fyra timmar hinner du med det viktigaste."],
+        ["Sevilla", "Real Alcázar, Giralda, Triana och Plaza de España. Minst två nätter."],
+        ["Granada", "Alhambra, Albaicín i solnedgången och tapasen som följer med varje dryck."]
+      ],
+      "days": [
+        ["Dag 1: Madrid – Córdoba – Sevilla", "Lunch och sightseeing i Córdoba. Framme i Sevilla tidigt på kvällen."],
+        ["Dag 2: Sevilla", "Alcázar direkt på morgonen, sedan katedralen och Giralda. Triana på kvällen."],
+        ["Dag 3: Sevilla – Granada", "Stopp i Antequera för dösarna eller El Torcal. Sen eftermiddag i Albaicín."],
+        ["Dag 4: Granada", "Alhambra och Generalife. På eftermiddagen de arabiska baden eller Sacromonte."],
+        ["Dag 5: Granada – Madrid", "Ungefär fyra och en halv timmes körning. Har du tid kan du ta en avstickare till Úbeda och Baeza."]
+      ],
+      "tips": [
+        "Köp biljetter till Alhambra flera veckor i förväg och bara på den officiella webbplatsen: de tar slut, särskilt på våren och hösten.",
+        "I centrala Granada, Córdoba och Sevilla finns gator med begränsad trafik och kameraövervakning. Fråga hotellet hur du tar dig dit innan du kör in.",
+        "Granada har också en miljözon som gäller dygnet runt. Kontrollera på stadens officiella webbplats om din bil får köra in, särskilt om den är registrerad utomlands.",
+        "I juli och augusti är det ofta över 40 °C i Córdoba och Sevilla. Bäst tid att åka är mars till maj och oktober till november."
+      ],
+      "faq": [
+        ["Finns det vägavgifter mellan Madrid, Sevilla och Granada?", "Nej. Hela rutten går på avgiftsfria motorvägar."],
+        ["Hur många dagar behöver man?", "På fem dagar hinner du se det viktigaste utan att stressa. Med sju kan du lägga till Ronda, Cádiz eller de vita byarna."]
+      ]
+    }
+  }
+}

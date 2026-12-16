@@ -1,0 +1,336 @@
+{
+  "ui": {
+    "base": "keliones-automobiliu",
+    "suffix": "-automobiliu",
+    "locale": "lt-LT",
+    "og": "lt_LT",
+    "by": "automobiliu",
+    "all": "Visi maršrutai",
+    "plan": "Planuoti kelionę",
+    "crumb": "Kelionės automobiliu",
+    "allLink": "Visos kelionės automobiliu",
+    "heading": "Paruošti kelionių automobiliu maršrutai",
+    "indexTitle": "Kelionės automobiliu po Europą: mokesčiai, degalai, sustojimai",
+    "indexH1": "Kelionės automobiliu po Europą",
+    "indexDesc": "Paruošti kelionių automobiliu po Europą maršrutai: atstumas, degalai, kelių mokesčiai, vinjetės, rekomenduojami sustojimai ir dienų programa. {list} ir kiti.",
+    "indexLead": "Atstumas, degalai, kelių mokesčiai ir vinjetės, geros vietos sustoti ir programos pavyzdys. Pasirinkite maršrutą arba",
+    "indexLead2": "suplanuokite savo",
+    "oneWay": "benzinas ~{n} € į vieną pusę",
+    "foot": "Drum bun yra internetinė kelionių planuoklė.",
+    "home": "Pradžia",
+    "terms": "Sąlygos ir privatumas",
+    "distance": "Atstumas",
+    "driving": "Vairavimo laikas",
+    "petrolOne": "Benzinas, į vieną pusę",
+    "roundTrip": "Iš viso, pirmyn ir atgal",
+    "cta": "Sudaryti mano šio maršruto planą →",
+    "map": "Maršruto žemėlapis",
+    "way": "Maršrutas:",
+    "gmaps": "Atidaryti „Google Maps“",
+    "costH": "Kiek tai kainuoja: degalai, kelių mokesčiai ir vinjetės",
+    "th": ["Šalis", "km", "Benzinas", "Dyzelinas", "Kelių mokesčiai ir vinjetės"],
+    "total": "Iš viso, į vieną pusę",
+    "vigTotal": "vinjetės ~{n} € visai kelionei",
+    "tollsH": "Kelių mokesčiai pagal atkarpas",
+    "method": "Apskaičiuota automobiliui, kuris 100 km sunaudoja {p} l benzino arba {d} l dyzelino, ir {days} dienų kelionei.",
+    "week": "Vidutinės kainos degalinėse, {w} savaitė:",
+    "via": "per fuel-prices.eu",
+    "checked": "Vinječių kainos patikrintos {v} Prieš mokėdami pasitikrinkite oficialioje svetainėje.",
+    "tollChecked": "Kelių mokesčiai lengviesiems automobiliams patikrinti {d} Kai kurie priklauso nuo datos ir paros laiko.",
+    "free": "nemokamai",
+    "barrier": "mokestis pagal nuvažiuotą atstumą",
+    "days": "{n} d.",
+    "day": "1 diena",
+    "year": "1 metai",
+    "toll": "kelių mokesčiai ~{n} €",
+    "stops": "Rekomenduojami sustojimai",
+    "leg": "{km} km · ~{h} nuo ankstesnio sustojimo",
+    "start": "Pradžia",
+    "program": "Programos pavyzdys",
+    "boxH": "Norite plano pagal valandas savo grupei?",
+    "boxP": "Nurodykite, kiek keliaus suaugusiųjų ir vaikų, koks jūsų biudžetas ir automobilis. Gausite sustojimus, lankytinas vietas su kainomis, restoranus, žemėlapį ir PDF. Pirmasis planas nemokamas, kai patvirtinate el. pašto adresą.",
+    "boxB": "Planuoti {a} – {b} →",
+    "tips": "Naudinga žinoti",
+    "faq": "Dažni klausimai",
+    "others": "Kitos kelionės automobiliu",
+    "qKm": "Kiek kilometrų sudaro maršrutas {a} – {b}?",
+    "aKm": "Rekomenduojamu maršrutu apie {km} km, tai yra maždaug {h} prie vairo, neskaičiuojant pertraukų ir spūsčių.",
+    "qCost": "Kiek kainuoja kelionė automobiliu {a} – {b}?",
+    "aCost": "Benzininiu automobiliu, kuris 100 km sunaudoja {p} l, pirmyn ir atgal apie {n} €{x}. Skaičiuojama pagal oficialias vidutines {w} savaitės kainas.",
+    "xToll": ", įskaitant kelių mokesčius",
+    "xVig": ", įskaitant vinjetes",
+    "xBoth": ", įskaitant vinjetes ir kelių mokesčius",
+    "desc": "{a} – {b} automobiliu: {km} km, apie {h} prie vairo. Degalų, kelių mokesčių ir vinječių kainos, rekomenduojami sustojimai ir dienų programa."
+  },
+  "routes": {
+    "paris-barcelone": {
+      "from": "Paryžius", "to": "Barselona",
+      "title": "Paryžius – Barselona automobiliu: mokesčiai, degalai, sustojimai",
+      "intro": "Kelias iš Paryžiaus į Barseloną per Klermoną-Feraną ir A75 yra vaizdingas ir pigesnis nei Ronos slėniu: už A75 mokėti nereikia, išskyrus Mijo viaduką. Skirkite dvi dienas ir pernakvokite Overnėje arba Aveirone.",
+      "road": "Paryžius – Orleanas – Buržas – Klermonas-Feranas – Mijo (Millau) – Bezjė – Perpinjanas – Le Perthus – Žirona – Barselona",
+      "tollNotes": ["Paryžius – Klermonas-Feranas (A10/A71): apie 43,40 €", "Mijo viadukas (A75): 11,30 €, o nuo birželio 15 d. iki rugsėjo 15 d. – 13,80 €", "Bezjė – Le Perthus (A9): apie 14,50 €", "Ispanija: AP-7 nuo sienos iki Barselonos nemokamas nuo 2021 m. rugsėjo"],
+      "stops": [
+        ["Paryžius", "Išvažiuokite iki 7 val. ryto arba iš vakaro, kad išvengtumėte spūsčių išvažiuojant iš miesto."],
+        ["Klermonas-Feranas", "Iš juodo lavos akmens pastatyta katedra, o už pusvalandžio kelio – Piui de Domo (Puy de Dôme) ugnikalnis. Gera vieta papietauti."],
+        ["Mijo", "Viadukas iškilęs į 343 m aukštį, o iš poilsio aikštelės „Aire du Viaduc“ atsiveria puikus vaizdas. Miestas tinka nakvynei, nes visai šalia yra Tarno kanjonai."],
+        ["Perpinjanas", "Maljorkos karalių rūmai ir senamiesčio gatvelės. Paskutinė pertrauka prieš sieną."],
+        ["Barselona", "„Sagrada Família“, Guelio parkas, Gotikinis kvartalas ir Barselonetos paplūdimys. Bilietus į Gaudžio pastatus užsisakykite iš anksto."]
+      ],
+      "days": [
+        ["1 diena: Paryžius – Mijo", "Pietūs Klermone-Ferane, tada keliu A75 per Centrinį masyvą. Vakaras ir nakvynė Mijo."],
+        ["2 diena: Mijo – Barselona", "Pertrauka Perpinjane arba Koljūre, popiet atvykstate į Barseloną."],
+        ["3 ir 4 dienos: Barselona", "Viena diena Gaudžiui, kita – Gotikiniam kvartalui, Bokerijos turgui ir Monžuiko kalvai."],
+        ["5 ir 6 dienos: kelias atgal", "Tuo pačiu keliu, nakvojant Klermone-Ferane arba Narbonoje, jei norite dar pabūti prie jūros."]
+      ],
+      "tips": [
+        "Barselonoje nuo pirmadienio iki penktadienio, 7–20 val., galioja mažos taršos zona. Užsienyje, taigi ir Lietuvoje, registruotą automobilį prieš įvažiuojant būtina užregistruoti internetu. Padarykite tai maždaug tris savaites prieš kelionę oficialioje miesto svetainėje.",
+        "A75 pakyla į daugiau nei 1000 m aukštį. Nuo lapkričio 1 d. iki kovo 31 d. dalyje maršruto privalomos žieminės padangos (su 3PMSF ženklu) arba grandinės. Pasitikrinkite ir orų prognozę.",
+        "Barselonoje nepalikite automobilyje nieko matomoje vietoje ir rinkitės uždarą stovėjimo aikštelę."
+      ],
+      "faq": [
+        ["Ar geriau važiuoti per Mijo, ar per Lioną?", "Per Mijo, jei norite ramesnio ir pigesnio kelio. Per Lioną mokėsite beveik visą kelią, o vasarą automagistralė dažnai labai apkrauta."],
+        ["Ar galima iš Paryžiaus į Barseloną nuvažiuoti per vieną dieną?", "Jei vairuotojai du, galima, bet tai beveik 11 valandų prie vairo be pertraukų. Saugiau ir maloniau pakeliui pernakvoti."]
+      ]
+    },
+    "lyon-florence": {
+      "from": "Lionas", "to": "Florencija",
+      "title": "Lionas – Florencija automobiliu: mokesčiai, Frežiuso tunelis",
+      "intro": "Iš Liono į Florenciją per Alpes ir palei Ligūrijos pakrantę važiuojama apie 9 valandas. Brangiausiai kainuoja ne degalai, o kelių mokesčiai, nes tenka mokėti už Frežiuso tunelį, todėl numatykite juos iš anksto.",
+      "road": "Lionas – Šamberi – Modanas – Frežiuso (Fréjus) tunelis – Turinas – Genuja – La Specija – Luka – Florencija",
+      "tollNotes": ["Lionas – Šamberi (A43): 13,40 €", "Šamberi – Aiton: apie 4,20 €, toliau Aiton – Modanas: 10,20 €", "Frežiuso tunelis: 55,50 € į vieną pusę, 69,20 € už bilietą pirmyn ir atgal, galiojantį 7 dienas", "Bardonekija – Turinas (A32): apie 13 €", "Turinas – Florencija: apie 39,70 €"],
+      "stops": [
+        ["Lionas", "Žiemos šeštadieniais neišvažiuokite 7–11 val.: tuo metu visi traukia į slidinėjimo kurortus."],
+        ["Šamberi", "Dramblių fontanas ir senamiestis – tinkama vieta kavai prieš kalnus."],
+        ["Turinas", "„Mole Antonelliana“, Egipto muziejus ir istorinės kavinės. Labai gera vieta nakvynei."],
+        ["Genuja", "Senasis uostas, akvariumas ir Strada Nuova gatvės rūmai. Paragaukite fokačijos."],
+        ["Florencija", "Katedra, Uficių galerija, Ponte Vecchio tiltas ir vaizdas iš Mikelandželo aikštės."]
+      ],
+      "days": [
+        ["1 diena: Lionas – Turinas", "Išvažiuokite vėlyvą rytą, pravažiuokite Frežiuso tunelį ir vakare mėgaukitės aperityvu Turine."],
+        ["2 diena: Turinas – Florencija", "Pietūs Genujoje, pasivaikščiojimas Lukos miesto sienomis, ankstyvą vakarą atvykstate į Florenciją."],
+        ["3 ir 4 dienos: Florencija", "Pirmąją dieną – Uficių galerija ir katedra, antrąją – Oltrarno rajonas arba išvyka į Kjančio kraštą."],
+        ["5 ir 6 dienos: kelias atgal", "Palei pakrantę, nakvojant Genujoje arba Turine."]
+      ],
+      "tips": [
+        "Jei grįšite per 7 dienas, iš karto pirkite Frežiuso tunelio bilietą pirmyn ir atgal: jis tik 13,70 € brangesnis už bilietą į vieną pusę.",
+        "Florencijos centras yra kameromis stebima riboto eismo zona (ZTL). Palikite automobilį už jos ribų arba paprašykite viešbučio užregistruoti jūsų numerį.",
+        "Kai kuriomis naktimis Frežiuso tunelis uždaromas dėl priežiūros darbų. Jei važiuosite vėlai, pasitikrinkite kalendorių svetainėje sftrf.fr."
+      ],
+      "faq": [
+        ["Kaip mažiau mokėti už kelius tarp Liono ir Florencijos?", "Pirmiausia sutaupysite pirkdami Frežiuso tunelio bilietą pirmyn ir atgal. Vasarą vietoj tunelio galite nemokamai važiuoti per Mon Seni (Mont Cenis) perėją, tik užtruksite maždaug valanda ilgiau. Žiemą ji uždaryta, paprastai nuo lapkričio vidurio iki gegužės vidurio."],
+        ["Frežiuso ar Monblano tunelis?", "Iš Liono tiesiau važiuoti per Frežiuso tunelį. Monblano tunelis labiausiai apsimoka, jei išvykstate iš Ženevos arba Ansi."]
+      ]
+    },
+    "paris-saint-malo": {
+      "from": "Paryžius", "to": "Sen Malo",
+      "title": "Paryžius – Sen Malo automobiliu: mokesčiai ir Mon Sen Mišelis",
+      "intro": "Lengva ilgojo savaitgalio kelionė: Šartras, Renas, Mon Sen Mišelis ir galiausiai Sen Malo miesto sienos. Gera žinia dėl kelių mokesčių: Bretanės greitkeliai nemokami.",
+      "road": "Paryžius – Šartras – Le Manas – Lavalis – Renas – Sen Malo (Saint-Malo), užsukant į Mon Sen Mišelį (Mont-Saint-Michel)",
+      "tollNotes": ["Paryžius – La Gravelle (A11/A81): 32,30 €", "Nuo La Gravelle iki Reno ir Sen Malo: nemokamai"],
+      "stops": [
+        ["Paryžius", "Penktadieniais išvažiuokite iki 15 val. arba po 20 val."],
+        ["Šartras", "Į Pasaulio paveldo sąrašą įtraukta katedra su vitražais, kiek daugiau nei valanda kelio nuo Paryžiaus."],
+        ["Renas", "Fachverkiniai namai, Bretanės parlamento rūmai ir šeštadienio rytais veikiantis turgus „Marché des Lices“."],
+        ["Mon Sen Mišelis", "Jis yra Normandijoje, bet visai netoli. Atvykite anksti ryte arba dienos pabaigoje, kai turistų grupės jau išvažiavusios."],
+        ["Sen Malo", "Pasivaikščiojimas miesto sienomis, paplūdimiai ir didieji potvyniai per jaunatį ir pilnatį, vieni aukščiausių Europoje."]
+      ],
+      "days": [
+        ["1 diena: Paryžius – Renas", "Apžiūrėkite Šartro katedrą, papietaukite, o vakarą praleiskite Reno centre."],
+        ["2 diena: Mon Sen Mišelis ir Sen Malo", "Ryte – Mon Sen Mišelis, pietums austrės Kankalyje, tada į Sen Malo."],
+        ["3 diena: Smaragdo pakrantė", "Miesto sienos, Dinaras, o tada Cap Fréhel iškyšulys arba viduramžių miestas Dinanas."],
+        ["4 diena: kelias atgal", "Paskutinis pasivaikščiojimas paplūdimiu ir tiesiai atgal į Paryžių."]
+      ],
+      "tips": [
+        "Prie Mon Sen Mišelio automobilių aikštelė mokama ir yra maždaug už 2,5 km. Autobusas iš jos iki salos nemokamas.",
+        "Prieš važiuodami pasitikrinkite potvynių ir atoslūgių laiką: jūra visiškai pakeičia kraštovaizdį ir nuo jos priklauso, kada pėsčiomis galima nueiti iki Fort National tvirtovės ir Grand Bé salos.",
+        "Vasarą rasti vietą automobiliui Sen Malo sienų viduje beveik neįmanoma. Rinkitės aikšteles už sienų."
+      ],
+      "faq": [
+        ["Kiek kainuoja kelių mokestis nuo Paryžiaus iki Sen Malo?", "Lengvajam automobiliui 32,30 € iki La Gravelle. Nuo ten iki pat Sen Malo kelias nemokamas."],
+        ["Ar užtenka dviejų naktų?", "Taip, Sen Malo ir apylinkėms užtenka. Jei turite dar vieną ar dvi naktis, važiuokite toliau į Rožinio granito pakrantę."]
+      ]
+    },
+    "muenchen-venedig": {
+      "from": "Miunchenas", "to": "Venecija",
+      "title": "Miunchenas – Venecija automobiliu: mokesčiai, degalai, sustojimai",
+      "intro": "Per Brenerio perėją iš Miuncheno į Veneciją važiuojama apie šešias su puse valandos. Sustojus Bolcane ir pernakvojus Veronoje, kelionė tampa pirmąja atostogų diena.",
+      "road": "Miunchenas – Kufšteinas – Insbrukas – Breneris – Bolcanas – Trentas – Verona – Paduja – Venecija",
+      "tollNotes": ["Brenerio automagistralė A13: 12,50 € už kelionę, neskaitant vinjetės (2026 m. kaina)", "Breneris – Verona (A22): 16,80 €", "Verona – Venecija (A4): apie 8,70 €"],
+      "stops": [
+        ["Miunchenas", "Švenčių ir atostogų savaitgaliais pasistenkite išvažiuoti iki 6 val. ryto. Šeštadieniais spūstys prie Brenerio dažnai susidaro jau ryte."],
+        ["Insbrukas", "Auksinis stogelis ir senamiestis – gera vieta antriesiems pusryčiams."],
+        ["Bolcanas", "Via dei Portici gatvės arkados, Valterio aikštė ir ledo žmogus Ecis archeologijos muziejuje."],
+        ["Verona", "Arena, Piazza delle Erbe aikštė ir vakare taurė „Valpolicella“ vyno. Puikiai tinka nakvynei pakeliui."],
+        ["Venecija", "Šventojo Morkaus aikštė, Dožų rūmai ir Rialto tiltas, taip pat Murano ir Burano salos."]
+      ],
+      "days": [
+        ["1 diena: Miunchenas – Verona", "Pietūs Bolcane, popiet toliau į Veroną, vakaras senamiestyje."],
+        ["2 diena: Verona – Venecija", "Rytas Veronoje, pakeliui sustojimas Padujoje, popiet atvykstate į Veneciją."],
+        ["3 ir 4 dienos: Venecija", "Anksti ryte – Šventojo Morkaus aikštė, vėliau Dorsoduro ir Kanaredžo rajonai. Salos – antrąją dieną."],
+        ["5 diena: kelias atgal", "Tiesiai per Brenerį. Jei turite laiko, grįžkite per Dolomitus ir Kortiną d'Ampecą."]
+      ],
+      "tips": [
+        "Venecijoje automobiliai nevažinėja. Palikite automobilį Mestrėje ir toliau važiuokite traukiniu arba tramvajumi, arba statykite jį Tronchetto ar Piazzale Roma aikštelėje.",
+        "Tam tikromis dienomis vienai dienai atvykstantys Venecijos lankytojai moka įėjimo mokestį. Nakvojantiems Venecijoje mokėti nereikia, bet atleidimo būtina paprašyti internetu. Datos skelbiamos oficialioje miesto svetainėje.",
+        "Visai prieš Brenerį esantis Luego tiltas rekonstruojamas, tikriausiai iki 2030 m., ir daug dienų būna atidaryta tik viena eismo juosta. Prieš išvykdami pasitikrinkite ASFINAG eismo kalendorių.",
+        "Daugelio Italijos miestų, tarp jų ir Veronos, senamiesčiai yra riboto eismo zonos (ZTL) su kameromis. Be leidimo į jas nevažiuokite."
+      ],
+      "faq": [
+        ["Ar maršrutui Miunchenas – Venecija reikia vinjetės?", "Taip, Austrijos automagistralėms. Už Brenerio automagistralę papildomai mokamas atskiras mokestis. Italijoje už nuvažiuotą atstumą mokama mokesčių surinkimo punkte."],
+        ["Ar galima aplenkti Brenerį?", "Taip, Felbertauerno keliu arba Tauerno automagistrale. Abu keliai taip pat mokami ir dažniausiai apsimoka tada, kai prie Brenerio susidaro spūstys arba kai išvykstate iš vietos į rytus nuo Miuncheno."]
+      ]
+    },
+    "berlin-prag-wien": {
+      "from": "Berlynas", "to": "Viena", "via": "Praha",
+      "title": "Berlynas – Praha – Viena automobiliu: vinjetės ir sustojimai",
+      "intro": "Trys sostinės viename maršrute, o dar Drezdenas ir Brno: Berlynas – Praha – Viena yra viena gražiausių kelionių po Vidurio Europos miestus. Be dviejų vinječių, jokių kitų kelių mokesčių nėra.",
+      "road": "Berlynas – Drezdenas – Ūstis prie Labės – Praha – Brno – Mikulovas – Viena",
+      "tollNotes": ["Čekija ir Austrija: tik vinjetė, kitų kelių mokesčių šiame maršrute nėra"],
+      "stops": [
+        ["Berlynas", "Išvažiuokite iki 7 val. ryto ir Drezdene būsite antriesiems pusryčiams."],
+        ["Drezdenas", "Frauenkirche bažnyčia, Cvingeris ir Briulio terasa yra vos už kelių minučių pėsčiomis vienas nuo kito."],
+        ["Praha", "Karolio tiltas anksti ryte, pilis, Mala Strana ir vakaras Vinohradų rajone. Čia verta likti dvi naktis."],
+        ["Brno", "Tugendhatų vila (bilietus užsisakykite gerokai iš anksto), Špilberko pilis ir daug gerų kavinių."],
+        ["Viena", "Šionbrunas, Šventojo Stepono katedra, Hofburgas ir popietė kavinėje."]
+      ],
+      "days": [
+        ["1 diena: Berlynas – Praha", "Pietūs ir pasivaikščiojimas po Drezdeno senamiestį, vakare atvykstate į Prahą."],
+        ["2 diena: Praha", "Ryte – Karolio tiltas ir pilis, popiet – senamiestis ir Juozapo kvartalas."],
+        ["3 diena: Praha – Viena", "Pietūs Brno, vėlyvą popietę atvykstate į Vieną."],
+        ["4 ir 5 dienos: Viena", "Šionbrunas ir miesto centras, tada muziejai, Našmarkto turgus ir Prateris."],
+        ["6 diena: kelias atgal", "Apie aštuonias valandas prie vairo. Dar kartą pernakvojus Drezdene kelionė bus ramesnė."]
+      ],
+      "tips": [
+        "Čekijos vinjetė yra tik elektroninė. Pirkite ją oficialioje svetainėje edalnice.cz, nes kiti pardavėjai ima antkainį.",
+        "Prahoje daug gatvių skirta tik gyventojams (mėlynosios zonos). Naudokitės P+R aikštele prie metro stoties.",
+        "Vienoje visuose rajonuose stovėjimas gatvėje mokamas ir ribotos trukmės. Čia P+R taip pat išeina pigiau.",
+        "Čekijoje vairuotojams galioja visiškas alkoholio draudimas: leidžiama 0 promilių."
+      ],
+      "faq": [
+        ["Kokių vinječių reikia maršrutui Berlynas – Praha – Viena?", "Dviejų: vienos Čekijai ir vienos Austrijai. Vokietijos automagistralės lengviesiems automobiliams nemokamos. Dabartinės kainos pateiktos lentelėje aukščiau."],
+        ["Kiek dienų skirti?", "Bent penkias, o geriausia šešias ar septynias. Tada Prahai lieka dvi naktys, o Vienai – trys."]
+      ]
+    },
+    "frankfurt-gardasee": {
+      "from": "Frankfurtas prie Maino", "short": "Frankfurtas", "to": "Riva del Garda", "toShort": "Gardos ežeras",
+      "title": "Frankfurtas – Gardos ežeras automobiliu: mokesčiai ir sustojimai",
+      "intro": "Nuo Frankfurto iki Rivos, įsikūrusios šiauriniame Gardos ežero gale, yra kiek daugiau nei aštuonios valandos prie vairo. Jei keliaujate su vaikais arba išvykstate popiet, patogiau pernakvoti Tirolyje.",
+      "road": "Frankfurtas – Viurcburgas – Ulmas – Fiusenas – Ferno perėja – Insbrukas – Breneris – Bolcanas – Roveretas – Riva del Garda",
+      "tollNotes": ["Brenerio automagistralė A13: 12,50 € už kelionę, neskaitant vinjetės (2026 m. kaina)", "Breneris – Rovereto Sud / Lago di Garda Nord (A22): 13,00 €", "Toliau iki Afi (Affi), jei važiuojate į pietinę ar rytinę pakrantę: 15,80 € vietoj 13,00 €"],
+      "stops": [
+        ["Frankfurtas", "Venkite penktadienio popietės. Išvažiavę iki 5 val. ryto Ferno perėją paprastai įveiksite be vargo."],
+        ["Ulmas", "Katedra su 161,5 metro aukščio bokštu ir Žvejų kvartalas prie Dunojaus."],
+        ["Insbrukas", "Senamiestis su Auksiniu stogeliu. Gera vieta pernakvoti pakeliui."],
+        ["Bolcanas", "Pietūs po arkadomis ir pirmoji atostogų espreso kava."],
+        ["Riva del Garda", "Ežero promenada, burlentininkai prie Torbolės ir senasis Ponalės kelias su vaizdais į ežerą."]
+      ],
+      "days": [
+        ["1 diena: Frankfurtas – Insbrukas", "Pertrauka Ulme ir vakarinis pasivaikščiojimas po Insbruko senamiestį."],
+        ["2 diena: Insbrukas – Riva", "Ryte per Brenerį, pietūs Bolcane, o popiet jau būsite prie ežero."],
+        ["3–6 dienos: Gardos ežeras", "Malčezinė ir Monte Baldo lynų keltuvas, kelionė laivu į Limonę, diena Veronoje ir diena paplūdimyje."],
+        ["7 diena: kelias atgal", "Išvažiuokite anksti, kol prie Brenerio dar laisva. Su pertraukomis numatykite apie dešimt valandų."]
+      ],
+      "tips": [
+        "Austrijos vinjetės reikia nuo automagistralės prie Imsto arba Insbruko. Brenerio mokestis mokamas papildomai.",
+        "Į Rivą, Torbolę ir Limonę sukite ties išvažiavimu Rovereto Sud, o į Bardoliną, Lacizę ir Peskjerą – ties išvažiavimu Affi.",
+        "Švenčių ir atostogų savaitgaliais Ferno perėjoje dažnai būna spūsčių. Maršrutas per Miuncheną ir Kufšteiną kiek ilgesnis, bet visą kelią važiuojama automagistrale.",
+        "Visai prieš Brenerį esantis Luego tiltas rekonstruojamas, tikriausiai iki 2030 m., ir daug dienų būna atidaryta tik viena eismo juosta. Prieš išvykdami pasitikrinkite ASFINAG eismo kalendorių.",
+        "Vasarą paežerės keliuose intensyvus eismas. Į Limonę ar Malčezinę paprastai ramiau plaukti laivu."
+      ],
+      "faq": [
+        ["Kiek kainuoja kelių mokesčiai nuo Frankfurto iki Gardos ežero?", "Iki Rivos į kiekvieną pusę mokėsite 12,50 € už Brenerį ir 13,00 € už A22. Pridėkite Austrijos vinjetę, kuri galioja 10 dienų: jos užtenka savaitės atostogoms kartu su keliu pirmyn ir atgal."],
+        ["Ar galima nuvažiuoti per vieną dieną?", "Taip, jei vairuotojai du ir išvažiuojate anksti. Su pertraukomis ir spūstimis numatykite nuo dešimties iki vienuolikos valandų."]
+      ]
+    },
+    "madrid-lisboa": {
+      "from": "Madridas", "to": "Lisabona",
+      "title": "Madridas – Lisabona automobiliu: mokesčiai, degalai, sustojimai",
+      "intro": "Nuo Madrido iki Lisabonos yra apie septynias valandas prie vairo, ir pats kelias to vertas: Truchiljas, Merida ir Evora beveik pakeliui. Ispanijoje nemokėsite nieko, kelių mokesčiai prasideda įvažiavus į Portugaliją.",
+      "road": "Madridas – Talavera de la Reina – Truchiljas (Trujillo) – Merida – Badachosas (Badajoz) – Elvašas (Elvas) – Evora – Lisabona",
+      "tollNotes": ["A-5 nuo Madrido iki Badachoso: nemokamai", "Siena – Lisabona (A6/A2 ir Balandžio 25-osios tiltas): 21,35 € važiuojant į Lisaboną", "Grįžtant 19,10 €: už tiltą mokama tik važiuojant Lisabonos kryptimi"],
+      "stops": [
+        ["Madridas", "Penktadieniais ir prieš šventes išvažiuokite iki 14 val. arba po 21 val."],
+        ["Truchiljas", "Plaza Mayor aikštė, pilis ir pusryčiai su Estremadūros sūriu, pavyzdžiui, „Torta del Casar“ arba „Ibores“."],
+        ["Merida", "Romėnų teatras, romėnų tiltas ir Nacionalinis romėnų meno muziejus. Puiki vieta pernakvoti pusiaukelėje."],
+        ["Evora", "Romėnų šventykla, Kaulų koplyčia ir Alentežo virtuvė."],
+        ["Lisabona", "Alfama, Belenas, apžvalgos aikštelės ir popietė Sintroje arba Kaškaiše."]
+      ],
+      "days": [
+        ["1 diena: Madridas – Merida", "Pietūs ir pasivaikščiojimas Truchilje. Popiet – Meridos romėnų teatras."],
+        ["2 diena: Merida – Lisabona", "Rytas Evoroje, pietūs Alentežo krašte, popiet atvykstate į Lisaboną."],
+        ["3 ir 4 dienos: Lisabona", "Viena diena Alfamai, Baišai ir Šiadui, kita – Belenui ir Sintrai."],
+        ["5 diena: kelias atgal", "Tiesiai į Madridą Portugalijos A6 ir Ispanijos A-5, o pietūs – Elvaše arba Badachose."]
+      ],
+      "tips": [
+        "Portugalijos A6 ir A2 yra mokesčių surinkimo punktai, kuriuose galima mokėti kortele arba grynaisiais. Nevažiuokite žaliomis „Via Verde“ juostomis, jei neturite tinkamo įrenginio.",
+        "Kai kuriose Portugalijos automagistralėse mokestis renkamas tik elektroniniu būdu. Jei ketinate keliauti po šalį, iš anksto sužinokite, kaip sumokėti su užsienietiškais numeriais.",
+        "Portugalijoje laikas viena valanda atsilieka nuo žemyninės Ispanijos.",
+        "Lisabonos centro gatvės siauros, o vietą automobiliui rasti sunku. Palikite jį aikštelėje ir keliaukite metro arba tramvajumi."
+      ],
+      "faq": [
+        ["Kiek kainuoja kelių mokesčiai nuo Madrido iki Lisabonos?", "Lengvajam automobiliui apie 21 € pirmyn ir 19 € atgal, viskas Portugalijoje. Ispanijos A-5 nemokamas."],
+        ["Ar galima nuvažiuoti į Lisaboną nemokant kelių mokesčių?", "Taip, bet vien važiuoti iš Elvašo keliu N4 per Estremozą ir Montemor-o-Novo neužtenka: Balandžio 25-osios ir Vasko da Gamos tiltai Lisabonos kryptimi mokami. Kad nemokėtumėte nieko, Težą pervažiuokite Vila Franca de Xira tiltu į šiaurę nuo miesto. Užtruksite gerokai ilgiau, bet važiuosite per Alentežo kaimus."]
+      ]
+    },
+    "barcelona-niza": {
+      "from": "Barselona", "to": "Nica",
+      "title": "Barselona – Nica automobiliu: mokesčiai, degalai ir sustojimai",
+      "intro": "Septynios valandos prie vairo palei Viduržemio jūrą, nuo Kosta Bravos iki Prancūzijos Rivjeros. Katalonijoje automagistralė nemokama, bet Prancūzijoje kelių mokesčiai siekia beveik 60 € į vieną pusę, todėl įtraukite juos į biudžetą.",
+      "road": "Barselona – Žirona – La Jonquera – Perpinjanas – Narbona – Monpeljė – Arlis – Aix-en-Provence – Nica",
+      "tollNotes": ["AP-7 nuo Barselonos iki sienos: nemokamas nuo 2021 m. rugsėjo", "Le Perthus – Arlis (A9/A54): 31,30 €", "Arlis – Aix-en-Provence: 5,20 €; Aix-en-Provence – Nica (A8): 21,20 €"],
+      "stops": [
+        ["Barselona", "Išvažiuokite anksti: vasaros savaitgaliais AP-7 automobilių prisipildo jau priešpiet."],
+        ["Žirona", "Žydų kvartalas, katedra ir spalvingi namai virš Onjaro upės."],
+        ["Narbona", "Šventojo Justo katedra ir „Les Halles“ turgus, kuriame puiku papietauti."],
+        ["Aix-en-Provence", "Mirabo bulvaras, turgūs ir Sezano dirbtuvė. Labai geras pasirinkimas nakvynei."],
+        ["Nica", "Anglų promenada, senamiestis ir vaizdas nuo Pilies kalvos."]
+      ],
+      "days": [
+        ["1 diena: Barselona – Aix-en-Provence", "Kava Žironoje, pietūs Narbonoje ir nakvynė Aix-en-Provence."],
+        ["2 diena: Aix-en-Provence – Nica", "Rytas vietos turguje, popiet atvykstate į Nicą."],
+        ["3 ir 4 dienos: Nica ir Rivjera", "Viena diena mieste, kita – Eze, Monake ir Villefranche-sur-Mer, geriausia traukiniu."],
+        ["5 diena: kelias atgal", "Apie septynias valandas prie vairo. Jei galite, pernakvokite Arlyje arba Monpeljė."]
+      ],
+      "tips": [
+        "Prancūzijos mokesčių surinkimo punktuose galima mokėti kortele. Venkite juostų, pažymėtų tik raide „t“: jos skirtos automobiliams su elektroniniu mokėjimo įrenginiu.",
+        "Prancūzijos automagistralėse leidžiama važiuoti iki 130 km/h, o lyjant – iki 110 km/h.",
+        "Keli Prancūzijos miestai riboja taršiausių automobilių įvažiavimą. Oficialioje svetainėje pasitikrinkite, ar jums reikia „Crit'Air“ lipduko.",
+        "Vasarą stovėjimas Rivjeroje brangus. Nicą, Monaką ir Antibą jungia pakrantės traukinys."
+      ],
+      "faq": [
+        ["Kiek kainuoja kelių mokesčiai nuo Barselonos iki Nicos?", "Lengvajam automobiliui apie 58 € į vieną pusę, viskas Prancūzijoje."],
+        ["Ar galima nuvažiuoti per vieną dieną?", "Taip, be pertraukų tai apie septynias valandas. Tačiau pernakvojus Aix-en-Provence arba Arlyje kelionė bus daug malonesnė."]
+      ]
+    },
+    "madrid-sevilla-granada": {
+      "from": "Madridas", "to": "Granada", "via": "Sevilija",
+      "title": "Madridas – Sevilija – Granada automobiliu: 5 dienų maršrutas",
+      "intro": "Kordoba, Sevilija ir Granada per vieną kelionę, nė karto nemokant už kelią. Maršrutas veda keliu A-4 į pietus, kerta Andalūziją keliu A-92 ir per Chaeną grįžta į Madridą.",
+      "road": "Madridas – Despeñaperros – Kordoba – Sevilija – Antekera – Granada, atgal per Chaeną (Jaén)",
+      "tollNotes": ["A-4, A-92 ir A-44: nemokamos automagistralės"],
+      "stops": [
+        ["Madridas", "Išvažiuokite iki 8 val. ryto ir Kordobą pasieksite iki pietų."],
+        ["Kordoba", "Mečetė-katedra, žydų kvartalas ir dubenėlis salmorecho sriubos. Svarbiausiems dalykams užtenka trijų ar keturių valandų."],
+        ["Sevilija", "Karališkieji Alkasaro rūmai, Chiralda, Triana ir Ispanijos aikštė. Bent dvi naktys."],
+        ["Granada", "Alhambra, Albaisinas saulėlydžio metu ir tapas užkandžiai, kurių gausite prie kiekvieno gėrimo."]
+      ],
+      "days": [
+        ["1 diena: Madridas – Kordoba – Sevilija", "Pietūs ir miesto apžiūra Kordoboje. Ankstyvą vakarą atvykstate į Seviliją."],
+        ["2 diena: Sevilija", "Iš pat ryto – Alkasaras, tada katedra ir Chiralda. Vakaras Trianoje."],
+        ["3 diena: Sevilija – Granada", "Sustojimas Antekeroje apžiūrėti dolmenų arba El Torcal. Vėlyva popietė Albaisine."],
+        ["4 diena: Granada", "Alhambra ir Cheneralifė. Popiet – arabiškos pirtys arba Sakromontė."],
+        ["5 diena: Granada – Madridas", "Apie keturias su puse valandos prie vairo. Jei turite laiko, užsukite į Ubedą ir Baesą."]
+      ],
+      "tips": [
+        "Alhambros bilietus pirkite prieš kelias savaites ir tik oficialioje svetainėje: jie išperkami, ypač pavasarį ir rudenį.",
+        "Granados, Kordobos ir Sevilijos centruose yra kameromis stebimų riboto eismo gatvių. Prieš įvažiuodami paklauskite viešbučio, kaip jį pasiekti.",
+        "Granadoje visą parą galioja ir mažos taršos zona. Oficialioje miesto svetainėje pasitikrinkite, ar jūsų automobiliui leidžiama įvažiuoti, ypač jei jis registruotas užsienyje, pavyzdžiui, Lietuvoje.",
+        "Liepą ir rugpjūtį temperatūra Kordoboje ir Sevilijoje dažnai viršija 40 °C. Geriausias metas – nuo kovo iki gegužės ir nuo spalio iki lapkričio."
+      ],
+      "faq": [
+        ["Ar tarp Madrido, Sevilijos ir Granados yra mokamų kelių?", "Ne. Visas maršrutas eina nemokamomis automagistralėmis."],
+        ["Kiek dienų reikia?", "Per penkias dienas neskubėdami pamatysite svarbiausias vietas. Turėdami septynias, galite pridėti Rondą, Kadisą arba baltuosius kaimelius."]
+      ]
+    }
+  }
+}
