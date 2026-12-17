@@ -7,11 +7,11 @@
  "upTo": "sa {n} km",
  "go": "Skopri",
  "going": "Qed infittxu…",
- "soon": "Dalwaqt",
  "partsH": "Jew ibda minn dak li diġà taf",
  "ai": [
   "Għandi erbat ijiem u 600 ewro. Fejn immorru?",
-  "Vjaġġ skont il-ħin, il-baġit u l-gosti tiegħek."
+  "Vjaġġ skont il-ħin, il-baġit u l-gosti tiegħek.",
+  "Issuġġerixxi destinazzjonijiet"
  ],
  "planner": [
   "Naf minn fejn nitlaq u fejn sejjer.",
@@ -45,5 +45,33 @@
  "kindLabel": "Tip ta’ post",
  "note": "Id-distanzi huma f’linja dritta. Il-postijiet u r-ritratti ġejjin minn Wikidata, Wikipedia u Wikimedia Commons; it-testi jinkitbu mill-intelliġenza artifiċjali fuq il-bażi tal-artikli. Qabel titlaq, iċċekkja li l-post jista’ jiżżar.",
  "terms": "Termini u privatezza",
- "langs": "Lingwa"
+ "langs": "Lingwa",
+ "limit": "Ilħaqt il-limitu tat-tfittxijiet tal-lum. Erġa’ pprova għada.",
+ "ideas": {
+  "h1": "Għidilna l-ħin u l-baġit. Aħna ngħidulek fejn.",
+  "lead": "Nissuġġerulek tliet destinazzjonijiet li tassew tista’ tasal fihom bil-jiem u bil-flus li għandek.",
+  "days": "Kemm-il jum",
+  "budget": "Baġit għal kulħadd, €",
+  "month": "F’liema xahar",
+  "by": "Kif tivvjaġġa",
+  "car": "Bil-karozza",
+  "plane": "Bl-ajruplan",
+  "wish": "X’tixtieq",
+  "wishPh": "eż. kwiet, natura, ikel tajjeb, mingħajr folol",
+  "go": "Issuġġerixxi destinazzjonijiet",
+  "wait": "Qed infittxu destinazzjonijiet, inkejlu t-triq u naħdmu l-ispiża. Dan jista’ jieħu sa minuta.",
+  "plan": "Agħmel il-pjan",
+  "noteCar": "L-ispiża tinkludi l-fjuwil bir-ritorn, mingħajr pedaġġi u parkeġġ.",
+  "notePlane": "Il-biljetti tal-ajru mhumiex inklużi: iċċekkja l-prezz tagħhom qabel tagħżel.",
+  "note": "L-ammonti huma stimi skont il-livell tal-prezzijiet ta’ kull pajjiż. Id-destinazzjonijiet jissuġġerixxihom l-AI.",
+  "none": "Ma sibna xejn li jidħol fil-baġit u fil-ħin. Ipprova baġit akbar jew aktar jiem.",
+  "from": "Minn",
+  "adults": "Adulti",
+  "children": "Tfal",
+  "lodging": "Akkomodazzjoni",
+  "food": "Ikel",
+  "fun": "Postijiet",
+  "fuel": "Karburant",
+  "total": "Total stmat"
+ }
 }

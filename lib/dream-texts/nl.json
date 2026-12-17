@@ -7,11 +7,11 @@
  "upTo": "tot {n} km",
  "go": "Ontdekken",
  "going": "Zoeken…",
- "soon": "Binnenkort",
  "partsH": "Of begin met wat je al weet",
  "ai": [
   "Ik heb vier dagen en 600 euro. Waar gaan we heen?",
-  "Een reis op maat van je tijd, je budget en je smaak."
+  "Een reis op maat van je tijd, je budget en je smaak.",
+  "Bestemmingen voorstellen"
  ],
  "planner": [
   "Ik weet waar ik vertrek en waar ik heen ga.",
@@ -45,5 +45,33 @@
  "kindLabel": "Soort plek",
  "note": "Afstanden zijn hemelsbreed. Plekken en foto’s komen van Wikidata, Wikipedia en Wikimedia Commons; de teksten worden door AI geschreven op basis van de artikelen. Controleer voor vertrek of je de plek kunt bezoeken.",
  "terms": "Voorwaarden en privacy",
- "langs": "Taal"
+ "langs": "Taal",
+ "limit": "Je hebt de zoeklimiet van vandaag bereikt. Probeer het morgen opnieuw.",
+ "ideas": {
+  "h1": "Vertel ons je tijd en budget. Wij zeggen waarheen.",
+  "lead": "We stellen drie bestemmingen voor die echt haalbaar zijn met jouw dagen en jouw geld.",
+  "days": "Hoeveel dagen",
+  "budget": "Budget voor iedereen, €",
+  "month": "In welke maand",
+  "by": "Hoe je reist",
+  "car": "Met de auto",
+  "plane": "Met het vliegtuig",
+  "wish": "Waar je zin in hebt",
+  "wishPh": "bijv. rust, natuur, lekker eten, geen drukte",
+  "go": "Bestemmingen voorstellen",
+  "wait": "We zoeken bestemmingen, meten de rit en berekenen de kosten. Dat kan tot een minuut duren.",
+  "plan": "Plan maken",
+  "noteCar": "De kosten zijn inclusief brandstof heen en terug, zonder tol en parkeren.",
+  "notePlane": "Vliegtickets zijn niet inbegrepen: controleer de prijs voordat je kiest.",
+  "note": "De bedragen zijn schattingen op basis van het prijsniveau van elk land. De bestemmingen worden door AI voorgesteld.",
+  "none": "We hebben niets gevonden dat binnen het budget en de tijd past. Probeer een hoger budget of meer dagen.",
+  "from": "Van",
+  "adults": "Volwassenen",
+  "children": "Kinderen",
+  "lodging": "Verblijf",
+  "food": "Eten",
+  "fun": "Bezienswaardigheden",
+  "fuel": "Brandstof",
+  "total": "Geschat totaal"
+ }
 }

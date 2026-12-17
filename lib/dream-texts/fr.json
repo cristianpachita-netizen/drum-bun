@@ -7,11 +7,11 @@
  "upTo": "jusqu’à {n} km",
  "go": "Découvrir",
  "going": "Recherche…",
- "soon": "Bientôt disponible",
  "partsH": "Ou partez de ce que vous savez déjà",
  "ai": [
   "J’ai quatre jours et 600 euros. On va où ?",
-  "Un voyage pensé selon votre temps, votre budget et vos goûts."
+  "Un voyage pensé selon votre temps, votre budget et vos goûts.",
+  "Proposer des destinations"
  ],
  "planner": [
   "Je sais d’où je pars et où je vais.",
@@ -45,5 +45,33 @@
  "kindLabel": "Type de lieu",
  "note": "Les distances sont à vol d’oiseau. Les lieux et les photos viennent de Wikidata, Wikipédia et Wikimedia Commons ; les textes sont rédigés par une IA à partir des articles. Avant de partir, vérifiez que le lieu se visite.",
  "terms": "Conditions et confidentialité",
- "langs": "Langue"
+ "langs": "Langue",
+ "limit": "Vous avez atteint la limite de recherches du jour. Réessayez demain.",
+ "ideas": {
+  "h1": "Dites-nous votre temps et votre budget. Nous vous dirons où.",
+  "lead": "Nous vous proposons trois destinations vraiment accessibles avec vos jours et votre argent.",
+  "days": "Combien de jours",
+  "budget": "Budget pour tous, €",
+  "month": "Quel mois",
+  "by": "Comment vous voyagez",
+  "car": "En voiture",
+  "plane": "En avion",
+  "wish": "Ce dont vous avez envie",
+  "wishPh": "par ex. calme, nature, bonne cuisine, pas de foule",
+  "go": "Proposer des destinations",
+  "wait": "Nous cherchons des destinations, mesurons le trajet et calculons le coût. Cela peut prendre une minute.",
+  "plan": "Créer le programme",
+  "noteCar": "Le coût comprend le carburant aller-retour, sans les péages ni les parkings.",
+  "notePlane": "Les billets d’avion ne sont pas inclus : vérifiez leur prix avant de choisir.",
+  "note": "Les montants sont des estimations fondées sur le niveau des prix de chaque pays. Les destinations sont proposées par une IA.",
+  "none": "Nous n’avons rien trouvé qui tienne dans le budget et le temps. Essayez un budget plus élevé ou plus de jours.",
+  "from": "De",
+  "adults": "Adultes",
+  "children": "Enfants",
+  "lodging": "Hébergement",
+  "food": "Nourriture",
+  "fun": "Sites",
+  "fuel": "Carburant",
+  "total": "Total estimé"
+ }
 }

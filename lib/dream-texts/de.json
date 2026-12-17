@@ -7,11 +7,11 @@
  "upTo": "bis {n} km",
  "go": "Entdecken",
  "going": "Suche läuft…",
- "soon": "Bald verfügbar",
  "partsH": "Oder starte mit dem, was du schon weißt",
  "ai": [
   "Ich habe vier Tage und 600 Euro. Wohin geht’s?",
-  "Eine Reise nach deiner Zeit, deinem Budget und deinem Geschmack."
+  "Eine Reise nach deiner Zeit, deinem Budget und deinem Geschmack.",
+  "Ziele vorschlagen"
  ],
  "planner": [
   "Ich weiß, wo ich losfahre und wo ich hinwill.",
@@ -45,5 +45,33 @@
  "kindLabel": "Art des Ortes",
  "note": "Entfernungen gelten in Luftlinie. Orte und Fotos stammen aus Wikidata, Wikipedia und Wikimedia Commons; die Texte schreibt eine KI auf Grundlage der Artikel. Prüfe vor der Abfahrt, ob der Ort besichtigt werden kann.",
  "terms": "Nutzungsbedingungen und Datenschutz",
- "langs": "Sprache"
+ "langs": "Sprache",
+ "limit": "Du hast das heutige Suchlimit erreicht. Versuch es morgen wieder.",
+ "ideas": {
+  "h1": "Nenn uns Zeit und Budget. Wir sagen dir, wohin.",
+  "lead": "Wir schlagen dir drei Ziele vor, die in deinen Tagen und mit deinem Geld wirklich machbar sind.",
+  "days": "Wie viele Tage",
+  "budget": "Budget für alle, €",
+  "month": "Welcher Monat",
+  "by": "Wie du reist",
+  "car": "Mit dem Auto",
+  "plane": "Mit dem Flugzeug",
+  "wish": "Was du dir wünschst",
+  "wishPh": "z. B. Ruhe, Natur, gutes Essen, kein Gedränge",
+  "go": "Ziele vorschlagen",
+  "wait": "Wir suchen Ziele, messen die Strecke und berechnen die Kosten. Das kann bis zu einer Minute dauern.",
+  "plan": "Plan erstellen",
+  "noteCar": "Die Kosten enthalten den Sprit für Hin- und Rückfahrt, ohne Maut und Parken.",
+  "notePlane": "Flugtickets sind nicht enthalten: Prüfe ihren Preis, bevor du dich entscheidest.",
+  "note": "Die Beträge sind Schätzungen nach dem Preisniveau des jeweiligen Landes. Die Ziele schlägt eine KI vor.",
+  "none": "Wir haben nichts gefunden, das ins Budget und in die Zeit passt. Versuch es mit mehr Budget oder mehr Tagen.",
+  "from": "Von",
+  "adults": "Erwachsene",
+  "children": "Kinder",
+  "lodging": "Unterkunft",
+  "food": "Essen",
+  "fun": "Sehenswürdigkeiten",
+  "fuel": "Kraftstoff",
+  "total": "Geschätzte Gesamtsumme"
+ }
 }

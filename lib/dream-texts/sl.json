@@ -7,11 +7,11 @@
  "upTo": "do {n} km",
  "go": "Odkrij",
  "going": "Iščem…",
- "soon": "Kmalu",
  "partsH": "Ali pa začni s tem, kar že veš",
  "ai": [
   "Imam štiri dni in 600 evrov. Kam gremo?",
-  "Izlet po meri tvojega časa, proračuna in okusa."
+  "Izlet po meri tvojega časa, proračuna in okusa.",
+  "Predlagaj cilje"
  ],
  "planner": [
   "Vem, od kod grem in kam.",
@@ -45,5 +45,33 @@
  "kindLabel": "Vrsta kraja",
  "note": "Razdalje so v zračni črti. Kraji in fotografije so iz Wikipodatkov, Wikipedije in Wikimedijine Zbirke; besedila piše umetna inteligenca na podlagi člankov. Pred odhodom preveri, ali je kraj mogoče obiskati.",
  "terms": "Pogoji uporabe in zasebnost",
- "langs": "Jezik"
+ "langs": "Jezik",
+ "limit": "Današnja omejitev iskanj je dosežena. Poskusi znova jutri.",
+ "ideas": {
+  "h1": "Povej nam čas in proračun. Mi ti povemo, kam.",
+  "lead": "Predlagamo ti tri cilje, ki so s tvojimi dnevi in denarjem res dosegljivi.",
+  "days": "Koliko dni",
+  "budget": "Proračun za vse, €",
+  "month": "V katerem mesecu",
+  "by": "S čim potuješ",
+  "car": "Z avtom",
+  "plane": "Z letalom",
+  "wish": "Kaj si želiš",
+  "wishPh": "npr. mir, narava, dobra hrana, brez gneče",
+  "go": "Predlagaj cilje",
+  "wait": "Iščemo cilje, merimo pot in računamo stroške. Traja lahko do ene minute.",
+  "plan": "Ustvari načrt",
+  "noteCar": "Strošek vključuje gorivo v obe smeri, brez cestnin in parkiranja.",
+  "notePlane": "Letalske vozovnice niso vključene: preden izbereš, preveri njihovo ceno.",
+  "note": "Zneski so ocene glede na raven cen v posamezni državi. Cilje predlaga umetna inteligenca.",
+  "none": "Nismo našli ničesar, kar bi ustrezalo proračunu in času. Poskusi z večjim proračunom ali več dnevi.",
+  "from": "Od",
+  "adults": "Odrasli",
+  "children": "Otroci",
+  "lodging": "Nastanitev",
+  "food": "Hrana",
+  "fun": "Znamenitosti",
+  "fuel": "Gorivo",
+  "total": "Ocenjeno skupaj"
+ }
 }

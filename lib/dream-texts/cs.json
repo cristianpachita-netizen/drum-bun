@@ -7,11 +7,11 @@
  "upTo": "do {n} km",
  "go": "Objevovat",
  "going": "Hledám…",
- "soon": "Již brzy",
  "partsH": "Nebo začni tím, co už víš",
  "ai": [
   "Mám čtyři dny a 600 eur. Kam pojedeme?",
-  "Výlet podle tvého času, rozpočtu a vkusu."
+  "Výlet podle tvého času, rozpočtu a vkusu.",
+  "Navrhnout cíle"
  ],
  "planner": [
   "Vím, odkud vyjíždím a kam jedu.",
@@ -45,5 +45,33 @@
  "kindLabel": "Druh místa",
  "note": "Vzdálenosti jsou vzdušnou čarou. Místa a fotografie pocházejí z Wikidat, Wikipedie a Wikimedia Commons; texty píše AI na základě článků. Před cestou si ověř, zda je místo přístupné.",
  "terms": "Podmínky a ochrana soukromí",
- "langs": "Jazyk"
+ "langs": "Jazyk",
+ "limit": "Dnešní limit hledání je vyčerpán. Zkus to znovu zítra.",
+ "ideas": {
+  "h1": "Řekni nám čas a rozpočet. My ti řekneme kam.",
+  "lead": "Navrhneme ti tři cíle, které se svými dny a penězi opravdu zvládneš.",
+  "days": "Kolik dní",
+  "budget": "Rozpočet pro všechny, €",
+  "month": "Ve kterém měsíci",
+  "by": "Čím pojedeš",
+  "car": "Autem",
+  "plane": "Letadlem",
+  "wish": "Co si přeješ",
+  "wishPh": "např. klid, příroda, dobré jídlo, žádné davy",
+  "go": "Navrhnout cíle",
+  "wait": "Hledáme cíle, měříme trasu a počítáme náklady. Může to trvat až minutu.",
+  "plan": "Vytvořit plán",
+  "noteCar": "Cena zahrnuje palivo tam i zpět, bez mýta a parkování.",
+  "notePlane": "Letenky nejsou zahrnuty: než si vybereš, ověř si jejich cenu.",
+  "note": "Částky jsou odhady podle cenové hladiny dané země. Cíle navrhuje AI.",
+  "none": "Nenašli jsme nic, co by se vešlo do rozpočtu a času. Zkus vyšší rozpočet nebo více dní.",
+  "from": "Z",
+  "adults": "Dospělí",
+  "children": "Děti",
+  "lodging": "Ubytování",
+  "food": "Jídlo",
+  "fun": "Památky",
+  "fuel": "Palivo",
+  "total": "Odhadovaný celkem"
+ }
 }

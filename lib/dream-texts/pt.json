@@ -7,11 +7,11 @@
  "upTo": "até {n} km",
  "go": "Descobrir",
  "going": "A procurar…",
- "soon": "Em breve",
  "partsH": "Ou parta do que já sabe",
  "ai": [
   "Tenho quatro dias e 600 euros. Para onde vamos?",
-  "Uma viagem pensada para o seu tempo, o seu orçamento e os seus gostos."
+  "Uma viagem pensada para o seu tempo, o seu orçamento e os seus gostos.",
+  "Propor destinos"
  ],
  "planner": [
   "Sei de onde parto e para onde vou.",
@@ -45,5 +45,33 @@
  "kindLabel": "Tipo de lugar",
  "note": "As distâncias são em linha reta. Os lugares e as fotos provêm da Wikidata, da Wikipédia e do Wikimedia Commons; os textos são escritos por uma IA com base nos artigos. Antes de partir, confirme que o lugar pode ser visitado.",
  "terms": "Termos e privacidade",
- "langs": "Idioma"
+ "langs": "Idioma",
+ "limit": "Atingiu o limite de pesquisas de hoje. Tente novamente amanhã.",
+ "ideas": {
+  "h1": "Diga-nos o tempo e o orçamento. Nós dizemos-lhe para onde.",
+  "lead": "Propomos três destinos a que chega mesmo com os seus dias e o seu dinheiro.",
+  "days": "Quantos dias",
+  "budget": "Orçamento para todos, €",
+  "month": "Em que mês",
+  "by": "Como viaja",
+  "car": "De carro",
+  "plane": "De avião",
+  "wish": "O que lhe apetece",
+  "wishPh": "p. ex. sossego, natureza, boa comida, sem multidões",
+  "go": "Propor destinos",
+  "wait": "Estamos a procurar destinos, a medir o percurso e a calcular o custo. Pode demorar até um minuto.",
+  "plan": "Criar o plano",
+  "noteCar": "O custo inclui o combustível de ida e volta, sem portagens nem estacionamento.",
+  "notePlane": "Os bilhetes de avião não estão incluídos: confirme o preço antes de escolher.",
+  "note": "Os valores são estimativas com base no nível de preços de cada país. Os destinos são propostos por uma IA.",
+  "none": "Não encontrámos nada que caiba no orçamento e no tempo. Experimente um orçamento maior ou mais dias.",
+  "from": "De",
+  "adults": "Adultos",
+  "children": "Crianças",
+  "lodging": "Alojamento",
+  "food": "Comida",
+  "fun": "Atrações",
+  "fuel": "Combustível",
+  "total": "Total estimado"
+ }
 }

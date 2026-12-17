@@ -29,8 +29,22 @@ main > h2 { font-size: 28px; line-height: 1.25; letter-spacing: -.01em; margin: 
 .part p { margin: 0 0 20px; color: var(--dim); }
 .part .says { font-size: 21px; font-weight: 600; line-height: 1.35; color: var(--navy); margin-bottom: 10px; }
 .part > :last-child { margin-top: auto; }
-.soon { color: var(--gold-deep); font-weight: 600; padding-block: 12px; }
 
+/* Formularul din pagina AI, urcat peste orizont */
+#ask { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: end; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; margin: -130px 0 34px; }
+#ask .wider { grid-column: span 2; }
+#ask .full { grid-column: 1 / -1; }
+#ask label, #ask legend { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; padding: 0; color: var(--dim); }
+#ask input:not([type=radio]), #ask select { width: 100%; height: 50px; border: 1px solid #b4c3dd; border-radius: 10px; padding: 0 14px; font: inherit; color: var(--navy); background: #fff; }
+#ask fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+#ask fieldset label { display: flex; align-items: center; gap: 8px; height: 50px; margin: 0; font-size: 16px; color: var(--navy); cursor: pointer; }
+#ask fieldset input { width: 20px; height: 20px; accent-color: var(--blue); }
+#ask .btn { grid-column: 1 / -1; justify-self: start; }
+.costs { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: auto 0 16px; font-variant-numeric: tabular-nums; }
+.costs dt { color: var(--dim); }
+.costs dd { margin: 0; text-align: right; }
+.costs .sum { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; font-weight: 700; color: var(--navy); }
+.find .btn { align-self: flex-start; margin-bottom: 14px; }
 #say:not(:empty) { font-size: 18px; font-weight: 600; margin-bottom: 18px; }
 #say.bad { color: #a3261c; }
 #map { height: 400px; border-radius: 14px; border: 1px solid var(--line); z-index: 0; }
@@ -56,3 +70,4 @@ footer { padding-block: 34px 44px; color: var(--dim); font-size: 14px; }
   .parts { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) { .seek { grid-template-columns: 1fr; } #map { height: 300px; } }
+@media (max-width: 860px) { #ask { grid-template-columns: 1fr 1fr; padding: 20px; margin-top: -100px; } }

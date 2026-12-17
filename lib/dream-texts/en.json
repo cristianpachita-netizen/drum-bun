@@ -7,11 +7,11 @@
  "upTo": "up to {n} km",
  "go": "Discover",
  "going": "Searching…",
- "soon": "Coming soon",
  "partsH": "Or start from what you already know",
  "ai": [
   "I have four days and 600 euros. Where do we go?",
-  "A trip shaped by your time, your money and your tastes."
+  "A trip shaped by your time, your money and your tastes.",
+  "Suggest destinations"
  ],
  "planner": [
   "I know where I start and where I’m going.",
@@ -45,5 +45,33 @@
  "kindLabel": "Type of place",
  "note": "Distances are in a straight line. Places and photos come from Wikidata, Wikipedia and Wikimedia Commons; the texts are written by AI from the articles. Before you set off, check that the place can be visited.",
  "terms": "Terms and privacy",
- "langs": "Language"
+ "langs": "Language",
+ "limit": "You’ve reached today’s search limit. Try again tomorrow.",
+ "ideas": {
+  "h1": "Tell us your time and budget. We’ll tell you where.",
+  "lead": "We suggest three destinations you can really reach in your days and with your money.",
+  "days": "How many days",
+  "budget": "Budget for everyone, €",
+  "month": "Which month",
+  "by": "How you travel",
+  "car": "By car",
+  "plane": "By plane",
+  "wish": "What you’d like",
+  "wishPh": "e.g. quiet, nature, good food, no crowds",
+  "go": "Suggest destinations",
+  "wait": "We’re looking for destinations, measuring the drive and working out the cost. This can take up to a minute.",
+  "plan": "Make the plan",
+  "noteCar": "The cost includes fuel there and back, without tolls and parking.",
+  "notePlane": "Plane tickets are not included: check their price before you choose.",
+  "note": "The amounts are estimates based on each country’s price level. The destinations are suggested by AI.",
+  "none": "We found nothing that fits the budget and the time. Try a larger budget or more days.",
+  "from": "From",
+  "adults": "Adults",
+  "children": "Children",
+  "lodging": "Lodging",
+  "food": "Food",
+  "fun": "Sights",
+  "fuel": "Fuel",
+  "total": "Estimated total"
+ }
 }

@@ -7,11 +7,11 @@
  "upTo": "legfeljebb {n} km",
  "go": "Felfedezem",
  "going": "Keresés…",
- "soon": "Hamarosan",
  "partsH": "Vagy indulj abból, amit már tudsz",
  "ai": [
   "Négy napom és 600 euróm van. Hová menjünk?",
-  "Utazás az idődhöz, a költségkeretedhez és az ízlésedhez igazítva."
+  "Utazás az idődhöz, a költségkeretedhez és az ízlésedhez igazítva.",
+  "Úti célokat kérek"
  ],
  "planner": [
   "Tudom, honnan indulok és hová tartok.",
@@ -45,5 +45,33 @@
  "kindLabel": "A hely típusa",
  "note": "A távolságok légvonalban értendők. A helyek és a fotók a Wikidatáról, a Wikipédiáról és a Wikimedia Commonsról származnak; a szövegeket mesterséges intelligencia írja a cikkek alapján. Indulás előtt ellenőrizd, hogy a hely látogatható-e.",
  "terms": "Felhasználási feltételek és adatvédelem",
- "langs": "Nyelv"
+ "langs": "Nyelv",
+ "limit": "Elérted a mai keresési korlátot. Próbáld újra holnap.",
+ "ideas": {
+  "h1": "Mondd meg, mennyi időd és pénzed van. Mi megmondjuk, hová.",
+  "lead": "Három olyan úti célt ajánlunk, amely a napjaidba és a pénzedbe tényleg belefér.",
+  "days": "Hány nap",
+  "budget": "Keret mindenkinek, €",
+  "month": "Melyik hónapban",
+  "by": "Mivel utazol",
+  "car": "Autóval",
+  "plane": "Repülővel",
+  "wish": "Mire vágysz",
+  "wishPh": "pl. nyugalom, természet, jó ételek, tömeg nélkül",
+  "go": "Úti célokat kérek",
+  "wait": "Úti célokat keresünk, lemérjük az utat, és kiszámoljuk a költséget. Ez akár egy percig is eltarthat.",
+  "plan": "Terv készítése",
+  "noteCar": "A költségben benne van az oda-vissza üzemanyag, az útdíjak és a parkolás nincs.",
+  "notePlane": "A repülőjegy nincs benne: nézd meg az árát, mielőtt választasz.",
+  "note": "Az összegek becslések az egyes országok árszintje alapján. Az úti célokat mesterséges intelligencia ajánlja.",
+  "none": "Nem találtunk semmit, ami belefér a keretbe és az időbe. Próbáld nagyobb kerettel vagy több nappal.",
+  "from": "Honnan",
+  "adults": "Felnőttek",
+  "children": "Gyermekek",
+  "lodging": "Szállás",
+  "food": "Étel",
+  "fun": "Látnivalók",
+  "fuel": "Üzemanyag",
+  "total": "Becsült összesen"
+ }
 }

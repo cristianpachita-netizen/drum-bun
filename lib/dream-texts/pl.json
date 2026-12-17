@@ -7,11 +7,11 @@
  "upTo": "do {n} km",
  "go": "Odkrywaj",
  "going": "Szukam…",
- "soon": "Wkrótce",
  "partsH": "Albo zacznij od tego, co już wiesz",
  "ai": [
   "Mam cztery dni i 600 euro. Dokąd jedziemy?",
-  "Wyjazd dopasowany do twojego czasu, budżetu i upodobań."
+  "Wyjazd dopasowany do twojego czasu, budżetu i upodobań.",
+  "Zaproponuj miejsca"
  ],
  "planner": [
   "Wiem, skąd wyruszam i dokąd jadę.",
@@ -45,5 +45,33 @@
  "kindLabel": "Rodzaj miejsca",
  "note": "Odległości podano w linii prostej. Miejsca i zdjęcia pochodzą z Wikidanych, Wikipedii i Wikimedia Commons; teksty pisze AI na podstawie artykułów. Przed wyjazdem sprawdź, czy miejsce można zwiedzać.",
  "terms": "Regulamin i prywatność",
- "langs": "Język"
+ "langs": "Język",
+ "limit": "Dzisiejszy limit wyszukiwań został wykorzystany. Spróbuj ponownie jutro.",
+ "ideas": {
+  "h1": "Podaj czas i budżet. Powiemy ci dokąd.",
+  "lead": "Zaproponujemy trzy miejsca, do których naprawdę dotrzesz w swoim czasie i za swoje pieniądze.",
+  "days": "Ile dni",
+  "budget": "Budżet dla wszystkich, €",
+  "month": "W którym miesiącu",
+  "by": "Czym jedziesz",
+  "car": "Samochodem",
+  "plane": "Samolotem",
+  "wish": "Na co masz ochotę",
+  "wishPh": "np. cisza, przyroda, dobre jedzenie, bez tłumów",
+  "go": "Zaproponuj miejsca",
+  "wait": "Szukamy miejsc, mierzymy trasę i liczymy koszty. Może to potrwać do minuty.",
+  "plan": "Ułóż plan",
+  "noteCar": "Koszt obejmuje paliwo w obie strony, bez opłat drogowych i parkingów.",
+  "notePlane": "Bilety lotnicze nie są wliczone: sprawdź ich cenę, zanim wybierzesz.",
+  "note": "Kwoty są szacunkowe, według poziomu cen w danym kraju. Miejsca proponuje AI.",
+  "none": "Nie znaleźliśmy niczego, co mieści się w budżecie i czasie. Spróbuj większego budżetu lub większej liczby dni.",
+  "from": "Z",
+  "adults": "Dorośli",
+  "children": "Dzieci",
+  "lodging": "Zakwaterowanie",
+  "food": "Jedzenie",
+  "fun": "Atrakcje",
+  "fuel": "Paliwo",
+  "total": "Szacowany total"
+ }
 }

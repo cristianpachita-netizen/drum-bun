@@ -7,11 +7,11 @@
  "upTo": "hasta {n} km",
  "go": "Descubrir",
  "going": "Buscando…",
- "soon": "Próximamente",
  "partsH": "O parte de lo que ya sabes",
  "ai": [
   "Tengo cuatro días y 600 euros. ¿Adónde vamos?",
-  "Un viaje pensado según tu tiempo, tu presupuesto y tus gustos."
+  "Un viaje pensado según tu tiempo, tu presupuesto y tus gustos.",
+  "Proponer destinos"
  ],
  "planner": [
   "Sé de dónde salgo y adónde voy.",
@@ -45,5 +45,33 @@
  "kindLabel": "Tipo de lugar",
  "note": "Las distancias son en línea recta. Los lugares y las fotos proceden de Wikidata, Wikipedia y Wikimedia Commons; los textos los escribe una IA a partir de los artículos. Antes de salir, comprueba que el lugar se puede visitar.",
  "terms": "Condiciones y privacidad",
- "langs": "Idioma"
+ "langs": "Idioma",
+ "limit": "Has alcanzado el límite de búsquedas de hoy. Inténtalo de nuevo mañana.",
+ "ideas": {
+  "h1": "Dinos tu tiempo y tu presupuesto. Te decimos adónde.",
+  "lead": "Te proponemos tres destinos a los que de verdad llegas con tus días y tu dinero.",
+  "days": "Cuántos días",
+  "budget": "Presupuesto para todos, €",
+  "month": "En qué mes",
+  "by": "Cómo viajas",
+  "car": "En coche",
+  "plane": "En avión",
+  "wish": "Qué te apetece",
+  "wishPh": "p. ej. tranquilidad, naturaleza, buena comida, sin aglomeraciones",
+  "go": "Proponer destinos",
+  "wait": "Estamos buscando destinos, midiendo el trayecto y calculando el coste. Puede tardar hasta un minuto.",
+  "plan": "Crear el plan",
+  "noteCar": "El coste incluye el combustible de ida y vuelta, sin peajes ni aparcamiento.",
+  "notePlane": "Los billetes de avión no están incluidos: comprueba su precio antes de elegir.",
+  "note": "Las cantidades son estimaciones según el nivel de precios de cada país. Los destinos los propone una IA.",
+  "none": "No hemos encontrado nada que encaje en el presupuesto y en el tiempo. Prueba con más presupuesto o más días.",
+  "from": "Desde",
+  "adults": "Adultos",
+  "children": "Niños",
+  "lodging": "Alojamiento",
+  "food": "Comida",
+  "fun": "Lugares",
+  "fuel": "Combustible",
+  "total": "Total estimado"
+ }
 }

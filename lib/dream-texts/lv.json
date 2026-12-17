@@ -7,11 +7,11 @@
  "upTo": "līdz {n} km",
  "go": "Atklāt",
  "going": "Meklēju…",
- "soon": "Drīzumā",
  "partsH": "Vai sāc ar to, ko jau zini",
  "ai": [
   "Man ir četras dienas un 600 eiro. Kurp dodamies?",
-  "Ceļojums atbilstoši tavam laikam, budžetam un gaumei."
+  "Ceļojums atbilstoši tavam laikam, budžetam un gaumei.",
+  "Ieteikt galamērķus"
  ],
  "planner": [
   "Es zinu, no kurienes izbraucu un kurp dodos.",
@@ -45,5 +45,33 @@
  "kindLabel": "Vietas veids",
  "note": "Attālumi norādīti taisnā līnijā. Vietas un fotoattēli ir no Wikidata, Vikipēdijas un Wikimedia Commons; tekstus raksta mākslīgais intelekts, balstoties uz rakstiem. Pirms dodies ceļā, pārbaudi, vai vietu var apmeklēt.",
  "terms": "Noteikumi un privātums",
- "langs": "Valoda"
+ "langs": "Valoda",
+ "limit": "Šodienas meklējumu limits ir sasniegts. Mēģini vēlreiz rīt.",
+ "ideas": {
+  "h1": "Pasaki mums laiku un budžetu. Mēs pateiksim, kurp.",
+  "lead": "Piedāvāsim trīs galamērķus, kurus ar savām dienām un naudu tiešām vari sasniegt.",
+  "days": "Cik dienu",
+  "budget": "Budžets visiem, €",
+  "month": "Kurā mēnesī",
+  "by": "Ar ko ceļo",
+  "car": "Ar auto",
+  "plane": "Ar lidmašīnu",
+  "wish": "Ko tu vēlies",
+  "wishPh": "piem., miers, daba, garšīgs ēdiens, bez pūļiem",
+  "go": "Ieteikt galamērķus",
+  "wait": "Meklējam galamērķus, mērām ceļu un rēķinām izmaksas. Tas var ilgt līdz minūtei.",
+  "plan": "Izveidot plānu",
+  "noteCar": "Izmaksās iekļauta degviela turp un atpakaļ, bez ceļa nodevām un stāvvietām.",
+  "notePlane": "Lidmašīnas biļetes nav iekļautas: pirms izvēlies, pārbaudi to cenu.",
+  "note": "Summas ir aplēses pēc katras valsts cenu līmeņa. Galamērķus iesaka mākslīgais intelekts.",
+  "none": "Neatradām neko, kas iekļautos budžetā un laikā. Mēģini ar lielāku budžetu vai vairāk dienām.",
+  "from": "No",
+  "adults": "Pieaugušie",
+  "children": "Bērni",
+  "lodging": "Naktsmītne",
+  "food": "Ēdiens",
+  "fun": "Apskates vietas",
+  "fuel": "Degviela",
+  "total": "Aplēstais kopā"
+ }
 }

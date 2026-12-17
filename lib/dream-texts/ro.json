@@ -7,11 +7,11 @@
  "upTo": "până la {n} km",
  "go": "Descoperă",
  "going": "Caut…",
- "soon": "În curând",
  "partsH": "Sau pornește de la ce știi deja",
  "ai": [
   "Am patru zile și 600 de euro. Unde mergem?",
-  "O excursie făcută după timpul, banii și gusturile tale."
+  "O excursie făcută după timpul, banii și gusturile tale.",
+  "Propune destinații"
  ],
  "planner": [
   "Știu de unde plec și unde ajung.",
@@ -45,5 +45,33 @@
  "kindLabel": "Felul locului",
  "note": "Distanțele sunt în linie dreaptă. Locurile și pozele vin din Wikidata, Wikipedia și Wikimedia Commons, iar textele sunt scrise de AI pe baza articolelor. Înainte să pleci, verifică dacă locul se poate vizita.",
  "terms": "Termeni și confidențialitate",
- "langs": "Limba"
+ "langs": "Limba",
+ "limit": "Ai ajuns la limita de căutări de azi. Încearcă din nou mâine.",
+ "ideas": {
+  "h1": "Spune-ne timpul și bugetul. Noi îți spunem unde.",
+  "lead": "Îți propunem trei destinații la care chiar ajungi în zilele tale și cu banii tăi.",
+  "days": "Câte zile",
+  "budget": "Buget pentru toți, €",
+  "month": "În ce lună",
+  "by": "Cu ce mergi",
+  "car": "Cu mașina",
+  "plane": "Cu avionul",
+  "wish": "Ce îți dorești",
+  "wishPh": "de ex. liniște, natură, mâncare bună, fără aglomerație",
+  "go": "Propune destinații",
+  "wait": "Căutăm destinații, măsurăm drumul și calculăm costul. Durează până la un minut.",
+  "plan": "Fă planul",
+  "noteCar": "Costul cuprinde combustibilul dus-întors, fără taxe de drum și parcări.",
+  "notePlane": "Biletele de avion nu sunt incluse: verifică prețul lor înainte să alegi.",
+  "note": "Sumele sunt estimări, calculate după nivelul prețurilor din fiecare țară. Destinațiile sunt propuse de AI.",
+  "none": "Nu am găsit nimic care să încapă în buget și în timp. Încearcă un buget mai mare sau mai multe zile.",
+  "from": "De la",
+  "adults": "Adulți",
+  "children": "Copii",
+  "lodging": "Cazare",
+  "food": "Mâncare",
+  "fun": "Obiective",
+  "fuel": "Combustibil",
+  "total": "Total estimat"
+ }
 }

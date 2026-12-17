@@ -7,11 +7,11 @@
  "upTo": "fino a {n} km",
  "go": "Scopri",
  "going": "Ricerca…",
- "soon": "In arrivo",
  "partsH": "Oppure parti da quello che sai già",
  "ai": [
   "Ho quattro giorni e 600 euro. Dove andiamo?",
-  "Un viaggio pensato per il tuo tempo, il tuo budget e i tuoi gusti."
+  "Un viaggio pensato per il tuo tempo, il tuo budget e i tuoi gusti.",
+  "Proponi destinazioni"
  ],
  "planner": [
   "So da dove parto e dove arrivo.",
@@ -45,5 +45,33 @@
  "kindLabel": "Tipo di luogo",
  "note": "Le distanze sono in linea d’aria. I luoghi e le foto provengono da Wikidata, Wikipedia e Wikimedia Commons; i testi sono scritti da un’IA a partire dagli articoli. Prima di partire, verifica che il luogo sia visitabile.",
  "terms": "Termini e privacy",
- "langs": "Lingua"
+ "langs": "Lingua",
+ "limit": "Hai raggiunto il limite di ricerche di oggi. Riprova domani.",
+ "ideas": {
+  "h1": "Dicci il tempo e il budget. Ti diciamo dove.",
+  "lead": "Ti proponiamo tre destinazioni davvero raggiungibili con i tuoi giorni e i tuoi soldi.",
+  "days": "Quanti giorni",
+  "budget": "Budget per tutti, €",
+  "month": "In quale mese",
+  "by": "Come viaggi",
+  "car": "In auto",
+  "plane": "In aereo",
+  "wish": "Che cosa desideri",
+  "wishPh": "per es. tranquillità, natura, buona cucina, niente folla",
+  "go": "Proponi destinazioni",
+  "wait": "Stiamo cercando destinazioni, misurando il percorso e calcolando il costo. Può richiedere fino a un minuto.",
+  "plan": "Crea il piano",
+  "noteCar": "Il costo comprende il carburante di andata e ritorno, senza pedaggi e parcheggi.",
+  "notePlane": "I biglietti aerei non sono inclusi: controlla il loro prezzo prima di scegliere.",
+  "note": "Gli importi sono stime basate sul livello dei prezzi di ogni paese. Le destinazioni sono proposte da un’IA.",
+  "none": "Non abbiamo trovato nulla che rientri nel budget e nel tempo. Prova con un budget più alto o più giorni.",
+  "from": "Da",
+  "adults": "Adulti",
+  "children": "Bambini",
+  "lodging": "Alloggio",
+  "food": "Cibo",
+  "fun": "Attrazioni",
+  "fuel": "Carburante",
+  "total": "Totale stimato"
+ }
 }

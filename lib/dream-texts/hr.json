@@ -7,11 +7,11 @@
  "upTo": "do {n} km",
  "go": "Otkrij",
  "going": "Tražim…",
- "soon": "Uskoro",
  "partsH": "Ili kreni od onoga što već znaš",
  "ai": [
   "Imam četiri dana i 600 eura. Kamo idemo?",
-  "Putovanje prema tvom vremenu, proračunu i ukusu."
+  "Putovanje prema tvom vremenu, proračunu i ukusu.",
+  "Predloži odredišta"
  ],
  "planner": [
   "Znam odakle krećem i kamo idem.",
@@ -45,5 +45,33 @@
  "kindLabel": "Vrsta mjesta",
  "note": "Udaljenosti su u zračnoj liniji. Mjesta i fotografije potječu iz Wikidate, Wikipedije i Wikimedia Commonsa; tekstove piše AI na temelju članaka. Prije polaska provjeri može li se mjesto posjetiti.",
  "terms": "Uvjeti korištenja i privatnost",
- "langs": "Jezik"
+ "langs": "Jezik",
+ "limit": "Dosegnuto je današnje ograničenje pretraga. Pokušaj ponovno sutra.",
+ "ideas": {
+  "h1": "Reci nam vrijeme i proračun. Mi ćemo ti reći kamo.",
+  "lead": "Predlažemo ti tri odredišta do kojih zaista možeš stići u svojim danima i sa svojim novcem.",
+  "days": "Koliko dana",
+  "budget": "Proračun za sve, €",
+  "month": "U kojem mjesecu",
+  "by": "Čime putuješ",
+  "car": "Automobilom",
+  "plane": "Avionom",
+  "wish": "Što želiš",
+  "wishPh": "npr. mir, priroda, dobra hrana, bez gužve",
+  "go": "Predloži odredišta",
+  "wait": "Tražimo odredišta, mjerimo put i računamo trošak. To može potrajati do jedne minute.",
+  "plan": "Izradi plan",
+  "noteCar": "Trošak uključuje gorivo u oba smjera, bez cestarina i parkiranja.",
+  "notePlane": "Avionske karte nisu uključene: provjeri im cijenu prije nego što odabereš.",
+  "note": "Iznosi su procjene prema razini cijena u pojedinoj zemlji. Odredišta predlaže AI.",
+  "none": "Nismo našli ništa što stane u proračun i vrijeme. Pokušaj s većim proračunom ili više dana.",
+  "from": "Od",
+  "adults": "Odrasli",
+  "children": "Djeca",
+  "lodging": "Smještaj",
+  "food": "Hrana",
+  "fun": "Znamenitosti",
+  "fuel": "Gorivo",
+  "total": "Procijenjeno ukupno"
+ }
 }

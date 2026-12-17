@@ -64,7 +64,7 @@ app.use('/api', (req, res, next) => {
 });
 app.use(loadUser);
 app.use('/api', expeditionApi);
-if (PROBA) app.use('/api', PROBA.discoverApi(geocode));
+if (PROBA) app.use('/api', PROBA.discoverApi(geocode), PROBA.ideasApi(geocode, () => getFuelPrices()));
 app.use('/api/auth', authRouter);
 // Fotografiile trimise de utilizatori sunt oprite implicit (dec. 2026); PHOTOS_ENABLED=1 le pornește la loc.
 // La repornire trebuie readuse și textele despre recompensă (lib/seo-content.js, err_no_credits) și termenii.

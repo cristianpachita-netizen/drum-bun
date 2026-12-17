@@ -7,11 +7,11 @@
  "upTo": "op til {n} km",
  "go": "Udforsk",
  "going": "Søger…",
- "soon": "Kommer snart",
  "partsH": "Eller begynd med det, du allerede ved",
  "ai": [
   "Jeg har fire dage og 600 euro. Hvor skal vi hen?",
-  "En rejse efter din tid, dit budget og din smag."
+  "En rejse efter din tid, dit budget og din smag.",
+  "Foreslå rejsemål"
  ],
  "planner": [
   "Jeg ved, hvor jeg starter, og hvor jeg skal hen.",
@@ -45,5 +45,33 @@
  "kindLabel": "Type sted",
  "note": "Afstandene er i fugleflugt. Steder og fotos kommer fra Wikidata, Wikipedia og Wikimedia Commons; teksterne skrives af AI ud fra artiklerne. Tjek, at stedet kan besøges, før du tager af sted.",
  "terms": "Vilkår og privatliv",
- "langs": "Sprog"
+ "langs": "Sprog",
+ "limit": "Du har nået dagens søgegrænse. Prøv igen i morgen.",
+ "ideas": {
+  "h1": "Fortæl os din tid og dit budget. Vi siger hvorhen.",
+  "lead": "Vi foreslår tre rejsemål, du virkelig kan nå med dine dage og dine penge.",
+  "days": "Hvor mange dage",
+  "budget": "Budget til alle, €",
+  "month": "Hvilken måned",
+  "by": "Hvordan du rejser",
+  "car": "I bil",
+  "plane": "Med fly",
+  "wish": "Hvad du ønsker dig",
+  "wishPh": "f.eks. ro, natur, god mad, ingen trængsel",
+  "go": "Foreslå rejsemål",
+  "wait": "Vi leder efter rejsemål, måler turen og beregner prisen. Det kan tage op til et minut.",
+  "plan": "Lav planen",
+  "noteCar": "Prisen omfatter brændstof frem og tilbage, uden vejafgifter og parkering.",
+  "notePlane": "Flybilletter er ikke inkluderet: tjek prisen, før du vælger.",
+  "note": "Beløbene er skøn ud fra prisniveauet i hvert land. Rejsemålene foreslås af AI.",
+  "none": "Vi fandt ikke noget, der passer til budgettet og tiden. Prøv et større budget eller flere dage.",
+  "from": "Fra",
+  "adults": "Voksne",
+  "children": "Børn",
+  "lodging": "Indkvartering",
+  "food": "Mad",
+  "fun": "Seværdigheder",
+  "fuel": "Brændstof",
+  "total": "Anslået i alt"
+ }
 }

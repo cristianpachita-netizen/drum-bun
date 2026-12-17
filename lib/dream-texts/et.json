@@ -7,11 +7,11 @@
  "upTo": "kuni {n} km",
  "go": "Avasta",
  "going": "Otsin…",
- "soon": "Tulekul",
  "partsH": "Või alusta sellest, mida juba tead",
  "ai": [
   "Mul on neli päeva ja 600 eurot. Kuhu läheme?",
-  "Reis sinu aja, eelarve ja maitse järgi."
+  "Reis sinu aja, eelarve ja maitse järgi.",
+  "Paku sihtkohti"
  ],
  "planner": [
   "Tean, kust alustan ja kuhu lähen.",
@@ -45,5 +45,33 @@
  "kindLabel": "Paiga liik",
  "note": "Kaugused on linnulennult. Paigad ja fotod pärinevad Wikidatast, Vikipeediast ja Wikimedia Commonsist; tekstid kirjutab tehisaru artiklite põhjal. Enne teeleasumist kontrolli, kas paika saab külastada.",
  "terms": "Tingimused ja privaatsus",
- "langs": "Keel"
+ "langs": "Keel",
+ "limit": "Tänane otsingute piirang on täis. Proovi homme uuesti.",
+ "ideas": {
+  "h1": "Ütle meile aeg ja eelarve. Meie ütleme, kuhu.",
+  "lead": "Pakume kolm sihtkohta, kuhu sinu päevade ja rahaga tõesti jõuab.",
+  "days": "Mitu päeva",
+  "budget": "Eelarve kõigile, €",
+  "month": "Mis kuul",
+  "by": "Millega reisid",
+  "car": "Autoga",
+  "plane": "Lennukiga",
+  "wish": "Mida soovid",
+  "wishPh": "nt rahu, loodus, hea toit, ilma rahvahulkadeta",
+  "go": "Paku sihtkohti",
+  "wait": "Otsime sihtkohti, mõõdame teekonda ja arvutame kulusid. See võib võtta kuni minuti.",
+  "plan": "Koosta plaan",
+  "noteCar": "Kulu sisaldab kütust edasi-tagasi, ilma teemaksude ja parkimiseta.",
+  "notePlane": "Lennupiletid ei ole hinna sees: kontrolli enne valimist nende hinda.",
+  "note": "Summad on hinnangud iga riigi hinnataseme põhjal. Sihtkohad pakub välja tehisaru.",
+  "none": "Me ei leidnud midagi, mis mahuks eelarvesse ja aega. Proovi suuremat eelarvet või rohkem päevi.",
+  "from": "Kust",
+  "adults": "Täiskasvanud",
+  "children": "Lapsed",
+  "lodging": "Majutus",
+  "food": "Toit",
+  "fun": "Vaatamisväärsused",
+  "fuel": "Kütus",
+  "total": "Hinnanguline kokku"
+ }
 }

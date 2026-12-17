@@ -7,11 +7,11 @@
  "upTo": "enintään {n} km",
  "go": "Löydä",
  "going": "Haetaan…",
- "soon": "Tulossa pian",
  "partsH": "Tai aloita siitä, minkä jo tiedät",
  "ai": [
   "Minulla on neljä päivää ja 600 euroa. Minne mennään?",
-  "Matka aikasi, budjettisi ja makusi mukaan."
+  "Matka aikasi, budjettisi ja makusi mukaan.",
+  "Ehdota kohteita"
  ],
  "planner": [
   "Tiedän, mistä lähden ja minne menen.",
@@ -45,5 +45,33 @@
  "kindLabel": "Paikan tyyppi",
  "note": "Etäisyydet on mitattu linnuntietä. Paikat ja kuvat ovat peräisin Wikidatasta, Wikipediasta ja Wikimedia Commonsista; tekstit kirjoittaa tekoäly artikkelien pohjalta. Tarkista ennen lähtöä, että paikassa voi vierailla.",
  "terms": "Käyttöehdot ja tietosuoja",
- "langs": "Kieli"
+ "langs": "Kieli",
+ "limit": "Olet saavuttanut päivän hakurajan. Yritä uudelleen huomenna.",
+ "ideas": {
+  "h1": "Kerro aikasi ja budjettisi. Me kerromme minne.",
+  "lead": "Ehdotamme kolmea kohdetta, joihin todella pääset päivilläsi ja rahoillasi.",
+  "days": "Montako päivää",
+  "budget": "Budjetti kaikille, €",
+  "month": "Missä kuussa",
+  "by": "Miten matkustat",
+  "car": "Autolla",
+  "plane": "Lentäen",
+  "wish": "Mitä toivot",
+  "wishPh": "esim. rauhaa, luontoa, hyvää ruokaa, ei tungosta",
+  "go": "Ehdota kohteita",
+  "wait": "Etsimme kohteita, mittaamme matkan ja laskemme kustannukset. Tämä voi kestää enintään minuutin.",
+  "plan": "Tee suunnitelma",
+  "noteCar": "Hinta sisältää polttoaineen edestakaisin, ilman tiemaksuja ja pysäköintiä.",
+  "notePlane": "Lentoliput eivät sisälly hintaan: tarkista niiden hinta ennen valintaa.",
+  "note": "Summat ovat arvioita kunkin maan hintatason perusteella. Kohteet ehdottaa tekoäly.",
+  "none": "Emme löytäneet mitään, mikä mahtuisi budjettiin ja aikaan. Kokeile suurempaa budjettia tai useampia päiviä.",
+  "from": "Mistä",
+  "adults": "Aikuiset",
+  "children": "Lapset",
+  "lodging": "Majoitus",
+  "food": "Ruoka",
+  "fun": "Nähtävyydet",
+  "fuel": "Polttoaine",
+  "total": "Arvioitu yhteensä"
+ }
 }

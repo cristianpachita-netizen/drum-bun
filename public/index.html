@@ -1385,21 +1385,23 @@ function App() {
     const q = new URLSearchParams(window.location.search);
     const cc = (k) => window.DrumBunRoute.COUNTRIES.includes(q.get(k)) ? q.get(k) : '';
     const n = parseInt(q.get('nights'), 10);
-    return q.get('from') && q.get('to')
-      ? { from: q.get('from').slice(0, 80), to: q.get('to').slice(0, 80), fc: cc('fc'), tc: cc('tc'), nights: n >= 1 && n <= 14 ? n : 3 } : null;
+    const cb = q.get('mode') === 'citybreak', num = (k, min, max, def) => { const v = parseInt(q.get(k), 10); return v >= min && v <= max ? v : def; };
+    return q.get('from') && (q.get('to') || cb)
+      ? { mode: cb ? 'citybreak' : 'route', adults: num('adults', 1, 10, 2), children: num('children', 0, 10, 0), budget: ['low', 'medium', 'high'].includes(q.get('budget')) ? q.get('budget') : 'medium',
+           from: q.get('from').slice(0, 80), to: (q.get('to') || '').slice(0, 80), fc: cc('fc'), tc: cc('tc'), nights: n >= 1 && n <= 14 ? n : 3 } : null;
   });
   const [lang, setLang] = useState(validLang);
-  const [mode, setMode] = useState("route");
+  const [mode, setMode] = useState(prefill ? prefill.mode : "route");
   const [from, setFrom] = useState(prefill ? prefill.from : "");
   const [to, setTo] = useState(prefill ? prefill.to : "");
   const [fromCountry, setFromCountry] = useState(prefill ? prefill.fc : "");
   const [toCountry, setToCountry] = useState(prefill ? prefill.tc : "");
   const [hours, setHours] = useState(8);
-  const [budget, setBudget] = useState("medium");
+  const [budget, setBudget] = useState(prefill ? prefill.budget : "medium");
   const [vehicle, setVehicle] = useState("petrol");
   const [vehicleType, setVehicleType] = useState("car"); // car | minibus | caravan
-  const [adults, setAdults] = useState(2);
-  const [children, setChildren] = useState(0);
+  const [adults, setAdults] = useState(prefill ? prefill.adults : 2);
+  const [children, setChildren] = useState(prefill ? prefill.children : 0);
   const [waypoints, setWaypoints] = useState([]); // legacy mode A→B
   // NEW: structured trip — drumul în ORE, șederea în ZILE
   const [tripStructure, setTripStructure] = useState('roundtrip');
@@ -1415,7 +1417,7 @@ function App() {
   const [inboundWaypoints, setInboundWaypoints] = useState([]);
   const [roadTripDays, setRoadTripDays] = useState(7);
   // City break (sosire cu avionul): nopți, ora aterizării, ora zborului de întoarcere, aeroport opțional
-  const [cbNights, setCbNights] = useState(2);
+  const [cbNights, setCbNights] = useState(prefill && prefill.mode === "citybreak" ? Math.min(5, prefill.nights) : 2);
   const [cbArrival, setCbArrival] = useState('10:00');
   const [cbDeparture, setCbDeparture] = useState('18:00');
   const [cbAirport, setCbAirport] = useState('');
