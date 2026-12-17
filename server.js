@@ -542,7 +542,7 @@ function fixBrackets(json) {
     }
     out += c;
   }
-  return out + open.reverse().join('');
+  return open.length ? json : out; // neterminat = răspuns tăiat: nu îl închidem noi, se cere din nou
 }
 
 function parsePlanText(text) {
