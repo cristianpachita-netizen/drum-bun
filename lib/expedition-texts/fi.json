@@ -1,0 +1,109 @@
+{
+ "slug": "tutkimusmatkat",
+ "nav": "Pitkät automatkat",
+ "title": "30–360 päivän automatkat: suunnitelma tilauksesta",
+ "desc": "Tilauksesta tehty suunnitelma 30–360 päivän automatkoille: etapit, viisumit, asiakirjat, vuodenajat, budjetti ja GPS-tiedosto. Pyyntö on maksuton.",
+ "h1": "Pitkät automatkat, 30–360 päivää",
+ "lead": "Skandinavian kiertomatkasta reittiin Kapkaupunki – Nordkapp. Kerro, mistä lähdet, minne haluat ja paljonko sinulla on aikaa, niin me teemme suunnitelman.",
+ "cta": "Lähetä pyyntö",
+ "ideasH": "Muutama idea alkuun",
+ "ideas": [
+  [
+   "Nordkapp ja Skandinavia",
+   "Kotoa Euroopan pohjoisreunalle ja takaisin, matkan varrella Norjan vuonot ja Lappi.",
+   45,
+   "Nordkapp"
+  ],
+  [
+   "Kapkaupunki – Nordkapp",
+   "Afrikan eteläosasta Euroopan pohjoisosaan. Sudanin läpi ei tällä hetkellä pääse yhtenäisellä automatkalla, joten lähtökohtamme on Länsi-Afrikan kautta kulkeva reitti.",
+   180,
+   "Nordkapp",
+   "Kapkaupunki"
+  ],
+  [
+   "Silkkitie",
+   "Euroopasta Keski-Aasiaan. Tarkka reitti riippuu siitä, mitkä rajat ovat auki matkasi aikana.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Aloita tästä",
+ "packH": "Mitä se maksaa",
+ "vat": "Suuntaa-antavat hinnat suunnitelmaa kohti, sisältävät arvonlisäveron. Viisumit, majoitus, kuljetukset ja vakuutukset eivät sisälly hintaan.",
+ "packs": [
+  [
+   "Suuri Eurooppa",
+   "30–60 päivää, vain Euroopassa"
+  ],
+  [
+   "Pitkä matka",
+   "enintään 120 päivää, millä tahansa mantereella"
+  ],
+  [
+   "Hyvin pitkä matka",
+   "121–360 päivää, millä tahansa mantereella"
+  ]
+ ],
+ "getH": "Mitä saat",
+ "get": [
+  "Reitin etappeina, lepopäivineen ja vaihtoehtoineen, jos jokin tie on suljettu",
+  "Sinun ja ajoneuvosi tarvitsemat viisumit ja asiakirjat siinä järjestyksessä, jossa ne kannattaa hoitaa",
+  "Sopivan vuodenajan kullekin alueelle: sade, lumi, helle",
+  "Budjetin maittain: polttoaine, tiemaksut, majoitus, ruoka",
+  "Kartan, PDF:n ja GPS-tiedoston",
+  "Yhden päivityksen ennen lähtöä"
+ ],
+ "howH": "Näin se toimii",
+ "how": [
+  "Lähetät pyynnön. Et maksa mitään.",
+  "Vastaamme sähköpostilla, kerromme, onko reitti toteutettavissa, ja vahvistamme hinnan.",
+  "Kun hyväksyt hinnan, teemme suunnitelman tekoälyn avulla, ja ihminen tarkistaa sen ennen kuin lähetämme sen sinulle."
+ ],
+ "formH": "Pyyntösi",
+ "f": {
+  "from": "Mistä lähdet",
+  "to": "Minne haluat",
+  "days": "Montako päivää sinulla on (30–360)",
+  "when": "Milloin haluat lähteä",
+  "whenPh": "esim. toukokuu 2027",
+  "people": "Henkilömäärä",
+  "vehicle": "Ajoneuvosi",
+  "email": "Sähköpostisi",
+  "note": "Mitä muuta meidän pitäisi tietää",
+  "notePh": "Paikat, jotka haluat nähdä, budjetti, kokemus, maat, joita mieluummin vältät"
+ },
+ "vehicles": {
+  "car": "Tavallinen auto",
+  "suv": "Maastoauto (4x4)",
+  "camper": "Matkailuauto tai retkeilyauto",
+  "moto": "Moottoripyörä",
+  "rent": "Vuokra-auto"
+ },
+ "send": "Lähetä pyyntö",
+ "sending": "Lähetetään…",
+ "privacy": "Käytämme tietojasi vain pyyntöösi vastaamiseen ja poistamme ne viimeistään 12 kuukauden kuluttua tai aiemmin, jos pyydät sitä osoitteessa contact@drum-bun.eu.",
+ "ok": "Olemme saaneet pyyntösi. Vastaamme osoitteeseen {email}.",
+ "err": "Pyyntöä ei voitu lähettää. Yritä uudelleen tai kirjoita osoitteeseen contact@drum-bun.eu.",
+ "errFields": "Tarkista sähköpostiosoite, paikat ja päivien määrä (30–360).",
+ "errLimit": "Olet lähettänyt tänään jo useita pyyntöjä. Kirjoita osoitteeseen contact@drum-bun.eu.",
+ "faqH": "Usein kysyttyä",
+ "faq": [
+  [
+   "Onko tämä järjestetty matka?",
+   "Ei. Saat suunnitelman ja matkustat omatoimisesti. Emme myy majoitusta, kuljetuksia emmekä viisumeita, eikä mukaasi lähde opasta."
+  ],
+  [
+   "Takaatteko, että rajat ovat auki?",
+   "Emme, sitä ei voi taata kukaan. Säännöt ja turvallisuustilanne muuttuvat, joten tarkista oman maasi viralliset matkustustiedotteet ennen lähtöä ja matkan aikana."
+  ],
+  [
+   "Voitteko hylätä pyynnön?",
+   "Kyllä. Jos reitti kulkee liian vaarallisen alueen läpi tai sitä ei ehdi ajaa käytettävissäsi olevassa ajassa, kerromme sen ja ehdotamme muuta vaihtoehtoa, jos sellainen on."
+  ],
+  [
+   "Milloin maksan?",
+   "Vasta kun olemme keskustelleet reitistä ja olet hyväksynyt hinnan. Pyyntö on maksuton eikä sido sinua mihinkään."
+  ]
+ ]
+}

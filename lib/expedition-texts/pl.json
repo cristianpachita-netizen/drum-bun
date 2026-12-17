@@ -1,0 +1,109 @@
+{
+ "slug": "ekspedycje",
+ "nav": "Ekspedycje",
+ "title": "Ekspedycje samochodem na 30–360 dni: plan na zamówienie",
+ "desc": "Plan na zamówienie dla długich podróży samochodem od 30 do 360 dni: etapy, wizy, dokumenty, pory roku, budżet i plik GPS. Zapytanie jest bezpłatne.",
+ "h1": "Ekspedycje od 30 do 360 dni",
+ "lead": "Od objazdu Skandynawii po trasę Kapsztad – Nordkapp. Napisz, skąd ruszasz, dokąd chcesz dotrzeć i ile masz czasu, a my przygotujemy plan.",
+ "cta": "Wyślij zapytanie",
+ "ideasH": "Kilka pomysłów na początek",
+ "ideas": [
+  [
+   "Nordkapp i Skandynawia",
+   "Z domu na północny kraniec Europy i z powrotem, po drodze norweskie fiordy i Laponia.",
+   45,
+   "Nordkapp"
+  ],
+  [
+   "Kapsztad – Nordkapp",
+   "Z południa Afryki na północ Europy. Obecnie nie da się przejechać przez Sudan w ramach jednej ciągłej podróży, dlatego zaczynamy od trasy przez Afrykę Zachodnią.",
+   180,
+   "Nordkapp",
+   "Kapsztad"
+  ],
+  [
+   "Jedwabny Szlak",
+   "Z Europy do Azji Środkowej. Dokładna trasa zależy od tego, które granice będą otwarte w czasie podróży.",
+   120,
+   "Samarkanda"
+  ]
+ ],
+ "pick": "Zacznij od tego pomysłu",
+ "packH": "Ile to kosztuje",
+ "vat": "Ceny orientacyjne za plan, z VAT. Nie obejmują wiz, noclegów, transportu ani ubezpieczeń.",
+ "packs": [
+  [
+   "Wielka Europa",
+   "30–60 dni, tylko w Europie"
+  ],
+  [
+   "Ekspedycja",
+   "do 120 dni, na dowolnym kontynencie"
+  ],
+  [
+   "Długa ekspedycja",
+   "121–360 dni, na dowolnym kontynencie"
+  ]
+ ],
+ "getH": "Co dostajesz",
+ "get": [
+  "Trasę podzieloną na etapy, z dniami odpoczynku i objazdami na wypadek zamkniętej drogi",
+  "Wizy i dokumenty potrzebne tobie i pojazdowi, w kolejności załatwiania",
+  "Właściwą porę roku dla każdego regionu: deszcz, śnieg, upał",
+  "Budżet według krajów: paliwo, opłaty drogowe, noclegi, jedzenie",
+  "Mapę, PDF i plik GPS",
+  "Jedną aktualizację przed wyjazdem"
+ ],
+ "howH": "Jak to działa",
+ "how": [
+  "Wysyłasz zapytanie. Nic nie płacisz.",
+  "Odpowiadamy mailem, piszemy, czy trasa jest wykonalna, i potwierdzamy cenę.",
+  "Gdy się zgodzisz, przygotowujemy plan z pomocą AI, a człowiek sprawdza go, zanim do ciebie trafi."
+ ],
+ "formH": "Twoje zapytanie",
+ "f": {
+  "from": "Skąd ruszasz",
+  "to": "Dokąd chcesz dotrzeć",
+  "days": "Ile masz dni (30–360)",
+  "when": "Kiedy chcesz wyjechać",
+  "whenPh": "np. maj 2027",
+  "people": "Liczba osób",
+  "vehicle": "Twój pojazd",
+  "email": "Twój e-mail",
+  "note": "Co jeszcze powinniśmy wiedzieć",
+  "notePh": "Miejsca, które chcesz zobaczyć, budżet, doświadczenie, kraje, które wolisz ominąć"
+ },
+ "vehicles": {
+  "car": "Zwykły samochód",
+  "suv": "Samochód terenowy (4x4)",
+  "camper": "Kamper",
+  "moto": "Motocykl",
+  "rent": "Samochód z wypożyczalni"
+ },
+ "send": "Wyślij zapytanie",
+ "sending": "Wysyłanie…",
+ "privacy": "Używamy twoich danych tylko po to, by odpowiedzieć na zapytanie, i usuwamy je najpóźniej po 12 miesiącach albo wcześniej, jeśli poprosisz o to pod adresem contact@drum-bun.eu.",
+ "ok": "Mamy twoje zapytanie. Odpowiemy na adres {email}.",
+ "err": "Nie udało się wysłać zapytania. Spróbuj ponownie albo napisz na contact@drum-bun.eu.",
+ "errFields": "Sprawdź adres e-mail, miejsca i liczbę dni (od 30 do 360).",
+ "errLimit": "Wysłano już dziś kilka zapytań. Napisz na contact@drum-bun.eu.",
+ "faqH": "Częste pytania",
+ "faq": [
+  [
+   "Czy to zorganizowana wycieczka?",
+   "Nie. Dostajesz plan i podróżujesz na własną rękę. Nie sprzedajemy noclegów, transportu ani wiz i nie jedzie z tobą przewodnik."
+  ],
+  [
+   "Czy gwarantujecie, że granice będą otwarte?",
+   "Nie, tego nikt nie może zagwarantować. Przepisy i sytuacja bezpieczeństwa się zmieniają, dlatego przed wyjazdem i w drodze sprawdzaj oficjalne ostrzeżenia dla podróżnych swojego kraju."
+  ],
+  [
+   "Czy możecie odrzucić zapytanie?",
+   "Tak. Jeśli trasa prowadzi przez zbyt niebezpieczny obszar albo nie da się jej przejechać w twoim czasie, powiemy o tym i zaproponujemy inne rozwiązanie, jeśli istnieje."
+  ],
+  [
+   "Kiedy płacę?",
+   "Dopiero gdy omówimy trasę i zaakceptujesz cenę. Zapytanie jest bezpłatne i do niczego nie zobowiązuje."
+  ]
+ ]
+}

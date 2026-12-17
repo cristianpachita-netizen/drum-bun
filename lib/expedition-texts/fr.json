@@ -1,0 +1,109 @@
+{
+ "slug": "expeditions",
+ "nav": "Expéditions",
+ "title": "Expéditions en voiture de 30 à 360 jours : plan sur mesure",
+ "desc": "Un plan sur mesure pour les grands voyages par la route, de 30 à 360 jours : étapes, visas, documents, saisons, budget et fichier GPS. Demande gratuite.",
+ "h1": "Expéditions de 30 à 360 jours",
+ "lead": "Du tour de la Scandinavie au trajet Le Cap – cap Nord. Dites-nous d’où vous partez, où vous voulez aller et de combien de temps vous disposez : nous préparons le plan.",
+ "cta": "Envoyer une demande",
+ "ideasH": "Quelques idées de départ",
+ "ideas": [
+  [
+   "Le cap Nord et la Scandinavie",
+   "De chez vous jusqu’à l’extrême nord de l’Europe, aller et retour, en passant par les fjords norvégiens et la Laponie.",
+   45,
+   "Cap Nord"
+  ],
+  [
+   "Le Cap – cap Nord",
+   "Du sud de l’Afrique au nord de l’Europe. La traversée du Soudan n’est pas possible actuellement sur un trajet continu : nous partons donc de la route de l’Afrique de l’Ouest.",
+   180,
+   "Cap Nord",
+   "Le Cap"
+  ],
+  [
+   "La route de la Soie",
+   "De l’Europe à l’Asie centrale. L’itinéraire exact dépend des frontières ouvertes au moment de votre voyage.",
+   120,
+   "Samarcande"
+  ]
+ ],
+ "pick": "Partir de cette idée",
+ "packH": "Combien ça coûte",
+ "vat": "Prix indicatifs par plan, TVA comprise. Les visas, l’hébergement, le transport et les assurances ne sont pas inclus.",
+ "packs": [
+  [
+   "Grande Europe",
+   "30 à 60 jours, en Europe uniquement"
+  ],
+  [
+   "Expédition",
+   "jusqu’à 120 jours, sur tous les continents"
+  ],
+  [
+   "Longue expédition",
+   "121 à 360 jours, sur tous les continents"
+  ]
+ ],
+ "getH": "Ce que vous recevez",
+ "get": [
+  "L’itinéraire par étapes, avec des jours de repos et des solutions de rechange",
+  "Les visas et les documents nécessaires pour vous et votre véhicule, dans l’ordre des démarches",
+  "La bonne saison pour chaque région : pluies, neige, chaleur",
+  "Le budget par pays : carburant, péages, hébergement, repas",
+  "Une carte, un PDF et un fichier GPS",
+  "Une mise à jour avant le départ"
+ ],
+ "howH": "Comment ça marche",
+ "how": [
+  "Vous envoyez votre demande. Vous ne payez rien.",
+  "Nous vous répondons par e-mail, nous vous disons si l’itinéraire est réalisable et nous confirmons le prix.",
+  "Une fois votre accord donné, nous préparons le plan avec l’aide de l’IA, et une personne le vérifie avant l’envoi."
+ ],
+ "formH": "Votre demande",
+ "f": {
+  "from": "D’où partez-vous",
+  "to": "Où voulez-vous aller",
+  "days": "Nombre de jours (30 à 360)",
+  "when": "Quand voulez-vous partir",
+  "whenPh": "par ex. mai 2027",
+  "people": "Nombre de personnes",
+  "vehicle": "Votre véhicule",
+  "email": "Votre e-mail",
+  "note": "Autres informations utiles",
+  "notePh": "Lieux à voir, budget, expérience, pays que vous préférez éviter"
+ },
+ "vehicles": {
+  "car": "Voiture classique",
+  "suv": "4x4",
+  "camper": "Camping-car ou van aménagé",
+  "moto": "Moto",
+  "rent": "Voiture de location"
+ },
+ "send": "Envoyer la demande",
+ "sending": "Envoi en cours…",
+ "privacy": "Nous utilisons vos données uniquement pour répondre à votre demande et les supprimons au plus tard après 12 mois, ou plus tôt sur simple demande à contact@drum-bun.eu.",
+ "ok": "Nous avons bien reçu votre demande. Nous vous répondrons à l’adresse {email}.",
+ "err": "La demande n’a pas pu être envoyée. Réessayez ou écrivez-nous à contact@drum-bun.eu.",
+ "errFields": "Vérifiez l’adresse e-mail, les lieux et le nombre de jours (de 30 à 360).",
+ "errLimit": "Vous avez déjà envoyé plusieurs demandes aujourd’hui. Écrivez-nous à contact@drum-bun.eu.",
+ "faqH": "Questions fréquentes",
+ "faq": [
+  [
+   "Est-ce un voyage organisé ?",
+   "Non. Vous recevez un plan et vous voyagez par vos propres moyens. Nous ne vendons ni hébergement, ni transport, ni visa, et aucun guide ne vous accompagne."
+  ],
+  [
+   "Garantissez-vous que les frontières seront ouvertes ?",
+   "Non, personne ne peut le garantir. Les règles et la situation sécuritaire évoluent : consultez les conseils aux voyageurs officiels de votre pays avant le départ et en cours de route."
+  ],
+  [
+   "Pouvez-vous refuser une demande ?",
+   "Oui. Si l’itinéraire traverse une zone trop dangereuse ou n’est pas réalisable dans le temps dont vous disposez, nous vous le disons et nous vous proposons une autre solution, s’il en existe une."
+  ],
+  [
+   "Quand faut-il payer ?",
+   "Seulement après avoir discuté de l’itinéraire et accepté le prix. La demande est gratuite et ne vous engage à rien."
+  ]
+ ]
+}

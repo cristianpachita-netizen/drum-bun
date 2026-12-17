@@ -1,0 +1,109 @@
+{
+ "slug": "expeditioner",
+ "nav": "Expeditioner",
+ "title": "Expeditioner med bil på 30–360 dagar: skräddarsydd plan",
+ "desc": "En skräddarsydd plan för långa bilresor på 30 till 360 dagar: etapper, visum, dokument, årstider, budget och GPS-fil. Det är gratis att skicka en förfrågan.",
+ "h1": "Expeditioner på 30 till 360 dagar",
+ "lead": "Från en rundresa i Skandinavien till Kapstaden – Nordkap. Berätta var du startar, vart du vill och hur mycket tid du har, så gör vi planen.",
+ "cta": "Skicka en förfrågan",
+ "ideasH": "Några idéer att utgå från",
+ "ideas": [
+  [
+   "Nordkap och Skandinavien",
+   "Hemifrån till Europas norra kant och tillbaka, med norska fjordar och Lappland på vägen.",
+   45,
+   "Nordkap"
+  ],
+  [
+   "Kapstaden – Nordkap",
+   "Från södra Afrika till norra Europa. Just nu går det inte att ta sig genom Sudan på en sammanhängande bilresa, så vi utgår från den västra vägen genom Afrika.",
+   180,
+   "Nordkap",
+   "Kapstaden"
+  ],
+  [
+   "Sidenvägen",
+   "Från Europa till Centralasien. Den exakta vägen beror på vilka gränser som är öppna när du reser.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Utgå från den här idén",
+ "packH": "Vad det kostar",
+ "vat": "Riktpriser per plan, inklusive moms. Visum, boende, transport och försäkringar ingår inte.",
+ "packs": [
+  [
+   "Stora Europa",
+   "30–60 dagar, endast i Europa"
+  ],
+  [
+   "Expedition",
+   "upp till 120 dagar, på vilken kontinent som helst"
+  ],
+  [
+   "Lång expedition",
+   "121–360 dagar, på vilken kontinent som helst"
+  ]
+ ],
+ "getH": "Vad du får",
+ "get": [
+  "Rutten i etapper, med vilodagar och alternativ om en väg är stängd",
+  "De visum och dokument som du och ditt fordon behöver, i den ordning de bör ordnas",
+  "Rätt årstid för varje område: regn, snö, hetta",
+  "En budget per land: bränsle, vägtullar, boende, mat",
+  "En karta, en PDF och en GPS-fil",
+  "En uppdatering innan du åker"
+ ],
+ "howH": "Så fungerar det",
+ "how": [
+  "Du skickar förfrågan. Du betalar ingenting.",
+  "Vi svarar med e-post, berättar om rutten är genomförbar och bekräftar priset.",
+  "När du har sagt ja gör vi planen med hjälp av AI, och en människa granskar den innan du får den."
+ ],
+ "formH": "Din förfrågan",
+ "f": {
+  "from": "Var du startar",
+  "to": "Vart du vill",
+  "days": "Hur många dagar du har (30–360)",
+  "when": "När du vill åka",
+  "whenPh": "t.ex. maj 2027",
+  "people": "Antal personer",
+  "vehicle": "Ditt fordon",
+  "email": "Din e-post",
+  "note": "Något mer vi bör veta",
+  "notePh": "Platser du vill se, budget, erfarenhet, länder du helst undviker"
+ },
+ "vehicles": {
+  "car": "Vanlig bil",
+  "suv": "Fyrhjulsdriven bil (4x4)",
+  "camper": "Husbil eller campervan",
+  "moto": "Motorcykel",
+  "rent": "Hyrbil"
+ },
+ "send": "Skicka förfrågan",
+ "sending": "Skickar…",
+ "privacy": "Vi använder dina uppgifter bara för att besvara förfrågan och raderar dem senast efter 12 månader, eller tidigare om du ber oss via contact@drum-bun.eu.",
+ "ok": "Vi har fått din förfrågan. Vi svarar till {email}.",
+ "err": "Förfrågan kunde inte skickas. Försök igen eller skriv till contact@drum-bun.eu.",
+ "errFields": "Kontrollera e-postadressen, platserna och antalet dagar (30 till 360).",
+ "errLimit": "Du har redan skickat flera förfrågningar i dag. Skriv till contact@drum-bun.eu.",
+ "faqH": "Vanliga frågor",
+ "faq": [
+  [
+   "Är det här en arrangerad resa?",
+   "Nej. Du får en plan och reser på egen hand. Vi säljer inte boende, transport eller visum, och ingen guide reser med dig."
+  ],
+  [
+   "Garanterar ni att gränserna är öppna?",
+   "Nej, det kan ingen göra. Regler och säkerhetsläget ändras, så läs ditt lands officiella reseråd innan du åker och under resan."
+  ],
+  [
+   "Kan ni tacka nej till en förfrågan?",
+   "Ja. Om rutten går genom ett alltför farligt område eller inte hinns med på den tid du har, säger vi det och föreslår ett alternativ om det finns något."
+  ],
+  [
+   "När betalar jag?",
+   "Först när vi har gått igenom rutten och du har godkänt priset. Förfrågan är gratis och förbinder dig inte till något."
+  ]
+ ]
+}

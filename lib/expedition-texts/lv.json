@@ -1,0 +1,109 @@
+{
+ "slug": "ekspedicijas",
+ "nav": "Ekspedīcijas",
+ "title": "Ekspedīcijas ar auto no 30 līdz 360 dienām: individuāls plāns",
+ "desc": "Plāns pēc pasūtījuma gariem ceļojumiem ar auto no 30 līdz 360 dienām: posmi, vīzas, dokumenti, gadalaiki, budžets un GPS fails. Pieprasījums ir bez maksas.",
+ "h1": "Ekspedīcijas no 30 līdz 360 dienām",
+ "lead": "No Skandināvijas loka līdz maršrutam Keiptauna – Nordkaps. Pastāsti, no kurienes sāc, kur vēlies nokļūt un cik daudz laika tev ir, un mēs sagatavosim plānu.",
+ "cta": "Nosūtīt pieprasījumu",
+ "ideasH": "Dažas idejas sākumam",
+ "ideas": [
+  [
+   "Nordkaps un Skandināvija",
+   "No mājām līdz Eiropas ziemeļu malai un atpakaļ, pa ceļam Norvēģijas fjordi un Lapzeme.",
+   45,
+   "Nordkaps"
+  ],
+  [
+   "Keiptauna – Nordkaps",
+   "No Āfrikas dienvidiem līdz Eiropas ziemeļiem. Pašlaik Sudānu nevar šķērsot vienā nepārtrauktā braucienā, tāpēc sākam ar maršrutu caur Rietumāfriku.",
+   180,
+   "Nordkaps",
+   "Keiptauna"
+  ],
+  [
+   "Zīda ceļš",
+   "No Eiropas līdz Centrālāzijai. Precīzs maršruts ir atkarīgs no tā, kuras robežas ceļojuma laikā ir atvērtas.",
+   120,
+   "Samarkanda"
+  ]
+ ],
+ "pick": "Sākt ar šo ideju",
+ "packH": "Cik tas maksā",
+ "vat": "Orientējošas cenas par plānu, ieskaitot PVN. Vīzas, naktsmītnes, transports un apdrošināšana nav iekļauta.",
+ "packs": [
+  [
+   "Lielā Eiropa",
+   "30–60 dienas, tikai Eiropā"
+  ],
+  [
+   "Ekspedīcija",
+   "līdz 120 dienām, jebkurā kontinentā"
+  ],
+  [
+   "Gara ekspedīcija",
+   "121–360 dienas, jebkurā kontinentā"
+  ]
+ ],
+ "getH": "Ko tu saņem",
+ "get": [
+  "Maršrutu pa posmiem, ar atpūtas dienām un citiem variantiem, ja kāds ceļš ir slēgts",
+  "Tev un transportlīdzeklim vajadzīgās vīzas un dokumentus tādā secībā, kādā tie jākārto",
+  "Piemērotu gadalaiku katram reģionam: lietus, sniegs, karstums",
+  "Budžetu pa valstīm: degviela, ceļa nodevas, naktsmītnes, ēdiens",
+  "Karti, PDF un GPS failu",
+  "Vienu atjauninājumu pirms izbraukšanas"
+ ],
+ "howH": "Kā tas notiek",
+ "how": [
+  "Tu nosūti pieprasījumu. Tu neko nemaksā.",
+  "Mēs atbildam e-pastā, pasakām, vai maršruts ir izpildāms, un apstiprinām cenu.",
+  "Kad piekrīti, mēs sagatavojam plānu ar mākslīgā intelekta palīdzību, un pirms nosūtīšanas to pārbauda cilvēks."
+ ],
+ "formH": "Tavs pieprasījums",
+ "f": {
+  "from": "No kurienes sāc",
+  "to": "Kur vēlies nokļūt",
+  "days": "Cik dienu tev ir (30–360)",
+  "when": "Kad vēlies doties ceļā",
+  "whenPh": "piem., 2027. gada maijs",
+  "people": "Cilvēku skaits",
+  "vehicle": "Tavs transportlīdzeklis",
+  "email": "Tavs e-pasts",
+  "note": "Kas mums vēl būtu jāzina",
+  "notePh": "Vietas, ko vēlies redzēt, budžets, pieredze, valstis, no kurām labāk izvairīties"
+ },
+ "vehicles": {
+  "car": "Parasts auto",
+  "suv": "Apvidus auto (4x4)",
+  "camper": "Kemperis",
+  "moto": "Motocikls",
+  "rent": "Īrēts auto"
+ },
+ "send": "Nosūtīt pieprasījumu",
+ "sending": "Sūta…",
+ "privacy": "Tavus datus izmantojam tikai, lai atbildētu uz pieprasījumu, un dzēšam tos vēlākais pēc 12 mēnešiem vai ātrāk, ja to palūgsi, rakstot uz contact@drum-bun.eu.",
+ "ok": "Esam saņēmuši tavu pieprasījumu. Atbildēsim uz {email}.",
+ "err": "Pieprasījumu neizdevās nosūtīt. Mēģini vēlreiz vai raksti uz contact@drum-bun.eu.",
+ "errFields": "Pārbaudi e-pasta adresi, vietas un dienu skaitu (no 30 līdz 360).",
+ "errLimit": "Šodien jau esi nosūtījis vairākus pieprasījumus. Raksti uz contact@drum-bun.eu.",
+ "faqH": "Biežāk uzdotie jautājumi",
+ "faq": [
+  [
+   "Vai tas ir organizēts ceļojums?",
+   "Nē. Tu saņem plānu un ceļo patstāvīgi. Mēs nepārdodam naktsmītnes, transportu vai vīzas, un gids ar tevi kopā nebrauc."
+  ],
+  [
+   "Vai jūs garantējat, ka robežas būs atvērtas?",
+   "Nē, to nevar garantēt neviens. Noteikumi un drošības situācija mainās, tāpēc pirms izbraukšanas un ceļā pārbaudi savas valsts oficiālos ieteikumus ceļotājiem."
+  ],
+  [
+   "Vai jūs varat atteikt pieprasījumu?",
+   "Jā. Ja maršruts ved caur pārāk bīstamu teritoriju vai nav paveicams tavā laikā, mēs to pateiksim un ieteiksim citu risinājumu, ja tāds ir."
+  ],
+  [
+   "Kad man jāmaksā?",
+   "Tikai pēc tam, kad esam pārrunājuši maršrutu un tu esi piekritis cenai. Pieprasījums ir bez maksas un tevi ne pie kā nesaista."
+  ]
+ ]
+}

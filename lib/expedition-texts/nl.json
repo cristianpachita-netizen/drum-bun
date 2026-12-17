@@ -1,0 +1,109 @@
+{
+ "slug": "expedities",
+ "nav": "Expedities",
+ "title": "Expedities met de auto van 30–360 dagen: plan op maat",
+ "desc": "Een plan op maat voor lange reizen over de weg van 30 tot 360 dagen: etappes, visa, papieren, seizoenen, budget en gps-bestand. Aanvragen is gratis.",
+ "h1": "Expedities van 30 tot 360 dagen",
+ "lead": "Van een rondreis door Scandinavië tot Kaapstad – Noordkaap. Vertel ons waar je vertrekt, waar je heen wilt en hoeveel tijd je hebt, dan maken wij het plan.",
+ "cta": "Aanvraag versturen",
+ "ideasH": "Een paar ideeën om mee te beginnen",
+ "ideas": [
+  [
+   "Noordkaap en Scandinavië",
+   "Van huis naar het noordelijkste puntje van Europa en terug, met de Noorse fjorden en Lapland onderweg.",
+   45,
+   "Noordkaap"
+  ],
+  [
+   "Kaapstad – Noordkaap",
+   "Van het zuiden van Afrika naar het noorden van Europa. Je kunt nu niet in één doorlopende rit door Sudan, daarom gaan we uit van de westelijke route door Afrika.",
+   180,
+   "Noordkaap",
+   "Kaapstad"
+  ],
+  [
+   "De Zijderoute",
+   "Van Europa naar Centraal-Azië. De precieze route hangt af van welke grenzen open zijn wanneer je reist.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Hiermee beginnen",
+ "packH": "Wat het kost",
+ "vat": "Richtprijzen per plan, inclusief btw. Visa, overnachtingen, vervoer en verzekeringen zijn niet inbegrepen.",
+ "packs": [
+  [
+   "Groot Europa",
+   "30–60 dagen, alleen binnen Europa"
+  ],
+  [
+   "Expeditie",
+   "tot 120 dagen, op elk continent"
+  ],
+  [
+   "Lange expeditie",
+   "121–360 dagen, op elk continent"
+  ]
+ ],
+ "getH": "Wat je krijgt",
+ "get": [
+  "De route in etappes, met rustdagen en alternatieven als een weg dicht is",
+  "De visa en papieren die jij en je voertuig nodig hebben, in de volgorde waarin je ze moet regelen",
+  "Het juiste seizoen voor elke regio: regen, sneeuw, hitte",
+  "Een budget per land: brandstof, tol, overnachtingen, eten",
+  "Een kaart, een pdf en een gps-bestand",
+  "Eén update voor je vertrekt"
+ ],
+ "howH": "Hoe het werkt",
+ "how": [
+  "Je stuurt de aanvraag. Je betaalt niets.",
+  "We antwoorden per e-mail, laten je weten of de route haalbaar is en bevestigen de prijs.",
+  "Ga je akkoord, dan maken we het plan met hulp van AI en controleert een mens het voordat je het krijgt."
+ ],
+ "formH": "Jouw aanvraag",
+ "f": {
+  "from": "Waar je vertrekt",
+  "to": "Waar je heen wilt",
+  "days": "Hoeveel dagen je hebt (30–360)",
+  "when": "Wanneer je wilt vertrekken",
+  "whenPh": "bijv. mei 2027",
+  "people": "Aantal personen",
+  "vehicle": "Je voertuig",
+  "email": "Je e-mailadres",
+  "note": "Wat we nog moeten weten",
+  "notePh": "Plekken die je wilt zien, budget, ervaring, landen die je liever mijdt"
+ },
+ "vehicles": {
+  "car": "Gewone auto",
+  "suv": "Terreinwagen (4x4)",
+  "camper": "Camper of buscamper",
+  "moto": "Motor",
+  "rent": "Huurauto"
+ },
+ "send": "Aanvraag versturen",
+ "sending": "Versturen…",
+ "privacy": "We gebruiken je gegevens alleen om je aanvraag te beantwoorden en verwijderen ze uiterlijk na 12 maanden, of eerder als je ons dat vraagt via contact@drum-bun.eu.",
+ "ok": "We hebben je aanvraag ontvangen. We antwoorden naar {email}.",
+ "err": "De aanvraag kon niet worden verstuurd. Probeer het opnieuw of schrijf naar contact@drum-bun.eu.",
+ "errFields": "Controleer het e-mailadres, de plaatsen en het aantal dagen (30 tot 360).",
+ "errLimit": "Je hebt vandaag al meerdere aanvragen gestuurd. Schrijf naar contact@drum-bun.eu.",
+ "faqH": "Veelgestelde vragen",
+ "faq": [
+  [
+   "Is dit een georganiseerde reis?",
+   "Nee. Je krijgt een plan en reist zelfstandig. We verkopen geen overnachtingen, vervoer of visa en er reist geen gids met je mee."
+  ],
+  [
+   "Garanderen jullie dat de grenzen open zijn?",
+   "Nee, dat kan niemand. Regels en de veiligheidssituatie veranderen. Bekijk daarom het officiële reisadvies van je eigen overheid voor je vertrekt en onderweg."
+  ],
+  [
+   "Kunnen jullie een aanvraag weigeren?",
+   "Ja. Als de route door een te gevaarlijk gebied loopt of niet lukt in de tijd die je hebt, zeggen we dat en stellen we een alternatief voor als dat er is."
+  ],
+  [
+   "Wanneer betaal ik?",
+   "Pas nadat we de route hebben besproken en je de prijs hebt geaccepteerd. De aanvraag is gratis en verplicht je tot niets."
+  ]
+ ]
+}

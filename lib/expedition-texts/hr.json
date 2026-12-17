@@ -1,0 +1,109 @@
+{
+ "slug": "ekspedicije",
+ "nav": "Ekspedicije",
+ "title": "Ekspedicije automobilom od 30 do 360 dana: plan po mjeri",
+ "desc": "Plan po mjeri za duga putovanja automobilom od 30 do 360 dana: etape, vize, dokumenti, godišnja doba, proračun i GPS datoteka. Upit je besplatan.",
+ "h1": "Ekspedicije od 30 do 360 dana",
+ "lead": "Od kružnog puta po Skandinaviji do rute Cape Town – Nordkapp. Napiši nam odakle krećeš, kamo želiš stići i koliko vremena imaš, a mi ćemo pripremiti plan.",
+ "cta": "Pošalji upit",
+ "ideasH": "Nekoliko ideja za početak",
+ "ideas": [
+  [
+   "Nordkapp i Skandinavija",
+   "Od kuće do sjevernog ruba Europe i natrag, uz norveške fjordove i Laponiju usput.",
+   45,
+   "Nordkapp"
+  ],
+  [
+   "Cape Town – Nordkapp",
+   "S juga Afrike na sjever Europe. Kroz Sudan se trenutačno ne može proći u jednoj neprekinutoj vožnji, pa krećemo od rute kroz zapadnu Afriku.",
+   180,
+   "Nordkapp",
+   "Cape Town"
+  ],
+  [
+   "Put svile",
+   "Iz Europe u srednju Aziju. Točna ruta ovisi o tome koje su granice otvorene u vrijeme putovanja.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Kreni od ove ideje",
+ "packH": "Koliko košta",
+ "vat": "Okvirne cijene po planu, s PDV-om. Ne uključuju vize, smještaj, prijevoz ni osiguranje.",
+ "packs": [
+  [
+   "Velika Europa",
+   "30–60 dana, samo u Europi"
+  ],
+  [
+   "Ekspedicija",
+   "do 120 dana, na bilo kojem kontinentu"
+  ],
+  [
+   "Duga ekspedicija",
+   "121–360 dana, na bilo kojem kontinentu"
+  ]
+ ],
+ "getH": "Što dobivaš",
+ "get": [
+  "Rutu po etapama, s danima odmora i zamjenskim putovima ako je cesta zatvorena",
+  "Vize i dokumente potrebne tebi i vozilu, redom kojim ih treba rješavati",
+  "Pravo godišnje doba za svako područje: kiša, snijeg, vrućina",
+  "Proračun po zemljama: gorivo, cestarine, smještaj, hrana",
+  "Kartu, PDF i GPS datoteku",
+  "Jedno ažuriranje prije polaska"
+ ],
+ "howH": "Kako to funkcionira",
+ "how": [
+  "Pošalješ upit. Ne plaćaš ništa.",
+  "Odgovaramo e-poštom, kažemo ti je li ruta izvediva i potvrđujemo cijenu.",
+  "Kad se složiš, pripremamo plan uz pomoć umjetne inteligencije, a čovjek ga provjerava prije nego što ti ga pošaljemo."
+ ],
+ "formH": "Tvoj upit",
+ "f": {
+  "from": "Odakle krećeš",
+  "to": "Kamo želiš stići",
+  "days": "Koliko dana imaš (30–360)",
+  "when": "Kada želiš krenuti",
+  "whenPh": "npr. svibanj 2027.",
+  "people": "Broj osoba",
+  "vehicle": "Tvoje vozilo",
+  "email": "Tvoja e-pošta",
+  "note": "Što bismo još trebali znati",
+  "notePh": "Mjesta koja želiš vidjeti, proračun, iskustvo, zemlje koje radije izbjegavaš"
+ },
+ "vehicles": {
+  "car": "Običan automobil",
+  "suv": "Terenac (4x4)",
+  "camper": "Kamper",
+  "moto": "Motocikl",
+  "rent": "Unajmljeni automobil"
+ },
+ "send": "Pošalji upit",
+ "sending": "Šaljemo…",
+ "privacy": "Tvoje podatke koristimo samo da bismo odgovorili na upit i brišemo ih najkasnije nakon 12 mjeseci, ili ranije ako to zatražiš na contact@drum-bun.eu.",
+ "ok": "Primili smo tvoj upit. Odgovorit ćemo na {email}.",
+ "err": "Upit nije poslan. Pokušaj ponovno ili nam piši na contact@drum-bun.eu.",
+ "errFields": "Provjeri adresu e-pošte, mjesta i broj dana (od 30 do 360).",
+ "errLimit": "Danas je već poslano više upita. Piši nam na contact@drum-bun.eu.",
+ "faqH": "Česta pitanja",
+ "faq": [
+  [
+   "Je li ovo organizirano putovanje?",
+   "Ne. Dobivaš plan i putuješ samostalno. Ne prodajemo smještaj, prijevoz ni vize i s tobom ne putuje vodič."
+  ],
+  [
+   "Jamčite li da će granice biti otvorene?",
+   "Ne, to nitko ne može jamčiti. Pravila i sigurnosna situacija se mijenjaju, zato prije polaska i tijekom puta provjeravaj službene preporuke za putovanja svoje zemlje."
+  ],
+  [
+   "Možete li odbiti upit?",
+   "Da. Ako ruta prolazi kroz preopasno područje ili se ne može prijeći u vremenu koje imaš, reći ćemo ti i predložiti drugu mogućnost, ako postoji."
+  ],
+  [
+   "Kada plaćam?",
+   "Tek nakon što razgovaramo o ruti i prihvatiš cijenu. Upit je besplatan i ni na što te ne obvezuje."
+  ]
+ ]
+}

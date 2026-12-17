@@ -1,0 +1,109 @@
+{
+ "slug": "ekspeditsioonid",
+ "nav": "Ekspeditsioonid",
+ "title": "30–360-päevased autoekspeditsioonid: plaan tellimusel",
+ "desc": "Tellimusel koostatud plaan 30–360-päevasteks autoreisideks: etapid, viisad, dokumendid, aastaajad, eelarve ja GPS-fail. Päringu saatmine on tasuta.",
+ "h1": "Ekspeditsioonid 30 kuni 360 päeva",
+ "lead": "Skandinaavia ringreisist kuni teekonnani Kaplinn – Nordkapp. Kirjuta meile, kust alustad, kuhu tahad jõuda ja kui palju sul aega on, ning meie koostame plaani.",
+ "cta": "Saada päring",
+ "ideasH": "Mõned mõtted alustuseks",
+ "ideas": [
+  [
+   "Nordkapp ja Skandinaavia",
+   "Kodust Euroopa põhjaservale ja tagasi, teel Norra fjordid ja Lapimaa.",
+   45,
+   "Nordkapp"
+  ],
+  [
+   "Kaplinn – Nordkapp",
+   "Aafrika lõunaosast Euroopa põhjaossa. Sudaani ei saa praegu ühe katkematu autosõiduga läbida, seepärast lähtume Lääne-Aafrikat läbivast teekonnast.",
+   180,
+   "Nordkapp",
+   "Kaplinn"
+  ],
+  [
+   "Siiditee",
+   "Euroopast Kesk-Aasiasse. Täpne teekond sõltub sellest, millised piirid on reisi ajal avatud.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Alusta sellest mõttest",
+ "packH": "Mis see maksab",
+ "vat": "Orienteeruvad hinnad plaani kohta koos käibemaksuga. Viisad, majutus, transport ja kindlustus ei ole hinna sees.",
+ "packs": [
+  [
+   "Suur Euroopa",
+   "30–60 päeva, ainult Euroopas"
+  ],
+  [
+   "Ekspeditsioon",
+   "kuni 120 päeva, mis tahes mandril"
+  ],
+  [
+   "Pikk ekspeditsioon",
+   "121–360 päeva, mis tahes mandril"
+  ]
+ ],
+ "getH": "Mida sa saad",
+ "get": [
+  "Teekonna etappide kaupa, puhkepäevade ja varuvariantidega juhuks, kui mõni tee on suletud",
+  "Sulle ja sõidukile vajalikud viisad ja dokumendid nende taotlemise järjekorras",
+  "Õige aastaaja iga piirkonna jaoks: vihm, lumi, kuumus",
+  "Eelarve riikide kaupa: kütus, teemaksud, majutus, toit",
+  "Kaardi, PDF-i ja GPS-faili",
+  "Ühe uuenduse enne teeleasumist"
+ ],
+ "howH": "Kuidas see käib",
+ "how": [
+  "Saadad päringu. Sa ei maksa midagi.",
+  "Vastame e-kirjaga, ütleme, kas teekond on teostatav, ja kinnitame hinna.",
+  "Kui oled nõus, koostame plaani tehisaru abiga ning inimene kontrollib selle enne saatmist üle."
+ ],
+ "formH": "Sinu päring",
+ "f": {
+  "from": "Kust alustad",
+  "to": "Kuhu tahad jõuda",
+  "days": "Mitu päeva sul on (30–360)",
+  "when": "Millal tahad teele asuda",
+  "whenPh": "nt mai 2027",
+  "people": "Inimeste arv",
+  "vehicle": "Sinu sõiduk",
+  "email": "Sinu e-post",
+  "note": "Mida me veel teadma peaksime",
+  "notePh": "Kohad, mida tahad näha, eelarve, kogemus, riigid, mida pigem väldiksid"
+ },
+ "vehicles": {
+  "car": "Tavaline auto",
+  "suv": "Maastur (4x4)",
+  "camper": "Matkaauto või matkabuss",
+  "moto": "Mootorratas",
+  "rent": "Rendiauto"
+ },
+ "send": "Saada päring",
+ "sending": "Saatmine…",
+ "privacy": "Kasutame sinu andmeid ainult päringule vastamiseks ja kustutame need hiljemalt 12 kuu pärast või varem, kui palud seda aadressil contact@drum-bun.eu.",
+ "ok": "Saime sinu päringu kätte. Vastame aadressile {email}.",
+ "err": "Päringut ei õnnestunud saata. Proovi uuesti või kirjuta aadressile contact@drum-bun.eu.",
+ "errFields": "Kontrolli e-posti aadressi, kohti ja päevade arvu (30 kuni 360).",
+ "errLimit": "Oled täna juba mitu päringut saatnud. Kirjuta aadressile contact@drum-bun.eu.",
+ "faqH": "Korduvad küsimused",
+ "faq": [
+  [
+   "Kas see on korraldatud reis?",
+   "Ei. Saad plaani ja reisid omal käel. Me ei müü majutust, transporti ega viisasid ning giid sinuga kaasa ei tule."
+  ],
+  [
+   "Kas te tagate, et piirid on avatud?",
+   "Ei, seda ei saa tagada keegi. Reeglid ja julgeolekuolukord muutuvad, seepärast vaata enne teeleasumist ja reisi ajal oma riigi ametlikke reisisoovitusi."
+  ],
+  [
+   "Kas te võite päringust keelduda?",
+   "Jah. Kui teekond läbib liiga ohtlikku piirkonda või ei ole sinu ajaga tehtav, ütleme seda ja pakume muu võimaluse, kui see on olemas."
+  ],
+  [
+   "Millal ma maksan?",
+   "Alles siis, kui oleme teekonna läbi arutanud ja sa oled hinnaga nõustunud. Päring on tasuta ega kohusta sind millekski."
+  ]
+ ]
+}

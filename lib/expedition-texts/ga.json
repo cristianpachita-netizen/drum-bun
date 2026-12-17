@@ -1,0 +1,109 @@
+{
+ "slug": "turais-fhada",
+ "nav": "Turais fhada",
+ "title": "Turais fhada cairr, 30–360 lá: plean saincheaptha",
+ "desc": "Plean saincheaptha do thurais fhada cairr idir 30 agus 360 lá: céimeanna, víosaí, cáipéisí, séasúir, buiséad agus comhad GPS. Tá an t-iarratas saor in aisce.",
+ "h1": "Turais fhada idir 30 agus 360 lá",
+ "lead": "Ó thuras timpeall na Críche Lochlannaí go Cape Town – Nordkapp. Inis dúinn cá dtosaíonn tú, cá háit ar mhaith leat dul agus cé mhéad ama atá agat, agus ullmhóimid an plean.",
+ "cta": "Seol iarratas",
+ "ideasH": "Cúpla smaoineamh le tosú",
+ "ideas": [
+  [
+   "Nordkapp agus Críoch Lochlann",
+   "Ón mbaile go himeall thuaidh na hEorpa agus ar ais, le fiordanna na hIorua agus an Laplainn ar an mbealach.",
+   45,
+   "Nordkapp"
+  ],
+  [
+   "Cape Town – Nordkapp",
+   "Ó dheisceart na hAfraice go tuaisceart na hEorpa. Ní féidir an tSúdáin a thrasnú faoi láthair in aon turas leanúnach amháin, mar sin tosaímid leis an mbealach tríd an Afraic Thiar.",
+   180,
+   "Nordkapp",
+   "Cape Town"
+  ],
+  [
+   "Bóthar an tSíoda",
+   "Ón Eoraip go dtí an Áise Láir. Braitheann an bealach cruinn ar na teorainneacha a bheidh oscailte nuair a bheidh tú ag taisteal.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Tosaigh leis seo",
+ "packH": "Cé mhéad a chosnaíonn sé",
+ "vat": "Praghsanna táscacha in aghaidh an phlean, CBL san áireamh. Níl víosaí, lóistín, iompar ná árachas san áireamh.",
+ "packs": [
+  [
+   "An Eoraip Mhór",
+   "30–60 lá, san Eoraip amháin"
+  ],
+  [
+   "Turas fada",
+   "suas le 120 lá, ar aon mhór-roinn"
+  ],
+  [
+   "Turas an-fhada",
+   "121–360 lá, ar aon mhór-roinn"
+  ]
+ ],
+ "getH": "Cad a gheobhaidh tú",
+ "get": [
+  "An bealach ina chéimeanna, le laethanta scíthe agus roghanna eile má tá bóthar dúnta",
+  "Na víosaí agus na cáipéisí atá uait féin agus ó d’fheithicil, san ord inar cheart iad a shocrú",
+  "An séasúr ceart do gach réigiún: báisteach, sneachta, teas",
+  "Buiséad de réir tíre: breosla, dolaí, lóistín, bia",
+  "Léarscáil, PDF agus comhad GPS",
+  "Nuashonrú amháin sula n-imíonn tú"
+ ],
+ "howH": "Conas a oibríonn sé",
+ "how": [
+  "Seolann tú an t-iarratas. Ní íocann tú aon rud.",
+  "Freagraímid ar ríomhphost, deirimid leat an bhfuil an bealach indéanta agus deimhnímid an praghas.",
+  "Nuair a aontaíonn tú, ullmhaímid an plean le cabhair ó intleacht shaorga, agus seiceálann duine é sula seolaimid chugat é."
+ ],
+ "formH": "D’iarratas",
+ "f": {
+  "from": "Cá dtosaíonn tú",
+  "to": "Cá háit ar mhaith leat dul",
+  "days": "Cé mhéad lá atá agat (30–360)",
+  "when": "Cathain ar mhaith leat imeacht",
+  "whenPh": "m.sh. Bealtaine 2027",
+  "people": "Líon daoine",
+  "vehicle": "D’fheithicil",
+  "email": "Do ríomhphost",
+  "note": "Aon rud eile ba cheart dúinn a bheith ar an eolas faoi",
+  "notePh": "Áiteanna ar mhaith leat a fheiceáil, buiséad, taithí, tíortha arbh fhearr leat a sheachaint"
+ },
+ "vehicles": {
+  "car": "Gnáthcharr",
+  "suv": "Carr 4x4",
+  "camper": "Carr campála nó veain champála",
+  "moto": "Gluaisrothar",
+  "rent": "Carr ar cíos"
+ },
+ "send": "Seol an t-iarratas",
+ "sending": "Á sheoladh…",
+ "privacy": "Ní úsáidimid do shonraí ach chun d’iarratas a fhreagairt agus scriosaimid iad tar éis 12 mhí ar a dhéanaí, nó níos luaithe má iarrann tú orainn ag contact@drum-bun.eu.",
+ "ok": "Fuaireamar d’iarratas. Freagróimid chuig {email}.",
+ "err": "Níorbh fhéidir an t-iarratas a sheoladh. Bain triail eile as nó scríobh chuig contact@drum-bun.eu.",
+ "errFields": "Seiceáil an seoladh ríomhphoist, na háiteanna agus líon na laethanta (30 go 360).",
+ "errLimit": "Tá roinnt iarratas seolta agat inniu cheana. Scríobh chuig contact@drum-bun.eu.",
+ "faqH": "Ceisteanna coitianta",
+ "faq": [
+  [
+   "An turas eagraithe é seo?",
+   "Ní hea. Faigheann tú plean agus taistealaíonn tú go neamhspleách. Ní dhíolaimid lóistín, iompar ná víosaí, agus ní thaistealaíonn aon treoraí leat."
+  ],
+  [
+   "An ráthaíonn sibh go mbeidh na teorainneacha oscailte?",
+   "Ní ráthaímid, agus ní féidir le haon duine. Athraíonn na rialacha agus an staid slándála, mar sin seiceáil comhairle oifigiúil taistil do thíre féin sula n-imíonn tú agus ar an mbealach."
+  ],
+  [
+   "An féidir libh diúltú d’iarratas?",
+   "Is féidir. Má théann an bealach trí cheantar atá róchontúirteach, nó mura féidir é a dhéanamh san am atá agat, inseoimid duit agus molfaimid rogha eile má tá ceann ann."
+  ],
+  [
+   "Cathain a íocaim?",
+   "Tar éis dúinn an bealach a phlé agus tar éis duit glacadh leis an bpraghas amháin. Tá an t-iarratas saor in aisce agus ní chuireann sé aon cheangal ort."
+  ]
+ ]
+}

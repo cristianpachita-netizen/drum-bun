@@ -1,0 +1,109 @@
+{
+ "slug": "ekspedicije",
+ "nav": "Ekspedicije",
+ "title": "Ekspedicije z avtom od 30 do 360 dni: načrt po naročilu",
+ "desc": "Načrt po naročilu za dolga potovanja z avtom od 30 do 360 dni: etape, vizumi, dokumenti, letni časi, proračun in datoteka GPS. Povpraševanje je brezplačno.",
+ "h1": "Ekspedicije od 30 do 360 dni",
+ "lead": "Od kroga po Skandinaviji do poti Cape Town – Nordkapp. Povej nam, od kod začneš, kam želiš priti in koliko časa imaš, mi pa pripravimo načrt.",
+ "cta": "Pošlji povpraševanje",
+ "ideasH": "Nekaj zamisli za začetek",
+ "ideas": [
+  [
+   "Nordkapp in Skandinavija",
+   "Od doma do severnega roba Evrope in nazaj, spotoma pa norveški fjordi in Laponska.",
+   45,
+   "Nordkapp"
+  ],
+  [
+   "Cape Town – Nordkapp",
+   "Z juga Afrike na sever Evrope. Sudana trenutno ni mogoče prečkati v eni neprekinjeni vožnji, zato izhajamo iz poti skozi zahodno Afriko.",
+   180,
+   "Nordkapp",
+   "Cape Town"
+  ],
+  [
+   "Svilna pot",
+   "Iz Evrope v Srednjo Azijo. Natančna pot je odvisna od tega, katere meje bodo odprte v času potovanja.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Začni s to zamislijo",
+ "packH": "Koliko stane",
+ "vat": "Okvirne cene na načrt, z DDV. Vizumi, nastanitev, prevoz in zavarovanja niso vključeni.",
+ "packs": [
+  [
+   "Velika Evropa",
+   "30–60 dni, samo v Evropi"
+  ],
+  [
+   "Ekspedicija",
+   "do 120 dni, na kateri koli celini"
+  ],
+  [
+   "Dolga ekspedicija",
+   "121–360 dni, na kateri koli celini"
+  ]
+ ],
+ "getH": "Kaj dobiš",
+ "get": [
+  "Pot po etapah, z dnevi počitka in obvozi, če je cesta zaprta",
+  "Vizume in dokumente zate in za vozilo, v vrstnem redu, v katerem jih je treba urediti",
+  "Pravi letni čas za vsako območje: dež, sneg, vročina",
+  "Proračun po državah: gorivo, cestnine, nastanitev, hrana",
+  "Zemljevid, PDF in datoteko GPS",
+  "Eno posodobitev pred odhodom"
+ ],
+ "howH": "Kako poteka",
+ "how": [
+  "Pošlješ povpraševanje. Ne plačaš ničesar.",
+  "Odgovorimo po e-pošti, povemo, ali je pot izvedljiva, in potrdimo ceno.",
+  "Ko se strinjaš, pripravimo načrt s pomočjo umetne inteligence, človek pa ga pregleda, preden ti ga pošljemo."
+ ],
+ "formH": "Tvoje povpraševanje",
+ "f": {
+  "from": "Od kod začneš",
+  "to": "Kam želiš priti",
+  "days": "Koliko dni imaš (30–360)",
+  "when": "Kdaj želiš oditi",
+  "whenPh": "npr. maj 2027",
+  "people": "Število oseb",
+  "vehicle": "Tvoje vozilo",
+  "email": "Tvoj e-naslov",
+  "note": "Kaj bi še morali vedeti",
+  "notePh": "Kraji, ki jih želiš videti, proračun, izkušnje, države, ki se jim raje izogneš"
+ },
+ "vehicles": {
+  "car": "Običajen avto",
+  "suv": "Terensko vozilo (4x4)",
+  "camper": "Avtodom ali kombi za kampiranje",
+  "moto": "Motorno kolo",
+  "rent": "Najeti avto"
+ },
+ "send": "Pošlji povpraševanje",
+ "sending": "Pošiljanje…",
+ "privacy": "Tvoje podatke uporabimo le za odgovor na povpraševanje in jih izbrišemo najpozneje po 12 mesecih ali prej, če nas za to prosiš na contact@drum-bun.eu.",
+ "ok": "Povpraševanje smo prejeli. Odgovorili bomo na {email}.",
+ "err": "Povpraševanja ni bilo mogoče poslati. Poskusi znova ali nam piši na contact@drum-bun.eu.",
+ "errFields": "Preveri e-naslov, kraje in število dni (od 30 do 360).",
+ "errLimit": "Danes smo od tebe prejeli že več povpraševanj. Piši nam na contact@drum-bun.eu.",
+ "faqH": "Pogosta vprašanja",
+ "faq": [
+  [
+   "Je to organizirano potovanje?",
+   "Ne. Dobiš načrt in potuješ samostojno. Ne prodajamo nastanitev, prevozov ali vizumov in s tabo ne potuje vodnik."
+  ],
+  [
+   "Ali jamčite, da bodo meje odprte?",
+   "Ne, tega ne more jamčiti nihče. Pravila in varnostne razmere se spreminjajo, zato pred odhodom in med potjo preverjaj uradna potovalna priporočila svoje države."
+  ],
+  [
+   "Ali lahko povpraševanje zavrnete?",
+   "Da. Če pot vodi čez prenevarno območje ali je v tvojem času ni mogoče opraviti, ti to povemo in predlagamo drugo možnost, če obstaja."
+  ],
+  [
+   "Kdaj plačam?",
+   "Šele ko se pogovorimo o poti in sprejmeš ceno. Povpraševanje je brezplačno in te k ničemur ne zavezuje."
+  ]
+ ]
+}

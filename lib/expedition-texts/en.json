@@ -1,0 +1,109 @@
+{
+ "slug": "expeditions",
+ "nav": "Expeditions",
+ "title": "Overland expeditions of 30–360 days: custom route plans",
+ "desc": "Custom plans for long overland trips of 30 to 360 days: stages, visas, paperwork, seasons, budget and a GPS file. Sending a request is free.",
+ "h1": "Expeditions of 30 to 360 days",
+ "lead": "From a tour of Scandinavia to Cape Town – North Cape. Tell us where you start, where you want to go and how much time you have, and we will prepare the plan.",
+ "cta": "Send a request",
+ "ideasH": "A few ideas to start from",
+ "ideas": [
+  [
+   "North Cape and Scandinavia",
+   "From home to the northern edge of Europe and back, with the Norwegian fjords and Lapland on the way.",
+   45,
+   "North Cape"
+  ],
+  [
+   "Cape Town – North Cape",
+   "From the south of Africa to the north of Europe. Sudan cannot currently be crossed as part of one continuous drive, so we start from the western route through Africa.",
+   180,
+   "North Cape",
+   "Cape Town"
+  ],
+  [
+   "The Silk Road",
+   "From Europe to Central Asia. The exact route depends on which borders are open when you travel.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Start from this",
+ "packH": "What it costs",
+ "vat": "Indicative prices per plan, VAT included. Visas, accommodation, transport and insurance are not included.",
+ "packs": [
+  [
+   "Grand Europe",
+   "30–60 days, within Europe only"
+  ],
+  [
+   "Expedition",
+   "up to 120 days, on any continent"
+  ],
+  [
+   "Long expedition",
+   "121–360 days, on any continent"
+  ]
+ ],
+ "getH": "What you get",
+ "get": [
+  "The route in stages, with rest days and alternatives if a road is closed",
+  "The visas and documents you and your vehicle need, in the order to arrange them",
+  "The right season for each region: rain, snow, heat",
+  "A budget by country: fuel, tolls, accommodation, food",
+  "A map, a PDF and a GPS file",
+  "One update before you leave"
+ ],
+ "howH": "How it works",
+ "how": [
+  "You send the request. You pay nothing.",
+  "We reply by email, tell you whether the route is feasible and confirm the price.",
+  "Once you agree, we prepare the plan with the help of AI, and a person checks it before we send it to you."
+ ],
+ "formH": "Your request",
+ "f": {
+  "from": "Where you start",
+  "to": "Where you want to go",
+  "days": "How many days you have (30–360)",
+  "when": "When you want to leave",
+  "whenPh": "e.g. May 2027",
+  "people": "Number of people",
+  "vehicle": "Your vehicle",
+  "email": "Your email",
+  "note": "Anything else we should know",
+  "notePh": "Places you want to see, budget, experience, countries you would rather avoid"
+ },
+ "vehicles": {
+  "car": "Ordinary car",
+  "suv": "4x4",
+  "camper": "Motorhome or campervan",
+  "moto": "Motorcycle",
+  "rent": "Rental car"
+ },
+ "send": "Send request",
+ "sending": "Sending…",
+ "privacy": "We use your details only to answer your request and delete them after 12 months at the latest, or sooner if you ask us at contact@drum-bun.eu.",
+ "ok": "We have received your request. We will reply to {email}.",
+ "err": "The request could not be sent. Please try again or write to contact@drum-bun.eu.",
+ "errFields": "Please check the email address, the places and the number of days (30 to 360).",
+ "errLimit": "You have already sent several requests today. Please write to contact@drum-bun.eu.",
+ "faqH": "Frequently asked questions",
+ "faq": [
+  [
+   "Is this an organised tour?",
+   "No. You get a plan and travel independently. We do not sell accommodation, transport or visas, and no guide travels with you."
+  ],
+  [
+   "Do you guarantee that borders will be open?",
+   "No, nobody can. Rules and the security situation change, so check your own government’s official travel advice before you leave and along the way."
+  ],
+  [
+   "Can you turn down a request?",
+   "Yes. If the route crosses an area that is too dangerous, or cannot be done in the time you have, we will tell you and suggest an alternative if there is one."
+  ],
+  [
+   "When do I pay?",
+   "Only after we have discussed the route and you have accepted the price. The request is free and commits you to nothing."
+  ]
+ ]
+}

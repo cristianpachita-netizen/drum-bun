@@ -1,0 +1,109 @@
+{
+ "slug": "spedizzjonijiet",
+ "nav": "Spedizzjonijiet",
+ "title": "Spedizzjonijiet bil-karozza ta’ 30–360 jum: pjan apposta",
+ "desc": "Pjan magħmul apposta għal vjaġġi twal bil-karozza ta’ bejn 30 u 360 jum: tappi, viżi, dokumenti, staġuni, baġit u fajl GPS. It-talba hija b’xejn.",
+ "h1": "Spedizzjonijiet ta’ bejn 30 u 360 jum",
+ "lead": "Minn dawra tal-Iskandinavja sa Cape Town – Nordkapp. Għidilna minn fejn titlaq, fejn trid tasal u kemm għandek żmien, u aħna nħejju l-pjan.",
+ "cta": "Ibgħat talba",
+ "ideasH": "Ftit ideat biex tibda",
+ "ideas": [
+  [
+   "Nordkapp u l-Iskandinavja",
+   "Mid-dar sat-tarf tat-tramuntana tal-Ewropa u lura, bil-fjords Norveġiżi u l-Lapland fit-triq.",
+   45,
+   "Nordkapp"
+  ],
+  [
+   "Cape Town – Nordkapp",
+   "Min-nofsinhar tal-Afrika sat-tramuntana tal-Ewropa. Bħalissa mhux possibbli taqsam is-Sudan f’vjaġġ kontinwu bil-karozza, għalhekk nibdew mir-rotta mill-Afrika tal-Punent.",
+   180,
+   "Nordkapp",
+   "Cape Town"
+  ],
+  [
+   "It-Triq tal-Ħarir",
+   "Mill-Ewropa sal-Asja Ċentrali. Ir-rotta eżatta tiddependi minn liema fruntieri jkunu miftuħa meta tivvjaġġa.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Ibda minn din l-idea",
+ "packH": "Kemm tiswa",
+ "vat": "Prezzijiet indikattivi għal kull pjan, bil-VAT inkluża. Il-viżi, l-akkomodazzjoni, it-trasport u l-assigurazzjoni mhumiex inklużi.",
+ "packs": [
+  [
+   "Ewropa kbira",
+   "30–60 jum, fl-Ewropa biss"
+  ],
+  [
+   "Spedizzjoni",
+   "sa 120 jum, fi kwalunkwe kontinent"
+  ],
+  [
+   "Spedizzjoni twila",
+   "121–360 jum, fi kwalunkwe kontinent"
+  ]
+ ],
+ "getH": "X’tirċievi",
+ "get": [
+  "Ir-rotta f’tappi, bi ġranet ta’ mistrieħ u alternattivi jekk triq tkun magħluqa",
+  "Il-viżi u d-dokumenti meħtieġa għalik u għall-vettura, fl-ordni li fih għandhom isiru",
+  "L-istaġun tajjeb għal kull reġjun: xita, borra, sħana",
+  "Baġit skont il-pajjiż: fjuwil, pedaġġi, akkomodazzjoni, ikel",
+  "Mappa, PDF u fajl GPS",
+  "Aġġornament wieħed qabel titlaq"
+ ],
+ "howH": "Kif taħdem",
+ "how": [
+  "Tibgħat it-talba. Ma tħallas xejn.",
+  "Nirrispondu bl-email, ngħidulek jekk ir-rotta tistax issir u nikkonfermaw il-prezz.",
+  "Meta taqbel, inħejju l-pjan bl-għajnuna tal-AI, u persuna tiċċekkjah qabel nibagħtuhulek."
+ ],
+ "formH": "It-talba tiegħek",
+ "f": {
+  "from": "Minn fejn titlaq",
+  "to": "Fejn trid tasal",
+  "days": "Kemm għandek ġranet (30–360)",
+  "when": "Meta trid titlaq",
+  "whenPh": "eż. Mejju 2027",
+  "people": "Numru ta’ persuni",
+  "vehicle": "Il-vettura tiegħek",
+  "email": "L-email tiegħek",
+  "note": "X’iktar għandna nkunu nafu",
+  "notePh": "Postijiet li trid tara, baġit, esperjenza, pajjiżi li tippreferi tevita"
+ },
+ "vehicles": {
+  "car": "Karozza normali",
+  "suv": "Karozza 4x4",
+  "camper": "Camper jew vann tal-kampeġġ",
+  "moto": "Mutur",
+  "rent": "Karozza mikrija"
+ },
+ "send": "Ibgħat it-talba",
+ "sending": "Qed tintbagħat…",
+ "privacy": "Nużaw id-dettalji tiegħek biss biex nirrispondu għat-talba u nħassruhom sa mhux aktar tard minn 12-il xahar, jew qabel jekk titlobna fuq contact@drum-bun.eu.",
+ "ok": "Irċevejna t-talba tiegħek. Nirrispondu lil {email}.",
+ "err": "It-talba ma setgħetx tintbagħat. Erġa’ pprova jew ikteb lil contact@drum-bun.eu.",
+ "errFields": "Iċċekkja l-indirizz tal-email, il-postijiet u n-numru ta’ ġranet (bejn 30 u 360).",
+ "errLimit": "Diġà bgħatt diversi talbiet illum. Ikteb lil contact@drum-bun.eu.",
+ "faqH": "Mistoqsijiet frekwenti",
+ "faq": [
+  [
+   "Dan huwa vjaġġ organizzat?",
+   "Le. Tirċievi pjan u tivvjaġġa waħdek. Ma nbigħux akkomodazzjoni, trasport jew viżi, u l-ebda gwida ma tivvjaġġa miegħek."
+  ],
+  [
+   "Tiggarantixxu li l-fruntieri jkunu miftuħa?",
+   "Le, ħadd ma jista’ jiggarantixxi dan. Ir-regoli u s-sitwazzjoni tas-sigurtà jinbidlu, għalhekk iċċekkja l-pariri uffiċjali tal-ivvjaġġar ta’ pajjiżek qabel titlaq u matul it-triq."
+  ],
+  [
+   "Tistgħu tirrifjutaw talba?",
+   "Iva. Jekk ir-rotta tgħaddi minn żona perikoluża wisq jew ma tistax issir fiż-żmien li għandek, ngħidulek u nissuġġerulek alternattiva jekk ikun hemm waħda."
+  ],
+  [
+   "Meta nħallas?",
+   "Wara li nkunu ddiskutejna r-rotta u tkun aċċettajt il-prezz biss. It-talba hija b’xejn u ma torbtok b’xejn."
+  ]
+ ]
+}

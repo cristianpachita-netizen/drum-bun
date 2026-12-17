@@ -1,0 +1,109 @@
+{
+ "slug": "ekspedicijos",
+ "nav": "Ekspedicijos",
+ "title": "30–360 dienų ekspedicijos automobiliu: individualus planas",
+ "desc": "Individualus planas ilgoms 30–360 dienų kelionėms automobiliu: etapai, vizos, dokumentai, metų laikai, biudžetas ir GPS failas. Užklausa nemokama.",
+ "h1": "Ekspedicijos nuo 30 iki 360 dienų",
+ "lead": "Nuo kelionės aplink Skandinaviją iki maršruto Keiptaunas – Nordkapas. Parašykite, iš kur išvykstate, kur norite nukeliauti ir kiek turite laiko, o mes parengsime planą.",
+ "cta": "Siųsti užklausą",
+ "ideasH": "Kelios idėjos pradžiai",
+ "ideas": [
+  [
+   "Nordkapas ir Skandinavija",
+   "Nuo namų iki šiaurinio Europos pakraščio ir atgal, pakeliui – Norvegijos fiordai ir Laplandija.",
+   45,
+   "Nordkapas"
+  ],
+  [
+   "Keiptaunas – Nordkapas",
+   "Iš Afrikos pietų į Europos šiaurę. Šiuo metu Sudano neįmanoma pervažiuoti viena nenutrūkstama kelione, todėl pradedame nuo maršruto per Vakarų Afriką.",
+   180,
+   "Nordkapas",
+   "Keiptaunas"
+  ],
+  [
+   "Šilko kelias",
+   "Iš Europos į Vidurinę Aziją. Tikslus maršrutas priklauso nuo to, kurios sienos kelionės metu bus atviros.",
+   120,
+   "Samarkandas"
+  ]
+ ],
+ "pick": "Pradėti nuo šios idėjos",
+ "packH": "Kiek tai kainuoja",
+ "vat": "Orientacinės plano kainos su PVM. Vizos, nakvynė, transportas ir draudimas neįskaičiuoti.",
+ "packs": [
+  [
+   "Didžioji Europa",
+   "30–60 dienų, tik Europoje"
+  ],
+  [
+   "Ekspedicija",
+   "iki 120 dienų, bet kuriame žemyne"
+  ],
+  [
+   "Ilga ekspedicija",
+   "121–360 dienų, bet kuriame žemyne"
+  ]
+ ],
+ "getH": "Ką gaunate",
+ "get": [
+  "Maršrutą etapais, su poilsio dienomis ir kitais variantais, jei kelias uždarytas",
+  "Jums ir transporto priemonei reikalingas vizas ir dokumentus ta tvarka, kuria juos reikia tvarkyti",
+  "Tinkamą metų laiką kiekvienam regionui: lietus, sniegas, karštis",
+  "Biudžetą pagal šalis: degalai, kelių mokesčiai, nakvynė, maistas",
+  "Žemėlapį, PDF ir GPS failą",
+  "Vieną atnaujinimą prieš išvykstant"
+ ],
+ "howH": "Kaip tai vyksta",
+ "how": [
+  "Išsiunčiate užklausą. Nieko nemokate.",
+  "Atsakome el. paštu, pasakome, ar maršrutas įmanomas, ir patvirtiname kainą.",
+  "Jums sutikus, parengiame planą padedami dirbtinio intelekto, o prieš išsiunčiant jį patikrina žmogus."
+ ],
+ "formH": "Jūsų užklausa",
+ "f": {
+  "from": "Iš kur išvykstate",
+  "to": "Kur norite nukeliauti",
+  "days": "Kiek turite dienų (30–360)",
+  "when": "Kada norite išvykti",
+  "whenPh": "pvz., 2027 m. gegužė",
+  "people": "Žmonių skaičius",
+  "vehicle": "Jūsų transporto priemonė",
+  "email": "Jūsų el. paštas",
+  "note": "Ką dar turėtume žinoti",
+  "notePh": "Vietos, kurias norite pamatyti, biudžetas, patirtis, šalys, kurių norėtumėte išvengti"
+ },
+ "vehicles": {
+  "car": "Įprastas automobilis",
+  "suv": "Visureigis (4x4)",
+  "camper": "Kemperis",
+  "moto": "Motociklas",
+  "rent": "Nuomotas automobilis"
+ },
+ "send": "Siųsti užklausą",
+ "sending": "Siunčiama…",
+ "privacy": "Jūsų duomenis naudojame tik atsakydami į užklausą ir ištriname ne vėliau kaip po 12 mėnesių arba anksčiau, jei to paprašysite adresu contact@drum-bun.eu.",
+ "ok": "Jūsų užklausą gavome. Atsakysime adresu {email}.",
+ "err": "Užklausos išsiųsti nepavyko. Bandykite dar kartą arba rašykite adresu contact@drum-bun.eu.",
+ "errFields": "Patikrinkite el. pašto adresą, vietas ir dienų skaičių (nuo 30 iki 360).",
+ "errLimit": "Šiandien jau išsiuntėte kelias užklausas. Rašykite adresu contact@drum-bun.eu.",
+ "faqH": "Dažniausi klausimai",
+ "faq": [
+  [
+   "Ar tai organizuota kelionė?",
+   "Ne. Gaunate planą ir keliaujate savarankiškai. Neparduodame nakvynės, transporto ar vizų, ir gidas kartu nevyksta."
+  ],
+  [
+   "Ar garantuojate, kad sienos bus atviros?",
+   "Ne, to niekas negali garantuoti. Taisyklės ir saugumo padėtis keičiasi, todėl prieš išvykdami ir kelyje tikrinkite oficialias savo šalies keliavimo rekomendacijas."
+  ],
+  [
+   "Ar galite atsisakyti užklausos?",
+   "Taip. Jei maršrutas eina per pernelyg pavojingą teritoriją arba jo neįmanoma įveikti per turimą laiką, pasakysime ir pasiūlysime kitą variantą, jei toks yra."
+  ],
+  [
+   "Kada moku?",
+   "Tik tada, kai aptarsime maršrutą ir sutiksite su kaina. Užklausa nemokama ir jūsų niekuo neįpareigoja."
+  ]
+ ]
+}

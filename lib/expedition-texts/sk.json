@@ -1,0 +1,109 @@
+{
+ "slug": "expedicie",
+ "nav": "Expedície",
+ "title": "Expedície autom na 30–360 dní: plán na mieru",
+ "desc": "Plán na mieru pre dlhé cesty autom od 30 do 360 dní: etapy, víza, doklady, ročné obdobia, rozpočet a súbor GPS. Žiadosť je zadarmo.",
+ "h1": "Expedície od 30 do 360 dní",
+ "lead": "Od okruhu Škandináviou až po cestu Kapské Mesto – Nordkapp. Napíš nám, odkiaľ vyrážaš, kam chceš prísť a koľko máš času, a my pripravíme plán.",
+ "cta": "Poslať žiadosť",
+ "ideasH": "Pár nápadov na začiatok",
+ "ideas": [
+  [
+   "Nordkapp a Škandinávia",
+   "Z domu až na severný okraj Európy a späť, cestou nórske fjordy a Laponsko.",
+   45,
+   "Nordkapp"
+  ],
+  [
+   "Kapské Mesto – Nordkapp",
+   "Z juhu Afriky na sever Európy. Cez Sudán sa teraz nedá prejsť v rámci jednej súvislej cesty, preto vychádzame z trasy cez západnú Afriku.",
+   180,
+   "Nordkapp",
+   "Kapské Mesto"
+  ],
+  [
+   "Hodvábna cesta",
+   "Z Európy do Strednej Ázie. Presná trasa závisí od toho, ktoré hranice budú v čase cesty otvorené.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Začať týmto nápadom",
+ "packH": "Koľko to stojí",
+ "vat": "Orientačné ceny za plán vrátane DPH. Nezahŕňajú víza, ubytovanie, dopravu ani poistenie.",
+ "packs": [
+  [
+   "Veľká Európa",
+   "30–60 dní, iba v Európe"
+  ],
+  [
+   "Expedícia",
+   "do 120 dní, na ktoromkoľvek kontinente"
+  ],
+  [
+   "Dlhá expedícia",
+   "121–360 dní, na ktoromkoľvek kontinente"
+  ]
+ ],
+ "getH": "Čo dostaneš",
+ "get": [
+  "Trasu po etapách, s dňami oddychu a náhradnými cestami, ak by bola cesta zatvorená",
+  "Víza a doklady pre teba aj vozidlo v poradí, v akom ich vybavovať",
+  "Vhodné obdobie pre každú oblasť: dážď, sneh, horúčavy",
+  "Rozpočet podľa krajín: palivo, mýto, ubytovanie, jedlo",
+  "Mapu, PDF a súbor GPS",
+  "Jednu aktualizáciu pred odchodom"
+ ],
+ "howH": "Ako to funguje",
+ "how": [
+  "Pošleš žiadosť. Nič neplatíš.",
+  "Odpovieme e-mailom, povieme ti, či sa trasa dá prejsť, a potvrdíme cenu.",
+  "Keď budeš súhlasiť, pripravíme plán s pomocou AI a pred odoslaním ho skontroluje človek."
+ ],
+ "formH": "Tvoja žiadosť",
+ "f": {
+  "from": "Odkiaľ vyrážaš",
+  "to": "Kam chceš prísť",
+  "days": "Koľko máš dní (30–360)",
+  "when": "Kedy chceš vyraziť",
+  "whenPh": "napr. máj 2027",
+  "people": "Počet osôb",
+  "vehicle": "Tvoje vozidlo",
+  "email": "Tvoj e-mail",
+  "note": "Čo by sme ešte mali vedieť",
+  "notePh": "Miesta, ktoré chceš vidieť, rozpočet, skúsenosti, krajiny, ktorým sa chceš vyhnúť"
+ },
+ "vehicles": {
+  "car": "Bežné auto",
+  "suv": "Terénne auto (4x4)",
+  "camper": "Obytné auto alebo obytná dodávka",
+  "moto": "Motorka",
+  "rent": "Auto z požičovne"
+ },
+ "send": "Poslať žiadosť",
+ "sending": "Odosiela sa…",
+ "privacy": "Tvoje údaje použijeme iba na odpoveď na žiadosť a vymažeme ich najneskôr po 12 mesiacoch alebo skôr, ak nás o to požiadaš na contact@drum-bun.eu.",
+ "ok": "Žiadosť sme dostali. Odpovieme na {email}.",
+ "err": "Žiadosť sa nepodarilo odoslať. Skús to znova alebo napíš na contact@drum-bun.eu.",
+ "errFields": "Skontroluj e-mailovú adresu, miesta a počet dní (30 až 360).",
+ "errLimit": "Dnes už od teba prišlo niekoľko žiadostí. Napíš na contact@drum-bun.eu.",
+ "faqH": "Časté otázky",
+ "faq": [
+  [
+   "Je to organizovaný zájazd?",
+   "Nie. Dostaneš plán a cestuješ na vlastnú päsť. Nepredávame ubytovanie, dopravu ani víza a nejde s tebou žiadny sprievodca."
+  ],
+  [
+   "Zaručíte, že budú hranice otvorené?",
+   "Nie, to nemôže zaručiť nikto. Pravidlá aj bezpečnostná situácia sa menia, preto si pred odchodom aj počas cesty overuj oficiálne cestovné odporúčania svojej krajiny."
+  ],
+  [
+   "Môžete žiadosť odmietnuť?",
+   "Áno. Ak trasa vedie cez príliš nebezpečnú oblasť alebo sa nedá stihnúť v čase, ktorý máš, povieme ti to a navrhneme inú možnosť, ak existuje."
+  ],
+  [
+   "Kedy platím?",
+   "Až keď trasu spolu preberieme a prijmeš cenu. Žiadosť je zadarmo a k ničomu ťa nezaväzuje."
+  ]
+ ]
+}

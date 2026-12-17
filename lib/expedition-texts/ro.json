@@ -1,0 +1,109 @@
+{
+ "slug": "expeditii",
+ "nav": "Expediții",
+ "title": "Expediții cu mașina de 30–360 de zile: plan la comandă",
+ "desc": "Plan la comandă pentru expediții lungi cu mașina, de la 30 la 360 de zile: etape, vize, acte, anotimpuri, buget și fișier GPS. Trimite cererea gratuit.",
+ "h1": "Expediții de 30 până la 360 de zile",
+ "lead": "De la turul Scandinaviei până la Cape Town – Nordkapp. Ne spui de unde pleci, unde vrei să ajungi și cât timp ai, iar noi îți pregătim planul.",
+ "cta": "Trimite o cerere",
+ "ideasH": "Câteva idei de pornire",
+ "ideas": [
+  [
+   "Nordkapp și Scandinavia",
+   "De acasă până în capătul de nord al Europei și înapoi, cu fiordurile norvegiene și Laponia pe drum.",
+   45,
+   "Nordkapp"
+  ],
+  [
+   "Cape Town – Nordkapp",
+   "Din sudul Africii până în nordul Europei. Acum nu se poate trece prin Sudan pe un drum continuu, așa că pornim de la varianta prin vestul Africii.",
+   180,
+   "Nordkapp",
+   "Cape Town"
+  ],
+  [
+   "Drumul Mătăsii",
+   "Din Europa până în Asia Centrală. Traseul exact depinde de granițele deschise în perioada în care pleci.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Pornesc de aici",
+ "packH": "Cât costă",
+ "vat": "Prețuri orientative pentru un plan, cu TVA inclus. Nu includ vizele, cazarea, transportul sau asigurările.",
+ "packs": [
+  [
+   "Europa mare",
+   "30–60 de zile, numai în Europa"
+  ],
+  [
+   "Expediție",
+   "până la 120 de zile, pe orice continent"
+  ],
+  [
+   "Expediție lungă",
+   "121–360 de zile, pe orice continent"
+  ]
+ ],
+ "getH": "Ce primești",
+ "get": [
+  "Traseul pe etape, cu zile de odihnă și variante de ocolire",
+  "Vizele și actele necesare pentru tine și pentru mașină, în ordinea în care trebuie făcute",
+  "Anotimpul potrivit pentru fiecare zonă: ploi, zăpadă, căldură",
+  "Bugetul pe țări: carburant, taxe, cazare, mâncare",
+  "Hartă, PDF și fișier GPS",
+  "O actualizare înainte de plecare"
+ ],
+ "howH": "Cum funcționează",
+ "how": [
+  "Trimiți cererea. Nu plătești nimic.",
+  "Îți răspundem pe email, spunem dacă traseul se poate face și confirmăm prețul.",
+  "După ce cazi de acord, pregătim planul cu ajutorul AI, iar un om îl verifică înainte să ți-l trimitem."
+ ],
+ "formH": "Cererea ta",
+ "f": {
+  "from": "De unde pleci",
+  "to": "Unde vrei să ajungi",
+  "days": "Câte zile ai (30–360)",
+  "when": "Când vrei să pleci",
+  "whenPh": "de ex. mai 2027",
+  "people": "Câte persoane",
+  "vehicle": "Cu ce mergi",
+  "email": "Emailul tău",
+  "note": "Ce ar trebui să mai știm",
+  "notePh": "Locuri pe care vrei să le vezi, buget, experiență, țări pe care vrei să le eviți"
+ },
+ "vehicles": {
+  "car": "Mașină obișnuită",
+  "suv": "Mașină 4x4",
+  "camper": "Autorulotă sau camper",
+  "moto": "Motocicletă",
+  "rent": "Mașină închiriată"
+ },
+ "send": "Trimite cererea",
+ "sending": "Se trimite…",
+ "privacy": "Folosim datele doar ca să răspundem la cerere și le ștergem după cel mult 12 luni, sau mai devreme, dacă ne ceri la contact@drum-bun.eu.",
+ "ok": "Am primit cererea. Îți răspundem la adresa {email}.",
+ "err": "Cererea nu a putut fi trimisă. Încearcă din nou sau scrie-ne la contact@drum-bun.eu.",
+ "errFields": "Verifică adresa de email, locurile și numărul de zile (între 30 și 360).",
+ "errLimit": "Ai trimis deja mai multe cereri azi. Scrie-ne la contact@drum-bun.eu.",
+ "faqH": "Întrebări frecvente",
+ "faq": [
+  [
+   "Este o excursie organizată?",
+   "Nu. Primești un plan, iar călătoria o faci pe cont propriu. Nu vindem cazare, transport sau vize și nu trimitem un ghid cu tine."
+  ],
+  [
+   "Îmi garantați că granițele vor fi deschise?",
+   "Nu, asta nu poate garanta nimeni. Regulile și situația de siguranță se schimbă, de aceea trebuie să verifici recomandările oficiale de călătorie ale țării tale înainte de plecare și pe drum."
+  ],
+  [
+   "Puteți refuza o cerere?",
+   "Da. Dacă traseul trece printr-o zonă prea periculoasă sau nu se poate face în timpul pe care îl ai, îți spunem și, dacă există, îți propunem o altă variantă."
+  ],
+  [
+   "Când plătesc?",
+   "Doar după ce am discutat traseul și ai acceptat prețul. Cererea e gratuită și nu te obligă la nimic."
+  ]
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "slug": "expediciok",
+ "nav": "Expedíciók",
+ "title": "30–360 napos expedíciók autóval: egyedi útiterv",
+ "desc": "Egyedi terv 30–360 napos, hosszú autós utazásokhoz: szakaszok, vízumok, iratok, évszakok, költségvetés és GPS-fájl. Az ajánlatkérés ingyenes.",
+ "h1": "Expedíciók 30-tól 360 napig",
+ "lead": "Skandináv körúttól a Fokváros – Nordkapp útig. Írd meg, honnan indulsz, hová szeretnél eljutni és mennyi időd van, mi pedig elkészítjük a tervet.",
+ "cta": "Kérés küldése",
+ "ideasH": "Néhány ötlet kiindulásnak",
+ "ideas": [
+  [
+   "Nordkapp és Skandinávia",
+   "Otthonról Európa északi pereméig és vissza, útközben a norvég fjordokkal és Lappfölddel.",
+   45,
+   "Nordkapp"
+  ],
+  [
+   "Fokváros – Nordkapp",
+   "Afrika déli részéről Európa északi részére. Szudánon jelenleg nem lehet egyetlen összefüggő autóúttal áthaladni, ezért a nyugat-afrikai útvonalból indulunk ki.",
+   180,
+   "Nordkapp",
+   "Fokváros"
+  ],
+  [
+   "A Selyemút",
+   "Európából Közép-Ázsiába. A pontos útvonal attól függ, mely határok lesznek nyitva az utazásod idején.",
+   120,
+   "Szamarkand"
+  ]
+ ],
+ "pick": "Ebből indulok ki",
+ "packH": "Mennyibe kerül",
+ "vat": "Tájékoztató árak tervenként, áfával együtt. A vízum, a szállás, a szállítás és a biztosítás nincs benne.",
+ "packs": [
+  [
+   "Nagy Európa",
+   "30–60 nap, csak Európában"
+  ],
+  [
+   "Expedíció",
+   "legfeljebb 120 nap, bármelyik kontinensen"
+  ],
+  [
+   "Hosszú expedíció",
+   "121–360 nap, bármelyik kontinensen"
+  ]
+ ],
+ "getH": "Mit kapsz",
+ "get": [
+  "Az útvonalat szakaszokra bontva, pihenőnapokkal és kerülőkkel, ha egy út le van zárva",
+  "A neked és a járművednek szükséges vízumokat és iratokat, abban a sorrendben, ahogyan intézni kell őket",
+  "A megfelelő évszakot minden térséghez: eső, hó, hőség",
+  "Országonkénti költségvetést: üzemanyag, útdíj, szállás, étkezés",
+  "Térképet, PDF-et és GPS-fájlt",
+  "Egy frissítést indulás előtt"
+ ],
+ "howH": "Hogyan működik",
+ "how": [
+  "Elküldöd a kérést. Nem fizetsz semmit.",
+  "E-mailben válaszolunk, megírjuk, hogy megvalósítható-e az útvonal, és megerősítjük az árat.",
+  "Ha elfogadod, mesterséges intelligencia segítségével elkészítjük a tervet, és egy ember ellenőrzi, mielőtt elküldjük neked."
+ ],
+ "formH": "A kérésed",
+ "f": {
+  "from": "Honnan indulsz",
+  "to": "Hová szeretnél eljutni",
+  "days": "Hány napod van (30–360)",
+  "when": "Mikor szeretnél indulni",
+  "whenPh": "pl. 2027. május",
+  "people": "Hány fő",
+  "vehicle": "Mivel mész",
+  "email": "Az e-mail-címed",
+  "note": "Mit kell még tudnunk",
+  "notePh": "Helyek, amelyeket látni szeretnél, költségkeret, tapasztalat, országok, amelyeket inkább elkerülnél"
+ },
+ "vehicles": {
+  "car": "Hagyományos autó",
+  "suv": "Terepjáró (4x4)",
+  "camper": "Lakóautó vagy lakóbusz",
+  "moto": "Motorkerékpár",
+  "rent": "Bérautó"
+ },
+ "send": "Kérés küldése",
+ "sending": "Küldés…",
+ "privacy": "Az adataidat csak a kérésed megválaszolására használjuk, és legkésőbb 12 hónap után töröljük, vagy korábban, ha ezt kéred a contact@drum-bun.eu címen.",
+ "ok": "Megkaptuk a kérésedet. Erre a címre válaszolunk: {email}.",
+ "err": "A kérést nem sikerült elküldeni. Próbáld újra, vagy írj a contact@drum-bun.eu címre.",
+ "errFields": "Ellenőrizd az e-mail-címet, a helyeket és a napok számát (30 és 360 között).",
+ "errLimit": "Ma már több kérést is küldtél. Írj a contact@drum-bun.eu címre.",
+ "faqH": "Gyakori kérdések",
+ "faq": [
+  [
+   "Ez szervezett út?",
+   "Nem. Egy tervet kapsz, és önállóan utazol. Nem árulunk szállást, szállítást vagy vízumot, és nem utazik veled idegenvezető."
+  ],
+  [
+   "Garantáljátok, hogy nyitva lesznek a határok?",
+   "Nem, ezt senki sem tudja garantálni. A szabályok és a biztonsági helyzet változnak, ezért indulás előtt és útközben is nézd meg az országod hivatalos utazási tanácsait."
+  ],
+  [
+   "Elutasíthattok egy kérést?",
+   "Igen. Ha az útvonal túl veszélyes területen halad át, vagy nem fér bele az idődbe, megmondjuk, és ha van más megoldás, javasoljuk."
+  ],
+  [
+   "Mikor fizetek?",
+   "Csak azután, hogy átbeszéltük az útvonalat, és elfogadtad az árat. A kérés ingyenes, és semmire sem kötelez."
+  ]
+ ]
+}

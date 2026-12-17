@@ -1,0 +1,109 @@
+{
+ "slug": "expeditionen",
+ "nav": "Expeditionen",
+ "title": "Expeditionen mit dem Auto, 30–360 Tage: Plan nach Maß",
+ "desc": "Plan nach Maß für lange Reisen mit dem eigenen Fahrzeug, 30 bis 360 Tage: Etappen, Visa, Papiere, Reisezeit, Budget und GPS-Datei. Anfrage kostenlos.",
+ "h1": "Expeditionen von 30 bis 360 Tagen",
+ "lead": "Von der Skandinavien-Rundreise bis Kapstadt – Nordkap. Sag uns, wo du startest, wohin du willst und wie viel Zeit du hast, und wir bereiten den Plan vor.",
+ "cta": "Anfrage senden",
+ "ideasH": "Ein paar Ideen für den Anfang",
+ "ideas": [
+  [
+   "Nordkap und Skandinavien",
+   "Von zu Hause bis an den Nordrand Europas und zurück, mit den norwegischen Fjorden und Lappland auf dem Weg.",
+   45,
+   "Nordkap"
+  ],
+  [
+   "Kapstadt – Nordkap",
+   "Vom Süden Afrikas bis in den Norden Europas. Der Sudan lässt sich derzeit nicht auf einer durchgehenden Fahrt durchqueren, deshalb gehen wir von der Westroute durch Afrika aus.",
+   180,
+   "Nordkap",
+   "Kapstadt"
+  ],
+  [
+   "Die Seidenstraße",
+   "Von Europa nach Zentralasien. Die genaue Strecke hängt davon ab, welche Grenzen zu deiner Reisezeit offen sind.",
+   120,
+   "Samarkand"
+  ]
+ ],
+ "pick": "Damit starten",
+ "packH": "Was es kostet",
+ "vat": "Richtpreise pro Plan, inklusive Mehrwertsteuer. Visa, Unterkunft, Transport und Versicherungen sind nicht enthalten.",
+ "packs": [
+  [
+   "Großes Europa",
+   "30–60 Tage, nur in Europa"
+  ],
+  [
+   "Expedition",
+   "bis 120 Tage, auf jedem Kontinent"
+  ],
+  [
+   "Lange Expedition",
+   "121–360 Tage, auf jedem Kontinent"
+  ]
+ ],
+ "getH": "Was du bekommst",
+ "get": [
+  "Die Route in Etappen, mit Ruhetagen und Ausweichstrecken",
+  "Visa und Papiere für dich und dein Fahrzeug, in der Reihenfolge, in der du sie beantragen solltest",
+  "Die passende Jahreszeit für jede Region: Regen, Schnee, Hitze",
+  "Das Budget nach Ländern: Sprit, Maut, Unterkunft, Essen",
+  "Karte, PDF und GPS-Datei",
+  "Eine Aktualisierung vor der Abreise"
+ ],
+ "howH": "So funktioniert es",
+ "how": [
+  "Du schickst die Anfrage. Das kostet nichts.",
+  "Wir antworten per E-Mail, sagen dir, ob die Route machbar ist, und bestätigen den Preis.",
+  "Wenn du einverstanden bist, erstellen wir den Plan mithilfe von KI, und ein Mensch prüft ihn, bevor du ihn bekommst."
+ ],
+ "formH": "Deine Anfrage",
+ "f": {
+  "from": "Wo startest du",
+  "to": "Wohin willst du",
+  "days": "Wie viele Tage hast du (30–360)",
+  "when": "Wann willst du los",
+  "whenPh": "z. B. Mai 2027",
+  "people": "Anzahl der Personen",
+  "vehicle": "Dein Fahrzeug",
+  "email": "Deine E-Mail",
+  "note": "Was wir noch wissen sollten",
+  "notePh": "Orte, die du sehen willst, Budget, Erfahrung, Länder, die du lieber meidest"
+ },
+ "vehicles": {
+  "car": "Normaler Pkw",
+  "suv": "Geländewagen (4x4)",
+  "camper": "Wohnmobil oder Campervan",
+  "moto": "Motorrad",
+  "rent": "Mietwagen"
+ },
+ "send": "Anfrage senden",
+ "sending": "Wird gesendet …",
+ "privacy": "Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten, und löschen sie spätestens nach 12 Monaten oder früher, wenn du uns an contact@drum-bun.eu schreibst.",
+ "ok": "Deine Anfrage ist angekommen. Wir antworten an {email}.",
+ "err": "Die Anfrage konnte nicht gesendet werden. Versuch es noch einmal oder schreib uns an contact@drum-bun.eu.",
+ "errFields": "Bitte prüf die E-Mail-Adresse, die Orte und die Anzahl der Tage (30 bis 360).",
+ "errLimit": "Du hast heute schon mehrere Anfragen gesendet. Schreib uns an contact@drum-bun.eu.",
+ "faqH": "Häufige Fragen",
+ "faq": [
+  [
+   "Ist das eine organisierte Reise?",
+   "Nein. Du bekommst einen Plan und reist auf eigene Faust. Wir verkaufen keine Unterkünfte, Transporte oder Visa, und es fährt kein Reiseleiter mit."
+  ],
+  [
+   "Garantiert ihr, dass die Grenzen offen sind?",
+   "Nein, das kann niemand. Regeln und Sicherheitslage ändern sich. Prüf deshalb vor der Abreise und unterwegs die offiziellen Reisehinweise deines Landes."
+  ],
+  [
+   "Könnt ihr eine Anfrage ablehnen?",
+   "Ja. Wenn die Route durch ein zu gefährliches Gebiet führt oder in deiner Zeit nicht zu schaffen ist, sagen wir dir das und schlagen eine Alternative vor, falls es eine gibt."
+  ],
+  [
+   "Wann bezahle ich?",
+   "Erst wenn wir die Route besprochen haben und du den Preis akzeptiert hast. Die Anfrage ist kostenlos und verpflichtet dich zu nichts."
+  ]
+ ]
+}

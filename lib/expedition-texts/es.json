@@ -1,0 +1,109 @@
+{
+ "slug": "expediciones",
+ "nav": "Expediciones",
+ "title": "Expediciones en coche de 30 a 360 días: plan a medida",
+ "desc": "Un plan a medida para grandes viajes por carretera de 30 a 360 días: etapas, visados, documentos, estaciones, presupuesto y archivo GPS. Solicitud gratuita.",
+ "h1": "Expediciones de 30 a 360 días",
+ "lead": "Desde una vuelta por Escandinavia hasta Ciudad del Cabo – Cabo Norte. Dinos de dónde sales, adónde quieres llegar y cuánto tiempo tienes, y te preparamos el plan.",
+ "cta": "Enviar una solicitud",
+ "ideasH": "Algunas ideas para empezar",
+ "ideas": [
+  [
+   "Cabo Norte y Escandinavia",
+   "Desde casa hasta el extremo norte de Europa, ida y vuelta, pasando por los fiordos noruegos y Laponia.",
+   45,
+   "Cabo Norte"
+  ],
+  [
+   "Ciudad del Cabo – Cabo Norte",
+   "Del sur de África al norte de Europa. Ahora mismo no se puede cruzar Sudán en un viaje continuo por carretera, así que partimos de la ruta por África occidental.",
+   180,
+   "Cabo Norte",
+   "Ciudad del Cabo"
+  ],
+  [
+   "La Ruta de la Seda",
+   "De Europa a Asia Central. El recorrido exacto depende de las fronteras que estén abiertas cuando viajes.",
+   120,
+   "Samarcanda"
+  ]
+ ],
+ "pick": "Partir de esta idea",
+ "packH": "Cuánto cuesta",
+ "vat": "Precios orientativos por plan, IVA incluido. No incluyen visados, alojamiento, transporte ni seguros.",
+ "packs": [
+  [
+   "Gran Europa",
+   "de 30 a 60 días, solo en Europa"
+  ],
+  [
+   "Expedición",
+   "hasta 120 días, en cualquier continente"
+  ],
+  [
+   "Expedición larga",
+   "de 121 a 360 días, en cualquier continente"
+  ]
+ ],
+ "getH": "Qué recibes",
+ "get": [
+  "La ruta por etapas, con días de descanso y alternativas",
+  "Los visados y documentos que necesitáis tú y tu vehículo, en el orden en que conviene tramitarlos",
+  "La mejor época para cada zona: lluvias, nieve, calor",
+  "El presupuesto por países: combustible, peajes, alojamiento, comida",
+  "Mapa, PDF y archivo GPS",
+  "Una actualización antes de salir"
+ ],
+ "howH": "Cómo funciona",
+ "how": [
+  "Envías la solicitud. No pagas nada.",
+  "Te respondemos por correo, te decimos si la ruta es viable y te confirmamos el precio.",
+  "Cuando estés de acuerdo, preparamos el plan con ayuda de la IA y una persona lo revisa antes de enviártelo."
+ ],
+ "formH": "Tu solicitud",
+ "f": {
+  "from": "De dónde sales",
+  "to": "Adónde quieres llegar",
+  "days": "Cuántos días tienes (30–360)",
+  "when": "Cuándo quieres salir",
+  "whenPh": "p. ej., mayo de 2027",
+  "people": "Número de personas",
+  "vehicle": "Tu vehículo",
+  "email": "Tu correo",
+  "note": "Qué más deberíamos saber",
+  "notePh": "Lugares que quieres ver, presupuesto, experiencia, países que prefieres evitar"
+ },
+ "vehicles": {
+  "car": "Coche normal",
+  "suv": "Todoterreno (4x4)",
+  "camper": "Autocaravana o furgoneta camper",
+  "moto": "Moto",
+  "rent": "Coche de alquiler"
+ },
+ "send": "Enviar solicitud",
+ "sending": "Enviando…",
+ "privacy": "Usamos tus datos solo para responder a la solicitud y los borramos como máximo a los 12 meses, o antes si nos lo pides en contact@drum-bun.eu.",
+ "ok": "Hemos recibido tu solicitud. Te responderemos a {email}.",
+ "err": "No se ha podido enviar la solicitud. Inténtalo de nuevo o escríbenos a contact@drum-bun.eu.",
+ "errFields": "Revisa el correo, los lugares y el número de días (entre 30 y 360).",
+ "errLimit": "Ya has enviado varias solicitudes hoy. Escríbenos a contact@drum-bun.eu.",
+ "faqH": "Preguntas frecuentes",
+ "faq": [
+  [
+   "¿Es un viaje organizado?",
+   "No. Recibes un plan y viajas por tu cuenta. No vendemos alojamiento, transporte ni visados, y no te acompaña ningún guía."
+  ],
+  [
+   "¿Garantizáis que las fronteras estarán abiertas?",
+   "No, nadie puede garantizarlo. Las normas y la situación de seguridad cambian, así que consulta las recomendaciones de viaje oficiales de tu país antes de salir y durante el camino."
+  ],
+  [
+   "¿Podéis rechazar una solicitud?",
+   "Sí. Si la ruta pasa por una zona demasiado peligrosa o no se puede hacer en el tiempo que tienes, te lo decimos y, si la hay, te proponemos otra opción."
+  ],
+  [
+   "¿Cuándo pago?",
+   "Solo después de hablar de la ruta y de que hayas aceptado el precio. La solicitud es gratuita y no te compromete a nada."
+  ]
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "slug": "spedizioni",
+ "nav": "Spedizioni",
+ "title": "Spedizioni in auto da 30 a 360 giorni: piano su misura",
+ "desc": "Un piano su misura per lunghi viaggi su strada da 30 a 360 giorni: tappe, visti, documenti, stagioni, budget e file GPS. La richiesta è gratuita.",
+ "h1": "Spedizioni da 30 a 360 giorni",
+ "lead": "Dal giro della Scandinavia a Città del Capo – Capo Nord. Dicci da dove parti, dove vuoi arrivare e quanto tempo hai: il piano lo prepariamo noi.",
+ "cta": "Invia una richiesta",
+ "ideasH": "Qualche idea da cui partire",
+ "ideas": [
+  [
+   "Capo Nord e Scandinavia",
+   "Da casa fino all’estremo nord dell’Europa e ritorno, passando per i fiordi norvegesi e la Lapponia.",
+   45,
+   "Capo Nord"
+  ],
+  [
+   "Città del Capo – Capo Nord",
+   "Dal sud dell’Africa al nord dell’Europa. Al momento non è possibile attraversare il Sudan con un viaggio continuo su strada, quindi partiamo dall’itinerario attraverso l’Africa occidentale.",
+   180,
+   "Capo Nord",
+   "Città del Capo"
+  ],
+  [
+   "La Via della Seta",
+   "Dall’Europa all’Asia centrale. Il percorso esatto dipende dalle frontiere aperte nel periodo del viaggio.",
+   120,
+   "Samarcanda"
+  ]
+ ],
+ "pick": "Parti da questa idea",
+ "packH": "Quanto costa",
+ "vat": "Prezzi indicativi per piano, IVA inclusa. Visti, alloggio, trasporto e assicurazioni non sono compresi.",
+ "packs": [
+  [
+   "Grande Europa",
+   "30–60 giorni, solo in Europa"
+  ],
+  [
+   "Spedizione",
+   "fino a 120 giorni, in qualsiasi continente"
+  ],
+  [
+   "Spedizione lunga",
+   "121–360 giorni, in qualsiasi continente"
+  ]
+ ],
+ "getH": "Che cosa ricevi",
+ "get": [
+  "L’itinerario a tappe, con giorni di riposo e alternative se una strada è chiusa",
+  "I visti e i documenti necessari per te e per il veicolo, nell’ordine in cui richiederli",
+  "La stagione giusta per ogni zona: pioggia, neve, caldo",
+  "Il budget per paese: carburante, pedaggi, alloggio, cibo",
+  "Una mappa, un PDF e un file GPS",
+  "Un aggiornamento prima della partenza"
+ ],
+ "howH": "Come funziona",
+ "how": [
+  "Invii la richiesta. Non paghi nulla.",
+  "Ti rispondiamo via e-mail, ti diciamo se il percorso è fattibile e confermiamo il prezzo.",
+  "Quando sei d’accordo, prepariamo il piano con l’aiuto dell’IA e una persona lo controlla prima di inviartelo."
+ ],
+ "formH": "La tua richiesta",
+ "f": {
+  "from": "Da dove parti",
+  "to": "Dove vuoi arrivare",
+  "days": "Quanti giorni hai (30–360)",
+  "when": "Quando vuoi partire",
+  "whenPh": "per es. maggio 2027",
+  "people": "Numero di persone",
+  "vehicle": "Il tuo veicolo",
+  "email": "La tua e-mail",
+  "note": "Che altro dovremmo sapere",
+  "notePh": "Luoghi che vuoi vedere, budget, esperienza, paesi che preferisci evitare"
+ },
+ "vehicles": {
+  "car": "Auto normale",
+  "suv": "Fuoristrada (4x4)",
+  "camper": "Camper o van attrezzato",
+  "moto": "Moto",
+  "rent": "Auto a noleggio"
+ },
+ "send": "Invia la richiesta",
+ "sending": "Invio in corso…",
+ "privacy": "Usiamo i tuoi dati solo per rispondere alla richiesta e li cancelliamo al più tardi dopo 12 mesi, o prima se ce lo chiedi a contact@drum-bun.eu.",
+ "ok": "Abbiamo ricevuto la tua richiesta. Ti risponderemo a {email}.",
+ "err": "Non è stato possibile inviare la richiesta. Riprova o scrivici a contact@drum-bun.eu.",
+ "errFields": "Controlla l’indirizzo e-mail, i luoghi e il numero di giorni (da 30 a 360).",
+ "errLimit": "Oggi hai già inviato diverse richieste. Scrivici a contact@drum-bun.eu.",
+ "faqH": "Domande frequenti",
+ "faq": [
+  [
+   "È un viaggio organizzato?",
+   "No. Ricevi un piano e viaggi per conto tuo. Non vendiamo alloggi, trasporti o visti e nessuna guida viaggia con te."
+  ],
+  [
+   "Garantite che le frontiere saranno aperte?",
+   "No, nessuno può garantirlo. Le regole e la situazione di sicurezza cambiano: consulta gli avvisi di viaggio ufficiali del tuo paese prima di partire e durante il viaggio."
+  ],
+  [
+   "Potete rifiutare una richiesta?",
+   "Sì. Se il percorso attraversa una zona troppo pericolosa o non è fattibile nel tempo che hai, te lo diciamo e ti proponiamo un’alternativa, se esiste."
+  ],
+  [
+   "Quando pago?",
+   "Solo dopo che abbiamo parlato del percorso e hai accettato il prezzo. La richiesta è gratuita e non ti impegna a nulla."
+  ]
+ ]
+}
