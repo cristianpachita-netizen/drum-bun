@@ -1,0 +1,49 @@
+{
+ "title": "¿Adónde sueñas con llegar?",
+ "lead": "Empieza por los lugares cercanos de los que nadie te ha hablado.",
+ "city": "Ciudad",
+ "cityPh": "Tu ciudad",
+ "far": "Distancia",
+ "upTo": "hasta {n} km",
+ "go": "Descubrir",
+ "going": "Buscando…",
+ "soon": "Próximamente",
+ "partsH": "O parte de lo que ya sabes",
+ "ai": [
+  "Tengo cuatro días y 600 euros. ¿Adónde vamos?",
+  "Un viaje pensado según tu tiempo, tu presupuesto y tus gustos."
+ ],
+ "planner": [
+  "Sé de dónde salgo y adónde voy.",
+  "Paradas, programa día a día, combustible, viñetas y peajes.",
+  "Planificar la ruta"
+ ],
+ "exp": [
+  "Quiero ir de Ciudad del Cabo a Cabo Norte.",
+  "Un plan a medida para viajes de 30 a 360 días.",
+  "Pedir un plan"
+ ],
+ "h1": "Lugares que no se te habría ocurrido buscar",
+ "dLead": "Dinos dónde estás o adónde vas. Te enseñamos castillos, cuevas, monasterios y ruinas de los alrededores que rara vez salen en las guías.",
+ "wait": "Estamos buscando en el mapa y leyendo los artículos sobre los lugares cercanos. Puede tardar hasta un minuto.",
+ "around": "Alrededor de: {x}",
+ "none": "No hemos encontrado nada adecuado aquí. Elige una distancia mayor.",
+ "notFound": "No hemos encontrado esa ciudad en el mapa. Añade el país, por ejemplo: Grenoble, Francia.",
+ "failed": "La búsqueda no ha funcionado. Inténtalo de nuevo en un minuto.",
+ "all": "Todos",
+ "kinds": {
+  "nature": "Naturaleza",
+  "castle": "Castillos y fortalezas",
+  "old": "Huellas antiguas",
+  "faith": "Monasterios e iglesias",
+  "other": "Lugares diferentes"
+ },
+ "map": "Ver en el mapa",
+ "article": "Artículo completo",
+ "photo": "Foto",
+ "mapLabel": "Mapa de los lugares",
+ "kindLabel": "Tipo de lugar",
+ "note": "Las distancias son en línea recta. Los lugares y las fotos proceden de Wikidata, Wikipedia y Wikimedia Commons; los textos los escribe una IA a partir de los artículos. Antes de salir, comprueba que el lugar se puede visitar.",
+ "terms": "Condiciones y privacidad",
+ "langs": "Idioma"
+}

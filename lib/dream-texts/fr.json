@@ -1,0 +1,49 @@
+{
+ "title": "Où rêvez-vous d’aller ?",
+ "lead": "Commencez par les lieux tout proches dont personne ne vous a parlé.",
+ "city": "Ville",
+ "cityPh": "Votre ville",
+ "far": "Distance",
+ "upTo": "jusqu’à {n} km",
+ "go": "Découvrir",
+ "going": "Recherche…",
+ "soon": "Bientôt disponible",
+ "partsH": "Ou partez de ce que vous savez déjà",
+ "ai": [
+  "J’ai quatre jours et 600 euros. On va où ?",
+  "Un voyage pensé selon votre temps, votre budget et vos goûts."
+ ],
+ "planner": [
+  "Je sais d’où je pars et où je vais.",
+  "Étapes, programme jour par jour, carburant, vignettes et péages.",
+  "Préparer l’itinéraire"
+ ],
+ "exp": [
+  "Je veux aller du Cap au cap Nord.",
+  "Un plan sur mesure pour des voyages de 30 à 360 jours.",
+  "Demander un plan"
+ ],
+ "h1": "Des lieux que vous n’auriez pas cherchés",
+ "dLead": "Dites-nous où vous êtes ou où vous allez. Nous vous montrons des châteaux, des grottes, des monastères et des ruines des environs, rarement cités dans les guides.",
+ "wait": "Nous parcourons la carte et lisons les articles sur les lieux des environs. Cela peut prendre une minute.",
+ "around": "Autour de : {x}",
+ "none": "Nous n’avons rien trouvé d’intéressant ici. Choisissez une distance plus grande.",
+ "notFound": "Nous n’avons pas trouvé cette ville sur la carte. Ajoutez le pays, par exemple : Grenoble, France.",
+ "failed": "La recherche n’a pas abouti. Réessayez dans une minute.",
+ "all": "Tous",
+ "kinds": {
+  "nature": "Nature",
+  "castle": "Châteaux et forteresses",
+  "old": "Vestiges anciens",
+  "faith": "Monastères et églises",
+  "other": "Lieux insolites"
+ },
+ "map": "Voir sur la carte",
+ "article": "Article complet",
+ "photo": "Photo",
+ "mapLabel": "Carte des lieux",
+ "kindLabel": "Type de lieu",
+ "note": "Les distances sont à vol d’oiseau. Les lieux et les photos viennent de Wikidata, Wikipédia et Wikimedia Commons ; les textes sont rédigés par une IA à partir des articles. Avant de partir, vérifiez que le lieu se visite.",
+ "terms": "Conditions et confidentialité",
+ "langs": "Langue"
+}

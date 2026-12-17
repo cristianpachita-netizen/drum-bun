@@ -21,11 +21,12 @@ if (!ANTHROPIC_API_KEY) {
 }
 
 app.use(express.json({ limit: '1mb' }));
+const PROBA = process.env.PROBA === '1' && require('./lib/dream-pages'); // Dream Route: numele și aspectul nou, doar local
+if (PROBA) app.use(PROBA.skin);
 const { routePagesRouter, knownPlace } = require('./lib/route-pages');
 app.use(routePagesRouter(() => getFuelPrices())); // /ro/trasee: trasee cu mașina gata pregătite
 const { expeditionPages, expeditionApi } = require('./lib/expeditions');
 app.use(expeditionPages); // /ro/expeditii: plan la comandă pentru 30–360 de zile
-const PROBA = process.env.PROBA === '1' && require('./lib/dream-pages'); // Dream Route: prima pagină nouă și Discover, doar local
 if (PROBA) app.use(PROBA.dreamPages);
 app.use(require('./lib/seo').seoRouter); // pagina principală pe limbi, robots.txt, sitemap.xml, llms.txt
 app.use(express.static(path.join(__dirname, 'public'), { index: false }));

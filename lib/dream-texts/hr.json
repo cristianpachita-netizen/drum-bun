@@ -1,0 +1,49 @@
+{
+ "title": "Kamo sanjaš stići?",
+ "lead": "Kreni od mjesta u blizini o kojima ti nitko nije pričao.",
+ "city": "Grad",
+ "cityPh": "Tvoj grad",
+ "far": "Koliko daleko",
+ "upTo": "do {n} km",
+ "go": "Otkrij",
+ "going": "Tražim…",
+ "soon": "Uskoro",
+ "partsH": "Ili kreni od onoga što već znaš",
+ "ai": [
+  "Imam četiri dana i 600 eura. Kamo idemo?",
+  "Putovanje prema tvom vremenu, proračunu i ukusu."
+ ],
+ "planner": [
+  "Znam odakle krećem i kamo idem.",
+  "Stanke, program po danima, gorivo, vinjete i cestarine.",
+  "Isplaniraj rutu"
+ ],
+ "exp": [
+  "Želim od Cape Towna do Nordkappa.",
+  "Plan po mjeri za putovanja od 30 do 360 dana.",
+  "Zatraži plan"
+ ],
+ "h1": "Mjesta koja ti ne bi palo na pamet tražiti",
+ "dLead": "Reci nam gdje si ili kamo ideš. Pokazat ćemo ti dvorce, špilje, samostane i ruševine u okolici koje vodiči rijetko spominju.",
+ "wait": "Pretražujemo kartu i čitamo članke o mjestima u blizini. To može potrajati do jedne minute.",
+ "around": "U okolici: {x}",
+ "none": "Ovdje nismo našli ništa prikladno. Odaberi veću udaljenost.",
+ "notFound": "Taj grad nismo našli na karti. Dodaj i državu, na primjer: Grenoble, Francuska.",
+ "failed": "Pretraga nije uspjela. Pokušaj ponovno za minutu.",
+ "all": "Sve",
+ "kinds": {
+  "nature": "Priroda",
+  "castle": "Dvorci i utvrde",
+  "old": "Drevni tragovi",
+  "faith": "Samostani i crkve",
+  "other": "Neobična mjesta"
+ },
+ "map": "Pogledaj na karti",
+ "article": "Cijeli članak",
+ "photo": "Foto",
+ "mapLabel": "Karta mjesta",
+ "kindLabel": "Vrsta mjesta",
+ "note": "Udaljenosti su u zračnoj liniji. Mjesta i fotografije potječu iz Wikidate, Wikipedije i Wikimedia Commonsa; tekstove piše AI na temelju članaka. Prije polaska provjeri može li se mjesto posjetiti.",
+ "terms": "Uvjeti korištenja i privatnost",
+ "langs": "Jezik"
+}

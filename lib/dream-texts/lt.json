@@ -1,0 +1,49 @@
+{
+ "title": "Kur svajojate nukeliauti?",
+ "lead": "Pradėkite nuo netolimų vietų, apie kurias jums niekas nepasakojo.",
+ "city": "Miestas",
+ "cityPh": "Jūsų miestas",
+ "far": "Kaip toli",
+ "upTo": "iki {n} km",
+ "go": "Atrasti",
+ "going": "Ieškoma…",
+ "soon": "Jau greitai",
+ "partsH": "Arba pradėkite nuo to, ką jau žinote",
+ "ai": [
+  "Turiu keturias dienas ir 600 eurų. Kur keliaujame?",
+  "Kelionė pagal jūsų laiką, biudžetą ir skonį."
+ ],
+ "planner": [
+  "Žinau, iš kur išvykstu ir kur keliauju.",
+  "Sustojimai, dienų programa, degalai, vinjetės ir kelių mokesčiai.",
+  "Planuoti maršrutą"
+ ],
+ "exp": [
+  "Noriu iš Keiptauno nukeliauti į Nordkapą.",
+  "Individualus planas 30–360 dienų kelionėms.",
+  "Prašyti plano"
+ ],
+ "h1": "Vietos, kurių nebūtumėte sugalvoję ieškoti",
+ "dLead": "Pasakykite, kur esate arba kur vykstate. Parodysime apylinkių pilis, urvus, vienuolynus ir griuvėsius, kuriuos kelionių vadovai mini retai.",
+ "wait": "Ieškome žemėlapyje ir skaitome straipsnius apie netolimas vietas. Tai gali užtrukti iki minutės.",
+ "around": "Apylinkės: {x}",
+ "none": "Čia nieko tinkamo neradome. Pasirinkite didesnį atstumą.",
+ "notFound": "Šio miesto žemėlapyje neradome. Pridėkite šalį, pavyzdžiui: Grenoblis, Prancūzija.",
+ "failed": "Paieška nepavyko. Bandykite dar kartą po minutės.",
+ "all": "Visos",
+ "kinds": {
+  "nature": "Gamta",
+  "castle": "Pilys ir tvirtovės",
+  "old": "Senovės pėdsakai",
+  "faith": "Vienuolynai ir bažnyčios",
+  "other": "Neįprastos vietos"
+ },
+ "map": "Žiūrėti žemėlapyje",
+ "article": "Visas straipsnis",
+ "photo": "Nuotrauka",
+ "mapLabel": "Vietų žemėlapis",
+ "kindLabel": "Vietos tipas",
+ "note": "Atstumai nurodyti tiesia linija. Vietos ir nuotraukos paimtos iš „Wikidata“, Vikipedijos ir „Wikimedia Commons“; tekstus pagal straipsnius rašo dirbtinis intelektas. Prieš išvykdami patikrinkite, ar vietą galima lankyti.",
+ "terms": "Sąlygos ir privatumas",
+ "langs": "Kalba"
+}

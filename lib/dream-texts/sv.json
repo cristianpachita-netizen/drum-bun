@@ -1,0 +1,49 @@
+{
+ "title": "Vart drömmer du om att komma?",
+ "lead": "Börja med platserna i närheten som ingen har berättat om.",
+ "city": "Stad",
+ "cityPh": "Din stad",
+ "far": "Hur långt",
+ "upTo": "upp till {n} km",
+ "go": "Upptäck",
+ "going": "Söker…",
+ "soon": "Kommer snart",
+ "partsH": "Eller börja med det du redan vet",
+ "ai": [
+  "Jag har fyra dagar och 600 euro. Vart åker vi?",
+  "En resa efter din tid, din budget och din smak."
+ ],
+ "planner": [
+  "Jag vet var jag startar och vart jag ska.",
+  "Stopp, program dag för dag, bränsle, vinjetter och vägtullar.",
+  "Planera rutten"
+ ],
+ "exp": [
+  "Jag vill åka från Kapstaden till Nordkap.",
+  "En skräddarsydd plan för resor på 30 till 360 dagar.",
+  "Begär en plan"
+ ],
+ "h1": "Platser du aldrig hade letat efter",
+ "dLead": "Berätta var du är eller vart du ska. Vi visar slott, grottor, kloster och ruiner i närheten som guideböckerna sällan nämner.",
+ "wait": "Vi söker på kartan och läser artiklarna om platser i närheten. Det kan ta upp till en minut.",
+ "around": "I närheten av: {x}",
+ "none": "Vi hittade inget som passar här. Välj ett större avstånd.",
+ "notFound": "Vi hittade inte den staden på kartan. Lägg till landet, till exempel: Grenoble, Frankrike.",
+ "failed": "Sökningen fungerade inte. Försök igen om en minut.",
+ "all": "Alla",
+ "kinds": {
+  "nature": "Natur",
+  "castle": "Slott och fästningar",
+  "old": "Forntida spår",
+  "faith": "Kloster och kyrkor",
+  "other": "Annorlunda platser"
+ },
+ "map": "Visa på kartan",
+ "article": "Hela artikeln",
+ "photo": "Foto",
+ "mapLabel": "Karta över platserna",
+ "kindLabel": "Typ av plats",
+ "note": "Avstånden är fågelvägen. Platser och foton kommer från Wikidata, Wikipedia och Wikimedia Commons; texterna skrivs av AI utifrån artiklarna. Kontrollera innan du åker att platsen går att besöka.",
+ "terms": "Villkor och integritet",
+ "langs": "Språk"
+}

@@ -1,0 +1,49 @@
+{
+ "title": "Minne haaveilet pääseväsi?",
+ "lead": "Aloita lähellä olevista paikoista, joista kukaan ei ole kertonut sinulle.",
+ "city": "Kaupunki",
+ "cityPh": "Kaupunkisi",
+ "far": "Kuinka kaukana",
+ "upTo": "enintään {n} km",
+ "go": "Löydä",
+ "going": "Haetaan…",
+ "soon": "Tulossa pian",
+ "partsH": "Tai aloita siitä, minkä jo tiedät",
+ "ai": [
+  "Minulla on neljä päivää ja 600 euroa. Minne mennään?",
+  "Matka aikasi, budjettisi ja makusi mukaan."
+ ],
+ "planner": [
+  "Tiedän, mistä lähden ja minne menen.",
+  "Pysähdykset, ohjelma päivä kerrallaan, polttoaine, vinjetit ja tiemaksut.",
+  "Suunnittele reitti"
+ ],
+ "exp": [
+  "Haluan Kapkaupungista Nordkappiin.",
+  "Tilauksesta tehty suunnitelma 30–360 päivän matkoille.",
+  "Pyydä suunnitelma"
+ ],
+ "h1": "Paikkoja, joita et olisi osannut etsiä",
+ "dLead": "Kerro, missä olet tai minne olet menossa. Näytämme lähiseudun linnoja, luolia, luostareita ja raunioita, joita matkaoppaat harvoin mainitsevat.",
+ "wait": "Haemme kartalta ja luemme artikkeleita lähiseudun paikoista. Tämä voi kestää enintään minuutin.",
+ "around": "Lähellä: {x}",
+ "none": "Emme löytäneet täältä mitään sopivaa. Valitse pidempi etäisyys.",
+ "notFound": "Emme löytäneet kaupunkia kartalta. Lisää maa, esimerkiksi: Grenoble, Ranska.",
+ "failed": "Haku ei onnistunut. Yritä uudelleen minuutin kuluttua.",
+ "all": "Kaikki",
+ "kinds": {
+  "nature": "Luonto",
+  "castle": "Linnat ja linnoitukset",
+  "old": "Muinaiset jäljet",
+  "faith": "Luostarit ja kirkot",
+  "other": "Erikoiset paikat"
+ },
+ "map": "Näytä kartalla",
+ "article": "Koko artikkeli",
+ "photo": "Kuva",
+ "mapLabel": "Paikkojen kartta",
+ "kindLabel": "Paikan tyyppi",
+ "note": "Etäisyydet on mitattu linnuntietä. Paikat ja kuvat ovat peräisin Wikidatasta, Wikipediasta ja Wikimedia Commonsista; tekstit kirjoittaa tekoäly artikkelien pohjalta. Tarkista ennen lähtöä, että paikassa voi vierailla.",
+ "terms": "Käyttöehdot ja tietosuoja",
+ "langs": "Kieli"
+}

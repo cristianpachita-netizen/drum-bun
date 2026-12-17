@@ -1,0 +1,49 @@
+{
+ "title": "Hová álmodod magad?",
+ "lead": "Kezdd azokkal a közeli helyekkel, amelyekről senki sem mesélt neked.",
+ "city": "Város",
+ "cityPh": "A városod",
+ "far": "Milyen messze",
+ "upTo": "legfeljebb {n} km",
+ "go": "Felfedezem",
+ "going": "Keresés…",
+ "soon": "Hamarosan",
+ "partsH": "Vagy indulj abból, amit már tudsz",
+ "ai": [
+  "Négy napom és 600 euróm van. Hová menjünk?",
+  "Utazás az idődhöz, a költségkeretedhez és az ízlésedhez igazítva."
+ ],
+ "planner": [
+  "Tudom, honnan indulok és hová tartok.",
+  "Megállók, napi program, üzemanyag, matricák és útdíjak.",
+  "Útvonal tervezése"
+ ],
+ "exp": [
+  "Fokvárosból a Nordkappra szeretnék eljutni.",
+  "Egyedi terv 30–360 napos utazásokhoz.",
+  "Tervet kérek"
+ ],
+ "h1": "Helyek, amelyekre nem is gondoltál volna",
+ "dLead": "Írd meg, hol vagy vagy hová tartasz. Olyan környékbeli várakat, barlangokat, kolostorokat és romokat mutatunk, amelyeket az útikönyvek ritkán említenek.",
+ "wait": "Átnézzük a térképet, és elolvassuk a környékbeli helyekről szóló cikkeket. Ez akár egy percig is eltarthat.",
+ "around": "A közelben: {x}",
+ "none": "Itt nem találtunk megfelelő helyet. Válassz nagyobb távolságot.",
+ "notFound": "Ezt a várost nem találtuk a térképen. Add meg az országot is, például: Grenoble, Franciaország.",
+ "failed": "A keresés nem sikerült. Próbáld újra egy perc múlva.",
+ "all": "Összes",
+ "kinds": {
+  "nature": "Természet",
+  "castle": "Várak és kastélyok",
+  "old": "Régi nyomok",
+  "faith": "Kolostorok és templomok",
+  "other": "Különleges helyek"
+ },
+ "map": "Megnézem a térképen",
+ "article": "Teljes cikk",
+ "photo": "Fotó",
+ "mapLabel": "A helyek térképe",
+ "kindLabel": "A hely típusa",
+ "note": "A távolságok légvonalban értendők. A helyek és a fotók a Wikidatáról, a Wikipédiáról és a Wikimedia Commonsról származnak; a szövegeket mesterséges intelligencia írja a cikkek alapján. Indulás előtt ellenőrizd, hogy a hely látogatható-e.",
+ "terms": "Felhasználási feltételek és adatvédelem",
+ "langs": "Nyelv"
+}

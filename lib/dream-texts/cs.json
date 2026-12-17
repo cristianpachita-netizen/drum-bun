@@ -1,0 +1,49 @@
+{
+ "title": "Kam sníš dojet?",
+ "lead": "Začni místy v okolí, o kterých ti nikdo neřekl.",
+ "city": "Město",
+ "cityPh": "Tvoje město",
+ "far": "Jak daleko",
+ "upTo": "do {n} km",
+ "go": "Objevovat",
+ "going": "Hledám…",
+ "soon": "Již brzy",
+ "partsH": "Nebo začni tím, co už víš",
+ "ai": [
+  "Mám čtyři dny a 600 eur. Kam pojedeme?",
+  "Výlet podle tvého času, rozpočtu a vkusu."
+ ],
+ "planner": [
+  "Vím, odkud vyjíždím a kam jedu.",
+  "Zastávky, program den po dni, palivo, dálniční známky a mýto.",
+  "Naplánovat trasu"
+ ],
+ "exp": [
+  "Chci z Kapského Města na Nordkapp.",
+  "Plán na míru pro cesty od 30 do 360 dní.",
+  "Požádat o plán"
+ ],
+ "h1": "Místa, která by tě nenapadlo hledat",
+ "dLead": "Řekni nám, kde jsi nebo kam jedeš. Ukážeme ti hrady, jeskyně, kláštery a zříceniny v okolí, o kterých se průvodci zmiňují jen zřídka.",
+ "wait": "Prohledáváme mapu a čteme články o místech v okolí. Může to trvat až minutu.",
+ "around": "V okolí: {x}",
+ "none": "Nic vhodného jsme tu nenašli. Zvol větší vzdálenost.",
+ "notFound": "Toto město jsme na mapě nenašli. Přidej zemi, například: Grenoble, Francie.",
+ "failed": "Hledání se nezdařilo. Zkus to znovu za minutu.",
+ "all": "Vše",
+ "kinds": {
+  "nature": "Příroda",
+  "castle": "Hrady a pevnosti",
+  "old": "Dávné stopy",
+  "faith": "Kláštery a kostely",
+  "other": "Neobvyklá místa"
+ },
+ "map": "Zobrazit na mapě",
+ "article": "Celý článek",
+ "photo": "Foto",
+ "mapLabel": "Mapa míst",
+ "kindLabel": "Druh místa",
+ "note": "Vzdálenosti jsou vzdušnou čarou. Místa a fotografie pocházejí z Wikidat, Wikipedie a Wikimedia Commons; texty píše AI na základě článků. Před cestou si ověř, zda je místo přístupné.",
+ "terms": "Podmínky a ochrana soukromí",
+ "langs": "Jazyk"
+}

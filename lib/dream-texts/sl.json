@@ -1,0 +1,49 @@
+{
+ "title": "Kam sanjaš priti?",
+ "lead": "Začni s kraji v bližini, o katerih ti ni nihče pripovedoval.",
+ "city": "Mesto",
+ "cityPh": "Tvoje mesto",
+ "far": "Kako daleč",
+ "upTo": "do {n} km",
+ "go": "Odkrij",
+ "going": "Iščem…",
+ "soon": "Kmalu",
+ "partsH": "Ali pa začni s tem, kar že veš",
+ "ai": [
+  "Imam štiri dni in 600 evrov. Kam gremo?",
+  "Izlet po meri tvojega časa, proračuna in okusa."
+ ],
+ "planner": [
+  "Vem, od kod grem in kam.",
+  "Postanki, program po dnevih, gorivo, vinjete in cestnine.",
+  "Načrtuj pot"
+ ],
+ "exp": [
+  "Rad bi šel od Cape Towna do Nordkappa.",
+  "Načrt po naročilu za potovanja od 30 do 360 dni.",
+  "Naroči načrt"
+ ],
+ "h1": "Kraji, ki jih ne bi nikoli iskal",
+ "dLead": "Povej nam, kje si ali kam greš. Pokažemo ti gradove, jame, samostane in razvaline v okolici, ki jih vodniki redko omenjajo.",
+ "wait": "Preiskujemo zemljevid in beremo članke o krajih v bližini. Traja lahko do ene minute.",
+ "around": "V okolici: {x}",
+ "none": "Tukaj nismo našli nič primernega. Izberi večjo razdaljo.",
+ "notFound": "Tega mesta nismo našli na zemljevidu. Dodaj državo, na primer: Grenoble, Francija.",
+ "failed": "Iskanje ni uspelo. Poskusi znova čez minuto.",
+ "all": "Vse",
+ "kinds": {
+  "nature": "Narava",
+  "castle": "Gradovi in trdnjave",
+  "old": "Sledovi preteklosti",
+  "faith": "Samostani in cerkve",
+  "other": "Nenavadni kraji"
+ },
+ "map": "Poglej na zemljevidu",
+ "article": "Celoten članek",
+ "photo": "Foto",
+ "mapLabel": "Zemljevid krajev",
+ "kindLabel": "Vrsta kraja",
+ "note": "Razdalje so v zračni črti. Kraji in fotografije so iz Wikipodatkov, Wikipedije in Wikimedijine Zbirke; besedila piše umetna inteligenca na podlagi člankov. Pred odhodom preveri, ali je kraj mogoče obiskati.",
+ "terms": "Pogoji uporabe in zasebnost",
+ "langs": "Jezik"
+}

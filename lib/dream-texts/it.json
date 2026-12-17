@@ -1,0 +1,49 @@
+{
+ "title": "Dove sogni di andare?",
+ "lead": "Comincia dai luoghi vicini di cui nessuno ti ha parlato.",
+ "city": "Città",
+ "cityPh": "La tua città",
+ "far": "Distanza",
+ "upTo": "fino a {n} km",
+ "go": "Scopri",
+ "going": "Ricerca…",
+ "soon": "In arrivo",
+ "partsH": "Oppure parti da quello che sai già",
+ "ai": [
+  "Ho quattro giorni e 600 euro. Dove andiamo?",
+  "Un viaggio pensato per il tuo tempo, il tuo budget e i tuoi gusti."
+ ],
+ "planner": [
+  "So da dove parto e dove arrivo.",
+  "Tappe, programma giorno per giorno, carburante, vignette e pedaggi.",
+  "Pianifica il percorso"
+ ],
+ "exp": [
+  "Voglio andare da Città del Capo a Capo Nord.",
+  "Un piano su misura per viaggi da 30 a 360 giorni.",
+  "Richiedi un piano"
+ ],
+ "h1": "Luoghi che non avresti mai cercato",
+ "dLead": "Dicci dove sei o dove vai. Ti mostriamo castelli, grotte, monasteri e rovine dei dintorni che le guide citano di rado.",
+ "wait": "Stiamo cercando sulla mappa e leggendo gli articoli sui luoghi vicini. Può richiedere fino a un minuto.",
+ "around": "Nei dintorni di: {x}",
+ "none": "Qui non abbiamo trovato nulla di adatto. Scegli una distanza maggiore.",
+ "notFound": "Non abbiamo trovato questa città sulla mappa. Aggiungi il paese, per esempio: Grenoble, Francia.",
+ "failed": "La ricerca non è riuscita. Riprova tra un minuto.",
+ "all": "Tutti",
+ "kinds": {
+  "nature": "Natura",
+  "castle": "Castelli e fortezze",
+  "old": "Tracce antiche",
+  "faith": "Monasteri e chiese",
+  "other": "Luoghi insoliti"
+ },
+ "map": "Vedi sulla mappa",
+ "article": "Articolo completo",
+ "photo": "Foto",
+ "mapLabel": "Mappa dei luoghi",
+ "kindLabel": "Tipo di luogo",
+ "note": "Le distanze sono in linea d’aria. I luoghi e le foto provengono da Wikidata, Wikipedia e Wikimedia Commons; i testi sono scritti da un’IA a partire dagli articoli. Prima di partire, verifica che il luogo sia visitabile.",
+ "terms": "Termini e privacy",
+ "langs": "Lingua"
+}

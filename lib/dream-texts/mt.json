@@ -1,0 +1,49 @@
+{
+ "title": "Fejn toħlom li tasal?",
+ "lead": "Ibda mill-postijiet fil-qrib li ħadd ma qallek dwarhom.",
+ "city": "Belt",
+ "cityPh": "Il-belt tiegħek",
+ "far": "Kemm ’il bogħod",
+ "upTo": "sa {n} km",
+ "go": "Skopri",
+ "going": "Qed infittxu…",
+ "soon": "Dalwaqt",
+ "partsH": "Jew ibda minn dak li diġà taf",
+ "ai": [
+  "Għandi erbat ijiem u 600 ewro. Fejn immorru?",
+  "Vjaġġ skont il-ħin, il-baġit u l-gosti tiegħek."
+ ],
+ "planner": [
+  "Naf minn fejn nitlaq u fejn sejjer.",
+  "Waqfiet, programm jum b’jum, fjuwil, vinjetti u pedaġġi.",
+  "Ippjana r-rotta"
+ ],
+ "exp": [
+  "Irrid immur minn Cape Town sa Nordkapp.",
+  "Pjan magħmul apposta għal vjaġġi ta’ bejn 30 u 360 jum.",
+  "Itlob pjan"
+ ],
+ "h1": "Postijiet li ma kontx taħseb biex tfittex",
+ "dLead": "Għidilna fejn int jew fejn sejjer. Nuruk kastelli, għerien, monasteri u fdalijiet fl-inħawi li l-gwidi rari jsemmu.",
+ "wait": "Qed infittxu fuq il-mappa u naqraw l-artikli dwar il-postijiet fil-qrib. Dan jista’ jieħu sa minuta.",
+ "around": "Fl-inħawi ta’: {x}",
+ "none": "Ma sibna xejn adattat hawn. Agħżel distanza akbar.",
+ "notFound": "Ma sibniex din il-belt fuq il-mappa. Żid il-pajjiż, pereżempju: Grenoble, Franza.",
+ "failed": "It-tfittxija ma rnexxietx. Erġa’ pprova wara minuta.",
+ "all": "Kollha",
+ "kinds": {
+  "nature": "Natura",
+  "castle": "Kastelli u fortizzi",
+  "old": "Traċċi tal-qedem",
+  "faith": "Monasteri u knejjes",
+  "other": "Postijiet differenti"
+ },
+ "map": "Ara fuq il-mappa",
+ "article": "L-artiklu sħiħ",
+ "photo": "Ritratt",
+ "mapLabel": "Mappa tal-postijiet",
+ "kindLabel": "Tip ta’ post",
+ "note": "Id-distanzi huma f’linja dritta. Il-postijiet u r-ritratti ġejjin minn Wikidata, Wikipedia u Wikimedia Commons; it-testi jinkitbu mill-intelliġenza artifiċjali fuq il-bażi tal-artikli. Qabel titlaq, iċċekkja li l-post jista’ jiżżar.",
+ "terms": "Termini u privatezza",
+ "langs": "Lingwa"
+}

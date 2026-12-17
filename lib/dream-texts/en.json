@@ -1,0 +1,49 @@
+{
+ "title": "Where do you dream of going?",
+ "lead": "Start with the places nearby that nobody told you about.",
+ "city": "City",
+ "cityPh": "Your city",
+ "far": "How far",
+ "upTo": "up to {n} km",
+ "go": "Discover",
+ "going": "Searching…",
+ "soon": "Coming soon",
+ "partsH": "Or start from what you already know",
+ "ai": [
+  "I have four days and 600 euros. Where do we go?",
+  "A trip shaped by your time, your money and your tastes."
+ ],
+ "planner": [
+  "I know where I start and where I’m going.",
+  "Stops, a day-by-day schedule, fuel, vignettes and tolls.",
+  "Plan the route"
+ ],
+ "exp": [
+  "I want to go from Cape Town to Nordkapp.",
+  "A made-to-order plan for journeys of 30 to 360 days.",
+  "Request a plan"
+ ],
+ "h1": "Places you wouldn’t have searched for",
+ "dLead": "Tell us where you are or where you’re going. We’ll show you castles, caves, monasteries and ruins nearby that guidebooks rarely mention.",
+ "wait": "We’re searching the map and reading the articles about nearby places. This can take up to a minute.",
+ "around": "Around: {x}",
+ "none": "We found nothing suitable here. Try a larger distance.",
+ "notFound": "We couldn’t find that city on the map. Add the country, for example: Grenoble, France.",
+ "failed": "The search didn’t work. Try again in a minute.",
+ "all": "All",
+ "kinds": {
+  "nature": "Nature",
+  "castle": "Castles and fortresses",
+  "old": "Ancient traces",
+  "faith": "Monasteries and churches",
+  "other": "Something different"
+ },
+ "map": "See on map",
+ "article": "Full article",
+ "photo": "Photo",
+ "mapLabel": "Map of the places",
+ "kindLabel": "Type of place",
+ "note": "Distances are in a straight line. Places and photos come from Wikidata, Wikipedia and Wikimedia Commons; the texts are written by AI from the articles. Before you set off, check that the place can be visited.",
+ "terms": "Terms and privacy",
+ "langs": "Language"
+}

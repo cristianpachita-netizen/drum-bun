@@ -1,0 +1,34 @@
+/* Paginile existente în haina Dream Route (după stilurile lor) */
+h1, h2, h3, .hero h2, .place-name { font-weight: 700; letter-spacing: -.015em; }
+em, .hero h2 em, .brand h1 em { font-style: normal; font-weight: inherit; }
+label, .field label, .mode-tab, .hero-eyebrow { font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.card, .form-card, .facts div, .map, .place-card { border-radius: 14px; }
+.btn, input[type], select, textarea, .field input, .field select, .generate-btn { border-radius: 10px; }
+.msg.error { background: #fdeceb; color: #a3261c; }
+.error-box { color: #a3261c; }
+
+/* Titlul paginilor de trasee și Expeditions, pe bleumarin */
+.night.slim .hero { margin-block: 0; padding-block: 18px 120px; }
+.night.slim h1 { color: #fff; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.12; margin: 6px 0 14px; text-wrap: balance; }
+.night.slim .lead { color: #cfdcf5; max-width: 44em; margin: 0; }
+.night.slim .crumbs, .night.slim .hero a { color: #a9c8f7; }
+body > .night + .wrap { max-width: 1160px; padding-top: 34px; }
+
+/* Planner: bara nouă ține locul antetului; din cel vechi rămân doar limba și instalarea */
+.planner-bar { padding-bottom: 46px; }
+.planner-bar::before { top: calc(100% - 34px); }
+.app { position: relative; max-width: 1160px; padding: 30px 20px 80px; }
+.app .header { border: 0; margin: 0; padding: 0; justify-content: flex-end; min-height: 0; }
+.app .header .brand { display: none; }
+.app .header-right { margin-bottom: 8px; }
+.app .lang-selector { background: #fff; border-color: #b4c3dd; border-radius: 10px; }
+.app .hero { padding: 0; margin-bottom: 30px; }
+.app .hero h2 { font-size: clamp(32px, 4.8vw, 54px); line-height: 1.1; }
+.app .hero-eyebrow { margin-bottom: 8px; }
+.app .form-card { background: #fff; }
+@media (min-width: 861px) {
+  .planner-bar .menu { margin-right: 190px; }
+  .app .header { position: absolute; right: 20px; top: -111px; z-index: 2; }
+  .app .install-btn { display: none; }
+}
+@media (max-width: 600px) { .app .form-card { padding: 20px; } .mode-tab { padding: 12px 10px; } }

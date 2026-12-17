@@ -1,0 +1,49 @@
+{
+ "title": "Aonde sonha chegar?",
+ "lead": "Comece pelos lugares próximos de que nunca ninguém lhe falou.",
+ "city": "Cidade",
+ "cityPh": "A sua cidade",
+ "far": "Distância",
+ "upTo": "até {n} km",
+ "go": "Descobrir",
+ "going": "A procurar…",
+ "soon": "Em breve",
+ "partsH": "Ou parta do que já sabe",
+ "ai": [
+  "Tenho quatro dias e 600 euros. Para onde vamos?",
+  "Uma viagem pensada para o seu tempo, o seu orçamento e os seus gostos."
+ ],
+ "planner": [
+  "Sei de onde parto e para onde vou.",
+  "Paragens, programa dia a dia, combustível, vinhetas e portagens.",
+  "Planear o percurso"
+ ],
+ "exp": [
+  "Quero ir da Cidade do Cabo ao Cabo Norte.",
+  "Um plano por medida para viagens de 30 a 360 dias.",
+  "Pedir um plano"
+ ],
+ "h1": "Lugares que não se lembraria de procurar",
+ "dLead": "Diga-nos onde está ou para onde vai. Mostramos-lhe castelos, grutas, mosteiros e ruínas dos arredores que raramente aparecem nos guias.",
+ "wait": "Estamos a procurar no mapa e a ler os artigos sobre os lugares próximos. Pode demorar até um minuto.",
+ "around": "Nos arredores de: {x}",
+ "none": "Não encontrámos nada adequado aqui. Escolha uma distância maior.",
+ "notFound": "Não encontrámos essa cidade no mapa. Acrescente o país, por exemplo: Grenoble, França.",
+ "failed": "A pesquisa não funcionou. Tente novamente dentro de um minuto.",
+ "all": "Todos",
+ "kinds": {
+  "nature": "Natureza",
+  "castle": "Castelos e fortalezas",
+  "old": "Vestígios antigos",
+  "faith": "Mosteiros e igrejas",
+  "other": "Lugares diferentes"
+ },
+ "map": "Ver no mapa",
+ "article": "Artigo completo",
+ "photo": "Foto",
+ "mapLabel": "Mapa dos lugares",
+ "kindLabel": "Tipo de lugar",
+ "note": "As distâncias são em linha reta. Os lugares e as fotos provêm da Wikidata, da Wikipédia e do Wikimedia Commons; os textos são escritos por uma IA com base nos artigos. Antes de partir, confirme que o lugar pode ser visitado.",
+ "terms": "Termos e privacidade",
+ "langs": "Idioma"
+}

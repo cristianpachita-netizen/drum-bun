@@ -1,0 +1,49 @@
+{
+ "title": "Kurp tu sapņo nokļūt?",
+ "lead": "Sāc ar tuvējām vietām, par kurām neviens tev nav stāstījis.",
+ "city": "Pilsēta",
+ "cityPh": "Tava pilsēta",
+ "far": "Cik tālu",
+ "upTo": "līdz {n} km",
+ "go": "Atklāt",
+ "going": "Meklēju…",
+ "soon": "Drīzumā",
+ "partsH": "Vai sāc ar to, ko jau zini",
+ "ai": [
+  "Man ir četras dienas un 600 eiro. Kurp dodamies?",
+  "Ceļojums atbilstoši tavam laikam, budžetam un gaumei."
+ ],
+ "planner": [
+  "Es zinu, no kurienes izbraucu un kurp dodos.",
+  "Pieturas, programma pa dienām, degviela, vinjetes un ceļa nodevas.",
+  "Plānot maršrutu"
+ ],
+ "exp": [
+  "Gribu no Keiptaunas nokļūt Nordkapā.",
+  "Plāns pēc pasūtījuma ceļojumiem no 30 līdz 360 dienām.",
+  "Pieprasīt plānu"
+ ],
+ "h1": "Vietas, kuras tev neienāktu prātā meklēt",
+ "dLead": "Pasaki, kur esi vai kurp dodies. Parādīsim apkārtnes pilis, alas, klosterus un drupas, kuras ceļveži piemin reti.",
+ "wait": "Meklējam kartē un lasām rakstus par tuvējām vietām. Tas var ilgt līdz minūtei.",
+ "around": "Apkārtne: {x}",
+ "none": "Šeit neatradām neko piemērotu. Izvēlies lielāku attālumu.",
+ "notFound": "Šo pilsētu kartē neatradām. Pievieno valsti, piemēram: Grenoble, Francija.",
+ "failed": "Meklēšana neizdevās. Mēģini vēlreiz pēc minūtes.",
+ "all": "Visas",
+ "kinds": {
+  "nature": "Daba",
+  "castle": "Pilis un cietokšņi",
+  "old": "Senas pēdas",
+  "faith": "Klosteri un baznīcas",
+  "other": "Neparastas vietas"
+ },
+ "map": "Skatīt kartē",
+ "article": "Viss raksts",
+ "photo": "Foto",
+ "mapLabel": "Vietu karte",
+ "kindLabel": "Vietas veids",
+ "note": "Attālumi norādīti taisnā līnijā. Vietas un fotoattēli ir no Wikidata, Vikipēdijas un Wikimedia Commons; tekstus raksta mākslīgais intelekts, balstoties uz rakstiem. Pirms dodies ceļā, pārbaudi, vai vietu var apmeklēt.",
+ "terms": "Noteikumi un privātums",
+ "langs": "Valoda"
+}

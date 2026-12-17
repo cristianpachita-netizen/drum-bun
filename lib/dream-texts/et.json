@@ -1,0 +1,49 @@
+{
+ "title": "Kuhu sa unistad jõuda?",
+ "lead": "Alusta lähedal asuvatest paikadest, millest keegi pole sulle rääkinud.",
+ "city": "Linn",
+ "cityPh": "Sinu linn",
+ "far": "Kui kaugel",
+ "upTo": "kuni {n} km",
+ "go": "Avasta",
+ "going": "Otsin…",
+ "soon": "Tulekul",
+ "partsH": "Või alusta sellest, mida juba tead",
+ "ai": [
+  "Mul on neli päeva ja 600 eurot. Kuhu läheme?",
+  "Reis sinu aja, eelarve ja maitse järgi."
+ ],
+ "planner": [
+  "Tean, kust alustan ja kuhu lähen.",
+  "Peatused, kava päevade kaupa, kütus, vinjetid ja teemaksud.",
+  "Kavanda marsruut"
+ ],
+ "exp": [
+  "Tahan sõita Kaplinnast Nordkappi.",
+  "Tellimusel koostatud plaan 30–360-päevasteks reisideks.",
+  "Küsi plaani"
+ ],
+ "h1": "Paigad, mida sa poleks osanud otsida",
+ "dLead": "Ütle meile, kus sa oled või kuhu lähed. Näitame sulle ümbruskonna losse, koopaid, kloostreid ja varemeid, mida reisijuhid harva mainivad.",
+ "wait": "Otsime kaardilt ja loeme artikleid lähedal asuvate paikade kohta. See võib võtta kuni minuti.",
+ "around": "Ümbruskond: {x}",
+ "none": "Me ei leidnud siit midagi sobivat. Vali suurem kaugus.",
+ "notFound": "Me ei leidnud seda linna kaardilt. Lisa riik, näiteks: Grenoble, Prantsusmaa.",
+ "failed": "Otsing ei õnnestunud. Proovi minuti pärast uuesti.",
+ "all": "Kõik",
+ "kinds": {
+  "nature": "Loodus",
+  "castle": "Lossid ja kindlused",
+  "old": "Muistsed jäljed",
+  "faith": "Kloostrid ja kirikud",
+  "other": "Teistmoodi paigad"
+ },
+ "map": "Vaata kaardil",
+ "article": "Kogu artikkel",
+ "photo": "Foto",
+ "mapLabel": "Paikade kaart",
+ "kindLabel": "Paiga liik",
+ "note": "Kaugused on linnulennult. Paigad ja fotod pärinevad Wikidatast, Vikipeediast ja Wikimedia Commonsist; tekstid kirjutab tehisaru artiklite põhjal. Enne teeleasumist kontrolli, kas paika saab külastada.",
+ "terms": "Tingimused ja privaatsus",
+ "langs": "Keel"
+}

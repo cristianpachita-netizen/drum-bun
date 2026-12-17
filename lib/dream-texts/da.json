@@ -1,0 +1,49 @@
+{
+ "title": "Hvor drømmer du om at komme hen?",
+ "lead": "Begynd med stederne i nærheden, som ingen har fortalt dig om.",
+ "city": "By",
+ "cityPh": "Din by",
+ "far": "Hvor langt",
+ "upTo": "op til {n} km",
+ "go": "Udforsk",
+ "going": "Søger…",
+ "soon": "Kommer snart",
+ "partsH": "Eller begynd med det, du allerede ved",
+ "ai": [
+  "Jeg har fire dage og 600 euro. Hvor skal vi hen?",
+  "En rejse efter din tid, dit budget og din smag."
+ ],
+ "planner": [
+  "Jeg ved, hvor jeg starter, og hvor jeg skal hen.",
+  "Stop, program dag for dag, brændstof, vignetter og vejafgifter.",
+  "Planlæg ruten"
+ ],
+ "exp": [
+  "Jeg vil fra Cape Town til Nordkap.",
+  "En skræddersyet plan til rejser på 30 til 360 dage.",
+  "Bed om en plan"
+ ],
+ "h1": "Steder, du aldrig ville have ledt efter",
+ "dLead": "Fortæl os, hvor du er, eller hvor du skal hen. Vi viser dig slotte, huler, klostre og ruiner i omegnen, som rejseguiderne sjældent nævner.",
+ "wait": "Vi søger på kortet og læser artiklerne om steder i nærheden. Det kan tage op til et minut.",
+ "around": "I omegnen af: {x}",
+ "none": "Vi fandt ikke noget passende her. Vælg en større afstand.",
+ "notFound": "Vi kunne ikke finde byen på kortet. Tilføj landet, for eksempel: Grenoble, Frankrig.",
+ "failed": "Søgningen virkede ikke. Prøv igen om et minut.",
+ "all": "Alle",
+ "kinds": {
+  "nature": "Natur",
+  "castle": "Slotte og fæstninger",
+  "old": "Gamle spor",
+  "faith": "Klostre og kirker",
+  "other": "Anderledes steder"
+ },
+ "map": "Se på kortet",
+ "article": "Hele artiklen",
+ "photo": "Foto",
+ "mapLabel": "Kort over stederne",
+ "kindLabel": "Type sted",
+ "note": "Afstandene er i fugleflugt. Steder og fotos kommer fra Wikidata, Wikipedia og Wikimedia Commons; teksterne skrives af AI ud fra artiklerne. Tjek, at stedet kan besøges, før du tager af sted.",
+ "terms": "Vilkår og privatliv",
+ "langs": "Sprog"
+}

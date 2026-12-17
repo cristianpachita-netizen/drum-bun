@@ -1,0 +1,49 @@
+{
+ "title": "Wovon träumst du auf Reisen?",
+ "lead": "Fang mit den Orten in der Nähe an, von denen dir niemand erzählt hat.",
+ "city": "Stadt",
+ "cityPh": "Deine Stadt",
+ "far": "Wie weit",
+ "upTo": "bis {n} km",
+ "go": "Entdecken",
+ "going": "Suche läuft…",
+ "soon": "Bald verfügbar",
+ "partsH": "Oder starte mit dem, was du schon weißt",
+ "ai": [
+  "Ich habe vier Tage und 600 Euro. Wohin geht’s?",
+  "Eine Reise nach deiner Zeit, deinem Budget und deinem Geschmack."
+ ],
+ "planner": [
+  "Ich weiß, wo ich losfahre und wo ich hinwill.",
+  "Stopps, Tagesprogramm, Sprit, Vignetten und Maut.",
+  "Route planen"
+ ],
+ "exp": [
+  "Ich will von Kapstadt zum Nordkap.",
+  "Ein Plan auf Bestellung für Reisen von 30 bis 360 Tagen.",
+  "Plan anfragen"
+ ],
+ "h1": "Orte, nach denen du nie gesucht hättest",
+ "dLead": "Sag uns, wo du bist oder wohin du fährst. Wir zeigen dir Burgen, Höhlen, Klöster und Ruinen in der Umgebung, die selten im Reiseführer stehen.",
+ "wait": "Wir durchsuchen die Karte und lesen die Artikel über Orte in der Umgebung. Das kann bis zu einer Minute dauern.",
+ "around": "Rund um: {x}",
+ "none": "Hier haben wir nichts Passendes gefunden. Wähle eine größere Entfernung.",
+ "notFound": "Wir haben diese Stadt auf der Karte nicht gefunden. Ergänze das Land, zum Beispiel: Grenoble, Frankreich.",
+ "failed": "Die Suche hat nicht geklappt. Versuch es in einer Minute noch einmal.",
+ "all": "Alle",
+ "kinds": {
+  "nature": "Natur",
+  "castle": "Burgen und Schlösser",
+  "old": "Alte Spuren",
+  "faith": "Klöster und Kirchen",
+  "other": "Besondere Orte"
+ },
+ "map": "Auf der Karte ansehen",
+ "article": "Ganzer Artikel",
+ "photo": "Foto",
+ "mapLabel": "Karte der Orte",
+ "kindLabel": "Art des Ortes",
+ "note": "Entfernungen gelten in Luftlinie. Orte und Fotos stammen aus Wikidata, Wikipedia und Wikimedia Commons; die Texte schreibt eine KI auf Grundlage der Artikel. Prüfe vor der Abfahrt, ob der Ort besichtigt werden kann.",
+ "terms": "Nutzungsbedingungen und Datenschutz",
+ "langs": "Sprache"
+}

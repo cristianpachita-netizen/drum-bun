@@ -1,0 +1,49 @@
+{
+ "title": "Dokąd marzysz dotrzeć?",
+ "lead": "Zacznij od miejsc w okolicy, o których nikt ci nie opowiedział.",
+ "city": "Miasto",
+ "cityPh": "Twoje miasto",
+ "far": "Jak daleko",
+ "upTo": "do {n} km",
+ "go": "Odkrywaj",
+ "going": "Szukam…",
+ "soon": "Wkrótce",
+ "partsH": "Albo zacznij od tego, co już wiesz",
+ "ai": [
+  "Mam cztery dni i 600 euro. Dokąd jedziemy?",
+  "Wyjazd dopasowany do twojego czasu, budżetu i upodobań."
+ ],
+ "planner": [
+  "Wiem, skąd wyruszam i dokąd jadę.",
+  "Postoje, program dzień po dniu, paliwo, winiety i opłaty drogowe.",
+  "Zaplanuj trasę"
+ ],
+ "exp": [
+  "Chcę dojechać z Kapsztadu na Nordkapp.",
+  "Plan na zamówienie dla podróży od 30 do 360 dni.",
+  "Poproś o plan"
+ ],
+ "h1": "Miejsca, których nie przyszłoby ci do głowy szukać",
+ "dLead": "Powiedz nam, gdzie jesteś lub dokąd jedziesz. Pokażemy ci zamki, jaskinie, klasztory i ruiny w okolicy, o których przewodniki rzadko wspominają.",
+ "wait": "Przeszukujemy mapę i czytamy artykuły o miejscach w okolicy. Może to potrwać do minuty.",
+ "around": "W okolicy: {x}",
+ "none": "Nie znaleźliśmy tu nic odpowiedniego. Wybierz większą odległość.",
+ "notFound": "Nie znaleźliśmy tego miasta na mapie. Dodaj kraj, na przykład: Grenoble, Francja.",
+ "failed": "Wyszukiwanie się nie powiodło. Spróbuj ponownie za minutę.",
+ "all": "Wszystkie",
+ "kinds": {
+  "nature": "Przyroda",
+  "castle": "Zamki i twierdze",
+  "old": "Dawne ślady",
+  "faith": "Klasztory i kościoły",
+  "other": "Nietypowe miejsca"
+ },
+ "map": "Zobacz na mapie",
+ "article": "Cały artykuł",
+ "photo": "Zdjęcie",
+ "mapLabel": "Mapa miejsc",
+ "kindLabel": "Rodzaj miejsca",
+ "note": "Odległości podano w linii prostej. Miejsca i zdjęcia pochodzą z Wikidanych, Wikipedii i Wikimedia Commons; teksty pisze AI na podstawie artykułów. Przed wyjazdem sprawdź, czy miejsce można zwiedzać.",
+ "terms": "Regulamin i prywatność",
+ "langs": "Język"
+}

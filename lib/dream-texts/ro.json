@@ -1,0 +1,49 @@
+{
+ "title": "Unde visezi să ajungi?",
+ "lead": "Începe cu locurile din jur despre care nu ți-a povestit nimeni.",
+ "city": "Oraș",
+ "cityPh": "Orașul tău",
+ "far": "Cât de departe",
+ "upTo": "până la {n} km",
+ "go": "Descoperă",
+ "going": "Caut…",
+ "soon": "În curând",
+ "partsH": "Sau pornește de la ce știi deja",
+ "ai": [
+  "Am patru zile și 600 de euro. Unde mergem?",
+  "O excursie făcută după timpul, banii și gusturile tale."
+ ],
+ "planner": [
+  "Știu de unde plec și unde ajung.",
+  "Opriri, program pe zile, carburant, viniete și taxe de drum.",
+  "Planifică traseul"
+ ],
+ "exp": [
+  "Vreau de la Cape Town la Nordkapp.",
+  "Plan la comandă pentru călătorii de 30 până la 360 de zile.",
+  "Cere un plan"
+ ],
+ "h1": "Locuri pe care nu le-ai fi căutat",
+ "dLead": "Spune-ne unde ești sau unde mergi. Îți arătăm castele, peșteri, mănăstiri și ruine din jur care apar rar în ghiduri.",
+ "wait": "Căutăm pe hartă și citim articolele despre locurile din jur. Durează până la un minut.",
+ "around": "În jurul orașului: {x}",
+ "none": "Nu am găsit nimic potrivit aici. Alege o distanță mai mare.",
+ "notFound": "Nu am găsit orașul pe hartă. Adaugă și țara, de exemplu: Grenoble, Franța.",
+ "failed": "Căutarea nu a mers. Încearcă din nou peste un minut.",
+ "all": "Toate",
+ "kinds": {
+  "nature": "Natură",
+  "castle": "Castele și cetăți",
+  "old": "Urme vechi",
+  "faith": "Mănăstiri și biserici",
+  "other": "Altfel de locuri"
+ },
+ "map": "Vezi pe hartă",
+ "article": "Articolul complet",
+ "photo": "Foto",
+ "mapLabel": "Harta locurilor",
+ "kindLabel": "Felul locului",
+ "note": "Distanțele sunt în linie dreaptă. Locurile și pozele vin din Wikidata, Wikipedia și Wikimedia Commons, iar textele sunt scrise de AI pe baza articolelor. Înainte să pleci, verifică dacă locul se poate vizita.",
+ "terms": "Termeni și confidențialitate",
+ "langs": "Limba"
+}

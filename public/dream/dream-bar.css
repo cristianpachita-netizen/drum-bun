@@ -1,0 +1,20 @@
+/* Dream Route: bara de sus și orizontul, pe toate paginile */
+.wide { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.night { position: relative; overflow: hidden; background: #030b22; color: #fff; }
+/* orizontul Pământului din logo */
+.night::before { content: ''; position: absolute; left: 50%; top: calc(100% - 110px); width: 2600px; height: 2600px; margin-left: -1300px; border-radius: 50%; background: radial-gradient(circle at 50% 0, #123a86 0, #061a47 12%, #030b22 34%); box-shadow: 0 -2px 0 #6db8ff, 0 -6px 34px #2b7be8, 0 -24px 120px #0f3c93; }
+.night > * { position: relative; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 18px; }
+.dr-brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font: 400 17px/1 Michroma, Manrope, sans-serif; white-space: nowrap; }
+.dr-brand b { font-weight: 400; color: #e9bd6b; }
+.menu { display: flex; align-items: center; gap: 24px; }
+.menu a { color: #fff; text-decoration: none; font-weight: 500; padding-block: 10px; }
+.menu a:hover { color: #e9bd6b; }
+.menu select { width: auto; background: transparent; color: #fff; border: 1px solid #ffffff55; border-radius: 8px; padding: 9px 10px; font: inherit; }
+.menu option { color: #0b1f4d; }
+.menu a[aria-current] { color: #e9bd6b; }
+@media (max-width: 860px) {
+  .bar { flex-wrap: wrap; }
+  .menu { gap: 4px 18px; flex-wrap: wrap; }
+  .night::before { top: calc(100% - 70px); }
+}
