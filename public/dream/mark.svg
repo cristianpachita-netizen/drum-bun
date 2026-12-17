@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="490 80 550 490" role="img" aria-label="Dream Route">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cf85"/><stop offset="1" stop-color="#b98232"/></linearGradient>
+<linearGradient id="r" gradientUnits="userSpaceOnUse" x1="540" y1="520" x2="940" y2="300"><stop offset="0" stop-color="#1746b4"/><stop offset=".5" stop-color="#4a9df5"/><stop offset=".85" stop-color="#fff"/></linearGradient>
+<linearGradient id="s" gradientUnits="userSpaceOnUse" x1="800" y1="540" x2="1000" y2="310"><stop offset="0" stop-color="#14337f"/><stop offset="1" stop-color="#38b2f8"/></linearGradient>
+</defs>
+<path fill="url(#g)" d="M680 400C640 346 612 306 612 262C612 190 670 141 745 141C815 141 868 190 876 262C856 205 815 175 757 175C700 175 664 215 664 264C664 305 695 342 733 383Z"/>
+<path fill="url(#s)" d="M885 280C970 288 1021 310 1021 347C1021 385 965 410 915 437C858 468 835 505 885 556C850 536 810 527 763 527C775 482 830 442 880 416C930 390 988 372 988 339C988 314 950 295 885 280Z"/>
+<path fill="url(#r)" d="M505 518C560 446 650 408 740 383C830 358 918 338 918 308C918 287 850 279 738 279C860 271 958 285 958 326C958 372 880 392 805 424C740 452 702 484 706 523C650 516 570 516 505 518Z"/>
+<path fill="#ffe9bd" d="M914 84C916 190 924 212 1040 222C924 231 917 248 914 340C911 248 904 231 800 222C904 212 912 190 914 84Z"/>
+</svg>
