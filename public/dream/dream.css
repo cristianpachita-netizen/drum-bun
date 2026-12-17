@@ -71,3 +71,5 @@ footer { padding-block: 34px 44px; color: var(--dim); font-size: 14px; }
 }
 @media (max-width: 600px) { .seek { grid-template-columns: 1fr; } #map { height: 300px; } }
 @media (max-width: 860px) { #ask { grid-template-columns: 1fr 1fr; padding: 20px; margin-top: -100px; } }
+.find h3 { font-size: 14px; color: var(--dim); margin: 4px 0 6px; }
+.see { margin: 0 0 18px; padding-left: 18px; }

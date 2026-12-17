@@ -10,6 +10,7 @@
 
   function planner(j, i) {
     var q = { from: j.from.name, fc: j.from.cc, to: i.city, tc: i.cc, nights: j.q.days - 1, adults: j.q.adults, children: j.q.children, budget: i.cost.style };
+    if (j.q.wish) q.wish = j.q.wish;
     if (j.q.by === 'plane') { q.mode = 'citybreak'; q.from = i.city; q.fc = i.cc; delete q.to; delete q.tc; }
     return (T.l === 'en' ? '/' : '/' + T.l) + '?' + new URLSearchParams(q);
   }
@@ -21,6 +22,7 @@
       credit.append(T.photo + ': ' + i.photo.of + ', ' + i.photo.author + ', ', lic);
     }
     t.append(el('span', 'kind', countries.of(i.cc) + (i.km ? ' · ' + i.km.toLocaleString(T.l) + ' km · ~' + i.hours.toLocaleString(T.l) + ' h' : '')), el('h2', '', i.name), el('p', '', i.why));
+    if (i.sights.length) { var see = el('ul', 'see'); i.sights.forEach(function (s) { see.append(el('li', '', s)); }); t.append(el('h3', '', T.fun), see); }
     [[T.lodging, i.cost.lodging], [T.food, i.cost.food], [T.fun, i.cost.fun], [T.fuel, i.cost.fuel]].forEach(function (r) {
       if (r[1]) list.append(el('dt', '', r[0]), el('dd', '', money.format(r[1])));
     });

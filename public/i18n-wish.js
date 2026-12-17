@@ -1,0 +1,27 @@
+// Câmpul „Ce îți dorești” din formularul de plan (24 de limbi; engleza e baza). Se încarcă după translations.js.
+for (const [l, [field_wish, wish_ph]] of Object.entries({
+  en: ["What you’d like","e.g. quiet, nature, good food, no crowds"],
+  bg: ["Какво искаш","напр. спокойствие, природа, хубава храна, без тълпи"],
+  cs: ["Co si přeješ","např. klid, příroda, dobré jídlo, žádné davy"],
+  da: ["Hvad du ønsker dig","f.eks. ro, natur, god mad, ingen trængsel"],
+  de: ["Was du dir wünschst","z. B. Ruhe, Natur, gutes Essen, kein Gedränge"],
+  el: ["Τι θα ήθελες","π.χ. ησυχία, φύση, καλό φαγητό, χωρίς πολυκοσμία"],
+  es: ["Qué te apetece","p. ej. tranquilidad, naturaleza, buena comida, sin aglomeraciones"],
+  et: ["Mida soovid","nt rahu, loodus, hea toit, ilma rahvahulkadeta"],
+  fi: ["Mitä toivot","esim. rauhaa, luontoa, hyvää ruokaa, ei tungosta"],
+  fr: ["Ce dont vous avez envie","par ex. calme, nature, bonne cuisine, pas de foule"],
+  ga: ["Cad ba mhaith leat","m.sh. ciúnas, dúlra, bia maith, gan sluaite"],
+  hr: ["Što želiš","npr. mir, priroda, dobra hrana, bez gužve"],
+  hu: ["Mire vágysz","pl. nyugalom, természet, jó ételek, tömeg nélkül"],
+  it: ["Che cosa desideri","per es. tranquillità, natura, buona cucina, niente folla"],
+  lt: ["Ko norėtumėte","pvz., ramybės, gamtos, skanaus maisto, be minių"],
+  lv: ["Ko tu vēlies","piem., miers, daba, garšīgs ēdiens, bez pūļiem"],
+  mt: ["X’tixtieq","eż. kwiet, natura, ikel tajjeb, mingħajr folol"],
+  nl: ["Waar je zin in hebt","bijv. rust, natuur, lekker eten, geen drukte"],
+  pl: ["Na co masz ochotę","np. cisza, przyroda, dobre jedzenie, bez tłumów"],
+  pt: ["O que lhe apetece","p. ex. sossego, natureza, boa comida, sem multidões"],
+  ro: ["Ce îți dorești","de ex. liniște, natură, mâncare bună, fără aglomerație"],
+  sk: ["Čo si želáš","napr. pokoj, príroda, dobré jedlo, žiadne davy"],
+  sl: ["Kaj si želiš","npr. mir, narava, dobra hrana, brez gneče"],
+  sv: ["Vad du önskar dig","t.ex. lugn, natur, god mat, ingen trängsel"]
+})) if (typeof I18N !== 'undefined') I18N[l] = Object.assign(I18N[l] || {}, { field_wish, wish_ph });
