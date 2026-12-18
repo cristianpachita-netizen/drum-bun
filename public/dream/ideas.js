@@ -58,7 +58,9 @@
     [[T.lodging, i.cost.lodging], [T.food, i.cost.food], [T.fun, i.cost.fun], [T.fuel, i.cost.fuel], [T.tickets, i.cost.tickets]].forEach(function (r) {
       if (r[1]) list.append(el('dt', '', r[0]), el('dd', '', money.format(r[1])));
     });
-    list.append(el('dt', 'sum', T.total), el('dd', 'sum', '~' + money.format(i.cost.total)));
+    // Estimate, shown as a range: real prices checked in December 2026 were within about -15% / +20% of it
+    var lo = Math.round(i.cost.total * 0.85 / 10) * 10, hi = Math.round(i.cost.total * 1.2 / 10) * 10;
+    list.append(el('dt', 'sum', T.total), el('dd', 'sum', money.format(lo) + ' – ' + money.format(hi)));
     a.addEventListener('click', function () { program(j, i, a); });
     t.append(list, a, credit); c.append(t);
     return c;

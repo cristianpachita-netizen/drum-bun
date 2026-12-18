@@ -7,6 +7,7 @@
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 18px; }
 .dr-brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font: 400 17px/1 Michroma, Manrope, sans-serif; white-space: nowrap; }
 .dr-brand b { font-weight: 400; color: #e9bd6b; }
+.dr-brand .beta { font: 700 10px/1 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #0b1f4d; background: #e9bd6b; border-radius: 999px; padding: 4px 7px; margin-left: -4px; align-self: flex-start; }
 .menu { display: flex; align-items: center; gap: 24px; }
 .menu a { color: #fff; text-decoration: none; font-weight: 500; padding-block: 10px; }
 .menu a:hover { color: #e9bd6b; }
