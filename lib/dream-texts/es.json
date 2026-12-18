@@ -64,6 +64,7 @@
   "programWait": "Estamos escribiendo el programa día a día y comprobando los lugares en el mapa. Tarda hasta un minuto.",
   "day": "Día {n}",
   "tips": "Bueno saber",
+  "stay": "Dónde dormir",
   "programNote": "El programa lo propone la IA. Comprueba horarios y precios antes de ir.",
   "wait": "Buscamos lugares, medimos el trayecto y calculamos el coste. Tarda alrededor de un minuto; la primera búsqueda en torno a una ciudad nueva puede tardar hasta tres.",
   "noteCar": "El coste incluye el combustible de ida y vuelta, sin peajes ni aparcamiento.",

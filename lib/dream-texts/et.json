@@ -64,6 +64,7 @@
   "programWait": "Kirjutame programmi päev-päevalt ja kontrollime kohti kaardil. See võtab kuni minuti.",
   "day": "Päev {n}",
   "tips": "Hea teada",
+  "stay": "Kus ööbida",
   "programNote": "Programmi pakub välja AI. Kontrolli enne minekut lahtiolekuaegu ja hindu.",
   "wait": "Otsime kohti, mõõdame teekonda ja arvutame kulud. See võtab umbes minuti; esimene otsing uue linna ümbruses võib võtta kuni kolm.",
   "noteCar": "Kulu sisaldab kütust edasi-tagasi, ilma teemaksude ja parkimiseta.",

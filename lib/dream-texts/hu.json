@@ -64,6 +64,7 @@
   "programWait": "Napról napra megírjuk a programot, és ellenőrizzük a helyeket a térképen. Legfeljebb egy percig tart.",
   "day": "{n}. nap",
   "tips": "Jó tudni",
+  "stay": "Hol aludjatok",
   "programNote": "A programot a mesterséges intelligencia javasolja. Indulás előtt ellenőrizd a nyitvatartást és az árakat.",
   "wait": "Helyeket keresünk, lemérjük az utat és kiszámoljuk a költséget. Körülbelül egy percig tart; egy új város környékén az első keresés akár hármat is.",
   "noteCar": "A költségben benne van az oda-vissza üzemanyag, az útdíjak és a parkolás nincs.",

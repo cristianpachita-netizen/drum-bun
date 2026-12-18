@@ -64,6 +64,7 @@
   "programWait": "Kirjoitamme ohjelmaa päivä kerrallaan ja tarkistamme paikat kartalta. Se kestää enintään minuutin.",
   "day": "Päivä {n}",
   "tips": "Hyvä tietää",
+  "stay": "Missä yöpyä",
   "programNote": "Ohjelma on tekoälyn ehdotus. Tarkista aukioloajat ja hinnat ennen lähtöä.",
   "wait": "Etsimme paikkoja, mittaamme matkan ja laskemme kulut. Se kestää noin minuutin; ensimmäinen haku uuden kaupungin ympäriltä voi kestää jopa kolme.",
   "noteCar": "Hinta sisältää polttoaineen edestakaisin, ilman tiemaksuja ja pysäköintiä.",

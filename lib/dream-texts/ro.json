@@ -64,6 +64,7 @@
   "programWait": "Scriem programul pe zile și verificăm locurile pe hartă. Durează până la un minut.",
   "day": "Ziua {n}",
   "tips": "Bine de știut",
+  "stay": "Unde dormi",
   "programNote": "Programul e propus de AI. Verifică orarul și prețurile înainte să pleci.",
   "wait": "Căutăm locuri, măsurăm drumul și calculăm costul. Durează cam un minut; prima căutare în jurul unui oraș nou poate dura până la trei.",
   "noteCar": "Costul cuprinde combustibilul dus-întors, fără taxe de drum și parcări.",

@@ -64,6 +64,7 @@
   "programWait": "Vi skriver programmet dag för dag och kontrollerar platserna på kartan. Det tar upp till en minut.",
   "day": "Dag {n}",
   "tips": "Bra att veta",
+  "stay": "Var ni kan sova",
   "programNote": "Programmet är ett förslag från AI. Kolla öppettider och priser innan du åker.",
   "wait": "Vi letar platser, mäter resan och räknar ut kostnaden. Det tar ungefär en minut; den första sökningen runt en ny stad kan ta upp till tre.",
   "noteCar": "Kostnaden omfattar bränsle tur och retur, utan vägtullar och parkering.",

@@ -64,6 +64,7 @@
   "programWait": "Rakstām programmu pa dienām un pārbaudām vietas kartē. Tas aizņem līdz minūtei.",
   "day": "{n}. diena",
   "tips": "Der zināt",
+  "stay": "Kur pārnakšņot",
   "programNote": "Programmu iesaka mākslīgais intelekts. Pirms došanās ceļā pārbaudi darba laikus un cenas.",
   "wait": "Meklējam vietas, mērām ceļu un aprēķinām izmaksas. Tas aizņem apmēram minūti; pirmā meklēšana ap jaunu pilsētu var ilgt līdz trim.",
   "noteCar": "Izmaksās iekļauta degviela turp un atpakaļ, bez ceļa nodevām un stāvvietām.",

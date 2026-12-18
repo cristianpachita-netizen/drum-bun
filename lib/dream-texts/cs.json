@@ -64,6 +64,7 @@
   "programWait": "Píšeme program den po dni a ověřujeme místa na mapě. Trvá to až minutu.",
   "day": "Den {n}",
   "tips": "Dobré vědět",
+  "stay": "Kde se ubytovat",
   "programNote": "Program navrhla AI. Před cestou si ověř otevírací dobu a ceny.",
   "wait": "Hledáme místa, měříme cestu a počítáme náklady. Trvá to asi minutu; první hledání kolem nového města může trvat až tři.",
   "noteCar": "Cena zahrnuje palivo tam i zpět, bez mýta a parkování.",

@@ -64,6 +64,7 @@
   "programWait": "Wir schreiben das Programm Tag für Tag und prüfen die Orte auf der Karte. Das dauert bis zu einer Minute.",
   "day": "Tag {n}",
   "tips": "Gut zu wissen",
+  "stay": "Wo übernachten",
   "programNote": "Das Programm ist ein Vorschlag der KI. Prüf Öffnungszeiten und Preise, bevor du losfährst.",
   "wait": "Wir suchen Orte, messen die Strecke und berechnen die Kosten. Das dauert etwa eine Minute; die erste Suche rund um eine neue Stadt kann bis zu drei dauern.",
   "noteCar": "Die Kosten enthalten den Sprit für Hin- und Rückfahrt, ohne Maut und Parken.",

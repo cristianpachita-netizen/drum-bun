@@ -29,6 +29,14 @@
           });
           box.append(el('h3', '', T.day.replace('{n}', n + 1) + ' · ' + day.title), ol);
         });
+        if (p.stays && p.stays.length) {
+          var st = el('ul', 'stays');
+          p.stays.forEach(function (x) {
+            var li = el('li'); li.append(el('b', '', x.name), el('small', '', [x.kind, x.stars ? '★'.repeat(x.stars) : '', x.km.toLocaleString(T.l) + ' km'].filter(Boolean).join(' · ')), x.why);
+            st.append(li);
+          });
+          box.append(el('h3', '', T.stay), st);
+        }
         if (p.tips.length) { var ul = el('ul'); p.tips.forEach(function (x) { ul.append(el('li', '', x)); }); box.append(el('h3', '', T.tips), ul); }
         box.append(el('p', 'note', T.programNote));
         box.scrollIntoView({ behavior: 'smooth' });
