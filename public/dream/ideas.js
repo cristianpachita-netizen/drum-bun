@@ -5,7 +5,7 @@
   var money = new Intl.NumberFormat(T.l, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function say(text, bad) { $('say').className = bad ? 'bad' : ''; $('say').textContent = text; }
-  function limits() { var d = DAYS[f.by.value]; f.days.min = d[0]; f.days.max = d[1]; if (+f.days.value > d[1]) f.days.value = d[1]; }
+  function limits() { var d = DAYS[f.by.value]; f.days.min = d[0]; f.days.max = d[1]; if (+f.days.value > d[1]) f.days.value = d[1]; if (+f.days.value < d[0]) f.days.value = d[0]; }
   f.querySelectorAll('[name=by]').forEach(function (x) { x.addEventListener('change', limits); });
 
   function planner(j, i) {

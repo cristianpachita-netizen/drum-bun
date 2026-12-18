@@ -1389,7 +1389,7 @@ function App() {
     const cb = q.get('mode') === 'citybreak', num = (k, min, max, def) => { const v = parseInt(q.get(k), 10); return v >= min && v <= max ? v : def; };
     return q.get('from') && (q.get('to') || cb)
       ? { mode: cb ? 'citybreak' : 'route', adults: num('adults', 1, 10, 2), children: num('children', 0, 10, 0), wish: (q.get('wish') || '').slice(0, 300), budget: ['low', 'medium', 'high'].includes(q.get('budget')) ? q.get('budget') : 'medium',
-           from: q.get('from').slice(0, 80), to: (q.get('to') || '').slice(0, 80), fc: cc('fc'), tc: cc('tc'), nights: n >= 1 && n <= 14 ? n : 3 } : null;
+           from: q.get('from').slice(0, 80), to: (q.get('to') || '').slice(0, 80), fc: cc('fc'), tc: cc('tc'), nights: n >= (cb ? 1 : 0) && n <= 14 ? n : 3 } : null;
   });
   const [lang, setLang] = useState(validLang);
   const [mode, setMode] = useState(prefill ? prefill.mode : "route");
