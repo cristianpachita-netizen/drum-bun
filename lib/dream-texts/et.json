@@ -65,7 +65,7 @@
   "day": "Päev {n}",
   "tips": "Hea teada",
   "programNote": "Programmi pakub välja AI. Kontrolli enne minekut lahtiolekuaegu ja hindu.",
-  "wait": "Otsime sihtkohti, mõõdame teekonda ja arvutame kulusid. See võib võtta kuni minuti.",
+  "wait": "Otsime kohti, mõõdame teekonda ja arvutame kulud. See võtab umbes minuti; esimene otsing uue linna ümbruses võib võtta kuni kolm.",
   "noteCar": "Kulu sisaldab kütust edasi-tagasi, ilma teemaksude ja parkimiseta.",
   "notePublic": "Piletid on hinnatud vahemaa järgi; kontrolli enne minekut sõiduplaani ja hinda.",
   "note": "Summad on hinnangud iga riigi hinnataseme põhjal. Sihtkohad pakub välja tehisaru.",

@@ -65,7 +65,7 @@
   "day": "Päivä {n}",
   "tips": "Hyvä tietää",
   "programNote": "Ohjelma on tekoälyn ehdotus. Tarkista aukioloajat ja hinnat ennen lähtöä.",
-  "wait": "Etsimme kohteita, mittaamme matkan ja laskemme kustannukset. Tämä voi kestää enintään minuutin.",
+  "wait": "Etsimme paikkoja, mittaamme matkan ja laskemme kulut. Se kestää noin minuutin; ensimmäinen haku uuden kaupungin ympäriltä voi kestää jopa kolme.",
   "noteCar": "Hinta sisältää polttoaineen edestakaisin, ilman tiemaksuja ja pysäköintiä.",
   "notePublic": "Liput on arvioitu matkan pituuden mukaan; tarkista aikataulu ja hinta ennen lähtöä.",
   "note": "Summat ovat arvioita kunkin maan hintatason perusteella. Kohteet ehdottaa tekoäly.",

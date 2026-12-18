@@ -65,7 +65,7 @@
   "day": "Dzień {n}",
   "tips": "Dobrze wiedzieć",
   "programNote": "Program proponuje AI. Przed wyjazdem sprawdź godziny otwarcia i ceny.",
-  "wait": "Szukamy miejsc, mierzymy trasę i liczymy koszty. Może to potrwać do minuty.",
+  "wait": "Szukamy miejsc, mierzymy trasę i liczymy koszty. Trwa to około minuty; pierwsze wyszukiwanie wokół nowego miasta może potrwać do trzech.",
   "noteCar": "Koszt obejmuje paliwo w obie strony, bez opłat drogowych i parkingów.",
   "notePublic": "Bilety są szacowane według odległości; przed wyjazdem sprawdź rozkład i cenę.",
   "note": "Kwoty są szacunkowe, według poziomu cen w danym kraju. Miejsca proponuje AI.",

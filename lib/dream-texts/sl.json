@@ -65,7 +65,7 @@
   "day": "Dan {n}",
   "tips": "Dobro je vedeti",
   "programNote": "Program predlaga AI. Pred odhodom preveri delovni čas in cene.",
-  "wait": "Iščemo cilje, merimo pot in računamo stroške. Traja lahko do ene minute.",
+  "wait": "Iščemo kraje, merimo pot in računamo stroške. Traja približno minuto; prvo iskanje okoli novega mesta lahko traja do tri.",
   "noteCar": "Strošek vključuje gorivo v obe smeri, brez cestnin in parkiranja.",
   "notePublic": "Vozovnice so ocenjene po razdalji; pred odhodom preveri vozni red in ceno.",
   "note": "Zneski so ocene glede na raven cen v posamezni državi. Cilje predlaga umetna inteligenca.",

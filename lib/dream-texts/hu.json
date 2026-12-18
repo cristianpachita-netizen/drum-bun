@@ -65,7 +65,7 @@
   "day": "{n}. nap",
   "tips": "Jó tudni",
   "programNote": "A programot a mesterséges intelligencia javasolja. Indulás előtt ellenőrizd a nyitvatartást és az árakat.",
-  "wait": "Úti célokat keresünk, lemérjük az utat, és kiszámoljuk a költséget. Ez akár egy percig is eltarthat.",
+  "wait": "Helyeket keresünk, lemérjük az utat és kiszámoljuk a költséget. Körülbelül egy percig tart; egy új város környékén az első keresés akár hármat is.",
   "noteCar": "A költségben benne van az oda-vissza üzemanyag, az útdíjak és a parkolás nincs.",
   "notePublic": "A jegyek árát a távolság alapján becsüljük; indulás előtt ellenőrizd a menetrendet és az árat.",
   "note": "Az összegek becslések az egyes országok árszintje alapján. Az úti célokat mesterséges intelligencia ajánlja.",

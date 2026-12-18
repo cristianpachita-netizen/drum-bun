@@ -65,7 +65,7 @@
   "day": "Dag {n}",
   "tips": "Goed om te weten",
   "programNote": "Het programma is een voorstel van AI. Controleer openingstijden en prijzen voordat je gaat.",
-  "wait": "We zoeken bestemmingen, meten de rit en berekenen de kosten. Dat kan tot een minuut duren.",
+  "wait": "We zoeken plekken, meten de reis en rekenen de kosten uit. Dat duurt ongeveer een minuut; de eerste zoekopdracht rond een nieuwe stad kan tot drie minuten duren.",
   "noteCar": "De kosten zijn inclusief brandstof heen en terug, zonder tol en parkeren.",
   "notePublic": "De kaartjes zijn geschat op basis van de afstand; controleer dienstregeling en prijs voordat je gaat.",
   "note": "De bedragen zijn schattingen op basis van het prijsniveau van elk land. De bestemmingen worden door AI voorgesteld.",

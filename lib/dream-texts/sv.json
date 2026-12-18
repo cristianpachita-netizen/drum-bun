@@ -65,7 +65,7 @@
   "day": "Dag {n}",
   "tips": "Bra att veta",
   "programNote": "Programmet är ett förslag från AI. Kolla öppettider och priser innan du åker.",
-  "wait": "Vi letar efter resmål, mäter vägen och räknar ut kostnaden. Det kan ta upp till en minut.",
+  "wait": "Vi letar platser, mäter resan och räknar ut kostnaden. Det tar ungefär en minut; den första sökningen runt en ny stad kan ta upp till tre.",
   "noteCar": "Kostnaden omfattar bränsle tur och retur, utan vägtullar och parkering.",
   "notePublic": "Biljetterna är uppskattade efter avståndet; kolla tidtabell och pris innan du åker.",
   "note": "Beloppen är uppskattningar utifrån prisnivån i varje land. Resmålen föreslås av AI.",

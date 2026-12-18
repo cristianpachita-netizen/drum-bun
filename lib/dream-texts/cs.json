@@ -65,7 +65,7 @@
   "day": "Den {n}",
   "tips": "Dobré vědět",
   "programNote": "Program navrhla AI. Před cestou si ověř otevírací dobu a ceny.",
-  "wait": "Hledáme cíle, měříme trasu a počítáme náklady. Může to trvat až minutu.",
+  "wait": "Hledáme místa, měříme cestu a počítáme náklady. Trvá to asi minutu; první hledání kolem nového města může trvat až tři.",
   "noteCar": "Cena zahrnuje palivo tam i zpět, bez mýta a parkování.",
   "notePublic": "Jízdenky jsou odhadnuté podle vzdálenosti; před cestou si ověř jízdní řád a cenu.",
   "note": "Částky jsou odhady podle cenové hladiny dané země. Cíle navrhuje AI.",

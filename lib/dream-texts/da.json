@@ -65,7 +65,7 @@
   "day": "Dag {n}",
   "tips": "Godt at vide",
   "programNote": "Programmet er foreslået af AI. Tjek åbningstider og priser, før du tager af sted.",
-  "wait": "Vi leder efter rejsemål, måler turen og beregner prisen. Det kan tage op til et minut.",
+  "wait": "Vi leder efter steder, måler turen og regner omkostningerne ud. Det tager omkring et minut; den første søgning omkring en ny by kan tage op til tre.",
   "noteCar": "Prisen omfatter brændstof frem og tilbage, uden vejafgifter og parkering.",
   "notePublic": "Billetterne er anslået ud fra afstanden; tjek køreplan og pris, før du tager af sted.",
   "note": "Beløbene er skøn ud fra prisniveauet i hvert land. Rejsemålene foreslås af AI.",

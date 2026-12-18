@@ -65,7 +65,7 @@
   "day": "{n}. diena",
   "tips": "Der zināt",
   "programNote": "Programmu iesaka mākslīgais intelekts. Pirms došanās ceļā pārbaudi darba laikus un cenas.",
-  "wait": "Meklējam galamērķus, mērām ceļu un rēķinām izmaksas. Tas var ilgt līdz minūtei.",
+  "wait": "Meklējam vietas, mērām ceļu un aprēķinām izmaksas. Tas aizņem apmēram minūti; pirmā meklēšana ap jaunu pilsētu var ilgt līdz trim.",
   "noteCar": "Izmaksās iekļauta degviela turp un atpakaļ, bez ceļa nodevām un stāvvietām.",
   "notePublic": "Biļešu cena aprēķināta pēc attāluma; pirms došanās ceļā pārbaudi sarakstu un cenu.",
   "note": "Summas ir aplēses pēc katras valsts cenu līmeņa. Galamērķus iesaka mākslīgais intelekts.",

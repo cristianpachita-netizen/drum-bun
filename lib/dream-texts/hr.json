@@ -65,7 +65,7 @@
   "day": "Dan {n}",
   "tips": "Dobro je znati",
   "programNote": "Program predlaže AI. Prije polaska provjeri radno vrijeme i cijene.",
-  "wait": "Tražimo odredišta, mjerimo put i računamo trošak. To može potrajati do jedne minute.",
+  "wait": "Tražimo mjesta, mjerimo put i računamo trošak. Traje oko minute; prva pretraga oko novog grada može trajati do tri.",
   "noteCar": "Trošak uključuje gorivo u oba smjera, bez cestarina i parkiranja.",
   "notePublic": "Karte su procijenjene prema udaljenosti; prije polaska provjeri vozni red i cijenu.",
   "note": "Iznosi su procjene prema razini cijena u pojedinoj zemlji. Odredišta predlaže AI.",

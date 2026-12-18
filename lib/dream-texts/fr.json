@@ -65,7 +65,7 @@
   "day": "Jour {n}",
   "tips": "Bon à savoir",
   "programNote": "Le programme est proposé par l’IA. Vérifie les horaires et les prix avant de partir.",
-  "wait": "Nous cherchons des destinations, mesurons le trajet et calculons le coût. Cela peut prendre une minute.",
+  "wait": "Nous cherchons des lieux, mesurons le trajet et calculons le coût. Cela prend environ une minute ; la première recherche autour d’une nouvelle ville peut prendre jusqu’à trois.",
   "noteCar": "Le coût comprend le carburant aller-retour, sans les péages ni les parkings.",
   "notePublic": "Les billets sont estimés d’après la distance ; vérifie les horaires et le prix avant de partir.",
   "note": "Les montants sont des estimations fondées sur le niveau des prix de chaque pays. Les destinations sont proposées par une IA.",
