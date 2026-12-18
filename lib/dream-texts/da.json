@@ -49,10 +49,14 @@
  "limit": "Du har nået dagens søgegrænse. Prøv igen i morgen.",
  "ideas": {
   "h1": "Fortæl os din tid og dit budget. Vi siger hvorhen.",
-  "lead": "Vi foreslår steder, du virkelig kan nå i bil på dine dage og for dine penge. Vælg ét, så laver vi programmet.",
+  "lead": "Steder, du virkelig kan nå i bil, tog eller bus på dine dage og for dine penge, fra en afslappet familiedag til en længere tur. Vælg ét, så laver vi programmet.",
   "days": "Hvor mange dage",
   "budget": "Budget til alle, €",
   "month": "Hvilken måned",
+  "by": "Hvordan du rejser",
+  "car": "I bil",
+  "train": "Med tog",
+  "bus": "Med bus eller minibus",
   "wish": "Hvad du ønsker dig",
   "wishPh": "f.eks. ro, natur, god mad, ingen trængsel",
   "go": "Foreslå rejsemål",
@@ -63,6 +67,7 @@
   "programNote": "Programmet er foreslået af AI. Tjek åbningstider og priser, før du tager af sted.",
   "wait": "Vi leder efter rejsemål, måler turen og beregner prisen. Det kan tage op til et minut.",
   "noteCar": "Prisen omfatter brændstof frem og tilbage, uden vejafgifter og parkering.",
+  "notePublic": "Billetterne er anslået ud fra afstanden; tjek køreplan og pris, før du tager af sted.",
   "note": "Beløbene er skøn ud fra prisniveauet i hvert land. Rejsemålene foreslås af AI.",
   "none": "Vi fandt ikke noget, der passer til budgettet og tiden. Prøv et større budget eller flere dage.",
   "from": "Fra",
@@ -72,6 +77,7 @@
   "food": "Mad",
   "fun": "Seværdigheder",
   "fuel": "Brændstof",
+  "tickets": "Billetter",
   "total": "Anslået i alt"
  }
 }

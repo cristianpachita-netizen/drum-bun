@@ -49,10 +49,14 @@
  "limit": "Du hast das heutige Suchlimit erreicht. Versuch es morgen wieder.",
  "ideas": {
   "h1": "Nenn uns Zeit und Budget. Wir sagen dir, wohin.",
-  "lead": "Wir schlagen Orte vor, die du mit dem Auto in deinen Tagen und mit deinem Geld wirklich erreichst. Wähl einen aus, und wir machen das Programm.",
+  "lead": "Orte, die du mit Auto, Zug oder Bus in deinen Tagen und mit deinem Geld wirklich erreichst, vom entspannten Familientag bis zur längeren Reise. Wähl einen aus, und wir machen das Programm.",
   "days": "Wie viele Tage",
   "budget": "Budget für alle, €",
   "month": "Welcher Monat",
+  "by": "Wie du reist",
+  "car": "Mit dem Auto",
+  "train": "Mit dem Zug",
+  "bus": "Mit Bus oder Kleinbus",
   "wish": "Was du dir wünschst",
   "wishPh": "z. B. Ruhe, Natur, gutes Essen, kein Gedränge",
   "go": "Ziele vorschlagen",
@@ -63,6 +67,7 @@
   "programNote": "Das Programm ist ein Vorschlag der KI. Prüf Öffnungszeiten und Preise, bevor du losfährst.",
   "wait": "Wir suchen Ziele, messen die Strecke und berechnen die Kosten. Das kann bis zu einer Minute dauern.",
   "noteCar": "Die Kosten enthalten den Sprit für Hin- und Rückfahrt, ohne Maut und Parken.",
+  "notePublic": "Die Fahrkarten sind nach der Entfernung geschätzt; prüf Fahrplan und Preis, bevor du losfährst.",
   "note": "Die Beträge sind Schätzungen nach dem Preisniveau des jeweiligen Landes. Die Ziele schlägt eine KI vor.",
   "none": "Wir haben nichts gefunden, das ins Budget und in die Zeit passt. Versuch es mit mehr Budget oder mehr Tagen.",
   "from": "Von",
@@ -72,6 +77,7 @@
   "food": "Essen",
   "fun": "Sehenswürdigkeiten",
   "fuel": "Kraftstoff",
+  "tickets": "Fahrkarten",
   "total": "Geschätzte Gesamtsumme"
  }
 }

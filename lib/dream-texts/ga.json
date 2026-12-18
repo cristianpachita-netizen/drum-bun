@@ -49,10 +49,14 @@
  "limit": "Tá teorainn chuardaigh an lae inniu bainte amach agat. Bain triail eile as amárach.",
  "ideas": {
   "h1": "Inis dúinn an t-am agus an buiséad. Inseoimid duit cá háit.",
-  "lead": "Molaimid áiteanna ar féidir leat teacht orthu i ndáiríre i gcarr i do laethanta agus le do chuid airgid. Roghnaigh ceann agus déanfaimid an clár.",
+  "lead": "Áiteanna ar féidir leat teacht orthu i ndáiríre i gcarr, ar an traein nó ar bhus i do laethanta agus le do chuid airgid, ó lá suaimhneach leis an teaghlach go turas níos faide. Roghnaigh ceann agus déanfaimid an clár.",
   "days": "Cé mhéad lá",
   "budget": "Buiséad do chách, €",
   "month": "Cén mhí",
+  "by": "Conas a thaistealaíonn tú",
+  "car": "I gcarr",
+  "train": "Ar an traein",
+  "bus": "Ar bhus nó ar mhionbhus",
   "wish": "Cad ba mhaith leat",
   "wishPh": "m.sh. ciúnas, dúlra, bia maith, gan sluaite",
   "go": "Mol cinn scríbe",
@@ -63,6 +67,7 @@
   "programNote": "Is é AI a mholann an clár. Seiceáil uaireanta oscailte agus praghsanna sula n-imíonn tú.",
   "wait": "Táimid ag lorg ceann scríbe, ag tomhas an turais agus ag ríomh an chostais. D’fhéadfadh sé suas le nóiméad a ghlacadh.",
   "noteCar": "Áirítear breosla anonn agus anall sa chostas, gan dolaí ná páirceáil.",
+  "notePublic": "Meastar na ticéid de réir an achair; seiceáil an clár ama agus an praghas sula n-imíonn tú.",
   "note": "Is meastacháin iad na suimeanna de réir leibhéal praghsanna gach tíre. Is intleacht shaorga a mholann na cinn scríbe.",
   "none": "Níor aimsíomar aon rud a oireann don bhuiséad agus don am. Bain triail as buiséad níos mó nó níos mó laethanta.",
   "from": "Ó",
@@ -72,6 +77,7 @@
   "food": "Bia",
   "fun": "Radharcanna",
   "fuel": "Breosla",
+  "tickets": "Ticéid",
   "total": "Iomlán measta"
  }
 }

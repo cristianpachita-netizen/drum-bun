@@ -49,10 +49,14 @@
  "limit": "You’ve reached today’s search limit. Try again tomorrow.",
  "ideas": {
   "h1": "Tell us your time and budget. We’ll tell you where.",
-  "lead": "We suggest places you can really reach by car in your days and with your money. Pick one and we make the program.",
+  "lead": "Places you can really reach by car, train or bus in your days and with your money, from a relaxed family day to a longer trip. Pick one and we make the program.",
   "days": "How many days",
   "budget": "Budget for everyone, €",
   "month": "Which month",
+  "by": "How you travel",
+  "car": "By car",
+  "train": "By train",
+  "bus": "By bus or minibus",
   "wish": "What you’d like",
   "wishPh": "e.g. quiet, nature, good food, no crowds",
   "go": "Suggest destinations",
@@ -63,6 +67,7 @@
   "programNote": "The program is suggested by AI. Check opening hours and prices before you go.",
   "wait": "We’re looking for destinations, measuring the drive and working out the cost. This can take up to a minute.",
   "noteCar": "The cost includes fuel there and back, without tolls and parking.",
+  "notePublic": "Tickets are estimated from the distance; check the timetable and the price before you go.",
   "note": "The amounts are estimates based on each country’s price level. The destinations are suggested by AI.",
   "none": "We found nothing that fits the budget and the time. Try a larger budget or more days.",
   "from": "From",
@@ -72,6 +77,7 @@
   "food": "Food",
   "fun": "Sights",
   "fuel": "Fuel",
+  "tickets": "Tickets",
   "total": "Estimated total"
  }
 }

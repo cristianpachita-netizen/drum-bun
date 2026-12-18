@@ -49,10 +49,14 @@
  "limit": "Atingiu o limite de pesquisas de hoje. Tente novamente amanhã.",
  "ideas": {
   "h1": "Diga-nos o tempo e o orçamento. Nós dizemos-lhe para onde.",
-  "lead": "Sugerimos lugares a que chegas mesmo de carro nos teus dias e com o teu dinheiro. Escolhe um e fazemos o programa.",
+  "lead": "Lugares a que chegas mesmo de carro, comboio ou autocarro nos teus dias e com o teu dinheiro, de um dia tranquilo em família a uma viagem mais longa. Escolhe um e fazemos o programa.",
   "days": "Quantos dias",
   "budget": "Orçamento para todos, €",
   "month": "Em que mês",
+  "by": "Como viajas",
+  "car": "De carro",
+  "train": "De comboio",
+  "bus": "De autocarro ou minibus",
   "wish": "O que lhe apetece",
   "wishPh": "p. ex. sossego, natureza, boa comida, sem multidões",
   "go": "Propor destinos",
@@ -63,6 +67,7 @@
   "programNote": "O programa é sugerido pela IA. Verifica horários e preços antes de ires.",
   "wait": "Estamos a procurar destinos, a medir o percurso e a calcular o custo. Pode demorar até um minuto.",
   "noteCar": "O custo inclui o combustível de ida e volta, sem portagens nem estacionamento.",
+  "notePublic": "Os bilhetes são estimados pela distância; verifica o horário e o preço antes de ires.",
   "note": "Os valores são estimativas com base no nível de preços de cada país. Os destinos são propostos por uma IA.",
   "none": "Não encontrámos nada que caiba no orçamento e no tempo. Experimente um orçamento maior ou mais dias.",
   "from": "De",
@@ -72,6 +77,7 @@
   "food": "Comida",
   "fun": "Atrações",
   "fuel": "Combustível",
+  "tickets": "Bilhetes",
   "total": "Total estimado"
  }
 }

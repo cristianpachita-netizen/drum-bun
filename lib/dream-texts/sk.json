@@ -49,10 +49,14 @@
  "limit": "Dnešný limit vyhľadávaní je vyčerpaný. Skús to znova zajtra.",
  "ideas": {
   "h1": "Povedz nám čas a rozpočet. My ti povieme kam.",
-  "lead": "Navrhneme miesta, kam autom naozaj dôjdeš za svoje dni a za svoje peniaze. Vyber si jedno a my pripravíme program.",
+  "lead": "Miesta, kam naozaj dôjdeš autom, vlakom alebo autobusom za svoje dni a za svoje peniaze, od pokojného dňa s rodinou po dlhšiu cestu. Vyber si jedno a my pripravíme program.",
   "days": "Koľko dní",
   "budget": "Rozpočet pre všetkých, €",
   "month": "V ktorom mesiaci",
+  "by": "Čím cestuješ",
+  "car": "Autom",
+  "train": "Vlakom",
+  "bus": "Autobusom alebo minibusom",
   "wish": "Čo si želáš",
   "wishPh": "napr. pokoj, príroda, dobré jedlo, žiadne davy",
   "go": "Navrhnúť ciele",
@@ -63,6 +67,7 @@
   "programNote": "Program navrhla AI. Pred cestou si over otváracie hodiny a ceny.",
   "wait": "Hľadáme ciele, meriame trasu a počítame náklady. Môže to trvať až minútu.",
   "noteCar": "Cena zahŕňa palivo tam aj späť, bez mýta a parkovania.",
+  "notePublic": "Lístky sú odhadnuté podľa vzdialenosti; pred cestou si over cestovný poriadok a cenu.",
   "note": "Sumy sú odhady podľa cenovej hladiny danej krajiny. Ciele navrhuje AI.",
   "none": "Nenašli sme nič, čo by sa zmestilo do rozpočtu a času. Skús vyšší rozpočet alebo viac dní.",
   "from": "Z",
@@ -72,6 +77,7 @@
   "food": "Jedlo",
   "fun": "Pamiatky",
   "fuel": "Palivo",
+  "tickets": "Lístky",
   "total": "Odhadované spolu"
  }
 }

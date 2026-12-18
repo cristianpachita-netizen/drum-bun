@@ -49,10 +49,14 @@
  "limit": "Šodienas meklējumu limits ir sasniegts. Mēģini vēlreiz rīt.",
  "ideas": {
   "h1": "Pasaki mums laiku un budžetu. Mēs pateiksim, kurp.",
-  "lead": "Iesakām vietas, kuras ar auto tiešām sasniegsi savās dienās un par savu naudu. Izvēlies vienu, un mēs sagatavosim programmu.",
+  "lead": "Vietas, kuras ar auto, vilcienu vai autobusu tiešām sasniegsi savās dienās un par savu naudu, no mierīgas ģimenes dienas līdz garākam ceļojumam. Izvēlies vienu, un mēs sagatavosim programmu.",
   "days": "Cik dienu",
   "budget": "Budžets visiem, €",
   "month": "Kurā mēnesī",
+  "by": "Kā tu ceļo",
+  "car": "Ar auto",
+  "train": "Ar vilcienu",
+  "bus": "Ar autobusu vai mikroautobusu",
   "wish": "Ko tu vēlies",
   "wishPh": "piem., miers, daba, garšīgs ēdiens, bez pūļiem",
   "go": "Ieteikt galamērķus",
@@ -63,6 +67,7 @@
   "programNote": "Programmu iesaka mākslīgais intelekts. Pirms došanās ceļā pārbaudi darba laikus un cenas.",
   "wait": "Meklējam galamērķus, mērām ceļu un rēķinām izmaksas. Tas var ilgt līdz minūtei.",
   "noteCar": "Izmaksās iekļauta degviela turp un atpakaļ, bez ceļa nodevām un stāvvietām.",
+  "notePublic": "Biļešu cena aprēķināta pēc attāluma; pirms došanās ceļā pārbaudi sarakstu un cenu.",
   "note": "Summas ir aplēses pēc katras valsts cenu līmeņa. Galamērķus iesaka mākslīgais intelekts.",
   "none": "Neatradām neko, kas iekļautos budžetā un laikā. Mēģini ar lielāku budžetu vai vairāk dienām.",
   "from": "No",
@@ -72,6 +77,7 @@
   "food": "Ēdiens",
   "fun": "Apskates vietas",
   "fuel": "Degviela",
+  "tickets": "Biļetes",
   "total": "Aplēstais kopā"
  }
 }

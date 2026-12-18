@@ -49,10 +49,14 @@
  "limit": "Hai raggiunto il limite di ricerche di oggi. Riprova domani.",
  "ideas": {
   "h1": "Dicci il tempo e il budget. Ti diciamo dove.",
-  "lead": "Ti proponiamo posti che raggiungi davvero in auto nei tuoi giorni e con i tuoi soldi. Scegline uno e facciamo il programma.",
+  "lead": "Posti che raggiungi davvero in auto, treno o autobus nei tuoi giorni e con i tuoi soldi, da una giornata tranquilla in famiglia a un viaggio più lungo. Scegline uno e facciamo il programma.",
   "days": "Quanti giorni",
   "budget": "Budget per tutti, €",
   "month": "In quale mese",
+  "by": "Come viaggi",
+  "car": "In auto",
+  "train": "In treno",
+  "bus": "In autobus o minibus",
   "wish": "Che cosa desideri",
   "wishPh": "per es. tranquillità, natura, buona cucina, niente folla",
   "go": "Proponi destinazioni",
@@ -63,6 +67,7 @@
   "programNote": "Il programma è proposto dall’IA. Controlla orari e prezzi prima di partire.",
   "wait": "Stiamo cercando destinazioni, misurando il percorso e calcolando il costo. Può richiedere fino a un minuto.",
   "noteCar": "Il costo comprende il carburante di andata e ritorno, senza pedaggi e parcheggi.",
+  "notePublic": "I biglietti sono stimati in base alla distanza; controlla orari e prezzi prima di partire.",
   "note": "Gli importi sono stime basate sul livello dei prezzi di ogni paese. Le destinazioni sono proposte da un’IA.",
   "none": "Non abbiamo trovato nulla che rientri nel budget e nel tempo. Prova con un budget più alto o più giorni.",
   "from": "Da",
@@ -72,6 +77,7 @@
   "food": "Cibo",
   "fun": "Attrazioni",
   "fuel": "Carburante",
+  "tickets": "Biglietti",
   "total": "Totale stimato"
  }
 }

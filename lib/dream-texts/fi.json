@@ -49,10 +49,14 @@
  "limit": "Olet saavuttanut päivän hakurajan. Yritä uudelleen huomenna.",
  "ideas": {
   "h1": "Kerro aikasi ja budjettisi. Me kerromme minne.",
-  "lead": "Ehdotamme paikkoja, joihin todella pääset autolla päivissäsi ja rahoillasi. Valitse yksi, niin teemme ohjelman.",
+  "lead": "Paikkoja, joihin todella pääset autolla, junalla tai bussilla päivissäsi ja rahoillasi, rennosta perhepäivästä pidempään matkaan. Valitse yksi, niin teemme ohjelman.",
   "days": "Montako päivää",
   "budget": "Budjetti kaikille, €",
   "month": "Missä kuussa",
+  "by": "Miten matkustat",
+  "car": "Autolla",
+  "train": "Junalla",
+  "bus": "Bussilla tai pikkubussilla",
   "wish": "Mitä toivot",
   "wishPh": "esim. rauhaa, luontoa, hyvää ruokaa, ei tungosta",
   "go": "Ehdota kohteita",
@@ -63,6 +67,7 @@
   "programNote": "Ohjelma on tekoälyn ehdotus. Tarkista aukioloajat ja hinnat ennen lähtöä.",
   "wait": "Etsimme kohteita, mittaamme matkan ja laskemme kustannukset. Tämä voi kestää enintään minuutin.",
   "noteCar": "Hinta sisältää polttoaineen edestakaisin, ilman tiemaksuja ja pysäköintiä.",
+  "notePublic": "Liput on arvioitu matkan pituuden mukaan; tarkista aikataulu ja hinta ennen lähtöä.",
   "note": "Summat ovat arvioita kunkin maan hintatason perusteella. Kohteet ehdottaa tekoäly.",
   "none": "Emme löytäneet mitään, mikä mahtuisi budjettiin ja aikaan. Kokeile suurempaa budjettia tai useampia päiviä.",
   "from": "Mistä",
@@ -72,6 +77,7 @@
   "food": "Ruoka",
   "fun": "Nähtävyydet",
   "fuel": "Polttoaine",
+  "tickets": "Liput",
   "total": "Arvioitu yhteensä"
  }
 }

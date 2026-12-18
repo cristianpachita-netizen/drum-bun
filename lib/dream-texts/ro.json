@@ -49,10 +49,14 @@
  "limit": "Ai ajuns la limita de căutări de azi. Încearcă din nou mâine.",
  "ideas": {
   "h1": "Spune-ne timpul și bugetul. Noi îți spunem unde.",
-  "lead": "Îți propunem locuri la care chiar ajungi cu mașina în zilele tale și cu banii tăi. Alegi unul și îți facem programul.",
+  "lead": "Locuri la care chiar ajungi cu mașina, trenul sau autobuzul în zilele tale și cu banii tăi, de la o zi de relaxare cu familia la o excursie mai lungă. Alegi unul și îți facem programul.",
   "days": "Câte zile",
   "budget": "Buget pentru toți, €",
   "month": "În ce lună",
+  "by": "Cu ce mergi",
+  "car": "Cu mașina",
+  "train": "Cu trenul",
+  "bus": "Cu autobuzul sau microbuzul",
   "wish": "Ce îți dorești",
   "wishPh": "de ex. liniște, natură, mâncare bună, fără aglomerație",
   "go": "Propune destinații",
@@ -63,6 +67,7 @@
   "programNote": "Programul e propus de AI. Verifică orarul și prețurile înainte să pleci.",
   "wait": "Căutăm destinații, măsurăm drumul și calculăm costul. Durează până la un minut.",
   "noteCar": "Costul cuprinde combustibilul dus-întors, fără taxe de drum și parcări.",
+  "notePublic": "Biletele sunt estimate după distanță; verifică mersul și prețul înainte să pleci.",
   "note": "Sumele sunt estimări, calculate după nivelul prețurilor din fiecare țară. Destinațiile sunt propuse de AI.",
   "none": "Nu am găsit nimic care să încapă în buget și în timp. Încearcă un buget mai mare sau mai multe zile.",
   "from": "De la",
@@ -72,6 +77,7 @@
   "food": "Mâncare",
   "fun": "Obiective",
   "fuel": "Combustibil",
+  "tickets": "Bilete",
   "total": "Total estimat"
  }
 }

@@ -49,10 +49,14 @@
  "limit": "Pasiekėte šios dienos paieškų ribą. Bandykite dar kartą rytoj.",
  "ideas": {
   "h1": "Pasakykite laiką ir biudžetą. Mes pasakysime, kur.",
-  "lead": "Siūlome vietas, kurias automobiliu tikrai pasieksi per savo dienas ir už savo pinigus. Išsirink vieną, o mes sudarysime programą.",
+  "lead": "Vietos, kurias automobiliu, traukiniu ar autobusu tikrai pasieksi per savo dienas ir už savo pinigus, nuo ramios šeimos dienos iki ilgesnės kelionės. Išsirink vieną, o mes sudarysime programą.",
   "days": "Kiek dienų",
   "budget": "Biudžetas visiems, €",
   "month": "Kurį mėnesį",
+  "by": "Kaip keliauji",
+  "car": "Automobiliu",
+  "train": "Traukiniu",
+  "bus": "Autobusu ar mikroautobusu",
   "wish": "Ko norėtumėte",
   "wishPh": "pvz., ramybės, gamtos, skanaus maisto, be minių",
   "go": "Pasiūlyti kryptis",
@@ -63,6 +67,7 @@
   "programNote": "Programą siūlo dirbtinis intelektas. Prieš išvykdamas pasitikrink darbo laiką ir kainas.",
   "wait": "Ieškome krypčių, matuojame kelią ir skaičiuojame išlaidas. Tai gali užtrukti iki minutės.",
   "noteCar": "Į kainą įeina degalai pirmyn ir atgal, be kelių mokesčių ir stovėjimo.",
+  "notePublic": "Bilietų kaina apskaičiuota pagal atstumą; prieš išvykdamas pasitikrink tvarkaraštį ir kainą.",
   "note": "Sumos yra apytikslės, pagal kiekvienos šalies kainų lygį. Kryptis siūlo dirbtinis intelektas.",
   "none": "Neradome nieko, kas tilptų į biudžetą ir laiką. Pabandykite su didesniu biudžetu arba daugiau dienų.",
   "from": "Iš",
@@ -72,6 +77,7 @@
   "food": "Maistas",
   "fun": "Lankytinos vietos",
   "fuel": "Kuras",
+  "tickets": "Bilietai",
   "total": "Apytikris iš viso"
  }
 }

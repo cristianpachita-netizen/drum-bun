@@ -49,10 +49,14 @@
  "limit": "Ilħaqt il-limitu tat-tfittxijiet tal-lum. Erġa’ pprova għada.",
  "ideas": {
   "h1": "Għidilna l-ħin u l-baġit. Aħna ngħidulek fejn.",
-  "lead": "Nissuġġerixxu postijiet li verament tasal għalihom bil-karozza fil-jiem u bil-flus tiegħek. Agħżel wieħed u nagħmlu l-programm.",
+  "lead": "Postijiet li verament tasal għalihom bil-karozza, bil-ferrovija jew bil-karozza tal-linja fil-jiem u bil-flus tiegħek, minn jum rilassat mal-familja sa vjaġġ itwal. Agħżel wieħed u nagħmlu l-programm.",
   "days": "Kemm-il jum",
   "budget": "Baġit għal kulħadd, €",
   "month": "F’liema xahar",
+  "by": "Kif tivvjaġġa",
+  "car": "Bil-karozza",
+  "train": "Bil-ferrovija",
+  "bus": "Bil-karozza tal-linja jew bil-minibus",
   "wish": "X’tixtieq",
   "wishPh": "eż. kwiet, natura, ikel tajjeb, mingħajr folol",
   "go": "Issuġġerixxi destinazzjonijiet",
@@ -63,6 +67,7 @@
   "programNote": "Il-programm huwa ssuġġerit mill-AI. Iċċekkja l-ħinijiet tal-ftuħ u l-prezzijiet qabel ma titlaq.",
   "wait": "Qed infittxu destinazzjonijiet, inkejlu t-triq u naħdmu l-ispiża. Dan jista’ jieħu sa minuta.",
   "noteCar": "L-ispiża tinkludi l-fjuwil bir-ritorn, mingħajr pedaġġi u parkeġġ.",
+  "notePublic": "Il-biljetti huma stmati skont id-distanza; iċċekkja l-iskeda u l-prezz qabel ma titlaq.",
   "note": "L-ammonti huma stimi skont il-livell tal-prezzijiet ta’ kull pajjiż. Id-destinazzjonijiet jissuġġerixxihom l-AI.",
   "none": "Ma sibna xejn li jidħol fil-baġit u fil-ħin. Ipprova baġit akbar jew aktar jiem.",
   "from": "Minn",
@@ -72,6 +77,7 @@
   "food": "Ikel",
   "fun": "Postijiet",
   "fuel": "Karburant",
+  "tickets": "Biljetti",
   "total": "Total stmat"
  }
 }

@@ -11,7 +11,7 @@
     if (busy) return;
     busy = true; btn.disabled = true; btn.textContent = T.going;
     var box = $('prog'); box.hidden = false; box.textContent = ''; box.append(el('p', '', T.programWait)); box.scrollIntoView({ behavior: 'smooth' });
-    var d = { lang: T.l, from: j.from.name, city: i.city, cc: i.cc, at: i.at, hours: i.hours, style: i.cost.style, sights: i.sights,
+    var d = { lang: T.l, from: j.from.name, city: i.city, title: i.name, how: i.how, cc: i.cc, at: i.at, hours: i.hours, style: i.cost.style, sights: i.sights, places: i.places || [], by: j.q.by,
       days: j.q.days, budget: j.q.budget, adults: j.q.adults, children: j.q.children, month: j.q.month, wish: j.q.wish };
     fetch('/api/ideas/program', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().then(function (x) { if (!r.ok) throw x; return x; }); })
@@ -43,8 +43,9 @@
       credit.append(T.photo + ': ' + i.photo.of + ', ' + i.photo.author + ', ', lic);
     }
     t.append(el('span', 'kind', countries.of(i.cc) + ' · ' + i.km.toLocaleString(T.l) + ' km · ~' + i.hours.toLocaleString(T.l) + ' h'), el('h2', '', i.name), el('p', '', i.why));
+    if (i.how && j.q.by !== 'car') t.append(el('p', 'how', i.how));
     if (i.sights.length) { var see = el('ul', 'see'); i.sights.forEach(function (s) { see.append(el('li', '', s.name)); }); t.append(el('h3', '', T.fun), see); }
-    [[T.lodging, i.cost.lodging], [T.food, i.cost.food], [T.fun, i.cost.fun], [T.fuel, i.cost.fuel]].forEach(function (r) {
+    [[T.lodging, i.cost.lodging], [T.food, i.cost.food], [T.fun, i.cost.fun], [T.fuel, i.cost.fuel], [T.tickets, i.cost.tickets]].forEach(function (r) {
       if (r[1]) list.append(el('dt', '', r[0]), el('dd', '', money.format(r[1])));
     });
     list.append(el('dt', 'sum', T.total), el('dd', 'sum', '~' + money.format(i.cost.total)));
@@ -63,7 +64,7 @@
         if (!j.ideas.length) return say(T.none, true);
         say(''); $('finds').textContent = '';
         j.ideas.forEach(function (i) { $('finds').append(card(j, i)); });
-        $('note').textContent = T.noteCar + ' ' + T.note;
+        $('note').textContent = (j.q.by === 'car' ? T.noteCar : T.notePublic) + ' ' + T.note;
         $('out').hidden = false; $('out').scrollIntoView({ behavior: 'smooth' });
       })
       .catch(function (j) { say(T[j && j.code] || T.failed, true); })

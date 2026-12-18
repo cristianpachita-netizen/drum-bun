@@ -49,10 +49,14 @@
  "limit": "Dzisiejszy limit wyszukiwań został wykorzystany. Spróbuj ponownie jutro.",
  "ideas": {
   "h1": "Podaj czas i budżet. Powiemy ci dokąd.",
-  "lead": "Proponujemy miejsca, do których naprawdę dojedziesz autem w swoich dniach i za swoje pieniądze. Wybierz jedno, a my przygotujemy program.",
+  "lead": "Miejsca, do których naprawdę dotrzesz samochodem, pociągiem lub autobusem w swoich dniach i za swoje pieniądze, od spokojnego dnia z rodziną po dłuższą podróż. Wybierz jedno, a my przygotujemy program.",
   "days": "Ile dni",
   "budget": "Budżet dla wszystkich, €",
   "month": "W którym miesiącu",
+  "by": "Czym podróżujesz",
+  "car": "Samochodem",
+  "train": "Pociągiem",
+  "bus": "Autobusem lub busem",
   "wish": "Na co masz ochotę",
   "wishPh": "np. cisza, przyroda, dobre jedzenie, bez tłumów",
   "go": "Zaproponuj miejsca",
@@ -63,6 +67,7 @@
   "programNote": "Program proponuje AI. Przed wyjazdem sprawdź godziny otwarcia i ceny.",
   "wait": "Szukamy miejsc, mierzymy trasę i liczymy koszty. Może to potrwać do minuty.",
   "noteCar": "Koszt obejmuje paliwo w obie strony, bez opłat drogowych i parkingów.",
+  "notePublic": "Bilety są szacowane według odległości; przed wyjazdem sprawdź rozkład i cenę.",
   "note": "Kwoty są szacunkowe, według poziomu cen w danym kraju. Miejsca proponuje AI.",
   "none": "Nie znaleźliśmy niczego, co mieści się w budżecie i czasie. Spróbuj większego budżetu lub większej liczby dni.",
   "from": "Z",
@@ -72,6 +77,7 @@
   "food": "Jedzenie",
   "fun": "Atrakcje",
   "fuel": "Paliwo",
+  "tickets": "Bilety",
   "total": "Szacowany total"
  }
 }

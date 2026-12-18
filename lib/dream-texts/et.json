@@ -49,10 +49,14 @@
  "limit": "Tänane otsingute piirang on täis. Proovi homme uuesti.",
  "ideas": {
   "h1": "Ütle meile aeg ja eelarve. Meie ütleme, kuhu.",
-  "lead": "Pakume kohti, kuhu jõuad autoga oma päevade ja rahaga tõesti kohale. Vali üks ja me teeme programmi.",
+  "lead": "Kohad, kuhu jõuad autoga, rongiga või bussiga oma päevade ja rahaga tõesti kohale, rahulikust perepäevast pikema reisini. Vali üks ja me teeme programmi.",
   "days": "Mitu päeva",
   "budget": "Eelarve kõigile, €",
   "month": "Mis kuul",
+  "by": "Kuidas reisid",
+  "car": "Autoga",
+  "train": "Rongiga",
+  "bus": "Bussi või väikebussiga",
   "wish": "Mida soovid",
   "wishPh": "nt rahu, loodus, hea toit, ilma rahvahulkadeta",
   "go": "Paku sihtkohti",
@@ -63,6 +67,7 @@
   "programNote": "Programmi pakub välja AI. Kontrolli enne minekut lahtiolekuaegu ja hindu.",
   "wait": "Otsime sihtkohti, mõõdame teekonda ja arvutame kulusid. See võib võtta kuni minuti.",
   "noteCar": "Kulu sisaldab kütust edasi-tagasi, ilma teemaksude ja parkimiseta.",
+  "notePublic": "Piletid on hinnatud vahemaa järgi; kontrolli enne minekut sõiduplaani ja hinda.",
   "note": "Summad on hinnangud iga riigi hinnataseme põhjal. Sihtkohad pakub välja tehisaru.",
   "none": "Me ei leidnud midagi, mis mahuks eelarvesse ja aega. Proovi suuremat eelarvet või rohkem päevi.",
   "from": "Kust",
@@ -72,6 +77,7 @@
   "food": "Toit",
   "fun": "Vaatamisväärsused",
   "fuel": "Kütus",
+  "tickets": "Piletid",
   "total": "Hinnanguline kokku"
  }
 }

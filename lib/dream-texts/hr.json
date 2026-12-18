@@ -49,10 +49,14 @@
  "limit": "Dosegnuto je današnje ograničenje pretraga. Pokušaj ponovno sutra.",
  "ideas": {
   "h1": "Reci nam vrijeme i proračun. Mi ćemo ti reći kamo.",
-  "lead": "Predlažemo mjesta do kojih autom zaista stižeš u svojim danima i sa svojim novcem. Odaberi jedno i mi radimo program.",
+  "lead": "Mjesta do kojih zaista stižeš autom, vlakom ili autobusom u svojim danima i sa svojim novcem, od opuštenog obiteljskog dana do duljeg putovanja. Odaberi jedno i mi radimo program.",
   "days": "Koliko dana",
   "budget": "Proračun za sve, €",
   "month": "U kojem mjesecu",
+  "by": "Kako putuješ",
+  "car": "Autom",
+  "train": "Vlakom",
+  "bus": "Autobusom ili kombijem",
   "wish": "Što želiš",
   "wishPh": "npr. mir, priroda, dobra hrana, bez gužve",
   "go": "Predloži odredišta",
@@ -63,6 +67,7 @@
   "programNote": "Program predlaže AI. Prije polaska provjeri radno vrijeme i cijene.",
   "wait": "Tražimo odredišta, mjerimo put i računamo trošak. To može potrajati do jedne minute.",
   "noteCar": "Trošak uključuje gorivo u oba smjera, bez cestarina i parkiranja.",
+  "notePublic": "Karte su procijenjene prema udaljenosti; prije polaska provjeri vozni red i cijenu.",
   "note": "Iznosi su procjene prema razini cijena u pojedinoj zemlji. Odredišta predlaže AI.",
   "none": "Nismo našli ništa što stane u proračun i vrijeme. Pokušaj s većim proračunom ili više dana.",
   "from": "Od",
@@ -72,6 +77,7 @@
   "food": "Hrana",
   "fun": "Znamenitosti",
   "fuel": "Gorivo",
+  "tickets": "Karte",
   "total": "Procijenjeno ukupno"
  }
 }

@@ -49,10 +49,14 @@
  "limit": "Elérted a mai keresési korlátot. Próbáld újra holnap.",
  "ideas": {
   "h1": "Mondd meg, mennyi időd és pénzed van. Mi megmondjuk, hová.",
-  "lead": "Olyan helyeket javasolunk, ahová autóval tényleg eljutsz a napjaid alatt és a pénzedből. Válassz egyet, és elkészítjük a programot.",
+  "lead": "Olyan helyek, ahová autóval, vonattal vagy busszal tényleg eljutsz a napjaid alatt és a pénzedből, a nyugodt családi naptól a hosszabb útig. Válassz egyet, és elkészítjük a programot.",
   "days": "Hány nap",
   "budget": "Keret mindenkinek, €",
   "month": "Melyik hónapban",
+  "by": "Mivel utazol",
+  "car": "Autóval",
+  "train": "Vonattal",
+  "bus": "Busszal vagy kisbusszal",
   "wish": "Mire vágysz",
   "wishPh": "pl. nyugalom, természet, jó ételek, tömeg nélkül",
   "go": "Úti célokat kérek",
@@ -63,6 +67,7 @@
   "programNote": "A programot a mesterséges intelligencia javasolja. Indulás előtt ellenőrizd a nyitvatartást és az árakat.",
   "wait": "Úti célokat keresünk, lemérjük az utat, és kiszámoljuk a költséget. Ez akár egy percig is eltarthat.",
   "noteCar": "A költségben benne van az oda-vissza üzemanyag, az útdíjak és a parkolás nincs.",
+  "notePublic": "A jegyek árát a távolság alapján becsüljük; indulás előtt ellenőrizd a menetrendet és az árat.",
   "note": "Az összegek becslések az egyes országok árszintje alapján. Az úti célokat mesterséges intelligencia ajánlja.",
   "none": "Nem találtunk semmit, ami belefér a keretbe és az időbe. Próbáld nagyobb kerettel vagy több nappal.",
   "from": "Honnan",
@@ -72,6 +77,7 @@
   "food": "Étel",
   "fun": "Látnivalók",
   "fuel": "Üzemanyag",
+  "tickets": "Jegyek",
   "total": "Becsült összesen"
  }
 }

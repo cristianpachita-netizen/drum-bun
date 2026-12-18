@@ -49,10 +49,14 @@
  "limit": "Vous avez atteint la limite de recherches du jour. Réessayez demain.",
  "ideas": {
   "h1": "Dites-nous votre temps et votre budget. Nous vous dirons où.",
-  "lead": "Nous te proposons des lieux que tu peux vraiment atteindre en voiture avec tes jours et ton budget. Choisis-en un et nous faisons le programme.",
+  "lead": "Des lieux que tu peux vraiment atteindre en voiture, en train ou en bus avec tes jours et ton budget, d’une journée tranquille en famille à un voyage plus long. Choisis-en un et nous faisons le programme.",
   "days": "Combien de jours",
   "budget": "Budget pour tous, €",
   "month": "Quel mois",
+  "by": "Comment tu voyages",
+  "car": "En voiture",
+  "train": "En train",
+  "bus": "En bus ou minibus",
   "wish": "Ce dont vous avez envie",
   "wishPh": "par ex. calme, nature, bonne cuisine, pas de foule",
   "go": "Proposer des destinations",
@@ -63,6 +67,7 @@
   "programNote": "Le programme est proposé par l’IA. Vérifie les horaires et les prix avant de partir.",
   "wait": "Nous cherchons des destinations, mesurons le trajet et calculons le coût. Cela peut prendre une minute.",
   "noteCar": "Le coût comprend le carburant aller-retour, sans les péages ni les parkings.",
+  "notePublic": "Les billets sont estimés d’après la distance ; vérifie les horaires et le prix avant de partir.",
   "note": "Les montants sont des estimations fondées sur le niveau des prix de chaque pays. Les destinations sont proposées par une IA.",
   "none": "Nous n’avons rien trouvé qui tienne dans le budget et le temps. Essayez un budget plus élevé ou plus de jours.",
   "from": "De",
@@ -72,6 +77,7 @@
   "food": "Nourriture",
   "fun": "Sites",
   "fuel": "Carburant",
+  "tickets": "Billets",
   "total": "Total estimé"
  }
 }

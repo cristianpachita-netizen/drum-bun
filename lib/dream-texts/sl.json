@@ -49,10 +49,14 @@
  "limit": "Današnja omejitev iskanj je dosežena. Poskusi znova jutri.",
  "ideas": {
   "h1": "Povej nam čas in proračun. Mi ti povemo, kam.",
-  "lead": "Predlagamo kraje, do katerih z avtom res prideš v svojih dneh in s svojim denarjem. Izberi enega in pripravimo program.",
+  "lead": "Kraji, do katerih res prideš z avtom, vlakom ali avtobusom v svojih dneh in s svojim denarjem, od sproščenega družinskega dne do daljšega potovanja. Izberi enega in pripravimo program.",
   "days": "Koliko dni",
   "budget": "Proračun za vse, €",
   "month": "V katerem mesecu",
+  "by": "Kako potuješ",
+  "car": "Z avtom",
+  "train": "Z vlakom",
+  "bus": "Z avtobusom ali kombijem",
   "wish": "Kaj si želiš",
   "wishPh": "npr. mir, narava, dobra hrana, brez gneče",
   "go": "Predlagaj cilje",
@@ -63,6 +67,7 @@
   "programNote": "Program predlaga AI. Pred odhodom preveri delovni čas in cene.",
   "wait": "Iščemo cilje, merimo pot in računamo stroške. Traja lahko do ene minute.",
   "noteCar": "Strošek vključuje gorivo v obe smeri, brez cestnin in parkiranja.",
+  "notePublic": "Vozovnice so ocenjene po razdalji; pred odhodom preveri vozni red in ceno.",
   "note": "Zneski so ocene glede na raven cen v posamezni državi. Cilje predlaga umetna inteligenca.",
   "none": "Nismo našli ničesar, kar bi ustrezalo proračunu in času. Poskusi z večjim proračunom ali več dnevi.",
   "from": "Od",
@@ -72,6 +77,7 @@
   "food": "Hrana",
   "fun": "Znamenitosti",
   "fuel": "Gorivo",
+  "tickets": "Vozovnice",
   "total": "Ocenjeno skupaj"
  }
 }

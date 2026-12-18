@@ -49,10 +49,14 @@
  "limit": "Du har nått dagens sökgräns. Försök igen i morgon.",
  "ideas": {
   "h1": "Berätta om tid och budget. Vi säger vart.",
-  "lead": "Vi föreslår platser du verkligen når med bil under dina dagar och för dina pengar. Välj en så gör vi programmet.",
+  "lead": "Platser du verkligen når med bil, tåg eller buss under dina dagar och för dina pengar, från en avkopplande familjedag till en längre resa. Välj en så gör vi programmet.",
   "days": "Hur många dagar",
   "budget": "Budget för alla, €",
   "month": "Vilken månad",
+  "by": "Hur du reser",
+  "car": "Med bil",
+  "train": "Med tåg",
+  "bus": "Med buss eller minibuss",
   "wish": "Vad du önskar dig",
   "wishPh": "t.ex. lugn, natur, god mat, ingen trängsel",
   "go": "Föreslå resmål",
@@ -63,6 +67,7 @@
   "programNote": "Programmet är ett förslag från AI. Kolla öppettider och priser innan du åker.",
   "wait": "Vi letar efter resmål, mäter vägen och räknar ut kostnaden. Det kan ta upp till en minut.",
   "noteCar": "Kostnaden omfattar bränsle tur och retur, utan vägtullar och parkering.",
+  "notePublic": "Biljetterna är uppskattade efter avståndet; kolla tidtabell och pris innan du åker.",
   "note": "Beloppen är uppskattningar utifrån prisnivån i varje land. Resmålen föreslås av AI.",
   "none": "Vi hittade inget som ryms inom budgeten och tiden. Prova en större budget eller fler dagar.",
   "from": "Från",
@@ -72,6 +77,7 @@
   "food": "Mat",
   "fun": "Sevärdheter",
   "fuel": "Bränsle",
+  "tickets": "Biljetter",
   "total": "Uppskattat totalt"
  }
 }
