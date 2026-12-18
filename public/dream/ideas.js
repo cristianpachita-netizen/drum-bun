@@ -22,7 +22,9 @@
           var ol = el('ol');
           day.items.forEach(function (x) {
             var li = el('li'), t = el('time', '', x.time), body = el('div');
-            body.append(el('b', '', x.what), x.text);
+            body.append(el('b', '', x.what));
+            if (x.place && x.place.toLowerCase() !== x.what.toLowerCase()) body.append(el('span', 'where', x.place));
+            body.append(x.text);
             li.append(t, body); ol.append(li);
           });
           box.append(el('h3', '', T.day.replace('{n}', n + 1) + ' · ' + day.title), ol);

@@ -84,3 +84,4 @@ footer { padding-block: 34px 44px; color: var(--dim); font-size: 14px; }
 #ask fieldset label { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; font-size: 16px; font-weight: 500; color: var(--navy); cursor: pointer; }
 #ask fieldset input { width: 20px; height: 20px; accent-color: var(--blue); }
 .find .how { font-size: 15px; color: var(--dim); }
+#prog .where { display: block; font-size: 15px; font-weight: 600; color: var(--gold-deep); }
