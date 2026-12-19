@@ -82,11 +82,11 @@
  },
  "send": "Siųsti užklausą",
  "sending": "Siunčiama…",
- "privacy": "Jūsų duomenis naudojame tik atsakydami į užklausą ir ištriname ne vėliau kaip po 12 mėnesių arba anksčiau, jei to paprašysite adresu contact@drum-bun.eu.",
+ "privacy": "Jūsų duomenis naudojame tik atsakydami į užklausą ir ištriname ne vėliau kaip po 12 mėnesių arba anksčiau, jei to paprašysite adresu contact@dreamroute.eu.",
  "ok": "Jūsų užklausą gavome. Atsakysime adresu {email}.",
- "err": "Užklausos išsiųsti nepavyko. Bandykite dar kartą arba rašykite adresu contact@drum-bun.eu.",
+ "err": "Užklausos išsiųsti nepavyko. Bandykite dar kartą arba rašykite adresu contact@dreamroute.eu.",
  "errFields": "Patikrinkite el. pašto adresą, vietas ir dienų skaičių (nuo 30 iki 360).",
- "errLimit": "Šiandien jau išsiuntėte kelias užklausas. Rašykite adresu contact@drum-bun.eu.",
+ "errLimit": "Šiandien jau išsiuntėte kelias užklausas. Rašykite adresu contact@dreamroute.eu.",
  "faqH": "Dažniausi klausimai",
  "faq": [
   [

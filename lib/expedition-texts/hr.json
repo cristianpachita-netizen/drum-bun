@@ -82,11 +82,11 @@
  },
  "send": "Pošalji upit",
  "sending": "Šaljemo…",
- "privacy": "Tvoje podatke koristimo samo da bismo odgovorili na upit i brišemo ih najkasnije nakon 12 mjeseci, ili ranije ako to zatražiš na contact@drum-bun.eu.",
+ "privacy": "Tvoje podatke koristimo samo da bismo odgovorili na upit i brišemo ih najkasnije nakon 12 mjeseci, ili ranije ako to zatražiš na contact@dreamroute.eu.",
  "ok": "Primili smo tvoj upit. Odgovorit ćemo na {email}.",
- "err": "Upit nije poslan. Pokušaj ponovno ili nam piši na contact@drum-bun.eu.",
+ "err": "Upit nije poslan. Pokušaj ponovno ili nam piši na contact@dreamroute.eu.",
  "errFields": "Provjeri adresu e-pošte, mjesta i broj dana (od 30 do 360).",
- "errLimit": "Danas je već poslano više upita. Piši nam na contact@drum-bun.eu.",
+ "errLimit": "Danas je već poslano više upita. Piši nam na contact@dreamroute.eu.",
  "faqH": "Česta pitanja",
  "faq": [
   [

@@ -82,11 +82,11 @@
  },
  "send": "Saada päring",
  "sending": "Saatmine…",
- "privacy": "Kasutame sinu andmeid ainult päringule vastamiseks ja kustutame need hiljemalt 12 kuu pärast või varem, kui palud seda aadressil contact@drum-bun.eu.",
+ "privacy": "Kasutame sinu andmeid ainult päringule vastamiseks ja kustutame need hiljemalt 12 kuu pärast või varem, kui palud seda aadressil contact@dreamroute.eu.",
  "ok": "Saime sinu päringu kätte. Vastame aadressile {email}.",
- "err": "Päringut ei õnnestunud saata. Proovi uuesti või kirjuta aadressile contact@drum-bun.eu.",
+ "err": "Päringut ei õnnestunud saata. Proovi uuesti või kirjuta aadressile contact@dreamroute.eu.",
  "errFields": "Kontrolli e-posti aadressi, kohti ja päevade arvu (30 kuni 360).",
- "errLimit": "Oled täna juba mitu päringut saatnud. Kirjuta aadressile contact@drum-bun.eu.",
+ "errLimit": "Oled täna juba mitu päringut saatnud. Kirjuta aadressile contact@dreamroute.eu.",
  "faqH": "Korduvad küsimused",
  "faq": [
   [

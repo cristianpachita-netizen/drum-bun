@@ -82,11 +82,11 @@
  },
  "send": "Nosūtīt pieprasījumu",
  "sending": "Sūta…",
- "privacy": "Tavus datus izmantojam tikai, lai atbildētu uz pieprasījumu, un dzēšam tos vēlākais pēc 12 mēnešiem vai ātrāk, ja to palūgsi, rakstot uz contact@drum-bun.eu.",
+ "privacy": "Tavus datus izmantojam tikai, lai atbildētu uz pieprasījumu, un dzēšam tos vēlākais pēc 12 mēnešiem vai ātrāk, ja to palūgsi, rakstot uz contact@dreamroute.eu.",
  "ok": "Esam saņēmuši tavu pieprasījumu. Atbildēsim uz {email}.",
- "err": "Pieprasījumu neizdevās nosūtīt. Mēģini vēlreiz vai raksti uz contact@drum-bun.eu.",
+ "err": "Pieprasījumu neizdevās nosūtīt. Mēģini vēlreiz vai raksti uz contact@dreamroute.eu.",
  "errFields": "Pārbaudi e-pasta adresi, vietas un dienu skaitu (no 30 līdz 360).",
- "errLimit": "Šodien jau esi nosūtījis vairākus pieprasījumus. Raksti uz contact@drum-bun.eu.",
+ "errLimit": "Šodien jau esi nosūtījis vairākus pieprasījumus. Raksti uz contact@dreamroute.eu.",
  "faqH": "Biežāk uzdotie jautājumi",
  "faq": [
   [

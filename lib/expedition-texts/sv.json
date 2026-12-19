@@ -82,11 +82,11 @@
  },
  "send": "Skicka förfrågan",
  "sending": "Skickar…",
- "privacy": "Vi använder dina uppgifter bara för att besvara förfrågan och raderar dem senast efter 12 månader, eller tidigare om du ber oss via contact@drum-bun.eu.",
+ "privacy": "Vi använder dina uppgifter bara för att besvara förfrågan och raderar dem senast efter 12 månader, eller tidigare om du ber oss via contact@dreamroute.eu.",
  "ok": "Vi har fått din förfrågan. Vi svarar till {email}.",
- "err": "Förfrågan kunde inte skickas. Försök igen eller skriv till contact@drum-bun.eu.",
+ "err": "Förfrågan kunde inte skickas. Försök igen eller skriv till contact@dreamroute.eu.",
  "errFields": "Kontrollera e-postadressen, platserna och antalet dagar (30 till 360).",
- "errLimit": "Du har redan skickat flera förfrågningar i dag. Skriv till contact@drum-bun.eu.",
+ "errLimit": "Du har redan skickat flera förfrågningar i dag. Skriv till contact@dreamroute.eu.",
  "faqH": "Vanliga frågor",
  "faq": [
   [

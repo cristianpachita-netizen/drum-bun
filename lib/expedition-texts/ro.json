@@ -82,11 +82,11 @@
  },
  "send": "Trimite cererea",
  "sending": "Se trimite…",
- "privacy": "Folosim datele doar ca să răspundem la cerere și le ștergem după cel mult 12 luni, sau mai devreme, dacă ne ceri la contact@drum-bun.eu.",
+ "privacy": "Folosim datele doar ca să răspundem la cerere și le ștergem după cel mult 12 luni, sau mai devreme, dacă ne ceri la contact@dreamroute.eu.",
  "ok": "Am primit cererea. Îți răspundem la adresa {email}.",
- "err": "Cererea nu a putut fi trimisă. Încearcă din nou sau scrie-ne la contact@drum-bun.eu.",
+ "err": "Cererea nu a putut fi trimisă. Încearcă din nou sau scrie-ne la contact@dreamroute.eu.",
  "errFields": "Verifică adresa de email, locurile și numărul de zile (între 30 și 360).",
- "errLimit": "Ai trimis deja mai multe cereri azi. Scrie-ne la contact@drum-bun.eu.",
+ "errLimit": "Ai trimis deja mai multe cereri azi. Scrie-ne la contact@dreamroute.eu.",
  "faqH": "Întrebări frecvente",
  "faq": [
   [

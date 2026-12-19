@@ -82,11 +82,11 @@
  },
  "send": "Ibgħat it-talba",
  "sending": "Qed tintbagħat…",
- "privacy": "Nużaw id-dettalji tiegħek biss biex nirrispondu għat-talba u nħassruhom sa mhux aktar tard minn 12-il xahar, jew qabel jekk titlobna fuq contact@drum-bun.eu.",
+ "privacy": "Nużaw id-dettalji tiegħek biss biex nirrispondu għat-talba u nħassruhom sa mhux aktar tard minn 12-il xahar, jew qabel jekk titlobna fuq contact@dreamroute.eu.",
  "ok": "Irċevejna t-talba tiegħek. Nirrispondu lil {email}.",
- "err": "It-talba ma setgħetx tintbagħat. Erġa’ pprova jew ikteb lil contact@drum-bun.eu.",
+ "err": "It-talba ma setgħetx tintbagħat. Erġa’ pprova jew ikteb lil contact@dreamroute.eu.",
  "errFields": "Iċċekkja l-indirizz tal-email, il-postijiet u n-numru ta’ ġranet (bejn 30 u 360).",
- "errLimit": "Diġà bgħatt diversi talbiet illum. Ikteb lil contact@drum-bun.eu.",
+ "errLimit": "Diġà bgħatt diversi talbiet illum. Ikteb lil contact@dreamroute.eu.",
  "faqH": "Mistoqsijiet frekwenti",
  "faq": [
   [

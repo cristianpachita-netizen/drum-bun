@@ -82,11 +82,11 @@
  },
  "send": "Seol an t-iarratas",
  "sending": "Á sheoladh…",
- "privacy": "Ní úsáidimid do shonraí ach chun d’iarratas a fhreagairt agus scriosaimid iad tar éis 12 mhí ar a dhéanaí, nó níos luaithe má iarrann tú orainn ag contact@drum-bun.eu.",
+ "privacy": "Ní úsáidimid do shonraí ach chun d’iarratas a fhreagairt agus scriosaimid iad tar éis 12 mhí ar a dhéanaí, nó níos luaithe má iarrann tú orainn ag contact@dreamroute.eu.",
  "ok": "Fuaireamar d’iarratas. Freagróimid chuig {email}.",
- "err": "Níorbh fhéidir an t-iarratas a sheoladh. Bain triail eile as nó scríobh chuig contact@drum-bun.eu.",
+ "err": "Níorbh fhéidir an t-iarratas a sheoladh. Bain triail eile as nó scríobh chuig contact@dreamroute.eu.",
  "errFields": "Seiceáil an seoladh ríomhphoist, na háiteanna agus líon na laethanta (30 go 360).",
- "errLimit": "Tá roinnt iarratas seolta agat inniu cheana. Scríobh chuig contact@drum-bun.eu.",
+ "errLimit": "Tá roinnt iarratas seolta agat inniu cheana. Scríobh chuig contact@dreamroute.eu.",
  "faqH": "Ceisteanna coitianta",
  "faq": [
   [

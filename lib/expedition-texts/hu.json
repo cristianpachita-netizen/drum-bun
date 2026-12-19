@@ -82,11 +82,11 @@
  },
  "send": "Kérés küldése",
  "sending": "Küldés…",
- "privacy": "Az adataidat csak a kérésed megválaszolására használjuk, és legkésőbb 12 hónap után töröljük, vagy korábban, ha ezt kéred a contact@drum-bun.eu címen.",
+ "privacy": "Az adataidat csak a kérésed megválaszolására használjuk, és legkésőbb 12 hónap után töröljük, vagy korábban, ha ezt kéred a contact@dreamroute.eu címen.",
  "ok": "Megkaptuk a kérésedet. Erre a címre válaszolunk: {email}.",
- "err": "A kérést nem sikerült elküldeni. Próbáld újra, vagy írj a contact@drum-bun.eu címre.",
+ "err": "A kérést nem sikerült elküldeni. Próbáld újra, vagy írj a contact@dreamroute.eu címre.",
  "errFields": "Ellenőrizd az e-mail-címet, a helyeket és a napok számát (30 és 360 között).",
- "errLimit": "Ma már több kérést is küldtél. Írj a contact@drum-bun.eu címre.",
+ "errLimit": "Ma már több kérést is küldtél. Írj a contact@dreamroute.eu címre.",
  "faqH": "Gyakori kérdések",
  "faq": [
   [

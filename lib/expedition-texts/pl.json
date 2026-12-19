@@ -82,11 +82,11 @@
  },
  "send": "Wyślij zapytanie",
  "sending": "Wysyłanie…",
- "privacy": "Używamy twoich danych tylko po to, by odpowiedzieć na zapytanie, i usuwamy je najpóźniej po 12 miesiącach albo wcześniej, jeśli poprosisz o to pod adresem contact@drum-bun.eu.",
+ "privacy": "Używamy twoich danych tylko po to, by odpowiedzieć na zapytanie, i usuwamy je najpóźniej po 12 miesiącach albo wcześniej, jeśli poprosisz o to pod adresem contact@dreamroute.eu.",
  "ok": "Mamy twoje zapytanie. Odpowiemy na adres {email}.",
- "err": "Nie udało się wysłać zapytania. Spróbuj ponownie albo napisz na contact@drum-bun.eu.",
+ "err": "Nie udało się wysłać zapytania. Spróbuj ponownie albo napisz na contact@dreamroute.eu.",
  "errFields": "Sprawdź adres e-mail, miejsca i liczbę dni (od 30 do 360).",
- "errLimit": "Wysłano już dziś kilka zapytań. Napisz na contact@drum-bun.eu.",
+ "errLimit": "Wysłano już dziś kilka zapytań. Napisz na contact@dreamroute.eu.",
  "faqH": "Częste pytania",
  "faq": [
   [

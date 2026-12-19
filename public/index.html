@@ -1110,7 +1110,7 @@ function renderHero(text) {
   });
 }
 
-// === FOTOGRAFIILE DRUM BUN (biblioteca proprie, poze reale aprobate) ===
+// === FOTOGRAFIILE PROPRII (biblioteca proprie, poze reale aprobate) ===
 const libraryCache = new Map();
 function fetchLibraryPhotos(lat, lng, limit, radius) {
   const key = [lat.toFixed(3), lng.toFixed(3), limit, radius].join('|');
@@ -2861,7 +2861,7 @@ function Results({ data, onReset, tr }) {
         pdfDoc.text(`${i} / ${pageCount}`, pdfW - 14, pdfH - 6, { align: 'right' });
       }
 
-      const filename = 'drum-bun-' + (params.mode === "route" ? params.from + '-' + params.to : params.from) + '.pdf';
+      const filename = 'dream-route-' + (params.mode === "route" ? params.from + '-' + params.to : params.from) + '.pdf';
       pdfDoc.save(filename.toLowerCase().replace(/[^\w.-]+/g, '-'));
 
     } catch (err) {
@@ -3388,13 +3388,13 @@ function calendarFile(schedule, startDate) {
   const [y, m, d] = startDate.split('-').map(Number);
   const at = (day, h, min) => { const t = new Date(Date.UTC(y, m - 1, d + day, h, min)); return `${t.getUTCFullYear()}${pad(t.getUTCMonth() + 1)}${pad(t.getUTCDate())}T${pad(t.getUTCHours())}${pad(t.getUTCMinutes())}00`; };
   const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
-  const rows = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Drum bun//drum-bun.eu//RO', 'CALSCALE:GREGORIAN'];
+  const rows = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dream Route//dreamroute.eu//EN', 'CALSCALE:GREGORIAN'];
   schedule.forEach((day, i) => (day.slots || []).forEach((slot, j) => {
     const t = String(slot.time || '').match(/(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})/);
     if (!t) return;
     const [h1, m1, h2, m2] = t.slice(1).map(Number);
     const next = h2 * 60 + m2 <= h1 * 60 + m1 ? 1 : 0; // trece de miezul nopții
-    rows.push('BEGIN:VEVENT', `UID:${stamp}-${i}-${j}@drum-bun.eu`, 'DTSTAMP:' + stamp, 'DTSTART:' + at(i, h1, m1), 'DTEND:' + at(i + next, h2, m2),
+    rows.push('BEGIN:VEVENT', `UID:${stamp}-${i}-${j}@dreamroute.eu`, 'DTSTAMP:' + stamp, 'DTSTART:' + at(i, h1, m1), 'DTEND:' + at(i + next, h2, m2),
       'SUMMARY:' + text(slot.activity), ...(slot.city_ref ? ['LOCATION:' + text(slot.city_ref)] : []), 'END:VEVENT');
   }));
   rows.push('END:VCALENDAR');
@@ -3404,7 +3404,7 @@ function downloadCalendar(plan, params) {
   const url = URL.createObjectURL(new Blob([calendarFile(plan.schedule, params.departure_date)], { type: 'text/calendar;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'drum-bun-' + params.departure_date + '.ics';
+  a.download = 'dream-route-' + params.departure_date + '.ics';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }

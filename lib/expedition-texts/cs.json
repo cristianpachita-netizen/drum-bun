@@ -82,11 +82,11 @@
  },
  "send": "Poslat poptávku",
  "sending": "Odesílá se…",
- "privacy": "Tvé údaje použijeme jen k odpovědi na poptávku a smažeme je nejpozději po 12 měsících, nebo dříve, když nás o to požádáš na contact@drum-bun.eu.",
+ "privacy": "Tvé údaje použijeme jen k odpovědi na poptávku a smažeme je nejpozději po 12 měsících, nebo dříve, když nás o to požádáš na contact@dreamroute.eu.",
  "ok": "Poptávka dorazila. Odpovíme na {email}.",
- "err": "Poptávku se nepodařilo odeslat. Zkus to znovu nebo napiš na contact@drum-bun.eu.",
+ "err": "Poptávku se nepodařilo odeslat. Zkus to znovu nebo napiš na contact@dreamroute.eu.",
  "errFields": "Zkontroluj e-mailovou adresu, místa a počet dní (30 až 360).",
- "errLimit": "Dnes už od tebe přišlo několik poptávek. Napiš na contact@drum-bun.eu.",
+ "errLimit": "Dnes už od tebe přišlo několik poptávek. Napiš na contact@dreamroute.eu.",
  "faqH": "Časté otázky",
  "faq": [
   [
