@@ -32,3 +32,40 @@ body > .night + .wrap { max-width: 1160px; padding-top: 34px; }
   .app .install-btn { display: none; }
 }
 @media (max-width: 600px) { .app .form-card { padding: 20px; } .mode-tab { padding: 12px 10px; } }
+
+/* Retușuri cerute de consiliu (19.12.2026), gândite pentru toate cele 24 de limbi */
+/* Butonul principal: auriu ca pe paginile noi; cât formularul nu e complet, gri clar, nu „stricat” */
+.submit-btn { background: #e9bd6b; color: #0b1f4d; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px; border-radius: 10px; letter-spacing: 0; }
+.submit-btn:hover { background: #f2cd85; opacity: 1; }
+.submit-btn:disabled { background: #e3e9f4; color: #4d5b78; opacity: 1; }
+/* Mesajul despre cont și planul gratuit: sus, înainte de formular */
+.form-card { display: flex; flex-direction: column; }
+.form-card > .quota-display { order: -1; margin: 0 0 22px; font-size: 15px; text-align: left; }
+/* Etichete scrise normal, nu cu MAJUSCULE mici: cuvintele lungi (de, fi, hu, el) se citesc și încap */
+.field label, .ts-tab, .days-label, .waypoints-label-mini, .nav-buttons-label, .interests-label, .action-btn, .trip-type-label-small,
+.route-label, .stat-label, .narrative-label, .budget-total-label, .budget-group-badge, .budget-cat-label, .budget-comparison-title,
+.budget-level-label, .price-table th, .schedule-title, .cbt-sub, .cbt-link, .slot-city-ref, .section-meta, .category-label,
+.place-tip-label, .place-link, .reset-btn, .hero-eyebrow {
+  text-transform: none; letter-spacing: 0.01em; font-size: max(13px, 1em); overflow-wrap: anywhere; hyphens: auto;
+}
+.field-hint { font-size: 13px; font-style: normal; }
+.ts-tab { white-space: normal; line-height: 1.3; }
+/* Selectorul de limbă ca pe prima pagină: închis la culoare, în bara de sus */
+.app .lang-selector { background: #0b1f4d; color: #fff; border-color: rgba(255,255,255,.35); }
+.app .lang-selector option { background: #fff; color: #0b1f4d; }
+/* Textul de sub formular, aliniat cu restul paginii */
+.app > *:not(.header) { max-width: 1120px; margin-inline: auto; }
+@media (max-width: 860px) {
+  .app .header { position: absolute; right: 16px; top: -64px; z-index: 2; }
+  .app .install-btn { display: none; }
+  .planner-bar { padding-bottom: 70px; }
+  .app .lang-selector { max-width: 46vw; }
+}
+@media (max-width: 600px) {
+  .field label, .field input, .field select { font-size: 15px; }
+  .planner-bar .menu { flex-wrap: wrap; row-gap: 6px; }
+}
+/* Note mici: scrise normal și lizibile (minimum 13 px) */
+.waypoints-hint, .segment-hint, .road-trip-different-route-hint, .field-roadtrip-display, .loading-long-hint, .budget-disclaimer, .budget-cat-note, .price-source { font-style: normal; font-size: 13px; }
+/* Telefon: persoane, buget, transport și vehicul câte două pe rând, nu câte unul */
+@media (max-width: 600px) { .form-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 12px; } }

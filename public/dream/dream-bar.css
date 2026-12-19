@@ -19,3 +19,6 @@
   .menu { gap: 4px 18px; flex-wrap: wrap; }
   .night::before { top: calc(100% - 70px); }
 }
+
+/* Telefon: meniul trece pe două rânduri în loc să iasă din ecran (limbi cu cuvinte lungi, 24 de limbi) */
+@media (max-width: 600px) { .bar { flex-wrap: wrap; row-gap: 10px; } .menu { flex-wrap: wrap; gap: 6px 16px; } .menu select { max-width: 100%; } }
