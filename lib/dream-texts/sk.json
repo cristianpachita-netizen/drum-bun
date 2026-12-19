@@ -36,7 +36,8 @@
   "castle": "Hrady a pevnosti",
   "old": "Dávne stopy",
   "faith": "Kláštory a kostoly",
-  "other": "Nezvyčajné miesta"
+  "other": "Nezvyčajné miesta",
+  "rain": "Na daždivý deň"
  },
  "map": "Zobraziť na mape",
  "article": "Celý článok",
@@ -79,6 +80,10 @@
   "fun": "Pamiatky",
   "fuel": "Palivo",
   "tickets": "Lístky",
-  "total": "Odhadované spolu"
+  "total": "Odhadované spolu",
+  "extra": "Zahrnúť aj",
+  "shop": "Nákupy",
+  "rain": "Plán B pre prípad dažďa",
+  "rainH": "Keď prší"
  }
 }

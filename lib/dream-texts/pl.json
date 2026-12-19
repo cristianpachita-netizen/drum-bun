@@ -36,7 +36,8 @@
   "castle": "Zamki i twierdze",
   "old": "Dawne ślady",
   "faith": "Klasztory i kościoły",
-  "other": "Nietypowe miejsca"
+  "other": "Nietypowe miejsca",
+  "rain": "Na deszczowy dzień"
  },
  "map": "Zobacz na mapie",
  "article": "Cały artykuł",
@@ -79,6 +80,10 @@
   "fun": "Atrakcje",
   "fuel": "Paliwo",
   "tickets": "Bilety",
-  "total": "Szacowany total"
+  "total": "Szacowany total",
+  "extra": "Uwzględnij też",
+  "shop": "Zakupy",
+  "rain": "Plan B na deszcz",
+  "rainH": "Gdy pada deszcz"
  }
 }

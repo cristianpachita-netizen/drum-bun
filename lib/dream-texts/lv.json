@@ -36,7 +36,8 @@
   "castle": "Pilis un cietokšņi",
   "old": "Senas pēdas",
   "faith": "Klosteri un baznīcas",
-  "other": "Neparastas vietas"
+  "other": "Neparastas vietas",
+  "rain": "Lietainai dienai"
  },
  "map": "Skatīt kartē",
  "article": "Viss raksts",
@@ -79,6 +80,10 @@
   "fun": "Apskates vietas",
   "fuel": "Degviela",
   "tickets": "Biļetes",
-  "total": "Aplēstais kopā"
+  "total": "Aplēstais kopā",
+  "extra": "Iekļaut arī",
+  "shop": "Iepirkšanās",
+  "rain": "B plāns lietus gadījumā",
+  "rainH": "Ja līst"
  }
 }

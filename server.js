@@ -896,7 +896,13 @@ app.post('/api/generate-plan', requirePlanCredit, rateLimit, async (req, res) =>
     // Aceste reguli îi spun model-ului când să includă cumpărături autentice
     // în plan, fără ca utilizatorul să bifeze ceva explicit.
     // Când omul și-a scris dorința, ea hotărăște și cumpărăturile.
-    const shoppingRules = wishText ? '' : `
+    // Când omul a bifat Cumpărături sau Dacă plouă, primește reguli clare, nu doar suvenirurile adăugate din oficiu
+    const pickedRules = (interests.includes('shopping') ? `
+
+🛍️ SHOPPING WAS SELECTED: in every city where they sleep, put one named shopping slot of 1.5–2 hours in the schedule (the main shopping street or a department store; an outlet within an hour only if the budget is medium or high; mark it "type": "shopping"), and list 2–3 real shopping places in categories.shopping.` : '') + (interests.includes('rain') ? `
+
+☔ IF IT RAINS WAS SELECTED: in every city where they sleep, list 2–3 real indoor places in categories.rain as a plan B for a rainy day (museum, gallery, thermal bath, covered market, aquarium, shopping arcade). In each place's tip say in one sentence which outdoor visit of the plan it can replace. Do not add them to the schedule only because of this.` : '');
+    const shoppingRules = pickedRules + (wishText || interests.includes('shopping') ? '' : `
 
 🛍️ SHOPPING & SOUVENIRS (auto-included intelligently, not as a separate category):
 
@@ -951,7 +957,7 @@ The user did NOT explicitly select shopping, but real travelers like to bring ba
    - Family with kids → include 1 toy/game shop with cultural significance (Hamleys London, Käthe Wohlfahrt for Christmas markets)
    - Couple → focus on design boutiques, vintage, artisanal
    - Older travelers → antique shops, classical bookstores
-   - Adapt automatically based on group: ${personsContext}`;
+   - Adapt automatically based on group: ${personsContext}`);
 
     let prompt;
     // Variabile partajate pentru post-procesare (segments mode)

@@ -36,7 +36,8 @@
   "castle": "Castele și cetăți",
   "old": "Urme vechi",
   "faith": "Mănăstiri și biserici",
-  "other": "Altfel de locuri"
+  "other": "Altfel de locuri",
+  "rain": "Pentru o zi ploioasă"
  },
  "map": "Vezi pe hartă",
  "article": "Articolul complet",
@@ -79,6 +80,10 @@
   "fun": "Obiective",
   "fuel": "Combustibil",
   "tickets": "Bilete",
-  "total": "Total estimat"
+  "total": "Total estimat",
+  "extra": "Include și",
+  "shop": "Cumpărături",
+  "rain": "Un plan B pentru ploaie",
+  "rainH": "Dacă plouă"
  }
 }

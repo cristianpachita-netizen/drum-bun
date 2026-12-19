@@ -35,7 +35,7 @@ main > h2 { font-size: 28px; line-height: 1.25; letter-spacing: -.01em; margin: 
 #ask .wider { grid-column: span 2; }
 #ask .full { grid-column: 1 / -1; }
 #ask label, #ask legend { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; padding: 0; color: var(--dim); }
-#ask input:not([type=radio]), #ask select { width: 100%; height: 50px; border: 1px solid #b4c3dd; border-radius: 10px; padding: 0 14px; font: inherit; color: var(--navy); background: #fff; }
+#ask input:not([type=radio]):not([type=checkbox]), #ask select { width: 100%; height: 50px; border: 1px solid #b4c3dd; border-radius: 10px; padding: 0 14px; font: inherit; color: var(--navy); background: #fff; }
 #ask .btn { grid-column: 1 / -1; justify-self: start; }
 .costs { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: auto 0 16px; font-variant-numeric: tabular-nums; }
 .costs dt { color: var(--dim); }

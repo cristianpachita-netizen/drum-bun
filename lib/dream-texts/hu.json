@@ -36,7 +36,8 @@
   "castle": "Várak és kastélyok",
   "old": "Régi nyomok",
   "faith": "Kolostorok és templomok",
-  "other": "Különleges helyek"
+  "other": "Különleges helyek",
+  "rain": "Esős napra"
  },
  "map": "Megnézem a térképen",
  "article": "Teljes cikk",
@@ -79,6 +80,10 @@
   "fun": "Látnivalók",
   "fuel": "Üzemanyag",
   "tickets": "Jegyek",
-  "total": "Becsült összesen"
+  "total": "Becsült összesen",
+  "extra": "Ezt is kérem",
+  "shop": "Vásárlás",
+  "rain": "B terv esős időre",
+  "rainH": "Ha esik az eső"
  }
 }

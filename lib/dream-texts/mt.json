@@ -36,7 +36,8 @@
   "castle": "Kastelli u fortizzi",
   "old": "Traċċi tal-qedem",
   "faith": "Monasteri u knejjes",
-  "other": "Postijiet differenti"
+  "other": "Postijiet differenti",
+  "rain": "Għal jum tax-xita"
  },
  "map": "Ara fuq il-mappa",
  "article": "L-artiklu sħiħ",
@@ -79,6 +80,10 @@
   "fun": "Postijiet",
   "fuel": "Karburant",
   "tickets": "Biljetti",
-  "total": "Total stmat"
+  "total": "Total stmat",
+  "extra": "Inkludi wkoll",
+  "shop": "Xiri",
+  "rain": "Pjan B għax-xita",
+  "rainH": "Jekk tagħmel ix-xita"
  }
 }

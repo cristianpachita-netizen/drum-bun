@@ -36,7 +36,8 @@
   "castle": "Slotte og fæstninger",
   "old": "Gamle spor",
   "faith": "Klostre og kirker",
-  "other": "Anderledes steder"
+  "other": "Anderledes steder",
+  "rain": "Til en regnvejrsdag"
  },
  "map": "Se på kortet",
  "article": "Hele artiklen",
@@ -79,6 +80,10 @@
   "fun": "Seværdigheder",
   "fuel": "Brændstof",
   "tickets": "Billetter",
-  "total": "Anslået i alt"
+  "total": "Anslået i alt",
+  "extra": "Tag også med",
+  "shop": "Shopping",
+  "rain": "En plan B ved regnvejr",
+  "rainH": "Hvis det regner"
  }
 }

@@ -36,7 +36,8 @@
   "castle": "Caisleáin agus dúnta",
   "old": "Rianta ársa",
   "faith": "Mainistreacha agus eaglaisí",
-  "other": "Áiteanna neamhghnácha"
+  "other": "Áiteanna neamhghnácha",
+  "rain": "Do lá báistí"
  },
  "map": "Féach ar an léarscáil",
  "article": "An t-alt iomlán",
@@ -79,6 +80,10 @@
   "fun": "Radharcanna",
   "fuel": "Breosla",
   "tickets": "Ticéid",
-  "total": "Iomlán measta"
+  "total": "Iomlán measta",
+  "extra": "Cuir san áireamh freisin",
+  "shop": "Siopadóireacht",
+  "rain": "Plean B don bháisteach",
+  "rainH": "Má bhíonn báisteach ann"
  }
 }

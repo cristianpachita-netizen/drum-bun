@@ -36,7 +36,8 @@
   "castle": "Burgen und Schlösser",
   "old": "Alte Spuren",
   "faith": "Klöster und Kirchen",
-  "other": "Besondere Orte"
+  "other": "Besondere Orte",
+  "rain": "Für Regentage"
  },
  "map": "Auf der Karte ansehen",
  "article": "Ganzer Artikel",
@@ -79,6 +80,10 @@
   "fun": "Sehenswürdigkeiten",
   "fuel": "Kraftstoff",
   "tickets": "Fahrkarten",
-  "total": "Geschätzte Gesamtsumme"
+  "total": "Geschätzte Gesamtsumme",
+  "extra": "Auch einplanen",
+  "shop": "Shopping",
+  "rain": "Plan B bei Regen",
+  "rainH": "Wenn es regnet"
  }
 }

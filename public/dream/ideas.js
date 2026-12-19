@@ -12,7 +12,7 @@
     busy = true; btn.disabled = true; btn.textContent = T.going;
     var box = $('prog'); box.hidden = false; box.textContent = ''; box.append(el('p', '', T.programWait)); box.scrollIntoView({ behavior: 'smooth' });
     var d = { lang: T.l, from: j.from.name, city: i.city, title: i.name, how: i.how, cc: i.cc, at: i.at, hours: i.hours, style: i.cost.style, sights: i.sights, places: i.places || [], by: j.q.by,
-      days: j.q.days, budget: j.q.budget, adults: j.q.adults, children: j.q.children, month: j.q.month, wish: j.q.wish };
+      days: j.q.days, budget: j.q.budget, adults: j.q.adults, children: j.q.children, month: j.q.month, wish: j.q.wish, shop: j.q.shop, rain: j.q.rain };
     fetch('/api/ideas/program', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().then(function (x) { if (!r.ok) throw x; return x; }); })
       .then(function (p) {
@@ -37,6 +37,7 @@
           });
           box.append(el('h3', '', T.stay), st);
         }
+        if (p.rain && p.rain.length) { var rn = el('ul', 'stays'); p.rain.forEach(function (x) { var li = el('li'); li.append(el('b', '', x.name), x.text); rn.append(li); }); box.append(el('h3', '', '☔ ' + T.rainH), rn); }
         if (p.tips.length) { var ul = el('ul'); p.tips.forEach(function (x) { ul.append(el('li', '', x)); }); box.append(el('h3', '', T.tips), ul); }
         box.append(el('p', 'note', T.programNote));
         box.scrollIntoView({ behavior: 'smooth' });

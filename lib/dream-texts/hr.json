@@ -36,7 +36,8 @@
   "castle": "Dvorci i utvrde",
   "old": "Drevni tragovi",
   "faith": "Samostani i crkve",
-  "other": "Neobična mjesta"
+  "other": "Neobična mjesta",
+  "rain": "Za kišni dan"
  },
  "map": "Pogledaj na karti",
  "article": "Cijeli članak",
@@ -79,6 +80,10 @@
   "fun": "Znamenitosti",
   "fuel": "Gorivo",
   "tickets": "Karte",
-  "total": "Procijenjeno ukupno"
+  "total": "Procijenjeno ukupno",
+  "extra": "Uključi i",
+  "shop": "Kupovina",
+  "rain": "Plan B za kišu",
+  "rainH": "Ako pada kiša"
  }
 }

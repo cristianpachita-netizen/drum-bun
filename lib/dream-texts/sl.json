@@ -36,7 +36,8 @@
   "castle": "Gradovi in trdnjave",
   "old": "Sledovi preteklosti",
   "faith": "Samostani in cerkve",
-  "other": "Nenavadni kraji"
+  "other": "Nenavadni kraji",
+  "rain": "Za deževen dan"
  },
  "map": "Poglej na zemljevidu",
  "article": "Celoten članek",
@@ -79,6 +80,10 @@
   "fun": "Znamenitosti",
   "fuel": "Gorivo",
   "tickets": "Vozovnice",
-  "total": "Ocenjeno skupaj"
+  "total": "Ocenjeno skupaj",
+  "extra": "Vključi tudi",
+  "shop": "Nakupovanje",
+  "rain": "Načrt B za dež",
+  "rainH": "Če dežuje"
  }
 }

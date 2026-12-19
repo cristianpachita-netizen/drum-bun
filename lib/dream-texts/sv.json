@@ -36,7 +36,8 @@
   "castle": "Slott och fästningar",
   "old": "Forntida spår",
   "faith": "Kloster och kyrkor",
-  "other": "Annorlunda platser"
+  "other": "Annorlunda platser",
+  "rain": "För en regnig dag"
  },
  "map": "Visa på kartan",
  "article": "Hela artikeln",
@@ -79,6 +80,10 @@
   "fun": "Sevärdheter",
   "fuel": "Bränsle",
   "tickets": "Biljetter",
-  "total": "Uppskattat totalt"
+  "total": "Uppskattat totalt",
+  "extra": "Ta också med",
+  "shop": "Shopping",
+  "rain": "En plan B vid regn",
+  "rainH": "Om det regnar"
  }
 }

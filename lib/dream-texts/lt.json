@@ -36,7 +36,8 @@
   "castle": "Pilys ir tvirtovės",
   "old": "Senovės pėdsakai",
   "faith": "Vienuolynai ir bažnyčios",
-  "other": "Neįprastos vietos"
+  "other": "Neįprastos vietos",
+  "rain": "Lietingai dienai"
  },
  "map": "Žiūrėti žemėlapyje",
  "article": "Visas straipsnis",
@@ -79,6 +80,10 @@
   "fun": "Lankytinos vietos",
   "fuel": "Kuras",
   "tickets": "Bilietai",
-  "total": "Apytikris iš viso"
+  "total": "Apytikris iš viso",
+  "extra": "Įtraukti ir",
+  "shop": "Apsipirkimas",
+  "rain": "B planas lietui",
+  "rainH": "Jei lyja"
  }
 }

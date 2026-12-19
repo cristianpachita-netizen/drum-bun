@@ -36,7 +36,8 @@
   "castle": "Kastelen en vestingen",
   "old": "Oude sporen",
   "faith": "Kloosters en kerken",
-  "other": "Bijzondere plekken"
+  "other": "Bijzondere plekken",
+  "rain": "Voor een regendag"
  },
  "map": "Op de kaart bekijken",
  "article": "Volledig artikel",
@@ -79,6 +80,10 @@
   "fun": "Bezienswaardigheden",
   "fuel": "Brandstof",
   "tickets": "Kaartjes",
-  "total": "Geschat totaal"
+  "total": "Geschat totaal",
+  "extra": "Ook meenemen",
+  "shop": "Winkelen",
+  "rain": "Een plan B bij regen",
+  "rainH": "Als het regent"
  }
 }

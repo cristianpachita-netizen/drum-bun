@@ -36,7 +36,8 @@
   "castle": "Linnat ja linnoitukset",
   "old": "Muinaiset jäljet",
   "faith": "Luostarit ja kirkot",
-  "other": "Erikoiset paikat"
+  "other": "Erikoiset paikat",
+  "rain": "Sadepäivään"
  },
  "map": "Näytä kartalla",
  "article": "Koko artikkeli",
@@ -79,6 +80,10 @@
   "fun": "Nähtävyydet",
   "fuel": "Polttoaine",
   "tickets": "Liput",
-  "total": "Arvioitu yhteensä"
+  "total": "Arvioitu yhteensä",
+  "extra": "Ota mukaan myös",
+  "shop": "Ostokset",
+  "rain": "Varasuunnitelma sateen varalle",
+  "rainH": "Jos sataa"
  }
 }

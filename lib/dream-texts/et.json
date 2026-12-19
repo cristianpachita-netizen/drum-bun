@@ -36,7 +36,8 @@
   "castle": "Lossid ja kindlused",
   "old": "Muistsed jäljed",
   "faith": "Kloostrid ja kirikud",
-  "other": "Teistmoodi paigad"
+  "other": "Teistmoodi paigad",
+  "rain": "Vihmaseks päevaks"
  },
  "map": "Vaata kaardil",
  "article": "Kogu artikkel",
@@ -79,6 +80,10 @@
   "fun": "Vaatamisväärsused",
   "fuel": "Kütus",
   "tickets": "Piletid",
-  "total": "Hinnanguline kokku"
+  "total": "Hinnanguline kokku",
+  "extra": "Lisa ka",
+  "shop": "Ostlemine",
+  "rain": "B-plaan vihma korral",
+  "rainH": "Kui sajab vihma"
  }
 }

@@ -36,7 +36,8 @@
   "castle": "Castelos e fortalezas",
   "old": "Vestígios antigos",
   "faith": "Mosteiros e igrejas",
-  "other": "Lugares diferentes"
+  "other": "Lugares diferentes",
+  "rain": "Para um dia de chuva"
  },
  "map": "Ver no mapa",
  "article": "Artigo completo",
@@ -79,6 +80,10 @@
   "fun": "Atrações",
   "fuel": "Combustível",
   "tickets": "Bilhetes",
-  "total": "Total estimado"
+  "total": "Total estimado",
+  "extra": "Incluir também",
+  "shop": "Compras",
+  "rain": "Um plano B para a chuva",
+  "rainH": "Se chover"
  }
 }
