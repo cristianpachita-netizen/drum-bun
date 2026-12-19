@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Drum bun</title>
+<title>Dream Route</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/cont.css">
 <script src="/translations.js"></script>
@@ -12,7 +12,7 @@
 <body>
 <div class="wrap narrow legal" style="max-width:760px">
   <div class="topbar">
-    <a class="brand" href="/">Drum bun</a>
+    <a class="brand" href="/">Dream Route</a>
     <div class="row">
       <select id="langSelect" aria-label="Language" style="width:auto"></select>
       <a class="btn secondary small" href="/cont.html" id="accountLink"></a>
@@ -49,7 +49,7 @@ async function load() {
   const box = document.getElementById('doc');
   box.innerHTML = html || '';
   const h1 = box.querySelector('h1');
-  document.title = (h1 ? h1.textContent + ' — ' : '') + 'Drum bun';
+  document.title = (h1 ? h1.textContent + ' — ' : '') + 'Dream Route';
 }
 
 const sel = document.getElementById('langSelect');
