@@ -964,7 +964,6 @@ html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', san
 .place-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .place-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .place-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500; line-height: 1.25; }
-.place-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); background: rgba(232, 90, 79, 0.1); padding: 4px 8px; border-radius: 2px; white-space: nowrap; }
 .place-desc { font-size: 13px; color: var(--ink-dim); line-height: 1.5; }
 .place-tip { font-size: 13px; color: var(--ink); padding: 12px; background: var(--bg); border-radius: 2px; border-left: 2px solid var(--accent-warm); line-height: 1.5; }
 .place-tip-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent-warm); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 6px; }
@@ -2771,7 +2770,6 @@ function Results({ data, onReset, tr }) {
                     <div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #f0f2ef;">
                       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;">
                         <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1e2328;">${esc(place.name)}</div>
-                        ${place.rating ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#d4a548;font-weight:600;">★ ${esc(place.rating)}</div>` : ''}
                       </div>
                       ${place.description ? `<div style="font-family:'Inter',sans-serif;font-size:11px;color:#5a6260;line-height:1.55;margin-bottom:4px;">${esc(place.description)}</div>` : ''}
                       ${place.price_range ? `<div style="font-family:'Inter',sans-serif;font-size:10px;color:#9aa1a3;font-weight:600;margin-bottom:4px;">${esc(place.price_range)}</div>` : ''}
@@ -3723,7 +3721,6 @@ function PlaceCard({ place, city, category, tr }) {
     <div className="place-card">
       <div className="place-card-header">
         <div className="place-name">{place.name}</div>
-        {place.rating && <div className="place-badge">★ {place.rating}</div>}
       </div>
       {place.description && <div className="place-desc">{place.description}</div>}
       {place.price_range && <div className="place-meta">{place.price_range}</div>}

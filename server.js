@@ -1031,7 +1031,7 @@ Respond ONLY with valid JSON:
       "reason": "In ${langName}",
       "categories": {
         "${interests[0]}": [
-          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With ${fromCurrency} symbol","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
+          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With ${fromCurrency} symbol","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
         ]
       }
     }
@@ -1130,7 +1130,7 @@ Respond ONLY with valid JSON:
       "reason": "In ${langName}",
       "categories": {
         "${interests[0]}": [
-          {"name":"Real name","description":"In ${langName} (<35 words)","tip":"In ${langName} (<25 words)","price_range":"With currency","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
+          {"name":"Real name","description":"In ${langName} (<35 words)","tip":"In ${langName} (<25 words)","price_range":"With currency","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
         ]
       }
     }
@@ -1536,7 +1536,7 @@ Respond ONLY with valid JSON:
           "reason": "Short reason in ${langName}",
           "categories": {
             "${interests[0]}": [
-              {"name":"Real place","description":"In ${langName} (<25 words)","tip":"In ${langName} (<20 words)","price_range":"With currency","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
+              {"name":"Real place","description":"In ${langName} (<25 words)","tip":"In ${langName} (<20 words)","price_range":"With currency","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
             ]
           }
         }
@@ -1555,7 +1555,7 @@ Respond ONLY with valid JSON:
          "slots": [{"time":"09:00 - 12:00","activity":"In ${langName}","type":"visit|meal|rest","city_ref":"City"}]}
       ],
       "day_activities": [
-        {"name":"Real place IN ${toCity || to}","category":"${interests[0]}","description":"In ${langName}","tip":"In ${langName}","price_range":"with currency","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
+        {"name":"Real place IN ${toCity || to}","category":"${interests[0]}","description":"In ${langName}","tip":"In ${langName}","price_range":"with currency","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
       ],
       "excursions": [
         {"name":"Nearby place or attraction","category_type":"cultural|natural|historic|entertainment|relaxation","distance_km":<num>,"drive_minutes_from_base":<num>,"description":"Why visit, in ${langName}","tip":"In ${langName}","lat":<num>,"lng":<num>,"price_range":"with currency","tickets_url":"Official website or ticket page URL, or null","deals":"In ${langName}, or null"}
@@ -1571,7 +1571,7 @@ Respond ONLY with valid JSON:
           "lat":<num>,"lng":<num>,"country":"...",
           "duration_min":<num>,"distance_from_previous_km":<num>,"drive_hours_from_previous":<num>,
           "reason":"Short reason in ${langName}",
-          "categories":{"${interests[0]}":[{"name":"...","description":"...","tip":"...","price_range":"...","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}]}
+          "categories":{"${interests[0]}":[{"name":"...","description":"...","tip":"...","price_range":"...","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}]}
         }
       ],
       "schedule":[{"day":1,"label":"Day 1 in ${langName}","slots":[{"time":"09:00-11:00","activity":"In ${langName}","type":"drive|visit|meal"}]}]
@@ -1781,7 +1781,7 @@ Respond ONLY with valid JSON:
       "reason": "Why included (in ${langName})",
       "categories": {
         "${interests[0]}": [
-          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With currency symbol","rating":"4.5","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
+          {"name":"Real name","description":"In ${langName}","tip":"In ${langName}","price_range":"With currency symbol","tickets_url":"Official website or ticket page URL (https://...), or null if free/none","deals":"In ${langName}, no emoji: discounts or free entry worth knowing (free day, kids free under X, family ticket, city card that includes it), or null","lat":<num>,"lng":<num>}
         ]
       }
     }
