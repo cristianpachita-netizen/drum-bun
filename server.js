@@ -21,6 +21,7 @@ if (!ANTHROPIC_API_KEY) {
 }
 
 app.use(express.json({ limit: '1mb' }));
+app.use(require('./lib/analytics').analytics); // PostHog EU fără cookie-uri, doar cu POSTHOG_KEY
 const PROBA = process.env.PROBA === '1' && require('./lib/dream-pages'); // Dream Route: numele și aspectul nou, doar local
 if (PROBA) app.use(PROBA.skin);
 const { routePagesRouter, knownPlace } = require('./lib/route-pages');
