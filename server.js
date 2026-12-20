@@ -26,6 +26,7 @@ const PROBA = process.env.PROBA === '1' && require('./lib/dream-pages'); // Drea
 if (PROBA) app.use(PROBA.skin);
 const { routePagesRouter, knownPlace } = require('./lib/route-pages');
 app.use(routePagesRouter(() => getFuelPrices())); // /ro/trasee: trasee cu mașina gata pregătite
+app.use(require('./lib/vignette-pages').vignettePagesRouter(() => getFuelPrices())); // /ro/viniete: prețurile vinietelor pe țări
 const { expeditionPages, expeditionApi } = require('./lib/expeditions');
 app.use(expeditionPages); // /ro/expeditii: plan la comandă pentru 30–360 de zile
 if (PROBA) app.use(PROBA.dreamPages);
